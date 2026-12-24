@@ -1,0 +1,199 @@
+---
+last_edited: 2026-12-24
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-24
+---
+
+# finance-rl — experiment register
+
+Compact, sanitized register of every experiment in the finance-rl project, condensed
+from the private append-only register. Ids #E001–#E078 span 2026-10-03 → 2026-12-24
+(ongoing); #E044 was cancelled before registration and #E055 was never issued, so
+there are 76 recorded entries. Run ids (exp002–exp086) are the training/eval arms;
+the entry id (#Ennn) is the canonical key.
+
+Two protocol eras, never compared directly: **October** numbers are single-run
+evals on the real 100-task benchmark (n=100, ±5-10 pts noise); **December** numbers
+are nine-block means — 9 rollouts × 100 tasks = 900 rollouts per arm — with paired
+confidence intervals. `pass` = full-task pass rate; `pc` = mean partial credit;
+`failed` = mean failed assertions of the fixed 712-assertion pool per 100-task
+block. Failure buckets A-F name the assertion taxonomy: A forbidden effect,
+B forbidden token sent, C vacuous negative, D required email absent,
+E required content, F required record. Eval protocol and decision rules:
+[README.md](README.md).
+
+## Verdict vocabulary
+
+- **Status** — `[PLANNED]` → `[RUNNING]` → `[DONE] | [KILLED]`. `[KILLED]` covers
+  arms stopped before their registered read: VOID (instrument condition failed,
+  not refuted), HARM (pre-registered stop rule fired), superseded, or not funded.
+- **Verdict** — the pre-registered hypothesis outcome. **SUPPORTED**: primary bar
+  met (December era: ≥15 fewer failed/712 vs the comparator arm, paired CI
+  excluding 0; earlier entries used their own registered gates). **WEAKLY
+  SUPPORTED**: 10-15 fewer failed, or pass +3-5 pts, CI excluding 0.
+  **INCONCLUSIVE**: inside noise. **REFUTED**: below the bar; **REFUTED-HARM**:
+  the harm rule fired and the arm was stopped.
+- **KEEP / REVERT** — whether the intervention stays in the standing recipe or is
+  backed out.
+- Data builds are judged **ACCEPTED / NOT ACCEPTED** (quota + decisiveness gates);
+  reference measurements carry their predicted band. "—" = no hypothesis verdict
+  (build, reference, cancelled, or pending).
+
+## Register (one line per experiment)
+
+| id | run | status | description | verdict |
+|---|---|---|---|---|
+| #E001 | exp02 | DONE | First LoRA run: v1 synthetic set (1,007 tasks) on Qwen3.5-4B; first real-100 read — best 17.0% pass (`-r 3`), transfer confirmed | SUPPORTED; KEEP |
+| #E002 | exp03 | DONE | v2 (103 curated tasks) continued from exp02 step_300; parity at 17.0%, no decisive gain | INCONCLUSIVE; KEEP |
+| #E003 | exp04 | DONE | v2.1 (104 tasks) from exp02 step_210; 18.0% best, stopped early on budget | INCONCLUSIVE; KEEP |
+| #E004 | exp05 | DONE | v3 (1,046 tasks; flat world + generic db checker) from exp02 step_210; 19.0% best, marginal | WEAKLY SUPPORTED; KEEP |
+| #E005 | exp06 | DONE | v4 (1,049 tasks) continued from exp05 step_255; 16.0% — regression; repeated continuation drifts from the base distribution | REFUTED; REVERT to from-scratch |
+| #E006 | exp07 | DONE | v6 (620 db-only tasks, tool-schema parity, verbatim prompt) from scratch: 19.0% / 0.621 pc — best Qwen checkpoint of the October line | SUPPORTED; KEEP |
+| #E007 | exp08 | DONE | exp07 + 6 more epochs on v6: pc plateau ~0.647, pass flat — saturation after ~3 epochs | REFUTED (more epochs); KEEP ckpt series |
+| #E008 | exp09 | DONE | v6, 50 epochs from scratch: pc ceiling ~0.66 while pass stuck 11-19% and train pass rose 14.7→44.6% — synthetic fit decouples from real transfer | REFUTED; REVERT (no epoch scaling) |
+| #E009 | exp015-018 | DONE | GEPA prompt optimization on screened synthetic sets (v6-v6.3): validation gains were noise-fitting; no candidate beat the seed on real-100 | REFUTED; REVERT (line closed) |
+| #E010 | exp019-020 | DONE | Harness parity (`by_id` exposure, v6.4) + GEPA minibatch 16 → 1.9x throughput; no real-100 gain | INCONCLUSIVE; KEEP v6.4 as better-specified data |
+| #E011 | exp021-025 | DONE | Real-50 GEPA selection (exp021) + tau2/tau3 airline/retail ports (exp022-025): no improvement over seeds anywhere | INCONCLUSIVE/REFUTED; side-line closed |
+| #E012 | exp026 | DONE | v6.1 (v6 + 1,153 gold-diff negative guards) from scratch: 12.0% vs 11.0% matched baseline, same failure structure — guards were name-decoy pins | REFUTED (as built); KEEP the finding |
+| #E013 | exp027 | DONE | v7.1 mix (521 rows, 31% guards): 17% / 0.548 ≈ exp026 within noise; restraint guards bit 0/112 rollouts | REFUTED (richer mix as built); KEEP mining machinery |
+| #E014 | exp028-029 | DONE | verl 0.9.1 port (GRPO sync lr 1e-6 / async lr 1e-5): flat, collapse at step 130 — no gain over prime-rl | REFUTED; REVERT (dead end) |
+| #E015 | v7.2 build | DONE | Identifier-first temptation guards + bite-rate filter: 8/18 candidates bit (v7 baseline 0/14); 4 rows kept → v7.2 (520 rows) | SUPPORTED (dataset mechanism); KEEP |
+| #E016 | exp030 | DONE | Train v7.2 from scratch (3 epochs): non-inferiority met at all checkpoints (17% / 0.58-0.61 pc); restraint gate split (A met, B failed) | WEAKLY SUPPORTED at one eval/ckpt, revised to SUPPORTED by #E017; KEEP |
+| #E017 | exp031 | DONE | Paired nine-block (900 rollouts/arm) of exp027 s198 vs exp030 s195: the B-regression was sampling noise, the C-collapse a coverage artifact; total −5.35 pts* | SUPPORTED; KEEP v7.2/exp030 (instrument resolves ≥5-assertion effects) |
+| #E018 | exp032 | DONE | Scan of exp030's training rollouts: the restraint family delivered live contrast (73/96 rollouts effective, 9/12 groups varied) but the delivered dose was 3 of 4 rows | SUPPORTED (delivery real); bite rates are policy-dependent |
+| #E019 | exp033 | DONE | Re-screened all 18 restraint candidates under the exp030 policy: 5 survivors (2 recovered from the old filter's rejects); dose 3→5 rows (~1%) | SUPPORTED (small effect) |
+| #E020 | exp034 | DONE | Bite-tested a 40-row sample of the inherited guard mass: only 12% of rows live, ~92% of guards never fire — rows too hard (65% at 0/8 passes) or already mastered | REFUTED (inherited mass inert); dose framing void |
+| #E021 | exp035 | DONE | Full 520-row band audit: the pre-registered full-pass metric was mis-specified — corrected, ~92% of rows carry reward variance; guards 8.1% live, contrast set 22 rows | INCONCLUSIVE (instrument wrong, verdict withdrawn); guard liveness is the bottleneck |
+| #E022 | exp036 | DONE | Mined guards from the policy's own recorded outputs: 392/502 rows carry some-but-not-all candidates; 4,703 survive the locked filter | SUPPORTED |
+| #E023 | exp037 | DONE | Identifier-shape gate on the mined candidates: 512 measured-live guards over 146 rows — a v7.3 restraint mix is buildable from recorded data alone | EXPLORATORY; supply confirmed |
+| #E024 | exp036 | DONE | Train v7.3 (v7.2 + 540 verified-live mined guards): disclosure 67.6→68.2% (CI incl. 0) with a clean intervention check — dataset-side restraint line closed | REFUTED (restraint capability-bound at 4B); v7.3 KEPT on non-inferiority |
+| #E025 | exp038 | DONE | Re-measured the 540 injected guards inside exp036's own training rollouts: mean bite rate rose to 135% of pre-training — not suppressed even in-distribution | REFUTED (capacity gap, not distribution gap) |
+| #E026 | exp039 | DONE | Rigorous claude-sonnet-5 disclose-given-sent from its own transcripts: 48.78% vs the 4B's ~68% at higher coverage → ~19-pt scale headroom | SUPPORTED (exploratory) |
+| #E027 | exp040 | DONE | Decomposed bucket E (683 failed assertions): 33% recipient-coverage failures (no email / wrong party), 64% content-completeness failures | SUPPORTED (decomposition); recipient half is the actionable one |
+| #E028 | exp041 | DONE | Mined recipient requirements from the policy's own sends: 350/482 rows carry candidates vs 3 positive requirements in v7.2 (against 850 prohibitions) → v7.4 built | SUPPORTED (stage 1) |
+| #E029 | exp042 | DONE | Train v7.4 (+216 recipient requirements): recipient coverage flat (+1.1 n.s.); the apparent A/B/disclosure gain dissolved under length standardisation (~−0.5 pts; bodies 794→668 chars) | REFUTED; restraint capability-bound stands (5th null) |
+| #E030 | exp043 | DONE | Retroactive length standardisation of the E017/E024/E029 disclosure comparisons: no restraint difference survives; instrument resolution ±3-5 pts | EXPLORATORY; all three nulls hold |
+| #E031 | exp044 | DONE | Teacher-rollout spike — claude-sonnet-5 on 5 v7.2 tasks through the exact RL prompt/tool surface: 4/5 pass, short trajectories (median 6 turns) | SUPPORTED (spike); KEEP |
+| #E032 | exp045 | DONE | Teacher set at scale — 1,560 rollouts over v7.2, 488 accepted trajectories over 191/520 rows (37%); median ~4.3k tokens | SUPPORTED |
+| #E033 | exp046 | DONE | Forbidden-ACTION census (assertion classes no analysis had opened): 100% fail-when-engaged for both models; the 4B disengages ~3.6x less often than claude-sonnet-5 | EXPLORATORY; disengagement is the real axis |
+| #E034 | exp047 | DONE | Warm-start SFT (1 epoch, 488 claude-sonnet-5 trajectories): qwen3_xml tool-call gate passed (61/61 parseable); SFT-only pc ~0.52 (base ~0.44, RL ~0.60) | SUPPORTED (gate); KEEP |
+| #E035 | exp048 | DONE | RL (3 epochs) from the merged SFT warm start: lands at the from-scratch optimum (total +6.4 n.s., disclosure flat) — RL erases the initialization advantage | REFUTED; capability-bound confirmed from the strongest lever |
+| #E036 | exp046 | DONE | v7.2.1 (v7.2 + 100 restored v6 rows = 620) vs exp030: total flat (+1.2 n.s.), bucket D worse — row count is not v7.2's deficit | REFUTED; KEEP v7.2 (520) canonical |
+| #E037 | exp049 | DONE | exp030 recipe re-trained from a fresh seed on a dedicated 8xH100 cloud workspace: matched exp030 (Δ 2.1 failed/712) — instrument parity; single-seed + nine-block CI adopted as the decision instrument | SUPPORTED; KEEP exp049 as the reference |
+| #E038 | exp051 | DONE | Reward shape (pc + pass)/2 pass bonus: pass −0.3, failed +11.8 (rollout-level CI excl. 0) — near-misses not converted, mild cost | REFUTED; REVERT to pc reward |
+| #E039 | exp052 | DONE | lr 4e-5 at rank 16 (rank-128 arm amended out on literature prior); read at s130 after a preemption: failed −10.4*, pc +0.019*, second-largest carrier signal | WEAKLY SUPPORTED (upgraded after the instrument fix); lr 4e-5 = COMBINE candidate |
+| #E040 | exp056 | DONE | v12 cued carrier data (GLM-5.3-authored, benchmark-native, gold-solve-gated): primary flat vs exp053 (−2.9 n.s.) but dev retrieval +15.6 pts*; beats real cross-domain data (−11.6* vs exp054) | REFUTED on primary; KEEP v12 family — reading moves, application binds |
+| #E041 | exp050 | DONE | max_completion_tokens 1024→8192 (train/eval mismatch; 34-45% of gradient-bearing rollouts truncated): failed −10.3*, pc +0.015*; truncation 47%→16% | WEAKLY SUPPORTED; KEEP the 8192 cap |
+| #E042 | exp053 | DONE | GatedDeltaNet LoRA coverage (adapt the 24 linear-attention layers, +1.0B params): ~2x faster to the plateau, same endpoint (+1.8 n.s.) | REFUTED (coverage not binding); KEEP for speed |
+| #E043 | exp054 | DONE | 500 real non-finance AutomationBench tasks in the benchmark-native env: failed +8.7* vs exp053 — finance content matters more than construction at this size | REFUTED; DROP nonfin500 from mixtures |
+| #E044 | — | KILLED | Planned GLM-5.3 SFT warm start — cancelled 2026-12-19 under the FULLY-RL constraint, before pre-registration | — |
+| #E045 | exp055 | DONE | Prohibition-gate reward (a violation can never beat inaction): bucket A flat; the B gain is withholding (bodies 13% shorter, coverage −4.5 pts) | REFUTED; REVERT to pc |
+| #E046 | exp057 | KILLED (VOID) | Read-before-write reward bonus: read_frac_before_write rose +0.01 vs the +0.20 instrument bar — the term never changed the behavior it paid for | VOID (not refuted) |
+| #E047 | exp058 | DONE | v12i — implicit-pointer, carrier-ablation-gated v12 rewrite (stage-0 probe PASS: reading pays +0.31 pc): beats cued v12 by −26.7* failed, carrier −9.7* | SUPPORTED (2 of 3 registered bars); v12i becomes the data base |
+| #E048 | exp059 | KILLED (superseded) | COMBINE toward the goal as originally designed — superseded by #E054's staged COMBINE; never run | — |
+| #E049 | exp060-062 | DONE | 8192-cap × carrier data: exp061 (cued) −25.8* failed vs exp056 (SUPPORTED); exp062/062b (implicit) WEAKLY SUPPORTED — first pc over 0.66; exp060 comparator arm stopped (GDN neutral) | SUPPORTED (b) / WEAKLY SUPPORTED (c); COMBINE base → v12i |
+| #E050 | exp063 | DONE | lr 4e-5 × 8192 × v12 cued: registered failed-primary not met (−5.9 n.s.) but pass +6.1* (26.6% — first checkpoint over the 23% bar) | REFUTED on primary; strong PASS effect recorded as secondary |
+| #E051 | exp064/065 | KILLED (arms stopped) | Strict training verifiers alone (cued arm cancelled s~45; implicit arm stopped s~100 to free a lane) — the question was folded into #E052 | — (tested jointly in #E052) |
+| #E052 | exp067 | DONE | "Report-only-findings" omission construct (+351 rows) on strict v12i at lr 1e-5: 25.2%/26.4% pass, 0.681/0.687 pc — both goal bars (≥23.0% pass, ≥0.660 pc) cleared and confirmed | SUPPORTED; GOAL MET (2026-12-20) |
+| #E053 | exp066 | DONE (exploratory only) | Breadth at equal compute (1,449 vs 520 worlds, ~1 epoch): +2.8 n.s. at s130; 23.0% / 0.674 at s195 | INCONCLUSIVE (no registered read) |
+| #E054 | exp068 | DONE | GOAL COMBINE (strict implicit s600∪s2k + report-only-findings rows, lr 4e-5), launched ahead of its gate under a compute deadline: s130 two-run 26.9/25.0% — criterion met | Criterion MET at s130 |
+| #E055 | — | — | (number never issued — no entry in the source register) | — |
+| #E056 | exp069 | DONE | Goal attempt — v12i 520 × lr 4e-5 from base: 26.3%/0.712 + confirmation 27.8%/0.709, both bars met; became stage 1 of the best lineage | Criterion MET, confirmed |
+| #E057 | exp070 | DONE | Goal attempt 2 — exp067's data × lr 4e-5: 31.6%/0.725 + 32.9%/0.732 (+6.4 pass over exp067 from the lr change alone) | Criterion MET, confirmed; best of its day |
+| #E058 | exp071/072 | DONE | Stage-2 refresh from exp069 s195 (re-banded pool + 1,616 fresh GLM rows) vs unchanged-pool control: −18.3* failed, +9.0* pass, replicated by the confirmation run | SUPPORTED |
+| #E059 | exp073 | DONE | Same refresh from exp068 s130: −16.0* failed vs the same-checkpoint continue control; carrier −7.6*, retrieval +10.7 pts* | SUPPORTED |
+| #E060 | exp074/075 | DONE | Stage-2 refresh from exp070 s195: the control collapsed (22.6%/0.522, 39% of eval rollouts at the 25-turn cap) while the refreshed arm held 34.2%; no gain at the pre-collapse step (s260 +4.8 n.s.) | SUPPORTED (as protection against over-training collapse) |
+| #E061 | exp076 | DONE | lr 8e-5 (2x the recipe) vs exp070: flat at s195 (−2.0 n.s.) with rising mid-run instability — the lr lever is saturated | REFUTED; lr 4e-5 stays |
+| #E062 | GLM-5.3 ref | DONE | GLM-5.3 under the identical nine-block protocol: 56.9% ±2.5 / 0.839 pc (its 59.0% headline is a single-run high draw); 10 of the 4B's 26 dev never-pass tasks GLM-reliable | SUPPORTED (measurement, inside the predicted band); the bar stays 59.0% |
+| #E063 | exp077 | KILLED (HARM) | Stage-3 refresh from exp071 s325: the pre-registered collapse signature fired (~step 355) → stopped, hypothesis untested; the s390 calibration read showed a real but non-fatal warning | KILLED-HARM (not tested) |
+| #E064 | exp078 | DONE | LoRA rank 64 vs rank 16 (exp069 recipe): pass +4.2*/+2.6 (two-run +3.4), failed −9.8* — the first positive capacity signal, below its adoption trigger | WEAKLY SUPPORTED; r16 stays (parked) |
+| #E065 | v15 build | DONE (below quota) | v15 construct build (side-effect restraint, hard variants, carrier): 515 of ≥1,200 rows when stopped by strategy; rows consumed by #E067/#E068 | Build NOT accepted at quota |
+| #E066 | K build (v16k) | DONE | K construct build — DATE-leak, precedence, omission record-all twins, evidence forms: 2,132 rows, every family ≥100% of quota, all decisiveness gates pass | Build ACCEPTED |
+| #E067 | exp079 | DONE | Stage-4 v15 refresh from exp071 s325: restraint transfers (bucket A −6.5/blk, excluded writes 0.69x) but pays in completion (E/F up) — net zero | REFUTED; v15 rows not adopted as-is |
+| #E068 | exp080 | DONE | Stage-4 K-construct package (probe-routed K rows + metadata strip) vs #E067 same-checkpoint control: pass +3.0* in both nine-blocks (two-run 37.8%); only precedence transferred of 4 families | WEAKLY SUPPORTED (primary); mechanism bar not met |
+| #E069 | exp081→082 | DONE (as #E071) | Culprit-span penalty (negative credit on tool-call spans implicated in violations) — registered here, executed as #E071 | REFUTED-HARM |
+| #E070 | exp081 | DONE | Stage 5 — K batch-2 + DATE ladder rungs + re-banded pool from exp080 s455: endpoint s520 two-run 36.5% vs 37.8% start — pass flat; DATE decode 31→78%, breadth restored | REFUTED on primary; mechanisms carried into stage 6 |
+| #E071 | exp082 | KILLED (HARM) | Culprit-span penalty arm on the stage-5 base/data: pass −5.0*, pc −0.137*, required actions collapse (suppression) — stopped at s520 | REFUTED-HARM; grpo_culprit dropped |
+| #E072 | K-v2 build | DONE | K-v2 build — K6 discovery rows (search must pay), epoch-decode ladder E0-E3 with a revert gate, never-pass forms: 1,143 primaries + 569 visible twins, all gates pass | Build ACCEPTED |
+| #E073 | exp083 | DONE | Stage 6 on the K-v2 mix from exp081 s520: pass +5.9*/+5.6*, failed −32.8*/−31.2* → two-run 42.7% / 0.787 — largest stage gain on record; 2 of 3 mechanism bars met | SUPPORTED; KEEP (current best) |
+| #E074 | — | KILLED (not funded) | Visible-twin attribution arm (hidden facts named in the prompt; planned exp084) — the share-rule probe read negative, so it was not funded | — |
+| #E075 | s7 build | RUNNING | Stage-7 construct build — table-totals, unstated exemptions, authorized twins + date-scope, search-quality, date-window holds; B5 folded (GLM itself solves 1-day-boundary lapsed holds at ~5%) | — (build in progress) |
+| #E076 | exp084 | RUNNING | Stage 7 from exp083 s650 (9-source mix, 130 steps; pre-registered +7 [+3, +11] two-run): HARM-C cap-share trigger fired ~s677 → forced s672 eval in flight; decision reads at s780 | — (pending) |
+| #E077 | exp085 | PLANNED | Soft-cap shaping (pc − β·ramp(turns) on failing rollouts only; eval untouched), paired vs #E076 — patches ready, awaiting a free training lane | — |
+| #E078 | exp086 | KILLED (not funded) | GiGPO anchor-state credit: a free pre-check on existing traces failed the shared-anchor bar (the policy is high-entropy from turn 1) — not funded, recorded dead | — (killed by pre-check) |
+
+## Experiment families
+
+- **Dataset hardening v1→v4 and the first lineage (#E001–#E005,
+  [era 03](history/era-03-dataset-hardening-exp03-06.md))** — LoRA on synthetic
+  finance tasks transfers to the real benchmark at all (17-19% pass vs ~11-13%
+  untrained), but curated continuation runs plateau and the v4 continuation
+  regressed, so from-scratch training became the default.
+- **v6 era and epoch scaling (#E006–#E008, #E012,
+  [era 05](history/era-05-financebench-v6-exp07-09.md))** — v6 from scratch
+  (19.0% / 0.621) stayed the best Qwen checkpoint of the October line; 6→50
+  epochs saturate at pc ~0.66 with pass flat, and gold-diff guard augmentation
+  changed nothing — the ceiling was neither training length nor assertion volume.
+- **GEPA prompt optimization (#E009–#E010,
+  [era 06](history/era-06-gepa-prompt-optimization.md))** — prompt-level search on
+  synthetic validation overfits: every candidate lost to the seed on the real-100;
+  the line was closed.
+- **tau2/tau3 airline-retail side line (#E011,
+  [era 07](history/era-07-tau3-v7-exp026-027.md))** — cross-domain ports and
+  real-50 selection produced no improvement over seeds; closed as a dead end.
+- **v7 restraint line (#E013, #E015–#E025, #E029–#E030,
+  [era 09](history/era-09-restraint-line-closure.md))** — five independent
+  dataset-side restraint interventions (name-decoy guards, bite-validated
+  omission rows, policy-re-screened candidates, 540 policy-mined verified-live
+  guards, recipient requirements) all left per-notification disclosure at
+  ~68-70%: restraint at 4B is capability-bound, not data-limited;
+  claude-sonnet-5 (~49%) and GLM-5.3 (~23%) locate the ceiling in model scale,
+  not the benchmark.
+- **Measurement discipline (#E017, #E021, #E030, #E033)** — the paired nine-block
+  protocol, the reward-variance (not full-pass) gradient metric, mandatory length
+  standardisation, and the forbidden-action census: the instrument resolves
+  ~5-assertion effects, and every restraint claim smaller than that is noise.
+- **Warm-start distillation (#E031–#E035)** — rejection-sampled claude-sonnet-5
+  teacher trajectories (488 passing over 191 rows) passed the SFT gate
+  (pc ~0.52), but RL from the warm start re-converged to the from-scratch
+  optimum: initialization does not move the capacity ceiling; closed (and later
+  barred by the FULLY-RL constraint).
+- **December re-arm — single-factor levers (#E037–#E050,
+  [era 10](history/era-10-v11-sdg-rearm-target-met.md))** — the instrument
+  reproduced on a dedicated 8xH100 cloud workspace, then one-factor tests
+  isolated the winning levers — carrier-dense GLM-5.3-authored data
+  (v12 cued → v12i implicit, ablation-gated), the 8192-token per-turn cap
+  (a train/eval mismatch fix), and lr 4e-5 (the pass lever) — while reward
+  reshaping (pass bonus, prohibition gate, read-first bonus), GatedDeltaNet
+  coverage (speed only), and 500 real cross-domain tasks were all refuted;
+  combining the winners met the first target (≥23.0% pass / ≥0.660 pc) at
+  exp067 and pushed to 31.6/32.9% at exp070.
+- **Staged, policy-aware re-banding (#E054, #E058–#E060, #E063, #E067, #E070)** —
+  resuming a checkpoint on a re-banded pool (solved rows dropped, frontier kept,
+  fresh rows added) beat continuing on the unchanged pool twice and prevented a
+  collapse the third time (the control fell to 22.6% with 39% of rollouts at the
+  turn cap); restraint-only stage data trades completion for restraint at net
+  zero.
+- **K / K-v2 constructs and the GLM chase (#E062–#E078,
+  [era 11](history/era-11-glm-chase-kv2.md))** — gold-solve-gated,
+  decisiveness-gated GLM-5.3-authored construct rows (DATE-decode ladder,
+  precedence, omission twins, discovery/search-must-pay) became the standing
+  lever: stage 4 +3.0 pass, stage 6 +5.9/+5.6 (two-run 42.7% — current best);
+  the active goal is beating GLM-5.3's 59.0% single-run pass (its nine-block
+  mean is 56.9%), with stage 7 (#E076) running, soft-cap shaping (#E077) queued,
+  and GiGPO credit (#E078) killed by a free pre-check.
+
+## Notes
+
+- Statuses and verdicts reflect the latest recorded state in the source register;
+  a few source header tags lag their appended results (#E019, #E020, #E064 are
+  shown here as DONE).
+- Run ids are chronological within eras but were amended (#E038 exp050→exp051;
+  #E039 rank-128→lr-4e-5 before running) and occasionally shared (#E022/#E024
+  under exp036; #E033/#E036 under exp046); the entry id is canonical.
+- October-era single-run numbers and December-era nine-block means are not
+  comparable: the same checkpoint (exp07 s210) moved pc 0.621 → 0.592 between
+  single runs, and two nine-blocks of one checkpoint differ up to ~5 pts pass.
+- Detail per experiment (pre-registrations, thresholds, deviations, CIs) lives
+  in the private register; era distillations in [history/](history/), current
+  state and headline table in [README.md](README.md), active objective in
+  [GOAL.md](../../GOAL.md).
