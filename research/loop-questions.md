@@ -30,7 +30,14 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Our never-pass families (unstated IRS exemptions, date-coupled holds) sit at 0% training pass; SOAR-style stepping stones are our compliant candidate but evidence at 4B is thin.
 - **Gates:** Stage-8 design; the VOID branch of #E076.
 - **Raised by:** cycle 3 / #E076 early readout (s7exempt 0%).
-- **Status:** routed to the curriculum-and-staged-rl pass (2026-12-24)
+- **Status:** partially answered in curriculum-and-staged-rl.md (2026-12-24) — task-side RL-only
+  scaffolds are published: stepping-stone authoring grounded in student progress (SOAR,
+  arXiv:2601.18778), execution-certified hindsight relabeling of zero-gradient groups (RESCUE,
+  arXiv:2612.22000), scaffold-internalization (InScribe, arXiv:2612.30546; SIRI, arXiv:2606.02355),
+  and gated credit chains (MATCH, arXiv:2609.20082) — but all at ≥7B full-parameter with binary or
+  rubric rewards; no 4B/LoRA/multi-turn/partial-credit replication, and reward-side gating for q≈0
+  unlocking specifically remains unpublished. Prompt-side teacher diagnosis still awaits the hint
+  ruling.
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?

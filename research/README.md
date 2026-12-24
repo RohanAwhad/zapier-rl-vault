@@ -38,7 +38,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 39 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution | 2026-12-24 | 15 |
-| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters | 2026-12-24 | 15 |
+| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases; the RLVR-as-amplifier evidence; constraint-legal middle paths (feedback-conditioned self-distillation) | 2026-12-24 | 15 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
@@ -49,7 +49,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, verifier soundness gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 15 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (217 total).
+Counting rule: "papers" is the number of full template entries per note (228 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~47 further papers as compact seed entries, and
@@ -65,9 +65,14 @@ release posts / repository documentation in
 - **RLVR mostly re-weights what the base model already samples; the 42/100 never-pass
   carrier tasks are the live test of that claim.** Four independent results converge —
   pass@k bounds, support shrinkage, spurious-reward gains on Qwen, base-prior
-  amplification — with prolonged KL-controlled RL as the counter-line. The cheapest
+  amplification — with prolonged KL-controlled RL as the counter-line, and pass@k
+  inversion adds the erosion mechanism (rare base-correct trajectories on boundary
+  prompts vanish before finite rollout groups sample them). Task-side scaffold
+  machinery for q≈0 pools is now published (stepping-stone authoring grounded in
+  student progress, execution-certified hindsight relabeling, scaffold
+  internalization) but unreplicated at 4B/LoRA/partial-credit scale. The cheapest
   decisive experiment, named independently by three notes, is a base-model pass@k probe
-  on the never-pass pool. Carried by
+  on the never-pass pool — run it early. Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
   [agentic-rl-methods.md](agentic-rl-methods.md),
@@ -75,7 +80,9 @@ release posts / repository documentation in
   [reward-design.md](reward-design.md).
 - **Zero-GRPO-variance groups have off-the-shelf, constraint-legal repairs.** Dynamic
   sampling, advantage debiasing, trajectory filtering, tie-free graded reward
-  components, ~50%-pass-rate banding, and prefix replay all attack the
+  components, ~50%-pass-rate banding, prefix replay, rollout-free virtual-sample
+  injection (AVSPO), split-probability probe priors (Aperture), and certified
+  hindsight relabeling of zero-gradient groups (RESCUE) all attack the
   deterministic-single-check failure mode without touching the constraint. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
@@ -191,10 +198,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    small scale under partial-credit rewards — gates #E076's mechanism bar S
    (A-violations per acted-on item ≤ 0.75×).
 4. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
-   core requirement). Ingest SOAR full text, PSP (privileged hints — pending the
-   hint-authoring ruling), Depth Before Breadth, Where-to-Start, and the prefix-replay
-   spec; run the base-model pass@k probe first — it splits q≈0 tasks from near-misses
-   and gates every other lever on this list. Leads live in
+   core requirement). Ingest PSP (privileged hints — pending the hint-authoring ruling),
+   Depth Before Breadth, Where-to-Start, and the prefix-replay spec (SOAR is now covered:
+   full entry in [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
+   abstract re-verified 2026-12-24); run the base-model pass@k probe first — it splits
+   q≈0 tasks from near-misses and gates every other lever on this list, and
+   pass@k-inversion evidence (arXiv:2607.20543) says rare base-correct trajectories
+   erode while we wait. Leads live in
    [small-model-capacity.md](small-model-capacity.md),
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
@@ -202,7 +212,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    scaffolds for q≈0 families — stepping stones, partial cues in the environment
    rather than the prompt, reward-side gating — without teacher hints in the training
    prompt (pending ruling). Gates stage-8 design and #E076's VOID branch (s7exempt
-   training pass 0%).
+   training pass 0%). **Partially answered by the 2026-12-24 curriculum pass** (new
+   entries: InScribe 2612.30546, RESCUE 2612.22000, MATCH 2609.20082, SIRI 2606.02355;
+   SOAR cross-referenced): task-side stepping stones are published and constraint-clean,
+   reward-side gating exists only as MATCH's argument-level credit chain, and all
+   evidence is ≥7B full-parameter with binary/rubric rewards — no 4B/LoRA/partial-credit
+   replication. See synthesis item 8 in
+   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
 5. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -241,6 +257,11 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
     Tuning's confound, and TraceGym (re-source before citing) are the leads, and the
     restart-control arm that would isolate the refresh effect is designed locally.
+    *Update (2026-12-24 curriculum pass):* two new leads — A-RSI (arXiv:2610.38568;
+    refresh trigger from training-log reward variation alone) and Learning at the
+    Frontier (arXiv:2612.39101; whole-task rewrite refresh at Qwen3-8B under
+    rubric-pass-rate rewards) — still neither a clean staged-vs-single ablation at our
+    scale.
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
 11. **Conditional turn-budget shaping** (gates #E077, the queued soft-cap arm; routed
     to the reward-design pass, thinking-token-budget angle to

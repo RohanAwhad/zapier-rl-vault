@@ -18,8 +18,9 @@ on single runs (paired nine-blocks for decisions).
 
 **Provenance and verification status.** Entries marked **(seed)** carry over from the private loop's
 literature analysis (2026-12-19; its numbers were checked against full texts there). Unmarked entries
-were ingested this pass (2026-12-24): every abstract-level number below was quoted from the arXiv
-abstract page fetched this pass. Numbers labeled *seed full-text* appear in the paper body, not the
+were ingested on 2026-12-24, in two same-day passes (the last eleven in the evening pass); every
+abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
+the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
 verified this pass. Several supporting sources are practitioner blogs, not arXiv papers.
 
@@ -213,6 +214,181 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   finance-domain pool mixed rather than over-narrowed; and the small-G binary-reward null is
   independent evidence for our partial-credit reward.
 
+### InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning (arXiv:2612.30546, 2026)
+
+- **Takeaway:** Names our exact failure — "a task on which every rollout fails yields no
+  group-relative solver signal and is discarded" — and treats harnesses and hints as "scaffolds:
+  supports put up during training and taken down once the policy has learned what they made
+  reachable". Stage I trains the policy to write its own one-use harness before each task; Stage II
+  continues on tasks a Stage-I probe leaves unsolved, adding "a verifier-informed teacher diagnosis
+  as context rather than as a prediction target". A 9B student beats stock RL "by 7.49 percentage
+  points on Terminal-Bench 2.0 and 6.74 on SWE-bench Verified", evaluated "with no generated harness
+  and no teacher hint", and the gains "hold under harnesses it never trained with" (abstract; ICLR
+  2027).
+- **Applies to us?** **Direct for the loop question — the closest published q≈0 recipe.** Shows
+  scaffolded training can leave eval-clean gains in the weights (our eval contract untouched).
+  Constraint split: the self-written harness is policy-generated (clean), but the Stage-II diagnosis
+  sits in the training context — prompt-side teacher text, pending our hint ruling. Gaps: 9B
+  full-parameter coding agents, binary verifiable rewards; not 4B LoRA multi-turn partial credit.
+
+### SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training (arXiv:2606.02355, 2026)
+
+- **Takeaway:** Agents "discover, validate, and internalize skills without external skill generators
+  or inference-time skill banks": warm up with GiGPO to collect successful skill-free trajectories,
+  mine compact skills from the policy's own successful plain rollouts, validate via "paired
+  skill-augmented and skill-free rollouts", then "distill only beneficial skill-guided action tokens
+  into the plain policy". At inference "the agent runs with the original prompt only"; Qwen2.5-7B
+  improves GiGPO "from 0.908 to 0.930 on ALFWorld and from 0.728 to 0.813 on WebShop", and
+  "self-mining ... can achieve performance comparable to distillation with closed-source large
+  model" (abstract; EMNLP 2026).
+- **Applies to us?** **Partial — scaffold-internalization evidence, constraint-gray fix.** Validates
+  train-with-scaffold/eval-without, and that *self-mined* skills match teacher-given ones (kills the
+  "our scaffold would be weaker" objection). The distill phase is own-trajectory self-distillation —
+  the same constraint-gray middle path as feedback-conditioned self-distillation (distillation note);
+  mining/validation are pure RL. ALFWorld/WebShop at 7B, not tool-schema agents.
+
+### RESCUE: Rescuing Zero-Gradient Groups in Agent RL through Execution-Certified Hindsight Relabeling (arXiv:2612.22000, 2026)
+
+- **Takeaway:** In SWE-agent RL "60% to 80% fail under binary rewards, and under group-relative
+  policy optimization a task whose rollouts all fail yields zero gradient". RESCUE recycles a failed
+  rollout into positive training data "only when execution shows its patch achieved behavior that
+  transfers beyond the originating implementation" — reusing per-test results already computed for
+  reward, requiring "a separate implementation to reproduce the behavioral change", screening out
+  tests "that merely restate the original diff", and back-translating the certified behavior "into a
+  synthetic issue with a fail-to-pass test" that trains a separate hindsight channel while "leaving
+  on-policy GRPO unchanged". At matched budget, 7B resolution rises "from 14.1% to 18.2%", "ahead of
+  reward-shaping, replay, task-generation, and hindsight-SFT baselines", matching the discard
+  baseline's final performance with "0.61× the rollouts" (abstract; AAAI 2027).
+- **Applies to us?** **Direct for the loop question — the hint-free stepping-stone mechanism.** The
+  scaffold enters as a *new task* authored from the rollout's own certified execution evidence,
+  never as prompt text; the certification gates (independent reproduction, no diff-restating tests)
+  are exactly the verifier-soundness checks a relabeler needs. Caveats: the hindsight channel is
+  self-trajectory training (constraint-gray, same ruling as SIRI's distill phase); repo-level SWE,
+  7B/14B, binary rewards. Our analogue: back-translate partial-assertion passes on never-pass tasks
+  into certified easier neighbors.
+
+### MATCH: Model-Aware Tool Learning with Curriculum Scheduling and Hierarchically Gated Rewards (arXiv:2609.20082, 2026)
+
+- **Takeaway:** Two coupled diagnoses: "fixed-threshold curricula can become misaligned with the
+  policy's evolving capability boundary, and additive rewards can leak argument-level credit when
+  the predicted tool is wrong". MACL keeps "reward-derived sample difficulty that co-evolves with
+  the policy", each epoch selecting "samples near the current capability boundary together with a
+  top-k pool of harder cases"; HTGR "scores tool name, argument key, and argument value as a gated
+  chain, granting credit at each level only when prerequisites hold", and "the same HTGR rewards
+  drive both GRPO updates and MACL's difficulty refresh". API-Bank 72.19% / BFCL V3 62.87%, with
+  "consistent improvements across four backbones from two model families" (abstract).
+- **Applies to us?** **Direct — the published reward-side gating + re-banding loop.** Gated credit
+  chains stop additive partial credit from rewarding wrong-tool flukes (a variance-restoring repair
+  aimed at our deterministic single-check failure mode), and closing the loop so the same gated
+  reward feeds band selection is exactly our re-banding design. Tool-call granularity (name → key →
+  value) maps to assertion families; finance-agent multi-turn behavior and LoRA scale untested.
+
+### Where Groups Split: A Probe Prior for Nonzero Within-Group Variance in RL Post-Training (arXiv:2610.25325, 2026)
+
+- **Takeaway:** GRPO "learns from a prompt only when the rewards in the sampled group disagree",
+  but "pass rate is a weak forecast of that future" — two same-pass-rate prompts can diverge, one
+  into the splitting range, one toward a unanimous ceiling. Aperture trains a small pool subset with
+  the same recipe, scores every prompt on base and probe checkpoints, and plugs the pair into "the
+  probability that a group of the training size is all wrong or split"; the static prior "improves
+  greedy accuracy over uniform GRPO and raises the fraction of groups with a nonzero advantage" at
+  1.7B and 4B, and "still helps when it is combined with dynamic sampling or with selective
+  rollouts" (abstract).
+- **Applies to us?** **Direct for the re-banding estimator gap.** The first concrete estimator for
+  *which tasks will split next stage* (not just which split now), validated at our scale class;
+  replaces static pass-rate bands at stage boundaries. Binary-verifier math — under partial credit
+  the split probability generalizes to within-group reward spread, which is our local build.
+  Abstract-level numbers only.
+
+### Advantage Collapse in Group Relative Policy Optimization: Diagnosis and Mitigation (AVSPO) (arXiv:2605.21125, 2026)
+
+- **Takeaway:** Names the failure "advantage collapse": "homogeneous rewards within a group ...
+  yield near-zero advantages and vanishing gradients"; introduces the Advantage Collapse Rate (ACR),
+  "the first diagnostic metric quantifying the proportion of training batches with ineffective
+  gradients", which "strongly predicts training stagnation and final performance" across 0.5B-14B.
+  AVSPO "injects virtual reward samples, guided by real-time ACR monitoring, to enable learning
+  from homogeneous groups without additional model rollouts", reducing collapse "by 58-63% relative
+  to GRPO" with "consistent accuracy gains of 4-6 percentage points across all model scales"
+  (abstract; ICML 2026).
+- **Applies to us?** **Direct for zero-variance handling — the only rollout-free repair.** DAPO-style
+  resampling spends rollouts; AVSPO spends none, which matters at our budget, and ACR is a drop-in
+  dashboard metric for our 0.21-0.34 zero-advantage share. What a "virtual reward sample" is and how
+  it avoids biasing the baseline is an abstract-level mystery — full text required before adoption;
+  math reasoning, binary rewards, full FT.
+
+### A-RSI: Adaptive Task Refresh for Zero-Data Multimodal Self-Improvement (arXiv:2610.38568, 2026)
+
+- **Takeaway:** Splits refresh into *when* vs *what*: "training dynamics determine when to acquire
+  new experience, while the answers to new tasks remain independently checkable". "A-RSI monitors
+  reward variation and accuracy in training logs to refresh a task pool when its learning signal
+  declines, without consulting validation or test scores"; tasks come from "a static library of
+  model-authored programs". On the primary eleven-benchmark suite it "raises the performance average
+  from 57.77 to 61.05 with 800 fresh tasks" (abstract; the refreshing-vs-static-pool continuation
+  numbers are full-text, seen in search snippets only — unverified).
+- **Applies to us?** **Direct for the stage-boundary refresh trigger.** A training-log-only trigger
+  (reward variation + accuracy decline) fires refreshes without eval runs — cheaper and more reactive
+  than plateau-on-dev; the model-authored, independently-checkable task contract is our authoring
+  pattern. Multimodal QA self-improvement, not multi-turn agents; trigger transfer untested in our
+  regime.
+
+### Learning at the Frontier: Targeted Reinforcement Learning for Deep Research Agents (arXiv:2612.39101, 2026)
+
+- **Takeaway:** Under rubric-item pass-rate rewards, "once a task is mastered, the scores of
+  trajectories on that task pack together, and the relative update in the group becomes weak".
+  Rubric-only rewrites "easily turn facts that the query does not state into new scoring
+  conditions"; instead it rewrites the whole task with "evidence that has already been retrieved,
+  that the query and the rubric have not yet used", so "the query and the rubric items are then
+  rewritten together". On Qwen3-8B it "improves all six datasets over supervised fine-tuning" with
+  "more stable training than rewriting only the rubric items" (abstract; preprint, 2026-12-23).
+- **Applies to us?** **Direct — stage-boundary refresh under partial credit, our model family.** Two
+  design rules transfer: refresh must rewrite request and checks *together* (rubric-only rewrites
+  manufacture our carrier-task trap — scoring conditions the request never states), and new facts
+  should come from evidence the policy already retrieves (keeps the rewrite well-posed).
+  Deep-research report agents, 8B, three-days-old preprint; effect sizes unverified beyond abstract.
+
+### When RLVR Shrinks the Reasoning Boundary: Diagnosing Pass@k Inversion (arXiv:2607.20543, 2026)
+
+- **Takeaway:** After RLVR "the policy may solve fewer distinct problems than its base model at
+  large k"; the loss "concentrates on boundary prompts, where the base model contains rare correct
+  trajectories that are recoverable by sampling but too sparse to reliably appear in finite RLVR
+  rollout groups" — an "absence-of-evidence failure". Proof-of-concept Per-Problem Base Anchoring
+  ("sharpen prompts with sufficient frozen-base correct evidence, and anchor risky prompts to the
+  base distribution") "improves both pass@1 and high-budget coverage over matched GRPO" across
+  three seeds on a 3000-prompt regime-controlled study (abstract).
+- **Applies to us?** **Direct diagnosis, gray fix.** Adds a mechanism and urgency to the base-model
+  pass@k probe: rare base-correct trajectories on boundary tasks erode before finite rollout groups
+  ever sample them — probe the never-pass pool *early* and track pass@k across stages, not only
+  pass@1. The PBA fix is prompt-side base-evidence injection (hint-ruling territory). Single-author
+  preprint, math-only evidence; treat as hypothesis until replicated.
+
+### TSR: Trajectory-Search Rollouts for Multi-Turn RL of LLM Agents (arXiv:2602.11767, 2026)
+
+- **Takeaway:** Where rewards are sparse or delayed, "naive trajectory sampling can hinder
+  exploitation and induce mode collapse"; TSR performs "lightweight tree-style search to construct
+  higher-quality trajectories by selecting promising actions and trajectory prefixes during rollout
+  generation", staying "compatible with standard policy-gradient optimizers". Gains of "up to 15
+  percentage points" on Sokoban, FrozenLake, and WebShop with convergence in fewer optimization
+  steps, "trading additional training-time rollout compute for stronger policies that require no
+  search at inference time" (abstract; ICLR 2026 workshop).
+- **Applies to us?** **Partial — a rare-success surfacing lever, not a curriculum.** Searched
+  rollouts raise the odds that a q≈0 task emits one informative success for banding to amplify,
+  with inference-time behavior untouched (eval contract preserved). Toy environments,
+  workshop-scale evidence; untested against the BroRL quantity lever
+  ([arXiv:2510.01180](https://arxiv.org/abs/2510.01180)) at real task scale.
+
+### A Practitioner's Guide to Multi-turn Agentic Reinforcement Learning (arXiv:2510.01132, 2025)
+
+- **Takeaway:** Empirical recipe across environment, reward, and policy pillars on TextWorld,
+  ALFWorld, and SWE-Gym. Environment: task complexity acts through "sizes of the state and action
+  spaces as well as optimal solution length", and "even simple environments within a domain can
+  provide signal on how well an agent can generalize to more complex tasks". Reward: "dense
+  turn-level rewards accelerate training" but "performance and stability is highly dependent on the
+  choice of RL algorithm" (abstract).
+- **Applies to us?** **Partial — band-composition and densification calibration.** The simple→complex
+  generalization finding is published support for keeping an easy-band share (beyond 1-shot RLVR and
+  Hard Examples) — easy rows carry signal about hard-row generalization; the reward-algorithm
+  interaction warns that partial-credit densification verdicts are trainer-specific, not universal.
+  Its SFT:RL budget-split findings are out of scope under FULLY-RL.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -229,7 +405,13 @@ their seed verdicts; new finds are marked new.)
    in training while eval stalls) is exactly the pattern the re-filter papers act on — the boundary
    should change the *data*, nothing else (same LR, constant; plateau-triggered, not scheduled:
    ProRL [arXiv:2505.24864](https://arxiv.org/abs/2505.24864) resets on stagnation; Environment
-   Tuning switches on validation plateau + stable grad norm).
+   Tuning switches on validation plateau + stable grad norm). The evening pass adds the two missing
+   refresh-design pieces: a training-log-only *trigger* (A-RSI,
+   [arXiv:2610.38568](https://arxiv.org/abs/2610.38568): monitor reward variation and accuracy,
+   refresh when learning signal declines — no eval runs) and a *rewrite rule* (Learning at the
+   Frontier, [arXiv:2612.39101](https://arxiv.org/abs/2612.39101): rewrite request and checks
+   together from evidence the policy already retrieved; rubric-only rewrites turn unstated facts
+   into new scoring conditions — our carrier-task trap, manufactured by the fix itself).
 2. **Difficulty is a property of the current policy; re-estimate it at every boundary.** Fixed
    difficulty estimates go stale under policy drift (DARE, new; A Step Harder), but prompt value is
    temporally consistent enough that last-epoch statistics suffice for *retiring mastered* tasks
@@ -276,7 +458,18 @@ their seed verdicts; new finds are marked new.)
    share. Speed-only selection tricks that still help at our fixed budget: rollout replay and
    reference-set difficulty estimation ([arXiv:2506.05316](https://arxiv.org/abs/2506.05316), new:
    23-62% time cut at GRPO parity by estimating unprobed prompts' difficulty from a small probed
-   reference set — the cheap way to band unseen rows).
+   reference set — the cheap way to band unseen rows). Three evening-pass repairs extend the set:
+   AVSPO ([arXiv:2605.21125](https://arxiv.org/abs/2605.21125)) injects virtual reward samples into
+   homogeneous groups — the only repair costing zero extra rollouts — and contributes ACR, a
+   batch-level ineffective-gradient rate we can log immediately; Aperture
+   ([arXiv:2610.25325](https://arxiv.org/abs/2610.25325)) replaces static pass-rate banding with a
+   base-vs-probe split probability, the first estimator that forecasts *future* group splits
+   (1.7B/4B, binary rewards); and RESCUE
+   ([arXiv:2612.22000](https://arxiv.org/abs/2612.22000)) recycles zero-gradient groups into
+   certified hindsight tasks instead of discarding them. MATCH
+   ([arXiv:2609.20082](https://arxiv.org/abs/2609.20082)) adds the credit-side complement: gating
+   argument-level credit on prerequisite tool correctness plugs additive-reward leakage — one more
+   way deterministic single-check failures stop zeroing whole groups.
 5. **Never-pass tasks sit at a capacity boundary that re-banding alone will not cross.** RLVR gains
    concentrate within the base model's pass@k support (Yue et al.,
    [arXiv:2504.13837](https://arxiv.org/abs/2504.13837), seed full-text); boundary-aware curriculum RL
@@ -290,7 +483,11 @@ their seed verdicts; new finds are marked new.)
    full-text); a class-(i) distribution shift
    (LoPE, [arXiv:2605.05566](https://arxiv.org/abs/2605.05566), Qwen3-4B 49.37→53.99) and own-state
    branching (Depth Before Breadth, [arXiv:2611.24697](https://arxiv.org/abs/2611.24697), forward
-   stage) are the constraint-clean levers — treated fully in the rare-success topic.
+   stage) are the constraint-clean levers — treated fully in the rare-success topic. New: pass@k
+   inversion ([arXiv:2607.20543](https://arxiv.org/abs/2607.20543)) supplies the erosion mechanism —
+   rare base-correct trajectories on boundary prompts vanish before finite rollout groups sample
+   them — so the probe is not just a split instrument but a *use-it-before-it's-gone* instrument:
+   run it early, and track pass@k across stages, not only pass@1.
 6. **Stage mechanics for our stack.** Constant LR across stages in every published staged recipe
    (ProRL 2e-6, Skywork 1e-6, AceReason 1e-6; LoRA LR ≈10× FullFT per the LoRA-Without-Regret blog).
    KL/reference resets are moot (no reference-model KL in our GRPO). Continuing past a peak collapses
@@ -322,6 +519,21 @@ their seed verdicts; new finds are marked new.)
    at or below our single-run noise floor (±5-10 pts). The memory-agent study's finding that
    per-type differences exceed aggregate differences is the practical recipe: evaluate re-banding with
    paired nine-blocks *and* per-assertion-type reads, never single n=100 deltas.
+8. **q≈0 scaffold designs exist and are task-side, not prompt-side (cycle-3 loop question).** Three
+   published mechanisms convert never-pass tasks without teacher hints in the training prompt:
+   stepping-stone *task authoring* grounded in measured student progress (SOAR,
+   [arXiv:2601.18778](https://arxiv.org/abs/2601.18778) — full entry in the synthetic-data note; the
+   structure and well-posedness of the authored question matter more than its solvability, and
+   useful stepping stones do not require the ability to solve the hard problems);
+   *execution-certified hindsight relabeling* (RESCUE) — the failed rollout itself, certified against
+   what it actually achieved, back-translates into a new easier task, so the scaffold *is* the
+   training data, never prompt text; and *scaffold-internalization* (InScribe, SIRI) — train with a
+   self-written harness or self-mined skill, evaluate with it removed, keep the gains. Reward-side
+   gating exists as a published credit design (MATCH's HTGR gated chain) but for argument-level
+   credit, not q≈0 unlocking. Every datapoint is ≥7B full-parameter (SOAR's seed evidence 3B),
+   binary or rubric rewards, coding/webshop/deep-research domains — none at 4B LoRA multi-turn
+   partial credit. Design order for stage 8 follows constraint legality: relabel → author neighbors
+   → (only if ruled legal) context diagnosis.
 
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
@@ -338,25 +550,48 @@ Where those intersect staging/curriculum, their IDs appear above.
 - **No clean staged-vs-single-stage ablation exists for ≤8B LoRA multi-turn agents.** PACE is the
   closest and confounds the curriculum with self-distillation; Environment Tuning confounds staging
   with hint removal. Our stage-2 arm needs a restart control (same start, unchanged pool) to isolate
-  the data refresh.
+  the data refresh. *(2026-12-24 evening: two partial datapoints added — A-RSI's refreshing-vs-static
+  arms in multimodal QA and Learning at the Frontier's task-rewrite-vs-rubric-rewrite at 8B
+  deep-research agents; neither is our scale/domain, so the restart-control arm remains ours to run.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
-  uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly.
+  uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
+  evening: still true — Aperture and AVSPO are binary-reward too; MATCH's gated chain is the only
+  partial-credit-aware credit design found, and it gates tool-call levels, not band selection.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
-  candidate estimators; both are untested on multi-turn agent tasks.
+  candidate estimators; both are untested on multi-turn agent tasks. *(2026-12-24 evening: Aperture
+  is now a third candidate — probe-checkpoint split probability, validated at 1.7B/4B — and MATCH
+  co-evolves band selection with the policy inside training; both binary-reward, so the
+  partial-credit extension is still ours to build.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
 - **Constraint ruling needed:** whether stronger-model-authored *hint pools* or boundary-guidance text
   count as task authoring (allowed) or distillation (excluded). Gates PSP-style frozen hint pools,
-  boundary-aware-CRL-style guidance, and SCRL-style sub-task derivation.
+  boundary-aware-CRL-style guidance, and SCRL-style sub-task derivation. *(2026-12-24 evening: the
+  queue grew — InScribe's verifier-informed teacher diagnosis in the training context, PBA's
+  frozen-base correct evidence in prompts, and SIRI/RESCUE's own-trajectory distill/relabel channels
+  all wait on the same ruling.)*
 - **Stage-boundary refresh of synthetic task pools** (re-author tasks keyed to current-policy pass
   rates) has no clean paired ablation — TraceGym's controls are individually non-significant. Belongs
-  to the task-synthesis note, but the stage-boundary trigger is designed here.
+  to the task-synthesis note, but the stage-boundary trigger is designed here. *(2026-12-24 evening:
+  A-RSI supplies the trigger design — training-log reward variation, no eval runs — and Learning at
+  the Frontier the rewrite target — query and checks together, from retrieved evidence; a paired
+  ablation at our scale still does not exist.)*
+- **No published reward design unlocks credit specifically on q≈0 tasks.** MATCH's gated chain
+  repairs credit leakage on wrong-tool calls; nothing shapes the reward to make a never-pass task's
+  deciding sub-behavior visible to the group. Reward-side gating for q≈0 conversion remains ours to
+  design and pre-register. *(2026-12-24.)*
+- **q≈0 scaffold evidence is all ≥7B full-parameter** (InScribe 9B, RESCUE 7B/14B, SIRI 7B; SOAR's
+  seed evidence 3B). None at 4B LoRA multi-turn partial credit, so the stage-8 lever ordering
+  (relabel → author → diagnose) is inference from mechanisms, not a replicated recipe. *(2026-12-24.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
-  never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19.
+  never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
+  additions, all abstract-verified only: AVSPO's virtual-sample mechanism; A-RSI's refresh-arm
+  numbers (search-snippet); Learning at the Frontier's effect sizes (preprint, 2026-12-23); pass@k
+  inversion (single-author preprint — treat as hypothesis); TSR (toy domains, workshop).
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
