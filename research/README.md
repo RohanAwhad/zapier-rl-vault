@@ -46,9 +46,9 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, the entropy-performance law, attribution discipline | 2026-12-24 | 15 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, verifier soundness gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 15 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; format-vs-correctness reward decomposition; representation effects on small-model tool use; the breadth-unrewarded gap | 2026-12-24 | 15 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (189 total).
+Counting rule: "papers" is the number of full template entries per note (201 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, and
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md) carries ~47
@@ -94,10 +94,13 @@ release posts / repository documentation in
 - **Restraint-vs-completion is a credit and interference problem, not a posture
   problem.** Group normalization silently rewrites designed act/abstain penalties;
   published fixes score the decision rather than the posture — paired blocked/authorized
-  environments, separate prohibition gates, per-behavior adapter splits. Carried by
+  environments, separate prohibition gates, per-behavior adapter splits — and
+  decoder-side grammar restrictions are a stealth restraint killer: they repair
+  format while deleting abstention (2608.13959). Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
+  [tool-use-training.md](tool-use-training.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md), and
   [lora-peft-for-rl.md](lora-peft-for-rl.md).
 - **Verifier soundness is a first-class lever; hacked or mis-specified assertions
@@ -119,6 +122,15 @@ release posts / repository documentation in
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [agentic-rl-methods.md](agentic-rl-methods.md), and
   [glm-qwen-recipes.md](glm-qwen-recipes.md).
+- **The tool interface is a causal variable, and training-data coverage bounds
+  schema robustness.** Rendering, naming, and factoring of the same executable
+  actions each move small-model tool use by double-digit margins without
+  training (TSCG; PA-Tool, +17% / misalignment errors -80%; Action-Space
+  Shaping, complete failure to 97% purely from schema factoring), and
+  "training repairs a schema variant only when that variant appears in the
+  training data" — so schema/naming diversity in synthetic task authoring is a
+  first-class requirement, not cosmetics. Carried by
+  [tool-use-training.md](tool-use-training.md).
 
 ## Ranked gaps — what to ingest next
 
