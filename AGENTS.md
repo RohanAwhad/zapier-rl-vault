@@ -42,6 +42,7 @@ note (`projects/finance-rl/history/`, `research/`) and read it before answering.
 | `projects/finance-rl/README.md` | current project state |
 | `projects/finance-rl/findings.md` | durable established findings |
 | `projects/finance-rl/experiment-register.md` | compact register of all experiments |
+| `projects/finance-rl/session-register.md` | the 15 main DSH sessions + coverage audit |
 | `projects/finance-rl/recipes-and-gotchas.md` | transferable mechanics (sanitized) |
 | `projects/finance-rl/history/` | era-by-era distilled history (append-only) |
 | `research/` | literature survey notes, one file per topic |

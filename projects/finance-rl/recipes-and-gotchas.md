@@ -59,6 +59,20 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   adapter on merged weights) — why: an adapter-dropping resume invalidates the whole staged
   experiment while looking healthy.
 
+- **Merge LoRA deltas in FP32 before staging from merged weights.** Merging a small RL
+  LoRA delta into BF16 base weights silently loses most of it (median weight change ~1.5%
+  of one rounding step; ~2/3 of the update norm), and vLLM serves the adapter unmerged, so
+  eval numbers never test the merge; staged runs from merged weights need an FP32 merge
+  plus a merged-vs-adapter-served parity check before launch — why: a staged run from a
+  BF16 merge silently trains from a nearly-untrained base while looking like a healthy
+  resume.
+
+- **SFT export needs explicit checkpoint config.** prime-rl SFT with the default
+  checkpoint config (`output_dir` unset) hangs writing the final trainer checkpoint and
+  never exports the servable adapter — a silent no-op despite the log; set `output_dir`
+  and `weights_only=true` — why: the run "completes" green with nothing servable on disk
+  and no error to chase.
+
 - **Match train and eval token budgets.** A 1024-token training cap against a 24,576-token
   eval allowance truncated 57-81% of gradient-bearing rollouts and taught shorter
   reasoning (1,297 → 794 reasoning chars/turn); raising the cap to 8192 restored
@@ -69,6 +83,15 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   advantages, so reward scale is step size: every shaped reward mode must stay in [0, 1]
   (partial credit, pass-bonus, guard gates; unit-tested 9/9) — why: an out-of-range reward
   silently changes the effective learning rate.
+
+- **Read the trainer's source before pre-registering a debiasing "fix".** The stage-8
+  "Dr. GRPO-style debiasing" candidate (still listed in the project README) turned out to
+  be already implemented in prime-rl: token-level global loss normalization, full
+  loss-masking of tool-return tokens, a DPPO probability-diff trust region (not PPO clip),
+  and filtering — not resampling — zero-advantage groups, on top of the un-normalized
+  advantages above — why: the stage was cancelled before any spend and the earlier
+  std-normalization premise, with its Dark-Room cancellation reading, was withdrawn; a
+  source read is cheaper than a wasted training arm.
 
 - **Oversample and go off-policy.** The async recipe (oversampling 4x, staleness 32,
   activation offloading off, `max_num_seqs` matched to the in-flight pool, seq_len 32768)
@@ -114,8 +137,30 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   neither; `pkill -f` patterns can match their own invoking shell — launch detached
   (`tmux new-session -d`, or `setsid nohup … < /dev/null`), kill by PID from a bracketed
   pattern, and verify GPUs are actually free (reservations are advisory; check holders and
-  detected processes) before the next launch — why: orphaned ranks and serving processes
-  silently eat GPUs and block or corrupt the next run.
+  detected processes) before the next launch; prove "reserved but idle" with forensics, not
+  assertions — GPU power-band sampling (idle 116-127 W vs 400-700 W loaded), serving-counter
+  deltas, request history — and the recourse is asking the holder to release, never
+  reclaiming unilaterally — why: orphaned ranks and serving processes silently eat GPUs and
+  block or corrupt the next run, and a wrong unilateral reclaim destroys someone else's
+  live work.
+
+## verl port traps (0.9.1) (session audit 2026-12-24)
+
+From the framework-parity port (exp028/exp029), later closed as a dead end for this
+recipe — porting traps, not standing practice.
+
+- **Pinned-config traps.** Generated configs omit keys the runtime treats as mandatory
+  (`rollout.name`, `log_prob_micro_batch_size_per_gpu` — stock nulls abort
+  `validate_config`); `save_lora_only` needs the `+` append form to be read;
+  `lora_dropout` does not exist on the FSDP+PEFT path (PEFT's default 0.0 applies); the
+  stock actor lr is 1e-6 — the 1e-5 in generated configs is the critic's — why: every one
+  of these fails silently or trains flat (exp028's stock-lr run sat at noise vs the
+  matched base) instead of erroring at launch.
+
+- **Budget verl checkpoint disk up front.** Full-weight checkpoints measure ~20 GB/step
+  (~2.5× the plan) plus ~8.6 GB per LoRA export; a 200 GB pre-flight disk floor still held
+  with ~2x margin — why: disk exhaustion kills the run after the compute is spent, and it
+  surfaces steps later, unattributably.
 
 ## Eval mechanics
 
@@ -197,14 +242,54 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   (a low row count is ambiguous between crashed and still-running) — why: driver summaries
   drift from traces, and deleting a live dir silently skips the rest of the batch.
 
+## Trace & replay mechanics (session audit 2026-12-24)
+
+- **Replay recorded tool calls for per-assertion results.** RL eval traces carry
+  transcripts but no per-assertion results (`trace.info` holds partial credit only);
+  replaying the recorded calls onto the seed WorldStates and re-running the upstream rubric
+  reproduced the recorded partial credit exactly (100/100 tasks, 2,264 calls) — why: it is
+  the standing path from an eval trace to assertion-level failure analysis without
+  re-running the policy.
+
+- **Empty success is not data.** Bogus spreadsheet ids return `success:true` with `rows:[]`
+  and empty-filter finders return `found:false`; id-guessing loops burned 8-20+ turns in
+  ~half of failing tasks — why: success-shaped empty responses read as progress while the
+  rollout is stuck, and they inflate "tool worked" counts in failure tallies.
+
+- **Rendered transcripts strip the simulated clock.** Transcript exports omit
+  `initial_state.meta.current_time` (the simulated "today" and ground truth for every
+  date-sensitive task); recover it from raw traces matched on task name — no real-set task
+  prompt contains a date — why: date-dependent assertions cannot be re-scored from the
+  rendered transcript alone, and the omission is invisible until it bites.
+
+- **Replay trailing final-turn tool calls without comparing results.** Trailing calls in
+  max_turns rollouts execute server-side but leave no result rows (29 calls here); skipping
+  them breaks a task whose trailing send decides it — why: the recorded score depends on
+  side effects the transcript never shows, so replay must execute them and only skip the
+  result comparison.
+
+- **Classify replay divergences before acting on them.** uuid/timestamp-only mismatches
+  are benign (668 here); the ones that matter are MCP-layer coercion (`cells:"{}"` → `{}`)
+  and pydantic `extra='ignore'` (unknown kwargs don't fail a call, so a recorded "error"
+  can replay as success) — why: silent coercions shift the failure accounting between
+  recorded and replayed runs.
+
+- **The rubric's `body_contains` is boundary-guarded with comma normalization.** '3,000'
+  cannot match inside '$23,000', '5.00' not inside '105.00', but '100' matches inside
+  '+$100' — why: substring presence in a body misleads failure attribution, and any
+  re-derived checker must reproduce the exact matcher or failures get misclassified.
+
 ## Data mechanics (synthetic data generation)
 
 - **Gold-solve gate.** Every accepted task must be solved through the scorer's own path:
   re-gate with a cold strong-model gold solve (`partial_credit == 1.0`), exclude
-  free-on-seed assertions (already passing in the initial world) from scoring, and make
-  the scored artifact byte-identical to the shipped one — why: a task file pointing at the
+  free-on-seed assertions (already passing in the initial world) from scoring, make the
+  scored artifact byte-identical to the shipped one, and replay every shipped gold
+  trajectory call-by-call through the real tools — the gold-replay gate caught 22 erroring
+  calls (21 worksheet titles passed where ids were required) that score-level checks left
+  invisible for ~20 rounds; 106/106 clean after — why: a task file pointing at the
   finished QA world with a drifted assertions file (15 vs 14) kept every check green while
-  scoring the wrong thing.
+  scoring the wrong thing, and erroring gold calls coexist with a passing final score.
 
 - **When a downstream gate decides acceptance, the upstream producer must call that gate's
   own predicate.** Never a re-derivation or a hand-copied rule list — why: the copy goes
@@ -298,6 +383,211 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   mean partial credit > 0 — why: already-solved rows add zero advantage signal to the
   training mix.
 
+## SDG pipeline engineering (session audit 2026-12-24)
+
+- **SDG-mode design rulings.** Input is always a user-provided spec/API doc (never an
+  invented tool list); Postgres is a hard requirement (schema-per-rollout on the running
+  server); every gate is a fresh subagent; a 10-round reloop budget before human
+  escalation — why: grounding, reviewer independence, and bounded reloop cost are design
+  decisions the mode does not get for free.
+
+- **Calibrate generator targets to the real tool space.** 5-12 tools/task (median 8), 1-4
+  write tools (median 2), apps/task exactly 3-5; restore the read spine (sheets-by-id
+  0.95, gmail-by-id 0.60, slack-channel-messages 0.22); the real slack_find_message grant
+  rate is 2% — why: synthetic grant distributions that ignore the real ones train a
+  distorted tool model.
+
+- **The OAI tool-schema export's `required` lists ALL properties.** The real optionality
+  rule is anyOf-null plus a default, resolved from the benchmark's own source — why:
+  honoring the export's required list makes every parameter mandatory and silently breaks
+  mock fidelity.
+
+- **Keep the finder miss contract.** Not-found must return the benchmark's exact
+  `{success:true, found:false, results:[]}` envelope; writer tools fail loudly with an
+  error key and write nothing — why: making not-found an error teaches a false tool model
+  at train time.
+
+- **Apply the benchmark's model defaults on SQL NULL.** NULL ≠ ''; mock reads must apply
+  the pydantic model defaults (0/18 xero invoices carry amount_paid in real seeds) — why:
+  a NULL-balance refusal made real task 4057 unsolvable, so mock read semantics decide
+  benchmark solvability.
+
+- **FK validation must test what tools write, not only what seeds load.**
+  slack_messages.channel_id (64 dangling rows across 40 real states) and
+  quickbooks_payments.customer_id (stores a vendor id) were dropped with evidence — why:
+  a seed-loadable FK still rejects tool-written rows and blocks valid task solutions.
+
+- **Never let an embedded NUL raise out of a mock tool.** U+0000 renders into a subprocess
+  argument before execution; refuse with a bare error payload (a 435-probe hostile sweep
+  returned 197 byte-identical error payloads, 0 raises) — why: hostile input must degrade
+  to a clean tool error, not crash the environment the policy trains in.
+
+- **Dedup candidate-vs-candidate within a generation batch, not only vs the real set.**
+  Normalize entity numbers/ids/dates/amounts out of the prompt; reject on repeated
+  scenario_id or normalized-prompt similarity ≥0.92 — why: near-duplicate scenarios inside
+  one batch dilute the corpus the same way cross-shard near-dups do.
+
+- **World-model acceptance must be proven, not asserted.** Determinism =
+  rebuild-and-compare content hashes (a `DEFAULT now()` world fails); refuse zero-table
+  worlds as "deterministic" — why: an asserted-but-nondeterministic world silently breaks
+  replay and gold-solve reproducibility.
+
+- **Reject booleans in numeric evidence fields.** JSON evidence carrying
+  `partial_credit: true` passes numeric validation (True == 1.0); validators must
+  explicitly reject booleans — why: forged evidence otherwise passes the gate as a
+  perfect score.
+
+- **"All plugin names resolve" is not "the preset loads."** Plugins can declare required
+  config fields with no default; validate each plugin's own config schema, nested child
+  rows included — why: an unloadable preset fails at runtime with no install-time signal.
+
+- **Band/bite-eval artifacts have no resume.** Both are rewritten whole on each
+  invocation, so a mid-run crash loses the entire pass (520×8 or 688×8 rollouts) — why:
+  schedule them as single reliable windows or checkpoint outside the artifact.
+
+- **Confirm the previous writer has stopped before dispatching a fixer to the same
+  files.** A concurrent builder/fixer pair corrupted the candidate ledger; deliver fixes
+  from an isolated copy with a patch list — why: concurrent writers to one ledger corrupt
+  it silently, and the corruption reads as reviewer disagreement.
+
+- **spec/ node-0 intake: frozen input plus the decision record.** Schema export +
+  INTAKE.md + provenance README; INTAKE carries rules and pointers only, never
+  transcribed counts; port INTAKE.md by targeted diff, not rewrite — why: transcribed
+  counts go stale, and a rewritten intake silently drops the decisions reviewers check
+  artifacts against.
+
+- **Fork mechanics: relocatable code, non-transferable verdicts.** Passed node code is
+  relocatable (run dir resolved as parent.parent; 33/33 files sha256-matched; the
+  980-line schema regen byte-identical), but node PASS verdicts do not transfer — review
+  chain hashes bind to the source ledger, so a copied run starts every node at round 0;
+  exclude failed-run debris (scratch dirs, solve dirs, backups, repair scripts) when
+  forking — why: inherited artifacts are provenance, not review credit, and debris
+  re-fails the fresh run.
+
+- **After a forced stop, enumerate the footprint before undoing anything.** The killed
+  pilot left 0 candidates, 0 accepts, an empty trial schema, and no processes — why:
+  undoing more than was done (or less) corrupts the run state you are trying to preserve.
+
+- **Reject-handling playbook.** A `--keep world,request` stage reloop, a spare-scenario
+  swap, and an assertions_too_many_guards reproduction rule — why: named reject responses
+  beat ad-hoc retries and keep reject reasons interpretable.
+
+- **SDG CLI failure modes.** generate without --slot fails at argparse before any LLM
+  call (no spend wasted); the scaffold refuses an existing run; knobs can be copied
+  programmatically from a prior run's ledger — why: know which failures are free
+  pre-flight checks and which are real defects before debugging.
+
+- **Delegation guardrails for generation subagents.** No writes to the source run, no
+  edits to inherited nodes, task ids only from the generator, plus a run log and per-task
+  table (id, tools, assertions, guards, reward, turns) — why: an unconstrained writer can
+  silently corrupt inherited frozen nodes and the ledger.
+
+## Review-loop governance (session audit 2026-12-24)
+
+- **Freeze before verify.** sha256-manifest the artifact and edit nothing while the
+  verifier runs (two rounds caught the tree moving underneath them); with no builder
+  report, the lead runs the full mandated suite; the freeze manifest is lead-written and
+  written last — why: a verification pass against a moving tree certifies nothing.
+
+- **Adversarial execution finds control bugs self-reported suites miss.** A dead
+  human-approval path, a vacuity PASS recorded without the initial-schema flag, and
+  run-cache read-modify-write races under parallel recorders — why: control code needs
+  adversarial probing, not just green suites.
+
+- **Know the honest limits of a local gate ledger.** Files are unsigned (rewriting rounds
+  or cache is undetectable), verify binds to whatever it is pointed at, "fresh subagent"
+  is a typed string, the budget is data — the real control is the human reading the round
+  files — why: a ledger PASS attests less than it appears to, so design for what it cannot
+  attest.
+
+- **The recurring data-gate defect class: a check testing a token, a spelling, or a
+  self-reported field instead of the property.** Demand-detector cues must cover all
+  separator spellings (em dash, period, newline, bullets), and a VALUE check must test
+  the value — why: every demonstrated reward hack traced back to exactly this
+  substitution.
+
+- **Derive each check's domain from the property; fail ineligible subjects loudly.** Nine
+  consecutive rounds fixed the named instance and reintroduced the same defect one level
+  up; property-derived check domains are the countermeasure that held — why:
+  instance-level fixes churn without converging.
+
+- **Guard violability and exemption proofs.** A row_absent guard with a selector needs a
+  row-creating tool (19 dead guards found); exemption evidence must be re-executed and
+  tied to the row's own exclusion by surface, changed value, and entity (25/25 held
+  after) — why: unviolable guards and forgeable exemptions pass review while measuring
+  nothing.
+
+- **Self-quoting guards punish compliant solves for wording.** A guard whose needle is
+  the prompt's own phrase scored an honest solve 0.0 while a reworded identical solve
+  scored 1.0 (7 shipped rows; fix: world-reading instruments or proven exemptions) —
+  why: the guard grades phrasing, not the property, and penalizes the compliant policy.
+
+- **Extend a spent review budget only via the human-approved flag.** Never by editing the
+  BUDGET constant — the budget is a control the policed party could otherwise edit —
+  why: a budget the builder can raise is not a budget.
+
+- **Derive probe values from the scorer's own tolerance.** The shared scorer's numeric
+  equality carries a ±0.01 tolerance, so a forbidden write one cent off a pinned value
+  fails nothing (billing the excluded item at 1199.99 against a pinned 1200 scored equal
+  in two shipped tasks) — why: probe values outside the tolerance the scorer actually
+  applies pass gates they should fail.
+
+## Generation-run operations (session audit 2026-12-24)
+
+- **Provider-switch mechanics.** A message/tool-call shim between API formats (retries
+  with backoff, per-call metrics log) that keeps the caller's signatures identical;
+  per-stage model overrides via environment; a hard concurrency semaphore verified to
+  hold exactly 50 in-flight (only network calls hold a slot) — why: the pipeline survives
+  a mid-run provider change without code surgery or a restart.
+
+- **Managed-gateway capacity is a plateau, not a knob.** Throughput saturates at ~25-30
+  req/s from concurrency 256 (extra in-flight only queues; max useful concurrency ~512);
+  no client-side priority knobs exist (body, service-tier, and header variants all within
+  noise) — prioritize by pipeline stage instead — why: past the knee, concurrency buys
+  queue depth, not throughput, so stage ordering is the only real lever.
+
+- **Classify transport errors before counting them.** 502/503/504, ConnectError,
+  ReadTimeout, and RemoteProtocolError are transport-class — retry with jittered backoff,
+  never count them as failed tasks; 400/401/422 fail fast; 429 throttles — why: counting
+  transport blips as task failures poisons accept-rate and reject-cause signals mid-run.
+
+- **Deploy validator and prompt fixes mid-run.** Blob-assertion RCA: a validator hole
+  (field-name check skipped whenever an assertion carried a row selector, letting
+  invented field names through) plus an authoring-prompt fix, deployed via a lossless
+  resume-restart; pass rate 48% → 82% in the first post-fix window — why: a run's accept
+  rate is engineerable live; abandoning the run is rarely required.
+
+- **Watch for churn-thread death.** Template-churn threads die silently when a batch
+  can't hit 10/10 near-dup-validated templates; the tell is a flat passed-count with live
+  shards; fix with an adaptive batch + retry — why: the run looks healthy while one stage
+  has quietly stopped producing.
+
+- **Resume-restart must preserve churn state.** Skip-existing dirs preserve accepted
+  tasks (1,809 survived a restart unchanged); --resume preserves churned template pools
+  (re-slicing the template file would destroy them); require two consecutive zero-shard
+  readings before an auto-merge fires — why: a naive restart discards churned pools, and
+  a transient zero can trigger a premature merge.
+
+- **Launch watchers detached and verify survival from an independent session.** A watcher
+  died silently at launch while stale logs made it look alive; de-duplicate racing
+  instances; monitor via scheduled checks with an explicit decision tree — why: stale
+  logs are indistinguishable from live ones until you look from outside.
+
+- **Treat persistent 429 "token budget exhausted" as fatal.** Stop the run and write a
+  marker instead of retrying for hours; zero-cost response headers can mask a hard
+  per-key token budget — why: one run ended there after 341,813 calls / 7.45B tokens
+  with ~6,101 accepted tasks on disk; hours of retrying bought nothing.
+
+- **Parallel-generation infra limits.** Postgres max_connections=100 puts practical width
+  at ~50-60 workers; a 64 MB container shared-memory default kills parallel queries (it
+  felled an earlier run at ~900 schemas); ~300-wide is the practical maximum for a
+  600-parallel run (600-wide needs a container restart and more RAM) — why: width plans
+  above these limits fail late, mid-run.
+
+- **Generation cost model.** ~1-3 generate attempts at ~60-90 s plus one ~60 s solve per
+  accepted task — 5 accepts ≈ 30-50 min — why: size run windows and quota from measured
+  per-accept cost, not raw task counts.
+
 ## Methodological rules
 
 - **Pre-register.** Lock acceptance criteria, precision targets, and the analysis plan
@@ -306,6 +596,17 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   never on synthetic-data identifiers — why: a criterion keyed to tokens that exist only
   in the training data is vacuous (it cannot fail), and post-hoc criteria manufacture
   findings.
+
+- **Gate criteria must quote evidence a real producer emits.** Map every quoted
+  log/metric string in gate and exit criteria to a producer, or mark it NO PRODUCER,
+  before launch — why: a gate watching a string nothing emits is vacuous the same way —
+  it cannot fail, so its PASS certifies nothing.
+
+- **Judge post-completion log noise on the run's exit status, not a signature allowlist.**
+  rc==0 is authoritative for the post-anchor region; the completion anchor is
+  end-of-training evidence; count log lines on `\n` only (universal-newline mode splits
+  progress-bar carriage returns and flips verdicts) — why: log-signature gates return
+  wrong verdicts on real runs, and the wrong verdict is silent.
 
 - **Length-standardise before behavioral claims.** exp042's "first restraint-positive in
   five attempts" was a composition effect of shorter notification bodies (raw disclosure
@@ -356,3 +657,19 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   `excluded=True` assertion flag that means vacuous; trace ids that are rollout ids, not
   task ids) make paired analyses silently match nothing, and the error is invisible in
   plausible-looking output.
+
+- **Recheck load-bearing delegated claims.** Independently verify every load-bearing
+  subagent claim (one recheck found two real errors); run reward-hack simulations through
+  the real tool functions (raw dict insertion bypasses model validation and scores 0);
+  audit both `from` and `from_` field spellings — why: plausible-sounding delegated
+  analysis fails the same silent ways derived numbers do.
+
+- **Rest failure-analysis conclusions on objective per-assertion classifications, not
+  essay mode shares.** The "over-disclosure improved" reading was a wash on guard-break
+  counts — why: mode shares are subjective summaries; the assertion-level classification
+  is the measurement.
+
+- **Run diagnosis essays under a fixed protocol.** Diagnosis-only (no fixes or
+  recommendations), six exact headers in order, machine-extractable mode bullets, one
+  shared instruction file read by every batch — why: essays across many batches stay
+  comparable and machine-parseable only under a shared, fixed format.

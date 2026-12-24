@@ -197,3 +197,11 @@ E required content, F required record. Eval protocol and decision rules:
   in the private register; era distillations in [history/](history/), current
   state and headline table in [README.md](README.md), active objective in
   [GOAL.md](../../GOAL.md).
+
+## Corrections (session audit 2026-12-24)
+
+- **#E076 / exp084's data mix** is listed above as a 9-source mix; the launch log
+  loaded 8 sources — the ninth (the holdwin family) folded to 4 rows.
+- **#E075 stage-7 build** is shown above as RUNNING; it completed at 635 primary
+  rows + 1,190 DB-profile instances (109.6M tokens), with the unstated-exemption
+  pilot at 80% gold-recall.

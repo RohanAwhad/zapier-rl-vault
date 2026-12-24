@@ -99,3 +99,56 @@ exp052 / exp055 (spot lanes) and exp066 (training done, eval pending at shutdown
 - **8192-cap effect**: s65 failed −49.8*, pass +3.3*, first carrier movement −5.8*; reasoning chars/turn had collapsed 1,297 → 794 under the 1024 cap.
 - **exp067 attribution (dev reads)**: carrier-dense implicit + ablation-gated data (+pc), 8192 cap (+pass), strict omission verifiers + ROF (dev pure-summary leaks −7.4/blk; disclosure −7.8 pts length-standardised).
 - **v11 SDG**: 6,418-call tool differential with 0 row-set differences; accept rate 20% → 62%; blind QA-solve 58% (14/24, mean pc 0.824); 3,162 pinned files re-hash clean after every run.
+
+## Session-audit addenda (2026-12-24)
+
+Items from the October v11 / v12 / v6.5 arc that the session-register coverage audit
+found missing from the note above; the acceptance-gate and horizontal-scaling bullets
+correct statements above. Session ids refer to
+`projects/finance-rl/session-register.md`.
+
+- **The SDG mode itself** — a 23-file installable bundle, 179 green tests across
+  three suites, six adversarial verification rounds, a worked non-finance example
+  domain. The era above records the v11 build this mode enabled, but never the mode.
+  (session-a3f1)
+- **v11's data node FAILED at 28 ledger rounds**, with ~60% of its output dominated
+  by resumed (re-run) tasks; the 620-task yield never landed. (session-7996)
+- **The assessed v11 recovery path:** fix blockers F2/F5/D5/D6, then gate the
+  1,003-task candidate pool through the per-task loop. (session-7996)
+- **The v11→v12 fork** — a distinct October lineage from the December "v12 SDG
+  build" above: the 5-task pilot was aborted and fully rolled back to the
+  tools+world-only copy (trial database dropped; v11 untouched). (session-7996)
+- **Correction — the v11 acceptance gate is a full-solve conjunction:**
+  `partial_credit == 1.0 AND scored ≥ 1 AND reward == 1.0`. The data-pilot row above
+  states the first two conjuncts only. (session-7996)
+- **v11's authoring model was claude-sonnet-4-6** (a quota exhaustion forced the
+  switch), with 9 task families and a tools-per-task histogram matched to the real
+  set (5-12, mean 7.8). (sessions-7996, 829d, c7ac)
+- **v11's record state was scattered at the fork:** 198 uncommitted devlog lines,
+  review rounds R15-R31 only in uncommitted run logs, a stale goal file.
+  (session-7996)
+- **Correction — horizontal scaling:** the "100+ hours to 620" ceiling came from
+  four broken run windows; single-process sustained ~70-77 accepts/h and 6 shards
+  ~324/h (4.2×, quota-bound). The 150/h run-5 figure above was a cache-inflated
+  burst. (sessions-829d, 7afe)
+- **The 736-solve blind QA campaign:** 406/589 tasks shipped with a passing
+  independent solve; the missed-assertion census found zero genuine task defects (87
+  prompt/seed-present, 14 tool-contract constants, 2 derivable), setting 183
+  fair-but-unsolved tasks aside. (session-829d)
+- **v11 final outcome and funnel:** the data node never passed (~31 review rounds);
+  ~1,109 generated handoffs → 106 shipped vs the 620 target (415 gate-rejected with
+  recorded reasons, 7 round-culled, 620 never solved or gated). (sessions-7afe,
+  829d)
+- **Steerable per-task workflow trials:** a 12-task trial, then a 50-parallel run
+  accepting 30/50 in 27m34s (task review passed only 16/67 generate invocations; 15
+  of 30 accepts carried 0/0 guards). (session-7afe)
+- **The v11 scorer/projection bug record:** gmail assertions projected onto a
+  nonexistent `to_text` column; `row_absent` evaluated the row selector alone,
+  ignoring field/value; query-shaped tool results carry no success key.
+  (session-c7ac)
+- **The v6.5 run record:** ~10K-row target on the v6 pipeline with a
+  DeepSeek-V4.1-Flash-1017 provider switch; gateway capability probe 10/10; the
+  1,024-in-flight launch killed (0 usable tasks); concurrency-50 relaunch;
+  throughput 95 → 287 passes/h; halted at ~6,101 accepted tasks (~47% of the funnel
+  target); remaining failure classes ~7% scenario-text-not-found, from_addr
+  assertions, and FK integrity errors in some seeds. (session-b3e0)

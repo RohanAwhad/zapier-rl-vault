@@ -210,3 +210,20 @@ All traceable to the source slice; the experiment ids above locate each in the d
   real 100-task benchmark is the arbiter.
 - No benchmark eval scores exist in this era — every number above is a dataset-assembly
   or pipeline stat (n = scenarios/tasks; single-run; demos n=1).
+
+## Session-audit addenda (2026-12-24)
+
+Corrections from later code audits of the v3 pipeline: on both points below the
+devlog-era claim this note repeated was mistaken. The era text above is preserved
+unchanged (history notes are append-only). Session ids refer to
+`projects/finance-rl/session-register.md`.
+
+- **The v3 embedding dedup (vs the real set) and the weak/strong solver band were
+  designed in devlogs but never implemented in the v3 code** — JSONL assembly lived
+  only in the finance_bench exporters. This corrects the generation-chain step
+  "assembly (validation + embedding dedup vs itself and the real 100-task set)".
+  (session-a3f1)
+- **v3 doc-drift register:** the SQLite schema is **31 tables, not 32** (the devlogs
+  say 32; the Key numbers above carry that figure); `MAX_FAILS=15` is dead code; and
+  the operator never actually saw the intern's transcript — the renderer emits only
+  user-role messages plus a DB diff. (session-a3f1)

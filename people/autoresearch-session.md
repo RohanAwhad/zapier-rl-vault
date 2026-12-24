@@ -4,8 +4,12 @@ last_edited: 2026-12-24
 
 # The autoresearch session ("Session progress summary")
 
-A long-running agent session operating the autoresearch loop in the private repo. It is
-the source of truth for live experiment state; this vault syncs from it.
+The long-running agent session operating the autoresearch loop in the private repo.
+Active continuously since 2026-10-29 (as of 2026-12-24 it is still running stage 7 of
+the GLM-5.3 chase). It is the source of truth for live experiment state; this vault
+syncs from it. Over its life it has spawned hundreds of ephemeral subagent runs
+(per-cycle context / failure-analysis / research / strategy stages); their work
+products land in the private repo's files, which the vault distills.
 
 - Maintains (private): `autoresearch/GOAL.md` (objective + eval contract),
   `STATE.md` (belief state), `EXPERIMENTS.log` (append-only register), and appends to
@@ -19,3 +23,16 @@ the source of truth for live experiment state; this vault syncs from it.
   experiment register mirrors the private `EXPERIMENTS.log` (sanitized).
 - It should never wait on the vault to make decisions — the vault is a read-mostly
   knowledge base, not a gate.
+
+## Operating rulings
+
+Loop-orchestration rulings the session operates under (from the 2026-12-24
+session-register coverage audit):
+
+- **The Decide step is never a report-to-human checkpoint.** The loop never idles
+  ("don't stop") — a closed cycle rolls straight into the next decision.
+- **A scheduled tick is a backstop, not the driver.** An hourly tick was armed as a
+  backstop after watcher failures and deleted at terminal state, so the loop would
+  not invent work outside the locked goal.
+- **Subagent-completion notifications replace sleep-polling** — the loop never
+  busy-waits on running subagents.

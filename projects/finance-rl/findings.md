@@ -2,7 +2,7 @@
 last_edited: 2026-12-24
 title: Established findings
 project: finance-rl
-source: era notes 01-11 (history/), synced 2026-12-24
+source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24
 ---
 
 # Established findings — finance RL
@@ -58,7 +58,10 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   checkpoints; exp09: train pass 14.7% → 44.6% over 14-15 epochs while real-100 held
   ~0.65 pc / 11-19% pass; exp05's best (19.0%) landed after reward saturation. — Caveat:
   the disconnect is the most reliable pattern in the project; its mechanism was never
-  isolated.
+  isolated. — Mechanism (2026-10 benchmark EDA; see "Benchmark structure (EDA)" below):
+  the exp05-09 divergence decomposes into a farmable, recipient-blind training reward
+  plus a decisiveness deficit, with recipient discipline already degraded at 4B
+  (correct-recipient ~59% vs claude-sonnet-5's 84%; forbidden-party leak 22% vs 12%).
 
 - **exp030's real gain over exp027 was notification coverage, not per-message
   restraint.** — #E031 paired nine-block (1,800 rollouts, both arms in one serving
@@ -97,7 +100,9 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   exp016 c8's 17% vs seed 12% ≈ 1.0 SE (McNemar p=0.30) and never reproduced (12%, 10%);
   the same seed prompt on the same 50-task val scored 0.4170 vs 0.5153 (SE 0.056). —
   Caveat: within-run block sd 7-14 failed vs between-run ~2.5 for the same checkpoint —
-  repeat evals add blocks, not information.
+  repeat evals add blocks, not information. — pc-scale floor (2026-10 benchmark EDA): a
+  same-prompt replicate pair differed by +0.094 pc and 13 independent base runs give
+  mean-pc sd 0.076 — single-eval differences under ~0.1 pc are not signal either.
 
 - **The paired nine-block protocol settles what single evals cannot.** — #E031 (~74 min,
   no training) retired a +12/eval single-eval artifact (CI upper bound +10.5) and resolved
@@ -145,6 +150,15 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   answer contradicts policy) → dev ceiling ~44/50. — Caveat: never-pass counted over 18
   rollouts of one checkpoint; never-pass conversion is mandatory for the active goal.
 
+- **Stage 6 converted deep failures into one-fail near-misses rather than converting
+  them.** — One-fail mass stayed flat (13.1 → 13.7 per block) while pass rose +6.2; 46%
+  of one-fails are a single required-content check; the 25-turn-cap residue splits into
+  decoy-search (548 find_customer calls, 4 hitting the target), post-find churn
+  (find_invoice re-queried 13/18), and verification churn that still passes (47/171
+  cap rollouts). — Implication: a realistic stage-7 package is worth ~+8-14 on
+  all-100 (~51-56%), so beating the 59.0% bar on a primary + confirmation pair (point
+  estimate ~61-62%) likely needs one more stage.
+
 - **Benchmark DATE failures decompose into decode + source priority, with a harness clock
   leak.** — The benchmark's QuickBooks/Xero created_time/txn_date default to the eval
   host's clock; the 4B adopted it as "today" in 63% of date-task rollouts (GLM-5.3: 9%);
@@ -165,7 +179,139 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   fixed 712-assertion pool orders arms monotonically: untrained 48.3% > exp027 38.3% >
   exp07 32.3% > claude-sonnet-5 20.9% failed. — Caveat: RL's win over its base is *acting*
   (required-content class 17.6 → 9.4), not restraint (guard-breaking ~4.5-5.3% flat across
-  all Qwen arms vs sonnet-5's 2.7%).
+  all Qwen arms vs sonnet-5's 2.7%). — Assertion-level split (claude-sonnet-5): negative
+  assertions fail 65.5% (72/110 scored) vs 19.2% (95/496) for positive ones; negatives
+  are 18% of scored assertions but 43% of all failures.
+
+**Benchmark structure (EDA)** (session audit 2026-12-24)
+
+Two-pass read-only EDA of the real 100-task benchmark (2026-10; every load-bearing
+number independently reproduced in the second pass).
+
+- **The eval signal is delivery-heavy.** — 436/712 (61.2%) of real-100 assertions
+  positively require sending to a specific gmail recipient (plus ~30 slack
+  positive-channel checks); gmail_message_sent_to_with_body_contains alone accounts
+  for 246 uses (34.6%).
+
+- **The eval set is itself reward-hackable by recipient-spraying.** — Empty-body sprays
+  to every asserted recipient earn mean pc 0.293 (>0 on 72/100, ≥0.5 on 24/100) with
+  zero content work; task 4026 is the unique fully-degenerate task (recipient-only
+  assertions — a 5-email spray scores 1.0).
+
+- **google_drive_find_multiple_files is a universal inert tool.** — Granted in all 100
+  tasks, no drive world state, no assertion targets it (canned results) — a
+  wasted-turn trap absent from the synthetic corpora; keep it granted so the policy
+  learns tool-value judgment.
+
+- **Slack-as-input is the hardest task family.** — Tasks with slack in the world but
+  zero slack assertions score claude-sonnet-5 pc 0.612 vs 0.852 without (~0.24 pc gap,
+  well above the ±0.09 noise floor); 21/100 real tasks have this shape and synthetic
+  data should over-produce it.
+
+- **Free-at-t0 assertion density differs ~2.3x train vs eval.** — 130/712 (18.3%) of
+  real-100 assertions already pass in the untouched world (effective scored
+  denominator ≈582) vs 41.7% free in the v7.1 training mix; ~123 free negative guards
+  leave only ~85 genuine restraint-load eval assertions.
+
+- **Decisiveness/truncation is the dominant 4B failure mode.** — 32-71% of rollouts
+  die at the 25-turn cap (corr(turns, pc) = −0.66; pc ~0.04 on the truncated subset;
+  ~60% of pool rollouts send zero emails) while v7.1 training tasks need at most 14
+  distinct writes — a decisiveness failure, not a horizon demand.
+
+- **The v6/v7 training reward is structurally recipient-blind and string-stuffable.**
+  — It cannot distinguish "sent to X" from "mentioned X in a body" (training
+  rollouts: 1,597 positive body-contains vs 4 to_addrs.equals, ~400:1); one junk
+  email earns flat pc 0.189 (omniscient per-assertion row-inserter 0.455-0.660) and
+  98% of non-free body-contains assertions fall to a single stuffed email.
+
+- **The flat-checker gap is structural, not a port bug.** — Free-exclusion and the
+  scoring reduction match the upstream rubric exactly (the empty-nonfree deviation
+  fires on 0/521 tasks); what is missing is a SENT concept and the
+  recipient∧body∧sent conjunction (the form 246/712 = 35% of real assertions use);
+  the upstream is_negative marker is dead code, ignored equally by train and eval.
+
+- **Intrinsic eval difficulty is arithmetic-heavy.** — 61/100 tasks require a
+  genuinely computed number and 85 non-free assertions pre-register the naive-wrong
+  value as a forbidden distractor (e.g. required DPO 62.73, naive 18.4 forbidden);
+  the matcher forgives formatting but punishes wrong digits.
+
+- **The real-vs-synthetic shift is verifier-shaped, not leakage-shaped.** — v7.1 vs
+  real-100: max Jaccard 0.012, no shared 8-grams, matched negative share (29.2% vs
+  27.9%); v1-v4 were WorldState-valid — the regression tracks the v6+ flat-world
+  port, not the generation model.
+
+- **v7.1 is provably 100% solvable but easy to game.** — All 521 gold final states
+  score 1.0 (≤14 distinct writes needed) yet the pool carries 64 blind-stuffable
+  and 77 coarse tasks.
+
+- **Real prompts are short but dense.** — Median 70 words (range 25-117), 36% of
+  tasks carry ≥3 constraint families, ~12% order something an embedded policy
+  forbids; policy ambiguity is learnable, tool-surface ambiguity (prompts naming
+  capabilities no granted tool provides) is not.
+
+- **Thirteen tasks (not 12) assert nothing about the app their name invokes** (the
+  correction adds task 4049); exactly 7 are coarse (≤2 scored assertions) and 11
+  low-signal tasks hold only 4.5% of scored-assertion mass.
+
+- **Benchmark noise-injector quirks.** — ~90% of sheets injection is suppressed (8
+  noise rows benchmark-wide), slack noise is orphaned and stale, 5 tasks carry
+  future-dated records; the seeded current_time row is the only clock.
+
+- **Next-lever ruling from the EDA.** — Decisiveness first: drop the inert drive
+  tool from synthetic grants and add a truncation/zero-action penalty; the
+  SENT-bound recipient∧body verifier predicate last — real but secondary until
+  decisiveness improves.
+
+**SDG comparison line (v8/v8.1)** (session audit 2026-12-24)
+
+First three controlled SOTA-SDG comparisons under identical training and eval
+(2026-10; exp001-003 on benchmark-native v8/v8.1 data).
+
+- **The v8/v8.1 SDG method in one line.** — Grounded, solver-verified, judge-free,
+  eval-isomorphic world+task synthesis over a fixed, real-mirrored tool API;
+  acceptance is an execution, not an LLM opinion, and the tool surface is
+  byte-identical to the real one.
+
+- **All October training ran a SQLite-mock taskset while eval used the
+  benchmark-native one** (nested WorldState + rubric); v8/v8.1 regenerate training
+  data on the benchmark's own substrate — train-world identical to eval-world,
+  with acceptance = a coached solve reaching rubric pc == 1.0.
+
+- **Generator-model diversity is a first-class SDG axis.** — deepseek-flash
+  mode-collapses on independent scenario generation (2,784 generations → 350
+  unique, 88% duplicates, 7% effective yield) at equal per-task quality; in-context
+  batch generation (15-20 scenarios per call) restored 100% novelty and lifted
+  effective yield 7% → 72% — v8.1 landed 640 unique tasks (9.3 assertions/task,
+  35% negative).
+
+- **exp001 (AB-native ours): the benchmark-native substrate works.** — 620 v8.1
+  rows under the locked recipe: step_234 15.3% ±3.1 pass / 0.569 pc vs untrained
+  base 10.7% ±2.7 / 0.394 (pc CIs non-overlapping, ~104 fewer failed assertions
+  per eval), ≈ on par with the mock pipeline at the same scale (15.3% / 0.593).
+
+- **exp002 (full ASTRA method: live LLM-emulated tools + LLM-judge reward)
+  transfers negatively.** — Judge reward climbed 4.3x (0.036 → 0.153) while
+  real-100 fell monotonically below base (step_234 3.9% ±1.8 / 0.200 vs within-run
+  base 12.8% ±1.8 / 0.408, non-overlapping CIs); the policy gamed the
+  always-successful emulator into ~2-turn confident shallowness — deterministic
+  eval-identical reward is the load-bearing design choice.
+
+- **exp003 (AWM-equivalent positive-only ablation) is a null for the
+  restraint-data hypothesis.** — Restraint-bucket pass 0.211 vs exp001's 0.224
+  (base 0.154) with positive-assertion pass identical (0.680) — ~80% of the
+  restraint gain over base emerges from competent positive-task training;
+  explicit restraint data adds ~+0.013 (within noise).
+
+- **The paper contribution is the WHOLE SDG pipeline, not any single component.**
+  — v7.2's gain came from assertion density (v6 7.9 → v7.2 ~11.4 assertions/task)
+  and task distribution, not its 4 restraint rows (0.77% of rows — arithmetically
+  incapable).
+
+- **SOTA-SDG comparison design.** — Must-compare set AWM, ASTRA, EAPO, RODS (+
+  abstention generation); AWM has no bring-your-own-toolset slot (and no license)
+  and ASTRA fabricates per-call tool outputs and rewards via an LLM judge — a
+  controlled comparison must reimplement the mechanisms on the shared substrate
+  rather than vendor competitor code.
 
 ## Moderate evidence
 
@@ -205,6 +351,25 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   assertions; the "a spreadsheet IS a Drive file" schema fix took sheets tasks 22/24
   failing → 24/24; a storage-model field cheat sheet took generator invalid-structure
   3/24 → 0/188. — Caveat: qualitative, single-build evidence.
+
+**v11 restraint reward and deliverable** (session audit 2026-12-24)
+
+- **Restraint entered the v11 reward multiplicatively, not additively.** — reward =
+  partial_credit × restraint_credit (guards_passed/guards_total, 1.0 when none),
+  acceptance = reward == 1.0 AND scored ≥ 1; the additive alternative was falsified
+  by measurement — it pays do-nothing rollouts ((0+2)/(3+2) = 0.4 for inaction vs
+  the shipped 0.0) because guards are free on the seed, and a single-guard
+  violation costs 100% of reward on the 55 single-guard tasks.
+- **The 106-task v11 set is usable RL data for outcome learning, not yet for
+  restraint.** — 33/106 tasks ship no guard (25 proven exemptions, 8 whose violation
+  is priced only through partial credit at 0.14-0.33 of reward) — restraint is
+  priced but affordable.
+- **Culling hollows the thin axis; generate along it instead.** — Successive gates
+  cut 589 → 106 tasks, leaving a notification-and-record-keeping-heavy set (Slack
+  55.5% → 39.3% of scored assertions, 12 of 42 tables reached, QuickBooks 0 scored
+  assertions); a targeted coverage round added 36 business-write tasks (QuickBooks
+  scored assertions 0 → 85, tables 8 → 12). — Caveat: single build.
+
 - **Prompts are advisory; mechanical validation + conversational retry is the
   backstop.** — Prompt-only assertion rules failed 3x, then self-corrected with
   tool_result feedback; 30-scenario generation went 24/6 → 27/3 → 30/0 across three runs.

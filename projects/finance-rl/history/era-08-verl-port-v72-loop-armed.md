@@ -67,3 +67,35 @@ for line-range completeness.
 - **v7.2 dataset:** 520 rows; bite rate 8/18 candidate rows under 8 solver attempts each (v7: 0/14); kept 4 rows / 9 discriminative guards out of 71 candidates (G-A 12 / G-C 47 / G-B 12).
 - **Eval-protocol fix:** proxy read timeout 600 s; `max_tokens` cap 24576 vs largest observed per-call output 20,010 tokens (exp028@130); client concurrency 32 (100-way ≈ 37 tok/s/request); exp029 step_130 completions 0 → 64/100 episodes.
 - **exp030:** 195 steps (3 × 65), checkpoints 65/130/195, launched 2026-10-04 05:30 UTC; acceptance criteria pre-registered (#E016).
+
+## Session-audit addenda (2026-12-24)
+
+Durable items from this window that the session-register coverage audit found missing
+from the note above. Session ids refer to `projects/finance-rl/session-register.md`.
+
+- **verl's stock defaults cannot run this recipe's trajectories** — 512 prompt /
+  512 response / 8192 batched tokens against 14-19k-token trajectories; DEC-043
+  ruled "defaults = runner defaults", so sequence lengths stay ours, never the stock
+  values. (session-d897)
+- **The framework-parity rationale for the verl port:** establish whether the RL
+  gains are a property of the data + reward + tool surface or an artifact of
+  prime-rl's specific setup — the question the exp028/exp029 line was designed to
+  answer. (session-d897)
+- **exp027 behavioral modes (from the 83 failure-diagnosis essays):** decisive
+  policy/correction sources never opened (often outside the app the agent committed
+  to); forbidden-content failures arising from transparency prose — the exclusion
+  note was read, and the excluded item named anyway. (session-7159)
+- **exp027's 273 failed assertions decompose** as required-content 91 (44 tasks),
+  required-record 55 (28), forbidden-token 43 (28), forbidden-effect 38 (20),
+  absent-email 27 (16), vacuous-negative 19 (7); failures are deeper than exp07's,
+  not just more numerous (failing-task mean pc 0.455 vs 0.532; zero-pc tasks 17 vs
+  7). (session-7159)
+- **The failure-trace-analysis skill was generalized and shipped** — replay /
+  classify / denominator scripts verified to reproduce exp027's numbers exactly,
+  plus gotchas and a cross-run comparison reference (5 files). (session-7159)
+- **A concrete 288-row v8 corpus draft** — re-selected from the 688-candidate banded
+  pool, distribution-matched to the real assertion histogram (TVD 0.116), ~110
+  steps — was computed at verl-line close but never executed. (session-b38d)
+- **v8 began as a 27-row pilot** (built 2026-10-06, just past this window) and was
+  never trained; its motivation was v7.1's `too_hard` horizon mismatch noted in the
+  forward pointer above. (session-b3e0)

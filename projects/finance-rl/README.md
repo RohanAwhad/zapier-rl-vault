@@ -163,8 +163,11 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 - **Stage-8 candidates from the cycle-3 literature review (~110 papers):** coarse→fine
   epoch-timestamp DATE ladder; completion pressure paired with every restraint
   construct; environment composition over count; multiplicative negative-check gating
-  + authorized completion twins; Dr. GRPO-style debiasing + clip-higher + dynamic
-  sampling; SOAR-style stepping stones for never-pass tasks.
+  + authorized completion twins; clip-higher + dynamic sampling; SOAR-style stepping
+  stones for never-pass tasks. Dr. GRPO-style debiasing is no longer a candidate —
+  verified in prime-rl source as already implemented (un-normalized advantages,
+  token-level loss normalization, tool-return loss masking, a DPPO trust region, and
+  zero-advantage group filtering).
 - **Pending human rulings:** the bar — 59.0% flat vs GLM-5.3's nine-block mean
   (56.9%); GLM-authored hints inside RL task prompts; averaging two RL-trained
   adapters (default until ruled: no).
