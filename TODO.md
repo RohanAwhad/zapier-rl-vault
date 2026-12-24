@@ -6,8 +6,8 @@ last_edited: 2026-12-24
 
 ## Research ingestion (vault-keeper)
 
-- [ ] Continuous arXiv ingestion across the 11 `research/` topics (daily cadence —
-      root `AGENTS.md` protocol)
+- [ ] Continuous arXiv ingestion: 10 topic schedules + a sync & triage pass, each
+      firing every 8 hours staggered (see root `AGENTS.md` cadence map)
 - [ ] Prioritize topics coupled to the open goal: credit assignment for
       deterministic-failure tasks (zero GRPO variance), timestamp/date decoding via RL,
       curriculum saturation dynamics, restraint-vs-completion coupling

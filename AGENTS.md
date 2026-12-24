@@ -100,11 +100,20 @@ Never answer from memory when a vault file might contradict it — the vault win
 
 The vault continuously absorbs relevant literature (arXiv and beyond):
 
-- **Cadence:** daily by default (the vault-keeper session runs a scheduled ingestion).
-- **Scope (broad):** RL for LLM agents; tool-use / function-calling training; agent
-  benchmarks & eval methodology; LoRA/PEFT for RL; reward design; synthetic data
-  generation / environment scaling; curriculum & staged RL; small-model capacity;
-  distillation & warm-start; reasoning models under RL; frontier training recipes
+- **Cadence:** every 8 hours, one scheduled pass per topic, staggered across the day
+  (vault-keeper session, local time): sync & triage 00:00/08:00/16:00 · curriculum
+  00:30/08:30/16:30 · synthetic data 01:00/09:00/17:00 · RL training & reward
+  02:00/10:00/18:00 · distillation 02:30/10:30/18:30 · evaluation methodology
+  03:00/11:00/19:00 · benchmark landscape 04:00/12:00/20:00 · frontier recipes
+  04:30/12:30/20:30 · architectures & capacity 05:00/13:00/21:00 · tools & function
+  calling 06:00/14:00/22:00 · prompt optimization 07:00/15:00/23:00. The sync pass
+  also folds gap-list/audit items and refreshes the index. A null pass (nothing new)
+  is a valid pass — never pad.
+- **Scope (one scheduled pass per topic):** RL training & reward design; synthetic data
+  generation / environment scaling; evaluation methodology; benchmark landscape;
+  architectures & capacity (small models, LoRA/PEFT, reasoning models); tools &
+  function calling; prompt optimization (GEPA-style search, system-prompt design);
+  curriculum & staged RL; distillation & warm-start; frontier training recipes
   (GLM / Qwen / Nemotron lineage).
 - **Method per topic:** web-search arXiv (3-6 queries, prioritize the last 18 months),
   fetch abstracts for the most relevant hits, aim for 5-12 papers per pass.
