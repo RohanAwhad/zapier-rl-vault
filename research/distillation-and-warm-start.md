@@ -20,6 +20,13 @@ search-breadth collapse (3.19 → 1.56 channels tried), entropy decay (0.46 → 
 arXiv abstract pages fetched this pass — full text where flagged — never from memory. See
 Verification notes at the end.*
 
+*Evening pass 2026-12-24 (second same-day pass): twelve further entries appended below the
+original fifteen, each marked (evening) — same verification standard, abstract pages fetched
+this pass; the OPD survey entry quotes its arXiv HTML (v3) directly and closes that gap item.
+Search priorities: when RL erases vs preserves warm starts, teacher-free / feedback-conditioned
+distillation variants for agents, and agentic evidence on the pass@k amplification-vs-learning
+debate.*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -264,6 +271,272 @@ Verification notes at the end.*
   some misalignment threshold — their numbers are bandit-specific, the threshold logic is
   not.
 
+### Does RL Expand the Capability Boundary of LLM Agents? A PASS@(k,T) Analysis (arXiv:2604.14877, 2026) (evening)
+
+- **Takeaway:** Introduces PASS@(k,T) — jointly varying sampling budget k and interaction
+  depth T — to separate capability expansion from reliability improvement in agentic tool use.
+  "Contrary to the static-reasoning result, tool-use RL genuinely enlarges the capability
+  boundary: the RL agent's pass-curve pulls above the base model's and the gap widens at large
+  k rather than converging." Expansion is "specific to compositional, sequential information
+  gathering; on simpler tasks RL behaves as prior work predicts," and "under matched training
+  data, supervised fine-tuning regresses the boundary on the same compositional tasks,
+  isolating self-directed exploration as the causal factor." Mechanism: "RL reweights the base
+  strategy distribution toward the subset whose downstream reasoning more often yields a
+  correct answer, with the improvement concentrated on how the agent integrates retrieved
+  information."
+- **Applies to us?** Yes — the single most consequential counter-weight this pass to the
+  amplification-only reading [2504.13837, 2507.14843]: in settings shaped like ours (multi-turn
+  tool use, compositional sequential information gathering — the carrier-task structure), RL
+  expanded support while SFT regressed it under matched data. Imports: (a) the never-pass pool
+  is not presumptively outside RL's reach on task-structure grounds — the base-model pass@k
+  probe stays decisive, but the prior on its outcome just improved; (b) a PASS@(k,T) readout
+  (vary rollouts and turn depth jointly) is a cheap upgrade to our eval protocol. Caveats:
+  abstract states neither model scale nor reward shape, and the SFT arm's data provenance is
+  unstated — fetch full text before the SFT-regression claim becomes load-bearing.
+
+### When Pass@k Crossovers Are Real — and Why: Paired Inference and the Markov Kernel of RLVR (arXiv:2609.22547, 2026) (evening)
+
+- **Takeaway:** Statistical audit of the pass@k crossover: adjacent pass@k estimates share
+  generations, so "pointwise error bars cannot establish a crossover." A prompt-level
+  multiplier bootstrap with simultaneous confidence bands finds that among nine public RLVR
+  checkpoints "only one narrowly meets this criterion before multiplicity adjustment," and
+  "asymmetric truncation can create, mask, or reverse crossovers." Certified crossovers appear
+  for two 1.5B models (k≈10-60) but "two 7B models show no supported loss." Mechanism:
+  conditional dispersion depresses pass@k for k≥2; "RLVR improves hard prompts on average,
+  while late-k loss comes from a 2%-3% minority of base-solved prompts collapsing onto a
+  repeated modal wrong answer and resisting prefix rescue up to 4,096 tokens." In controlled
+  same-base runs on 3,000 problems, "all four GRPO arms fall behind near k≈200 and remain
+  behind through k=4096, while SFT stays significantly ahead throughout."
+- **Applies to us?** Yes, twice. (a) Methodological: the planned base-model pass@k probe must
+  use paired inference (prompt-level bootstrap, simultaneous bands) or it will over-read
+  noise; the paired variance decomposition ("adding prompts improves power more than deeper
+  sampling") sizes the probe. (b) Substantively: the 2-3% collapse-onto-modal-wrong-answer
+  minority quantifies the leash mechanism at our scale class (certified at 1.5B, absent at
+  7B). The same-base controlled finding that SFT stays ahead of GRPO at large k is the
+  strongest published pro-SFT datapoint in this debate and is logged against the constraint —
+  with the caveat that it is single-turn competition math, not agentic.
+
+### When RL Fails after SFT: Rejuvenating Model Plasticity for Robust SFT-to-RL Handoff (arXiv:2606.09932, 2026) (evening)
+
+- **Takeaway:** "Checkpoints with excessive SFT often show limited improvement during RL,"
+  attributed to "the loss of model plasticity: the reduced ability of an SFT-initialized
+  policy to be effectively reshaped by subsequent RL" — such models "tend to produce
+  over-confident token distributions and exhibit sharp parameter landscapes, which make them
+  harder to optimize in the RL stage." Their fix, Rejuvenation, "restores plasticity while
+  preserving useful SFT-acquired priors" via "base-anchored model fusion" plus "targeted
+  neuron reset," consistently improving RL on over-trained SFT models across math and
+  agentic tasks.
+- **Applies to us?** Yes — the mechanism vocabulary for the erasure question exp048 (#E035)
+  raised: RL erased our distillation warm start and re-converged to the from-scratch optimum,
+  the benign pole of this paper's failure mode (the init was not excessive enough to trap RL).
+  Imports if the constraint is ever revisited: pre-register a plasticity check on the
+  initialized policy (output confidence/entropy, landscape sharpness) — this paper predicts
+  warm starts fail when they make the policy over-confident — and Rejuvenation's base-anchored
+  fusion is the published repair if a warm start ever gets stuck. Neither touches the current
+  fully-RL path.
+
+### Endogenous Forgetting in RL Post-Training (arXiv:2611.35529, 2026) (evening)
+
+- **Takeaway:** Defines "endogenous forgetting" — "a model loses previously accessible
+  behaviors due to non-stationarity that arises because the evolving model determines the
+  effective data distribution" — as a barrier to scaling on-policy RL. Controlled isolation:
+  supervised learning on an RL run's own successful traces "in temporal order leads to
+  substantially more forgetting and lower solution coverage than training with a shuffled
+  order." Mitigation: successful-trajectory replay "reduces forgetting and prompt-level
+  performance oscillations, achieves comparable or higher final pass@1, and substantially
+  improves solution coverage relative to standard RL."
+- **Applies to us?** Yes — the general mechanism behind support shrinkage [2507.14843] and our
+  exp048 erasure: the policy's own evolution re-determines its data distribution, so
+  previously accessible behaviors drop out of visited states. Replay of the model's own
+  successful rollouts is the constraint-adjacent repair (no teacher tokens; traces are
+  self-generated) — but it is mechanically supervised learning on trajectories, so it needs
+  the same explicit ruling the vault gave prefix replay: does self-trace replay inside the RL
+  loop count as SFT under the constraint? The temporal-order confound (in-order replay forgets
+  more than shuffled) is an implementation gotcha to pre-register. Abstract reports reasoning
+  tasks only, no agentic evidence.
+
+### ASTER: Agentic Scaling with Tool-integrated Extended Reasoning (arXiv:2602.01204, 2026) (evening)
+
+- **Takeaway:** Names "interaction collapse" in tool-integrated-reasoning RL: models "fail to
+  sustain multi-turn tool usage, instead degenerating into heavy internal reasoning with only
+  trivial, post-hoc code verification." Systematically studies how cold-start SFT "induces an
+  agentic, tool-using behavioral prior" and how "the interaction density of cold-start
+  trajectories shapes exploration and downstream RL outcomes." Headline: "a small expert
+  cold-start set of just 4K interaction-dense trajectories yields the strongest downstream
+  performance, establishing a robust prior that enables superior exploration during extended
+  RL training"; ASTER-4B reaches 90.0% on AIME 2025.
+- **Applies to us?** Yes as diagnosis + data-pipeline intel, not as recipe (cold-start SFT is
+  constraint-illegal). (a) Interaction collapse is the published twin of our search-breadth
+  collapse (3.19 → 1.56 channels tried): degeneration into internal reasoning with trivial
+  tool use is a trace-level failure signature to monitor in our rollouts. (b) The transposable
+  finding is interaction *density* over volume — 4K interaction-dense trajectories beat larger
+  looser sets — an actionable filter axis for synthetic task authoring (prefer tasks forcing
+  genuine multi-step tool interaction per rollout) that touches no constraint. Caveats:
+  math-TIR domain; parameterization and scale unstated in abstract; our 25-turn partial-credit
+  setting is already interaction-dense by construction.
+
+### Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe (arXiv:2604.13016, 2026) (evening)
+
+- **Takeaway:** Two conditions govern OPD success: "(i) the student and teacher should share
+  compatible thinking patterns; and (ii) even with consistent thinking patterns and higher
+  scores, the teacher must offer genuinely new capabilities beyond what the student has seen
+  during training." Via weak-to-strong reverse distillation, "same-family 1.5B and 7B teachers
+  are distributionally indistinguishable from the student's perspective." Mechanism:
+  successful OPD "is characterized by progressive alignment on high-probability tokens at
+  student-visited states, a small shared token set that concentrates most of the probability
+  mass (97%-99%)." Failing OPD is recovered by "off-policy cold start and teacher-aligned
+  prompt selection." OPD's dense token-level reward "comes at a cost," and long-horizon
+  distillation scaling is left open.
+- **Applies to us?** Yes — the conditions paper for any future GLM-5.3 → Qwen3.5-4B
+  relaxation: cross-family pairings fail condition (i) unless bridged by an off-policy cold
+  start — which is exactly the SFT stage the constraint bans, so the literature and the
+  constraint now agree that a casual cross-family warm start would likely fail. Condition (ii)
+  formalizes Distilled RL's diagnosis [2607.17247]: a distributionally close teacher adds
+  nothing. Mechanism caveat: 97-99% of probability mass in a small shared token set means OPD
+  mostly sharpens what is already there — an amplification reading of distillation itself.
+
+### Does On-Policy Distillation Really Distill? From Noisy Teacher to Self-Improvement (arXiv:2608.31046, 2026) (evening)
+
+- **Takeaway:** Teacher supervision during OPD carries "substantial noise whose prevalence
+  increases with teacher scale," yet "the student policy is insensitive to such noise."
+  Learning "concentrates on low log-probability tokens, and using a single fixed negative
+  advantage matches the performance of teacher-provided ones. This suggests that OPD works
+  largely by suppressing low log-probability tokens, which requires no teacher." Proposes OPSA,
+  "a supervision-free method using entropy-adaptive negative advantages" that suppresses tail
+  tokens and redistributes mass among head tokens. On Qwen3-1.7B: +35.41 Avg@32 on AIME24 ("a
+  263% relative gain"), more than doubles Pass@32 across three benchmarks, and "outperforms
+  OPD by 16.77 points in Avg@32 on AIME24."
+- **Applies to us?** Yes — the sharpest constraint-legal result this pass: a teacher-free,
+  SFT-free, preference-free objective (entropy-adaptive negative advantages on the policy's
+  own rollouts) that beats teacher-based OPD on our student's model family. It reframes two
+  pain points: (a) entropy decay 0.46 → 0.31 may be partly the *useful* mechanism (tail
+  suppression) rather than pure pathology — couples to the validity-aware-entropy diagnostic
+  in agentic-rl-methods; (b) it predicts our GRPO gains concentrate in tail-token suppression
+  — testable on our traces (token-entropy histograms of passed vs failed rollouts). Caveats:
+  single-turn math at 1.7B; nothing shows support *expansion* — it suppresses noise, it does
+  not create carrier-task behavior; and tail suppression is anti-exploration, so a naive
+  adoption could deepen breadth collapse — pre-register a breadth readout before any trial.
+
+### SDAR: Self-Distilled Agentic Reinforcement Learning (arXiv:2605.15155, 2026) (evening)
+
+- **Takeaway:** On-Policy Self-Distillation "complements RL by introducing dense token-level
+  guidance from a teacher branch augmented with privileged context," but transfers poorly to
+  multi-turn agents: "compounding multi-turn instability destabilizes supervision, while
+  skill-conditioned privileged guidance requires asymmetric treatment for negative teacher
+  rejections may arise from imperfect skills retrieval or utilization." SDAR "treats OPSD as a
+  gated auxiliary objective while keeping RL as the primary optimization backbone," mapping
+  "detached token-level signals into a sigmoid gate, strengthening distillation on
+  teacher-endorsed positive-gap tokens and softly attenuating negative teacher rejections."
+  On Qwen2.5 and Qwen3 across ALFWorld, WebShop, and Search-QA: "+9.4% on ALFWorld, +7.0% on
+  Search-QA, +10.2% on WebShop-Acc" over GRPO, avoiding naive-mixing instability, and
+  "consistently outperforms hybrid RL–OPSD baselines across model scales."
+- **Applies to us?** Yes — the published multi-turn-agent form of the "skill-conditioned
+  self-teacher" constraint ruling flagged in the agentic-rl gap list. The teacher branch is a
+  privileged-context view of the student's own policy (no external teacher) — SDPO's family,
+  not SFT. Constraint status still hinges on what the privileged context contains: environment
+  feedback (our per-assertion failure text) stays inside the constraint; ground-truth hints
+  injected at training time fall under the pending hint-authoring ruling. The gated design (RL
+  backbone, distillation auxiliary, negative-rejection attenuation) is the shape that would
+  survive the constraint and answers a failure mode our noisy assertion feedback would hit.
+  Caveats: short-horizon agent benchmarks, not 25-turn partial-credit tasks; per-experiment
+  scales and LoRA compatibility unstated in the abstract.
+
+### OPD Before RL: Warm-Starting Rubric-Based RL with On-Policy Distillation (arXiv:2610.02781, 2026) (evening)
+
+- **Takeaway:** Two-stage framework for rubric-scored tasks: rubric-privileged on-policy
+  distillation first — "a student without access to the rubric matches a rubric-aware
+  teacher's next-token distributions at student-generated prefixes" — then RL on the rubric
+  reward, which "improves beyond the observed distillation plateau." Across HealthBench,
+  ResearchQA, and RubricHub Science the framework "achieves the highest scores among the
+  methods evaluated," and "RP-OPD + RL shows limited signs of reward hacking on RubricHub
+  Science, whereas the SFT + RL baseline increasingly receives high rewards for claims of
+  rubric compliance without providing the required content."
+- **Applies to us?** Partially — design intel for a hypothetical relaxation, plus a
+  reward-hacking warning now. Our 712-assertion partial credit is a rubric in exactly their
+  sense, so "SFT hacks the rubric, OPD-shaped warm starts do not" is a direct caution for any
+  future warm-start experiment here (keep the extensional-verifier audits in reward-design in
+  place before densifying). It also bears on RL-after-distillation: RL on top of an OPD-style
+  init improved beyond its plateau rather than erasing it — the opposite pattern from exp048,
+  plausibly because OPD trains at student-visited states while our refuted warm start was
+  off-policy SFT. The rubric-aware teacher with logit access is teacher-token supervision:
+  illegal as a recipe.
+
+### Post-Training is About States, Not Tokens: A State Distribution View of SFT, RL, and On-Policy Distillation (arXiv:2605.22731, 2026) (evening)
+
+- **Takeaway:** Reframes post-training methods by "the state distribution on which supervision
+  is applied" ("a state is a prompt plus generated prefix"): "SFT trains on fixed dataset
+  states, while RL and on-policy distillation (OPD) train on states induced by the current
+  learner." Controlled study at Qwen3-0.6B-Base on GSM8K (TruthfulQA/MMLU retention): "a mild
+  SFT run improves GSM8K with little forgetting, while a stress SFT run causes substantial
+  retention loss"; "OPD from a degraded SFT teacher surpasses that teacher on GSM8K,
+  TruthfulQA, and MMLU, despite using the teacher as its only supervision source"; "a
+  lightweight on-policy RL run improves GSM8K while preserving retention." Conclusion: "the
+  source and locality of training states can be as important as the form of the supervision
+  signal."
+- **Applies to us?** Partially — the conceptual frame for erasure-vs-preservation: what
+  separates our GRPO from an SFT warm start is not the loss form but the state distribution
+  (learner-visited vs fixed), which is the axis along which exp048's initialization was
+  overwritten. The mild-vs-stress SFT dose-response and the OPD-from-degraded-teacher result
+  anticipate 2606.09932 and 2604.13016 at smaller scale. Caveats: 0.6B, single-turn math,
+  short single-author paper — vocabulary, not evidence at our scale.
+
+### How Much Backtracking is Enough? Exploring the Interplay of SFT and RL in Enhancing LLM Reasoning (arXiv:2505.24273, 2025; v2 2026) (evening)
+
+- **Takeaway:** Across eight reasoning tasks (Countdown, Sudoku, Arc 1D, Advanced Geometry,
+  and others): "a regular SFT warm-up using self-sampled CoT sequences provides a modest boost
+  to subsequent RL compared to training without any SFT warm-up; however, such gains saturate
+  as tasks become more difficult." A backtracking-centric warm-up — synthetically varying
+  explicit backtrack steps in the SFT data — shows "(i) longer CoTs containing backtracks
+  stabilize and amplify RL, and (ii) the optimal backtrack depth scales with task difficulty:
+  zero for Arc 1D, one for Countdown, and five or more for Sudoku."
+- **Applies to us?** Partially — the cleanest published SFT-warm-up-vs-RL ablation set this
+  pass, with two transferable lessons: warm-start gains shrink precisely where we need them
+  (the hard band — consistent with exp048's null living on hard tasks), and what a warm start
+  would need to contain to matter is *recovery behavior* (backtracks), not correct answers.
+  Under the constraint both are moot as recipes (self-sampled SFT is still SFT), but the
+  dose-response logic — warm starts pay on easy-to-medium and saturate on hard — is another
+  argument that the never-pass pool would not have been rescued by the warm start we refuted.
+  Puzzle-reasoning domain, single-turn.
+
+### A Survey of On-Policy Distillation for Large Language Models (arXiv:2604.00626, 2026) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass, closing the "only skimmed" gap):**
+  Formalizes OPD as f-divergence minimization over student-sampled trajectories and organizes
+  the field along three axes (objective, signal source, stabilization). Load-bearing facts
+  for us: off-policy exposure bias "has been shown to scale roughly with the square of
+  sequence length" (the DAgger O(εT²) → O(εT) reduction is the on-policy payoff); G-OPD
+  "formalizes an equivalence between standard OPD and dense KL-constrained reinforcement
+  learning," with α>1 producing reward extrapolation where "the student discovers previously
+  unseen, structurally sound reasoning paths in regions where the teacher's generation
+  probability... is low but the outcome reward remains high"; adoption is industry-wide —
+  "Qwen3..., DeepSeek-V4..., Gemma 2, and MiMo-V2-Flash all adopting OPD as a core training
+  ingredient," with DeepSeek-V4 "replacing its mixed RL stage with pure multi-teacher OPD for
+  model consolidation." Failure taxonomy: flawed prefix trap, self-play saturation, diversity
+  collapse ("Pass@1 improves at the expense of Pass@k"), calibration-capability gap,
+  multi-turn agentic failure modes. Agentic granularity spectrum (trajectory/turn/step/skill):
+  TCOD's temporal curriculum ("up to +18 points over vanilla multi-turn OPD" on
+  ALFWorld/WebShop/ScienceWorld), SOD's step-level divergence reweighting for tool-call
+  cascades (Qwen3-4B teacher), MOPD's peer-conditioned success/failure rollout groups.
+  Teacher-free family for the constraint: OPSD/SD-ZERO (bootstrapping "from its own
+  generations by exploiting asymmetries in its output distribution across contexts"), OPSFT
+  (generate-filter-train), SDFT (reverse-KL on own rollouts, "mathematically equivalent to
+  trust-region RL with implicit KL regularization"), PAINT (overlap-adaptive partial-solution
+  disclosure, "+2.9 over GRPO" on competition math).
+- **Applies to us?** Yes — three ways. (a) It settles a semantics point for the constraint:
+  OPD objectives *are* KL-constrained RL with a teacher-defined reward, so "no distillation"
+  is properly read as banning teacher-derived signals, not objective shapes — anything with
+  environment/feedback-derived rewards keeps the RL framing even when it looks like
+  distillation (SDPO, OPSA, and the teacher-free cluster all sit inside this reading; the
+  pending hint-authoring ruling still gates privileged-context variants). (b) The frontier
+  uses OPD inside our student's own lineage (Qwen3), so the priors our GRPO amplifies were
+  themselves distilled — the amplification question recurses one level down, strengthening
+  the case for the base-model pass@k probe. (c) The rubric-based black-box corner (ROPD:
+  teacher-authored rubrics score student rollouts; "Qwen3-4B student (68.75%) surpass[es] its
+  GPT-5.2 teacher (67.08%)" on AIME 2025 with ~10× sample efficiency) is the nearest
+  published thing to "stronger models only author/validate" — whether rubric-scoring during
+  training counts as task validation (legal) or trajectory supervision (illegal) is now the
+  sharpest constraint ruling on the table.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -310,36 +583,133 @@ Verification notes at the end.*
   capability-support gap, not a tuning gap. Closing it within the constraint means changing
   what the policy samples (feedback conditioning, curriculum, exploration mechanics) — not
   just how samples are scored.
+- **(2026-12-24 evening pass) The amplification-vs-learning debate now splits by task type —
+  and our task type is the optimistic pole.** Static-reasoning evidence says RLVR is bounded
+  by the base [2504.13837, 2507.14843]; the agentic evidence says otherwise: tool-use RL
+  "genuinely enlarges the capability boundary" on compositional sequential
+  information-gathering tasks, with SFT regressing that boundary under matched data
+  [2604.14877]. The statistical audit [2609.22547] simultaneously deflates the crossover
+  literature (most crossovers not real; certified at 1.5B, absent at 7B) and hardens one
+  pro-SFT datapoint (same-base controlled runs: GRPO behind at k≈200, SFT ahead throughout) —
+  in single-turn competition math. Net: the never-pass pool is not presumptively outside RL's
+  reach on task-structure grounds; the base-model pass@k probe stays the decisive experiment,
+  now with a published paired-inference protocol, and it should vary turn depth T, not just k
+  [2604.14877].
+- **(2026-12-24 evening pass) Why warm starts get erased — and why ours converged to the
+  same optimum.** Three mechanisms now named: plasticity loss from excessive SFT
+  (over-confident distributions, sharp landscapes) [2606.09932]; endogenous forgetting (the
+  evolving policy re-determines its own data distribution; replay of own successes is the
+  published repair) [2611.35529]; state-distribution mismatch (SFT trains on fixed states,
+  RL on learner states) [2605.22731]. None predicts our actual exp048 result — an
+  initialization erased *and* re-converged to the from-scratch optimum; the literature
+  predicts stuck-or-different, not identical, so the erasure null stays locally novel. The
+  nearest published counter-pattern is OPD-before-RL [2610.02781], where a
+  student-visited-states init was built upon by RL rather than erased — state locality
+  [2605.22731] is the discriminating variable to pre-register if the constraint is ever
+  revisited.
+- **(2026-12-24 evening pass) The constraint-legal dense-signal family is now crowded and
+  mostly teacher-free.** SDPO's feedback-conditioned self-teacher [2601.20802] now has: a
+  multi-turn agent instantiation with RL-backbone gating (SDAR [2605.15155], +7-10% over
+  GRPO on ALFWorld/WebShop/Search-QA); a teacher-free entropy-shaping objective that beats
+  teacher-based OPD (OPSA [2608.31046]); and the survey's teacher-free cluster (OPSD,
+  SD-ZERO, OPSFT, SDFT, PAINT) [2604.00626]. Design space for the carrier-task mechanism:
+  privileged context (assertion feedback vs hints — ruling pending), gating (SDAR's sigmoid
+  gate handles noisy negative feedback), and granularity (trajectory/turn/step/skill). One
+  caution: OPSA-style tail suppression is anti-exploration — any trial pre-registers a
+  breadth readout against the 3.19 → 1.56 collapse.
+- **(2026-12-24 evening pass) The base model's own priors were distilled — amplification
+  recurses.** Qwen3 used OPD as a core training ingredient, and DeepSeek-V4 replaced its
+  mixed-RL consolidation stage with pure multi-teacher OPD [2604.00626]. Our GRPO therefore
+  amplifies priors that were themselves distilled into the lineage; the correct recursive
+  reading of the 12.7 → 42.7 climb is "RLVR amplification of what distillation put there,"
+  which strengthens (not weakens) the base-model pass@k probe: it measures what the lineage's
+  OPD left in the 4B.
+- **(2026-12-24 evening pass) Interaction density, not volume, is the cold-start lesson —
+  and it is actionable inside the constraint.** ASTER's 4K interaction-dense trajectories
+  beating larger sets [2602.01204], plus its interaction-collapse diagnosis, transpose to our
+  pipeline as a task-filter axis (prefer tasks forcing genuine multi-step tool interaction
+  per rollout) and a trace monitor (watch for internal-reasoning-with-trivial-tool-use
+  degeneration) — neither touches the constraint. This is the distillation topic's most
+  direct contribution to stage-8 task authoring.
 
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
   tool-agent benchmark like ours (25 turns, 712 assertions). Tool-Star [2505.16410] and SDPO
   [2601.20802] are nearest but short-horizon. Next pass: search for multi-turn agent RL
-  cold-start ablations, 2025-2026.
+  cold-start ablations, 2025-2026. **Partially answered by the 2026-12-24 evening pass:**
+  ASTER [2602.01204] ablates cold-start interaction density for tool-integrated RL at 4B
+  (math-TIR, not partial-credit agents), SDAR [2605.15155] runs GRPO vs gated
+  self-distillation on multi-turn agent benchmarks, and 2604.14877 ablates SFT-vs-RL under
+  matched data on compositional tool-use tasks. The exact 25-turn partial-credit ablation
+  remains unpublished — our exp048/exp030 pair stays the closest evidence.
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
-  Profile it fully next pass.
+  Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
+  full HTML; now a full entry above. Its agent/RL-integration sections did reshape the
+  middle paths — G-OPD's OPD ≡ KL-constrained-RL equivalence, the agentic granularity
+  spectrum (TCOD / SOD / MOPD), and the teacher-free cluster (OPSD / SD-ZERO / OPSFT /
+  SDFT / PAINT) all entered the synthesis.
 - Qwen3's strong-to-weak distillation and long-CoT cold start (the frontier recipe for our
   own model family) is not yet ingested — high priority: it tells us whether Qwen3.5 bases
-  were built expecting a warm start.
+  were built expecting a warm start. *Routing note (2026-12-24 evening pass):* owned by
+  [glm-qwen-recipes.md](glm-qwen-recipes.md), which registers the Qwen3 report and flags
+  the strong-to-weak ablation for full-text read (README gap 6). This pass adds the
+  distillation-relevant half from the survey: Qwen3 used OPD as a core training ingredient
+  [2604.00626], so the base's priors were distilled before we ever trained on them.
 - RL-after-distillation is unresolved in this set: DeepSeek's distilled students got no RL
   stage [2501.12948]; whether RL on a distilled small model recovers exploration or
   compounds imitation lock-in [2504.11468] is unknown from what we have read. Directly
-  relevant if the constraint is ever revisited.
+  relevant if the constraint is ever revisited. **Partially answered by the 2026-12-24
+  evening pass:** 2610.02781 shows RL improving beyond an OPD-style warm start's plateau
+  (rubric tasks), 2605.22731 shows OPD from a degraded teacher surpassing it, and 2606.09932
+  maps when RL-after-SFT fails (plasticity). Still missing: an exploration-recovery
+  measurement on a distilled small model at our scale — exp048 observed the erasure pole on
+  one task distribution, not a breadth recovery curve.
 - Entropy-preserving objectives beyond DAPO's Clip-Higher (e.g., Clip-Cov/KL-Cov-style
   entropy control) were not covered this pass; candidate for the entropy-decay pain point.
+  *Touched from the opposite direction (2026-12-24 evening pass):* OPSA [2608.31046] shows
+  entropy-adaptive tail suppression is itself a strong training signal (beats teacher OPD),
+  implying part of the 0.46 → 0.31 decay may be useful denoising — strengthens the case for
+  the validity-aware-entropy diagnostic before any entropy-preserving fix. Clip-Cov/KL-Cov
+  ingestion stays open.
 - Nothing found on our specific failure shapes: epoch-timestamp decoding, deterministic
   single-check zero-variance in agent settings, restraint-vs-completion trade-offs. DAPO is
   the nearest proxy for zero-variance; the rest look like genuine gaps — worth a focused
-  search on agent-RL failure attribution next pass.
+  search on agent-RL failure attribution next pass. *Adjacent evidence added (2026-12-24
+  evening pass):* ASTER's interaction collapse [2602.01204] names the
+  internal-reasoning-degeneration failure shape in tool-integrated RL — nearest published
+  kin to our breadth collapse. Epoch-timestamp decoding and deterministic single-check
+  zero-variance remain unclaimed.
 - Jump Start's corruption thresholds [2604.02527] are bandit-specific; we have no analogous
   alignment estimate between our synthetic bands and the real benchmark. Methodological
   import candidate: compute task-level alignment scores and check whether never-pass task
   composition correlates with them.
 - Distilled RL's cross-family case study (a 1.5B student from a different-family teacher,
   per its HTML surfaced in search snippets) is the closest published analog to a GLM-5.3 →
-  Qwen3.5-4B teacher-student pairing; full-text read pending.
+  Qwen3.5-4B teacher-student pairing; full-text read pending. *Advanced (2026-12-24 evening
+  pass):* 2604.13016 supplies the conditions (thinking-pattern compatibility; teacher must
+  add genuinely new capability) and the recovery recipe (off-policy cold start) for
+  cross-family transfer — the full-text read of 2607.17247's case study stays pending.
+- *(2026-12-24 evening pass, unresolved)* 2604.14877's abstract states neither model scale
+  nor reward shape, and its SFT arm's data provenance is unstated — full text needed before
+  its SFT-regression claim is load-bearing for us.
+- *(2026-12-24 evening pass, unresolved)* Successful-trajectory replay [2611.35529] needs a
+  constraint ruling (self-trace replay inside the RL loop: SFT or not?) plus an agentic
+  replication at 4B/LoRA before any trial; the in-order-vs-shuffled confound must be
+  pre-registered.
+- *(2026-12-24 evening pass, unresolved)* OPSA's entropy-adaptive suppression is single-turn
+  math; its effect on multi-turn breadth (our 3.19 → 1.56 channels) is untested and could be
+  negative — any trial needs a breadth readout.
+- *(2026-12-24 evening pass, unresolved)* The survey's rubric-based black-box corner (ROPD)
+  and privileged-context family (OPSD / SDAR / PAINT) put two constraint rulings on the
+  table: teacher-authored rubric scoring during training (task validation vs trajectory
+  supervision), and privileged context = ground-truth hints vs environment feedback (the
+  already-pending hint-authoring ruling).
+- *(2026-12-24 evening pass, unresolved)* No published analog of exp048's
+  erasure-with-identical-re-convergence; the closest bracket is 2606.09932 (plasticity loss)
+  + 2610.02781 (OPD init built upon, not erased). State locality [2605.22731] is the
+  discriminator to pre-register if the constraint is ever revisited.
 
 ## Verification notes
 
@@ -357,3 +727,18 @@ Verification notes at the end.*
 - Suggested but unmeasured here: base-model pass@k on our benchmark (implied by
   2503.20783, 2506.10947, 2504.13837). We have not run it yet; it is the cheapest decisive
   experiment this pass recommends.
+- Evening pass 2026-12-24: all twelve new entries verified against arXiv abstract pages
+  fetched this pass (2604.14877, 2609.22547, 2606.09932, 2611.35529, 2602.01204, 2604.13016,
+  2608.31046, 2605.15155, 2610.02781, 2605.22731, 2505.24273) plus the OPD survey 2604.00626
+  via its arXiv HTML (v3), whose quotes are taken directly from the fetched text.
+- Survey-nested numbers quoted in the survey entry (TCOD "up to +18 points", PAINT "+2.9 over
+  GRPO", ROPD 68.75% vs 67.08% with ~10× sample efficiency, G-OPD reward extrapolation,
+  DeepSeek-V4 consolidation practice) are quoted from the survey's HTML, not the primary
+  papers — treat as survey-reported until the primaries are fetched.
+- Not in abstracts, therefore flagged inline rather than asserted: 2604.14877's model
+  scale/reward shape/SFT-arm provenance; SDAR's per-experiment scales and LoRA
+  compatibility; ASTER's parameterization.
+- Surfaced but not verified this pass, therefore not cited: arXiv:2607.04364 ("RL Forgets!"
+  — abstract not fetched); arXiv:2511.18261 (recommender cold-start, off-topic) and
+  arXiv:2505.22334 (multimodal cold-start RL; the note's ReVisual-R1 entry already covers
+  that space) checked and excluded.

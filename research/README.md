@@ -39,7 +39,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution | 2026-12-24 | 15 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
-| [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases; the RLVR-as-amplifier evidence; constraint-legal middle paths (feedback-conditioned self-distillation) | 2026-12-24 | 15 |
+| [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
@@ -49,7 +49,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (247 total).
+Counting rule: "papers" is the number of full template entries per note (259 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass), and
@@ -72,7 +72,14 @@ release posts / repository documentation in
   student progress, execution-certified hindsight relabeling, scaffold
   internalization) but unreplicated at 4B/LoRA/partial-credit scale. The cheapest
   decisive experiment, named independently by three notes, is a base-model pass@k probe
-  on the never-pass pool — run it early. Carried by
+  on the never-pass pool — run it early. *Update (2026-12-24 evening pass,
+  distillation note):* the debate now splits by task type — in agentic tool use with
+  compositional sequential information gathering, RL genuinely enlarges the capability
+  boundary and SFT regresses it under matched data (arXiv:2604.14877), while the
+  crossover-statistics audit finds most published crossovers not real (certified at 1.5B,
+  absent at 7B) yet in same-base controlled runs GRPO fell behind at k≈200 with SFT ahead
+  throughout (arXiv:2609.22547) — so the probe needs the paired-inference protocol and
+  should vary turn depth, not just k. Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
   [agentic-rl-methods.md](agentic-rl-methods.md),
@@ -228,7 +235,10 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    abstract re-verified 2026-12-24); run the base-model pass@k probe first — it splits
    q≈0 tasks from near-misses and gates every other lever on this list, and
    pass@k-inversion evidence (arXiv:2607.20543) says rare base-correct trajectories
-   erode while we wait. Leads live in
+   erode while we wait. *The 2026-12-24 evening distillation pass adds the probe's
+   statistical protocol (prompt-level multiplier bootstrap with simultaneous bands,
+   arXiv:2609.22547) and the PASS@(k,T) metric — vary turn depth, not just k
+   (arXiv:2604.14877).* Leads live in
    [small-model-capacity.md](small-model-capacity.md),
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
