@@ -21,7 +21,9 @@ Provenance: items marked **(seed)** were carried from the project's literature p
 whose numbers were quoted from the papers' arXiv abstracts / project pages; ARPO, GiGPO, DAPO and
 Dr. GRPO were re-verified against their arXiv abstracts in this pass. Items marked **(new)** were
 searched, fetched and quoted from arXiv abstract pages on 2026-12-24. Anything not verifiable is
-flagged inline.
+flagged inline. A second pass the same day (2026-12-24 evening) added the entries marked
+**(new, evening)** — same verification standard, abstract pages fetched directly; the three
+loop-questions routed to this topic pair were its search priorities.
 
 ## Papers
 
@@ -85,6 +87,19 @@ flagged inline.
   naive dense rewards can backfire badly; alignment of reward to advantage direction is the
   load-bearing detail.
 
+### Turn-PPO — Turn-Level Advantage Estimation with PPO for Improved Multi-Turn RL in Agentic LLMs (arXiv:2512.17008, 2025; EACL 2026) (new, evening)
+
+- **Takeaway:** Directly applying GRPO to multi-turn tasks "exposes notable limitations,
+  particularly in scenarios requiring long-horizon reasoning"; the authors find PPO "more robust
+  than GRPO" in this regime, and introduce turn-PPO, "a variant that operates on a turn-level MDP
+  formulation, as opposed to the commonly used token-level MDP." On WebShop and Sokoban, turn-PPO
+  wins "both with and without long reasoning components."
+- **Applies to us?** Applies — the same turn-level-MDP formalization as arXiv:2505.11821 but with
+  PPO as the optimizer and a direct GRPO-is-fragile-in-multi-turn claim. We stay on GRPO for
+  trainer-continuity; turn-PPO is the named fallback if turn-level credit rework stalls, and its
+  with/without-reasoning comparison protocol is the template for any probe run. Abstract carries no
+  headline numbers.
+
 ### TRACE — Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents (arXiv:2607.13988, 2026) (new)
 
 - **Takeaway:** Dense credit assignment for long-horizon agents: rollouts represented as state
@@ -136,6 +151,42 @@ flagged inline.
   the other side. The 14-point dense-reward warning is the caution for our partial-credit design:
   run their discriminative analysis on our per-check rewards; advantage direction, not reward
   density, is what to engineer.
+
+### PlanPO — Group Planning-Aware Policy Optimization for Multi-Turn Agentic LLMs (arXiv:2608.17289, 2026) (new, evening)
+
+- **Takeaway:** Most group-relative variants "fail to distinguish advantages among successful
+  trajectories even when these trajectories differ substantially in their interaction efficiency" —
+  circuitous successes get the identical outcome reward, causing "advantage collapse and severe
+  performance bottlenecks." PlanPO introduces coarse-to-fine advantage signals from
+  trajectory-level lengths and turn-level response lengths "conditioned on successful trajectories
+  sampled for the same task," learning efficiency "without degenerating into vanilla length
+  minimization." +27.2% over GRPO on average across ALFWorld, WebShop, and SciWorld at
+  "negligible additional training cost."
+- **Applies to us?** Applies — this is the success-conditioned mirror of #E077's failing-only soft
+  cap: it re-weights among *passing* rollouts by efficiency, so the 47/171 passing cap-hitters are
+  never punished absolutely (they only lose relative advantage to shorter passes). It also names a
+  second collapse mode we do not log: all-pass groups are as gradient-dead as all-fail ones under
+  pass-only rewards — our partial credit already breaks that, and PlanPO says efficiency is the
+  next cheap axis.
+
+### TACA — When Credit Turns Against Tools: Transition-Aware Credit Assignment in Agentic RL (arXiv:2611.11330, 2026; NeurIPS 2026) (new, evening)
+
+- **Takeaway:** Diagnoses tool-use suppression under multi-turn GRPO with verifiable rewards via
+  three coupled mechanisms: tool-token imbalance (incorrect trajectories contain more tool tokens
+  per turn, so tool tokens accrue negative overall credit), aggregation amplification (token-mean
+  aggregation gives longer incorrect trajectories greater weight in updates), and failure-driven
+  retries (post-error tool calls extend the negative credit to recovery attempts). TACA repairs it
+  at the reasoning→tool transition: Advantage Projection enforces "a nonnegative mean advantage on
+  tool-call tokens within each prompt group through a minimal uniform shift," Decision Contrast
+  compares rewards for tool-assisted vs direct answers to the same prompt, and Supervised Replay
+  reinforces tool-call generation from previously sampled correct trajectories. +4.61 points
+  (Qwen2.5-1.5B) and +3.61 (3B) over MT-GRPO across six reasoning benchmarks.
+- **Applies to us?** Strongly — the published mechanism behind our REFUTED culprit-span penalty:
+  failing rollouts carry more tool tokens by construction, so any span-level negative advantage
+  nets out negative on tool use itself and suppresses it (the refutation's observed signature).
+  Advantage Projection is the minimal repair shape if span-level credit is ever revisited: shift
+  the group's tool-token advantage mean to ≥0 rather than sign-flipping. Sub-3B evidence, reasoning
+  benchmarks.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -373,6 +424,25 @@ flagged inline.
   Clip-Higher → entropy/breadth decay; Dynamic Sampling → our logged 21–34% zero-variance group
   fraction; Overlong shaping → the 25-turn cap cliff. All trainer-side and LoRA-compatible.
 
+### RIDGE — Follow the Mixed Groups: Ridge-Tracking Gaussian Sampling for Zero-Variance Web Rollouts (arXiv:2610.25330, 2026) (new, evening)
+
+- **Takeaway:** GRPO "learns from a question only when the sampled responses disagree"; dynamic
+  sampling restores the advantage but multiplies the rollout bill, and "on the Web, that group has
+  already spent its searches and page fetches." RIDGE keeps "the GRPO update itself unchanged" and
+  re-aims the curriculum instead: each prompt carries a Beta posterior; the sampling weight is the
+  marginal of a Gaussian target under a Gaussian approximation of that posterior "divided by a
+  prediction of tool-call cost"; center and width track "an exponential smooth of the posterior
+  means of groups that just came back mixed" — all-correct and all-incorrect groups refresh the
+  posterior but "do not move the center." Raises average accuracy 3.4 / 2.9 points over GRPO and
+  average exact match 3.7, "at 29.6% fewer math rollouts and 32.7% fewer tool calls than dynamic
+  sampling."
+- **Applies to us?** Strongly — the only dynamic-sampling alternative we have seen that explicitly
+  prices tool-call cost, which matters when every rollout is a 25-turn episode. It answers the
+  efficiency half of the loop question: mid-batch resampling is provably rollout-hungry, and
+  posterior banding that only mixed groups move gets the same variance repair for fewer rollouts.
+  Composes with our post-hoc filter rather than replacing it. Caveats: math + retrieval domains,
+  binary rewards; partial-credit transfer untested.
+
 ### Dr. GRPO (arXiv:2503.20783, 2025) (seed)
 
 - **Takeaway:** Identifies two GRPO optimization biases — dividing the advantage by the group
@@ -384,6 +454,20 @@ flagged inline.
 - **Applies to us?** Yes, cheaply — our episodes vary 10–25 turns with fractional rewards and
   often-small within-group std, precisely the biased regime. A few-line change to the advantage
   computation; debias before interpreting any penalty-style intervention.
+
+### GRPO, Dr. GRPO, and DAPO Are Three Operations on One Number: The Group-Standard-Deviation Identity (arXiv:2607.00152, 2026) (new, evening)
+
+- **Takeaway:** Proves that for right-or-wrong rewards "the disagreement is exactly the size of
+  the training update": the group standard deviation. GRPO divides by it, Dr. GRPO drops the
+  division, DAPO discards the groups where it is zero — "three settings of one dial," not three
+  tricks. A split group teaches the most; "a unanimous group teaches nothing and falls silent."
+  The same identity "says which problems deserve the most weight and how many tries each one
+  needs." Confirmed on a large real difficulty dataset (Big-Math) and a controlled training run.
+- **Applies to us?** Yes, as consolidation — we already run the Dr. GRPO setting (un-normalized
+  advantages) plus DAPO-style zero-advantage filtering, so this paper is confirmatory rather than
+  new machinery: our stack is one coherent dial setting. Its exportable corollary is sampling
+  policy: allocate per-prompt weight and group size by expected split probability (couples
+  directly to Aperture's probe prior in the curriculum note) instead of uniform groups.
 
 ### Does RL Really Incentivize Reasoning Capacity Beyond the Base Model? (arXiv:2504.13837, 2025) (seed)
 
@@ -567,13 +651,24 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
   MT-GRPO warn that densifying rewards only helps when reward discriminativeness aligns with
   advantage direction — up to 14 points lost otherwise. Calibrate, don't just densify.
+  *(Evening pass additions:)* the group-std identity (arXiv:2607.00152) proves divide/drop/filter
+  are three operations on one number — the group std is exactly the update size — so our
+  debias-plus-filter stack is a single coherent dial setting with a sampling-policy corollary
+  (weight prompts and group sizes by expected split); and RIDGE (arXiv:2610.25330) shows the
+  resampling bill is avoidable — posterior banding moved only by mixed groups beats dynamic
+  sampling at 29.6% fewer rollouts and 32.7% fewer tool calls.
 - **The restraint-vs-completion trade-off now has a mechanism.** arXiv:2608.00301 shows group
   normalization silently replacing designed penalties with an effective penalty of 1, drifting the
   act/abstain threshold while training reward rises — a failure that reads as success in training
   logs. The published repair (always-emitted confidence signal, thresholding only at deployment)
   and Agentic Abstention's measurement frame (timely recall; the hardest case is instructions that
   look feasible until the environment reveals otherwise — our carrier tasks) should be
-  pre-registered together.
+  pre-registered together. *(Evening pass additions:)* TACA (arXiv:2611.11330) supplies the
+  token-level mechanism behind our refuted culprit-span penalty — failing rollouts carry more tool
+  tokens, so span-level negative advantage nets out against tool use itself; its Advantage
+  Projection (shift tool-token advantage means to ≥0) is the minimal repair shape if span-level
+  credit is ever revisited. PlanPO (arXiv:2608.17289) is the complementary direction: create
+  efficiency pressure among *successful* trajectories instead of penalizing failures.
 - **Entropy and breadth have a law and a cheap control surface.** The collapse-law literature
   (R = −a·e^H + b; positive-advantage tokens as the driver; clip parameters as the control
   surface) says our 0.46 → 0.31 decay has a predictable ceiling, and the fixes are small and
@@ -616,3 +711,14 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
 - **Between-training-seed variance** is unmeasured locally; arXiv:2609.28765's 3-seed protocol is
   the cheapest template.
 - **TraceGym / Envs-FORGE** circulate without IDs in the seed pass — re-source or drop.
+- **Filter-vs-resample at small scale (loop question, 2026-12-24 evening pass): partially
+  answered.** No published A/B of DAPO-style mid-batch resampling against post-hoc
+  zero-advantage filtering at our scale exists. What the pass added: the group-std identity
+  (arXiv:2607.00152) makes the config diff well-posed (both are operations on the group std, which
+  is the update size); RIDGE (arXiv:2610.25330) shows the resampling bill is real and avoidable
+  (29.6% fewer rollouts, 32.7% fewer tool calls than dynamic sampling); and the curriculum note
+  already carries DA3PO's dynamic-sampling defect on hard prompts and AVSPO's zero-rollout virtual
+  samples. The same-trainer config-diff experiment stays decisive locally.
+- **Turn-PPO / PlanPO / TACA implementation detail (2026-12-24 evening pass):** abstracts carry
+  the mechanisms but not the estimator equations; read full texts before building, same standing
+  rule as TRACE and RSPO.

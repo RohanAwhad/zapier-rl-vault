@@ -44,21 +44,55 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Our stage-7 twin pairs test this; Thinking Machines' reward-seeking post is the only precedent we found (55%→5% misbehavior) and it's full-parameter at larger scale.
 - **Gates:** #E076 mechanism bar S (A-violations per acted-on item ≤0.75×).
 - **Raised by:** cycle 3 / #E077 design.
-- **Status:** routed to the reward-design pass (2026-12-24)
+- **Status:** answered in reward-design.md (2026-12-24, evening pass) — yes, at 4B. Shortcuts and
+  Boundaries (arXiv:2611.12865) trains Qwen3.5-4B Base with GRPO on paired authorization twins
+  (same physical task, score, and dynamics; only the allowance cap differs) with a binary
+  history-level violation penalty (λ=1): expanded-authority use stays at 45/48 (task-only 48/48)
+  while restricted-context violations fall 36/48 → 4/48 and safe completion reaches 44/48
+  (task-only 12/48); safety transfers to unseen changing-evidence tasks (safe completion 53.1% →
+  89.1%) with full real work retained — restraint did not convert to omission. Learned Restraint
+  (arXiv:2608.18351) independently trains Qwen3.5-4B with deterministic per-action auditors and a
+  sufficient-authority-envelope penalty: excess-authority errors 4.56% → 0.79% (0.17×, under the
+  0.75× bar-S ratio) with capability retention and prompt-directed improvement. Residual gap vs
+  our setting: both leave parameterization unstated (LoRA untested) and use graded/binary rewards —
+  no per-assertion partial-credit replication; #E076's twin readout stays decisive locally.
 
 ## 2026-12-24 — Turn-budget shaping that never punishes passing long rollouts?
 - **Question:** Any published agent-RL reward design that penalizes turn-count only on FAILING rollouts (or otherwise converts cap-hit waste without suppressing the ~28% of cap-hitters that pass)? DAPO's overlong penalty is unconditional; we need the conditional form.
 - **Why it matters:** 16% of our eval rollouts hit the 25-turn cap; 47/171 of them pass — a blanket penalty would punish the passing ones.
 - **Gates:** #E077 (soft-cap arm) design validation.
 - **Raised by:** cycle 3 / analysis.
-- **Status:** routed to the reward-design pass (2026-12-24)
+- **Status:** partially answered in reward-design.md + agentic-rl-methods.md (2026-12-24, evening
+  pass) — the failing-only conditional form is still unpublished, so #E077's condition remains
+  locally novel. Published neighbors now ingested: RLVP (arXiv:2607.07435) — verifiable path
+  penalties supply the within-group variance that outcome rewards lack (including in all-fail
+  groups), the outcome reward anchors against the inaction trap, four design rules for penalties;
+  Budget-Aware Rewards (arXiv:2610.28409) — 11-objective sweep at Qwen3.5-4B on AppWorld: sigmoid
+  overspend penalty best within-budget success, fixed negative best natural compliance, penalties
+  keyed to exceeding a stated budget; PlanPO (arXiv:2608.17289) — the success-conditioned mirror
+  (efficiency credit among passing trajectories only); BudgetMix (arXiv:2611.06483,
+  small-model-capacity.md) — vary interaction budgets during training instead of shaping.
+  Adopt RLVP's design rules as #E077 pre-registered checks; use 2610.28409's sigmoid finding for
+  the ramp shape.
 
 ## 2026-12-24 — Success-conditional resampling: does replacing zero-advantage groups mid-batch beat post-hoc filtering?
 - **Question:** DAPO's dynamic sampling resamples until the batch holds enough informative groups. Has anyone measured this at small scale with GRPO where zero-advantage share is 20-35%? What's the gain over our current post-hoc filter?
 - **Why it matters:** Our zero-advantage share is 0.21-0.34 (dead gradient mass); prime-rl filters post-batch instead of resampling.
 - **Gates:** Stage-8 trainer-config decision (a same-trainer config diff).
 - **Raised by:** cycle 3 / rl-mechanics literature verdict.
-- **Status:** routed to the agentic-rl-methods pass (2026-12-24)
+- **Status:** partially answered in agentic-rl-methods.md (2026-12-24, evening pass) — no
+  published small-scale A/B of mid-batch resampling vs post-hoc zero-advantage filtering exists,
+  so the same-trainer config diff stays decisive. What the pass added: the group-std identity
+  (arXiv:2607.00152) proves divide/drop/filter are three operations on one number — the group std
+  is exactly the update size for right-or-wrong rewards — so our un-normalized-advantage +
+  post-hoc-filter stack is one coherent dial setting, with a corollary for per-prompt weighting
+  and group-size allocation; RIDGE (arXiv:2610.25330) replaces resampling with posterior banding
+  that only mixed groups move, beating dynamic sampling at 29.6% fewer rollouts and 32.7% fewer
+  tool calls — direct evidence the resampling bill is real. See also curriculum-and-staged-rl.md's
+  DA3PO (dynamic-sampling filtering amplifies incorrect responses on hard prompts), AVSPO
+  (zero-rollout virtual samples), Aperture (split-probability probe prior at 1.7B/4B), and RESCUE
+  (hindsight relabeling of zero-gradient groups): the literature favors cheaper-than-resampling
+  repairs at every turn.
 
 ## 2026-12-24 — Environment-composition scaling at fixed row count: DB profiles vs new specs?
 - **Question:** SynthAPI + How-Data-Scales say environment diversity beats task count (α_env 0.41 > α_task 0.26) — but both train by distillation. Any pure-RL evidence that multiplying DB profiles per spec (S=2-4) at fixed spec count beats new specs?

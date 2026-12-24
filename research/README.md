@@ -36,7 +36,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
-| [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 39 |
+| [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution | 2026-12-24 | 15 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases; the RLVR-as-amplifier evidence; constraint-legal middle paths (feedback-conditioned self-distillation) | 2026-12-24 | 15 |
@@ -44,12 +44,12 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
-| [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, the entropy-performance law, attribution discipline | 2026-12-24 | 15 |
+| [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (237 total).
+Counting rule: "papers" is the number of full template entries per note (247 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass), and
@@ -81,8 +81,11 @@ release posts / repository documentation in
 - **Zero-GRPO-variance groups have off-the-shelf, constraint-legal repairs.** Dynamic
   sampling, advantage debiasing, trajectory filtering, tie-free graded reward
   components, ~50%-pass-rate banding, prefix replay, rollout-free virtual-sample
-  injection (AVSPO), split-probability probe priors (Aperture), and certified
-  hindsight relabeling of zero-gradient groups (RESCUE) all attack the
+  injection (AVSPO), split-probability probe priors (Aperture), certified
+  hindsight relabeling of zero-gradient groups (RESCUE), and posterior curriculum
+  banding that avoids the resampling bill (RIDGE — with the group-std identity
+  unifying divide/drop/filter as operations on one dial, and RLVP's variance rule
+  judging any reward-side addition) all attack the
   deterministic-single-check failure mode without touching the constraint. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
@@ -104,7 +107,12 @@ release posts / repository documentation in
   published fixes score the decision rather than the posture — paired blocked/authorized
   environments, separate prohibition gates, per-behavior adapter splits — and
   decoder-side grammar restrictions are a stealth restraint killer: they repair
-  format while deleting abstention (2608.13959). Carried by
+  format while deleting abstention (2608.13959). Direct 4B evidence now exists
+  (2026-12-24 evening pass, reward-design note): a binary history-level violation
+  penalty on paired authorization twins kept expanded-authority use (45/48 vs 48/48
+  task-only) while cutting restricted-context violations 36/48 → 4/48 (2611.12865),
+  and a sufficient-authority-envelope penalty cut excess-authority errors to 0.17×
+  with capability retention (2608.18351). Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -181,7 +189,12 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    GiGPO itself drops in priority: its anchor-state credit is dead for this program
    (a free pre-check on existing traces failed the shared-anchor bar, #E078,
    2026-12-24 — the s650 policy is high-entropy from turn 1); TRACE / RSPO / MT-GRPO
-   stay.
+   stay. **Partially answered by the 2026-12-24 evening pass**
+   (agentic-rl-methods.md): no direct small-scale resample-vs-filter A/B exists;
+   RIDGE (arXiv:2610.25330) beats dynamic sampling with 29.6% fewer rollouts and
+   32.7% fewer tool calls via posterior banding, and the group-std identity
+   (arXiv:2607.00152) unifies the operations — the local same-trainer config diff
+   remains the decisive experiment.
 2. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -198,7 +211,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    *Loop inbox (2026-12-24, routed to the reward-design pass):* published ablations of
    restricted/authorized task-twin training (same world, hold present vs removed) at
    small scale under partial-credit rewards — gates #E076's mechanism bar S
-   (A-violations per acted-on item ≤ 0.75×).
+   (A-violations per acted-on item ≤ 0.75×). **Answered at 4B by the 2026-12-24
+   evening pass** (reward-design.md): Shortcuts and Boundaries (arXiv:2611.12865;
+   paired authorization twins under GRPO, binary history-level violation penalty;
+   expanded use 45/48 vs 48/48 task-only, restricted violations 36/48 → 4/48, safe
+   completion 53.1% → 89.1% on unseen changing-evidence tasks) and Learned Restraint
+   (arXiv:2608.18351; sufficient-authority-envelope penalty; excess-authority errors
+   4.56% → 0.79% with capability retention). The "no ingested paper" sentence above
+   is superseded; what remains open is LoRA × per-assertion partial credit — our
+   #E076 twin readout is now a replication-with-novelty. The CI-RL/PrivacyAlign
+   cluster elevation and the abstention full texts stay open.
 4. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
    core requirement). Ingest PSP (privileged hints — pending the hint-authoring ruling),
    Depth Before Breadth, Where-to-Start, and the prefix-replay spec (SOAR is now covered:
@@ -275,6 +297,14 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     reward that penalizes turn count only on failing rollouts — DAPO's overlong
     penalty is unconditional, and 47/171 of our cap-hitting rollouts pass, so a
     blanket penalty punishes them. *Loop inbox (2026-12-24).*
+    **Partially answered by the 2026-12-24 evening pass** (reward-design.md): the
+    failing-only form is still unpublished; the published neighbors are RLVP's
+    path-penalty-plus-outcome recipe with anti-inaction design rules (arXiv:2607.07435),
+    the sigmoid-overspend taxonomy at Qwen3.5-4B (arXiv:2610.28409), PlanPO's
+    success-conditioned efficiency credit (arXiv:2608.17289, agentic-rl-methods.md),
+    and BudgetMix budget variation during training (arXiv:2611.06483,
+    small-model-capacity.md). #E077 keeps its failing-only condition as the novel
+    component.
 12. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).
