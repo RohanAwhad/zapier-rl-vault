@@ -1,0 +1,336 @@
+---
+topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
+last_ingested: 2026-12-24
+seed: none (topic built from scratch; no prior note)
+---
+
+# LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging
+
+**Project lens:** LoRA-tune Qwen3.5-4B with online GRPO on GLM-5.3-authored synthetic
+AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
+benchmark (per-task named tools, 25 turns). Best 42.7% (two-run nine-block) vs GLM-5.3
+reference 56.9% nine-block; fully-RL (no SFT, no distillation, no preference tuning);
+LoRA r16 over GatedDeltaNet + attention + MLP at lr 4e-5; partial-credit verifiable reward;
+staged re-banding curriculum. Pain points judged against: 42/100 never-pass carrier tasks,
+restraint-vs-completion tension, epoch-timestamp decoding, deterministic single-check
+failures (zero GRPO variance), search-breadth collapse (channels tried 3.19 -> 1.56),
+entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
+
+## Papers
+
+### LoRA Without Regret ([Thinking Machines industry report, Sep 2025](https://thinkingmachines.ai/blog/lora/))
+
+- **Takeaway:** Across Llama-3/Qwen3 SFT and RL experiments, LoRA "fully matches the
+  learning performance of FullFT when running policy gradient algorithms for reinforcement
+  learning, even with ranks as low as 1"; RL "requires very low capacity" because
+  policy-gradient episodes carry O(1) bits — MATH with ~10,000 problems × 32 samples
+  "only needs to absorb 320,000 bits," while rank-1 LoRA on Llama-3.1-8B already has 3M
+  parameters. LoRA must cover all layers (MLP-inclusive): attention-only at rank 256
+  (0.25B params) underperforms MLP-only at rank 128 (0.24B params). Optimal LoRA LR is
+  ~10x the FullFT optimum (preliminarily ~15x for runs under ~100 steps) and roughly
+  rank-independent; LoRA is also less tolerant of large batch sizes than FullFT,
+  independent of rank.
+- **Applies to us?** **Yes — the anchor result for our rank question.** Argues r16 is not
+  storage-bound for GRPO: even our partial-credit reward (tens of bits per episode) is far
+  below r16 capacity. Also validates our all-module coverage (GatedDeltaNet + attention +
+  MLP) as the configuration that matches full FT; implies our lr 4e-5 sits ~10x above a
+  full-FT-equivalent LR; and warns about the LoRA × large-batch interaction in GRPO.
+  Caveats: not peer-reviewed; math/reasoning RL with scalar rewards, not multi-turn tool
+  agents.
+
+### LoRA Learns Less and Forgets Less ([arXiv:2405.09673](https://arxiv.org/abs/2405.09673), 2024; TMLR)
+
+- **Takeaway:** On code and math (instruction tuning ~100K pairs; continued pretraining
+  20B tokens), "in the standard low-rank settings, LoRA substantially underperforms full
+  finetuning," but "LoRA better maintains the base model's performance on tasks outside
+  the target domain," mitigates forgetting "more than common regularization techniques
+  such as weight decay and dropout," and "helps maintain more diverse generations." Full
+  fine-tuning learns perturbations "with a rank that is 10-100X greater than typical LoRA
+  configurations."
+- **Applies to us?** **Yes — both halves matter.** "Forgets less / more diverse
+  generations" says our search-breadth collapse (3.19 -> 1.56) and stage-to-stage drift
+  are not LoRA artifacts — full FT would likely be worse on breadth; LoRA is the right
+  tool for protecting base-model breadth across a staged curriculum. "Learns less" bites
+  exactly where training must install genuinely new knowledge (epoch-timestamp decoding)
+  rather than re-weight existing behavior — the one place a rank raise could plausibly pay.
+
+### LoRA vs Full Fine-tuning: An Illusion of Equivalence ([arXiv:2410.21228](https://arxiv.org/abs/2410.21228), 2024; v3 2025)
+
+- **Takeaway:** LoRA-trained weight matrices grow "intruder dimensions" — "new,
+  high-ranking singular vectors" that full FT does not produce. Forgetting is "vastly
+  localized to the intruder dimension": causally scaling down their singular values
+  post-fine-tuning "significantly improves modeling of the pre-training distribution with
+  a minimal drop in downstream task performance." Under sequential fine-tuning, LoRA
+  models "accumulate intruder dimensions" and tend to perform worse.
+- **Applies to us?** **Yes — directly, because the staged curriculum is sequential LoRA
+  training** (each stage continues from the previous checkpoint on re-banded data).
+  Intruder accumulation is a concrete, measurable candidate mechanism for stage-boundary
+  degradation. Cheap diagnostic: SVD the accumulated adapter delta at each stage
+  boundary; cheap intervention: scale down intruder singular values and re-eval. Caveat:
+  all evidence is SFT-style; untested under RL.
+
+### LoRA vs. Full Fine-Tuning: A Theoretical Perspective ([arXiv:2605.19018](https://arxiv.org/abs/2605.19018), 2026)
+
+- **Takeaway:** Linear-regression analysis of excess risk: "LoRA can outperform full
+  fine-tuning when the difference between the pretraining and the downstream tasks is
+  effectively low-rank," and "using a very small rank can improve test accuracy in certain
+  settings, even though it limits model expressivity" (implicit regularization).
+  Experiments suggest the tradeoffs "extend beyond linear regression."
+- **Applies to us?** **Yes — as the framing for the rank decision.** The r16 question
+  reduces to: is the base -> finance-agent shift low-rank (re-weighting existing tool /
+  reasoning behavior — small rank may even help) or high-rank (new skills like timestamp
+  decoding)? Theory predicts a uniform rank raise helps only in the second case — so a
+  rank ablation should be paired with an SVD-based shift-rank estimate of accumulated
+  deltas to interpret a null result.
+
+### You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-1 Trajectories ([arXiv:2605.21468](https://arxiv.org/abs/2605.21468), 2026)
+
+- **Takeaway:** "RLVR weight trajectories are extremely low-rank and highly predictable":
+  "the majority of downstream performance gains are captured by a rank-1 approximation of
+  the parameter deltas," with near-linear magnitude evolution. RELEX extrapolates future
+  checkpoints from a short observation window, matching or exceeding full RLVR with "as
+  few as 15% steps" and extrapolating "up to 10-20x beyond the observed prefix"
+  (Qwen2.5-Math-1.5B, Qwen3-4B-Base, Qwen3-8B-Base); "neither increasing the subspace
+  rank nor employing non-linear modeling yields further gains."
+- **Applies to us?** **Yes — the strongest capacity evidence, at our model class.** If
+  full-parameter RLVR on Qwen3-4B-Base effectively travels a rank-1 path, r16 LoRA cannot
+  be the binding constraint on what GRPO stores. Bonus: RELEX-style extrapolation could
+  pre-screen checkpoints (predict which will improve) before paying for nine-block evals.
+  Caveats: math/code RLVR with scalar rewards; multi-turn agent RL with a shifting task
+  mix may be less predictable — though deterministic-failure tasks may make it more so.
+
+### Linear Dynamics in the RLVR Training of Large Language Models ([arXiv:2601.04537](https://arxiv.org/abs/2601.04537), 2026)
+
+- **Takeaway:** "Across various model families, RL algorithms, and training
+  configurations, RLVR consistently enters a robust linear regime" — weights and
+  teacher-forced log-probabilities evolve highly linearly (R^2 > 0.7) — because
+  high-variance RLVR gradients "act as a low-pass filter to concentrate optimization
+  along a stable, low-dimensional drift." Weight-space extrapolation with periodic
+  re-grounding matches standard RL at "a 6.1x training speedup"; output-space
+  extrapolation "effectively bypasses late-stage model collapse," averaging "+4.2%" over
+  standard RL on math and coding benchmarks.
+- **Applies to us?** **Yes.** The low-pass-filter view explains why long stages may stop
+  converting never-pass tasks (drift sinks below the noise being filtered). Re-grounded
+  extrapolation and the late-stage-collapse bypass are directly usable knobs for the
+  staged loop; linearity is also a cheap health check on a stage (is it still in the
+  linear regime?). Caveat: same domain limits as the paper above.
+
+### When Gradient Importance Lies: Adaptive LoRA Rank Allocation Fails Under GRPO ([arXiv:2605.07366](https://arxiv.org/abs/2605.07366), 2026; EMNLP 2026 negative-results workshop)
+
+- **Takeaway:** Gradient-magnitude-driven per-layer rank allocation, which helps under
+  SFT, fails under GRPO: proportional allocation "degrades accuracy by 4.5 points
+  compared to uniform allocation (70.0% vs. 74.5%)" on Qwen 2.5 1.5B / GSM8K at identical
+  parameter budgets. The GRPO gradient landscape is flat (max/min layer importance 2.17x,
+  versus >10x reported for SFT), and non-uniform allocation self-amplifies (spread 2.17x
+  -> 3.00x; assigned rank causally determines gradient share, r = 0.972). The authors
+  flag the result as single-seed and single-task.
+- **Applies to us?** **Yes — validates uniform r16 and forbids a tempting
+  "optimization."** If rank is raised, raise it uniformly across modules; do not transfer
+  SFT-era importance-based allocation into GRPO. The flat-gradient finding also means no
+  module family is safely excludable — consistent with our all-module coverage. Caveat:
+  the SFT-side >10x figure is attributed second-hand (Shi et al., 2024, as cited there) —
+  not independently verified here.
+
+### Spectral and Subspace Dynamics of LoRA in Supervised Fine-Tuning and Reinforcement Learning ([arXiv:2611.08414](https://arxiv.org/abs/2611.08414), 2026)
+
+- **Takeaway:** On math reasoning, "RL concentrates the [singular] spectrum at every
+  learning rate, while SFT expands it at moderate learning rates; moreover, RL rotates
+  the singular subspaces much faster than SFT at small learning rates." The cause is
+  isolated by interpolation: "group-mean baseline subtraction" (GRPO's advantage
+  baseline). Tailoring the update — "in RL, we flatten the part of the update outside the
+  current LoRA increment span to promote subspace rotation" — gives the best performance
+  among compared methods in most settings.
+- **Applies to us?** **Yes — the mechanistic core of this topic for us.** GRPO's own
+  baseline shrinks the effective rank of LoRA updates (spectral concentration) — a
+  dynamics-level capacity loss that nominal r16 does not protect against, and a plausible
+  mechanism behind our breadth/entropy decay. Their spectrum-flattening regularizer is a
+  concrete, cheap candidate intervention. Caveat: math RL; multi-turn group-relative
+  advantages over 25-turn episodes are untested.
+
+### Reasoning-Preserving Fine-Tuning of Post-RL LLMs with Null-Basis LoRA ([arXiv:2609.25618](https://arxiv.org/abs/2609.25618), 2026)
+
+- **Takeaway:** RL-trained reasoning "activations concentrate in low-dimensional
+  subspaces, leaving substantial null-space capacity for adaptation"; NB-LoRA
+  reparameterizes LoRA through an estimated null basis so subsequent SFT "matches
+  standard LoRA in adaptation performance" while "maintain[ing] reasoning accuracy near
+  pre-fine-tuning levels," generalizing to held-out reasoning benchmarks.
+- **Applies to us?** **Partially.** The direction is inverted (they SFT after RL; our
+  constraint is RL-only, so the method as such is out of scope). Two things transfer:
+  (a) independent evidence that RL-acquired behavior occupies a low-dimensional subspace,
+  reinforcing the "r16 not capacity-bound" reading; (b) if later curriculum stages erode
+  earlier stages' behaviors, a null-space constraint on new adapter directions is a
+  PEFT-native, non-SFT way to protect them.
+
+### Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training ([arXiv:2605.18822](https://arxiv.org/abs/2605.18822), 2026)
+
+- **Takeaway:** In RLVR post-training (GRPO/GSPO), PEFT "often suffer[s] from a
+  noticeable performance gap compared to full fine-tuning... for complex reasoning
+  tasks." Hybrid-LoRA full-fine-tunes a small subset of modules — ranked by a
+  "Hybrid-LoRA Score" for sensitivity to low-rank adaptation — and LoRAs the rest; it
+  "closely matches full fine-tuning performance under a 10% full fine-tuning module
+  budget," improving "up to 5.65% and on average 4.36%" over the best PEFT baseline.
+- **Applies to us?** **Partially — the dissenting voice, and a module-ranking tool.**
+  This is the one paper claiming a real LoRA-vs-full-FT gap under RLVR, in tension with
+  the rank-1-trajectory and LoRA-equivalence results above; the disagreement is itself
+  informative (the gap may live in specific modules, not in rank). The hybrid conflicts
+  with our locked serving constraint (policy served as base + LoRA), but the sensitivity
+  score is the principled way to decide which module families (GatedDeltaNet vs
+  attention vs MLP) deserve rank first if r16 grows.
+
+### Reasoning and Tool-use Compete in Agentic RL: From Quantifying Interference to Disentangled Tuning ([arXiv:2602.00994](https://arxiv.org/abs/2602.00994), 2026)
+
+- **Takeaway:** Co-training reasoning and tool-use on shared parameters in agentic RL
+  causes interference — "misaligned gradient directions," quantified by their Capability
+  Effect Attribution (CEA). DART, which "decouples parameter updates for reasoning and
+  tool use via separate low-rank adaptation modules," "outperforms all joint-optimization
+  baselines and approaches the 2-Agent upper bound across thirteen benchmarks on
+  retrieval-augmented QA and NL2SQL."
+- **Applies to us?** **Yes — the most actionable target-modules result.** Our
+  restraint-vs-completion tension is plausibly the same phenomenon: two capabilities with
+  conflicting gradients sharing one adapter. Splitting adapter capacity by behavior/token
+  type (act vs abstain vs reason) keeps a single policy — the modules sum into one
+  adapter at serve time, so it stays within the base + LoRA eval contract with no
+  test-time ensembling. CEA is also a ready-made instrument to test the interference
+  hypothesis on our traces. Caveat: their domains are shallower than 25-turn finance
+  tool flows.
+
+### WARP: On the Benefits of Weight Averaged Rewarded Policies ([arXiv:2406.16768](https://arxiv.org/abs/2406.16768), 2024)
+
+- **Takeaway:** Merging RL-trained policies in weight space — an exponential moving
+  average as a dynamic KL anchor, spherical interpolation across independently
+  fine-tuned policies, and linear interpolation back toward the initialization, applied
+  iteratively — "progressively refin[es] the KL-reward Pareto front, achieving superior
+  rewards at fixed KL" on GEMMA policies.
+- **Applies to us?** **Partially — mechanics, not objective.** We have no reward model
+  and no KL anchor, but the mechanics transfer: EMA / checkpoint weight-averaging is an
+  ensemble-free stabilizer that fits the locked eval contract (a merged policy is a
+  single policy) and could damp the +-5-10 pt checkpoint-to-checkpoint noise; merging
+  independently-seeded runs is the natural extension. Caveat: demonstrated for RLHF with
+  KL; untested under verifiable-reward GRPO.
+
+### Model Merging Scaling Laws in Large Language Models ([arXiv:2509.24244](https://arxiv.org/abs/2509.24244), 2025; ICML 2026)
+
+- **Takeaway:** Merging follows "a compact power law that links model size and expert
+  number: the size-dependent floor decreases with model capacity, while the merging tail
+  exhibits clear diminishing returns in the number of experts," holding across Average,
+  TA, TIES, and DARE. "Most gains arrive early, and variability shrinks as more experts
+  are included"; gains fall "roughly as 1/k."
+- **Applies to us?** **Partially.** Sets expectations if we merge checkpoints or
+  specialist adapters: the first few merges carry almost all the gain, and the ceiling is
+  set by base-model capacity — with a 4B base, merging cannot manufacture GLM-5.3-level
+  performance. Enables planning a merge experiment cheaply (predict returns before
+  running it).
+
+### Position: Pause Recycling LoRAs and Prioritize Mechanisms to Uncover Limits and Effectiveness ([arXiv:2506.13479](https://arxiv.org/abs/2506.13479), 2025)
+
+- **Takeaway:** Reusing LoRAs via merging or routing "often fails to logically integrate
+  knowledge across disjoint fine-tuning datasets, especially when such knowledge is
+  underrepresented during pretraining"; both parameter averaging and dynamic adapter
+  selection fail composition on synthetic two-hop reasoning and math word problems. The
+  paper "cast[s] doubt on its feasibility as a truly data-free approach."
+- **Applies to us?** **Yes — as the boundary condition on merging.** Never-pass carrier
+  tasks are exactly the shape that defeats merging: the deciding rule is rare in
+  pretraining and lives in a message the request only alludes to. Do not expect merging a
+  restraint-focused adapter with a completion-focused adapter (or adapters across
+  construct mixes / stages) to compose that knowledge; composition must come from the
+  training signal, not merge arithmetic.
+
+### The Illusion of Diversity: Aligning LLM Exploration via Effective Entropy ([arXiv:2611.15493](https://arxiv.org/abs/2611.15493), 2026; NeurIPS 2026)
+
+- **Takeaway:** Token/sequence entropy is "blind" — it "structurally fail[s] to
+  distinguish between effective reasoning and potential hallucinations," creating "an
+  illusion of diversity, where high entropy tends to signal chaotic degeneration."
+  Effective Entropy counts "diversity exclusively within the valid subspace"; VEPO builds
+  it into RLVR and beats GRPO on six math benchmarks (1.5B and 7B
+  DeepSeek-R1-Distill-Qwen models), with "more distinct strategies on commonly solved
+  MATH500 problems" under matched-correct evaluation and three-seed comparisons.
+- **Applies to us?** **Partially — adjacent to the LoRA topic, but aimed at two named
+  pain points.** Our entropy decay (0.46 -> 0.31) may partly be healthy noise removal
+  rather than exploration loss; channels-tried (3.19 -> 1.56) is already a
+  validity-aware, behavior-level signal. A validity-aware entropy diagnostic (diversity
+  within passing/plausible rollouts) would settle which story is true before paying for
+  anti-collapse interventions. Any VEPO-style objective change must stay within the
+  verifiable-reward constraint.
+
+## Synthesis for the project
+
+- **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
+  information-theoretic (policy-gradient episodes carry O(1) bits, so even rank-1 LoRA on
+  an 8B exceeds what a MATH-scale run can teach); measured geometry (RLVR weight
+  trajectories are captured by rank-1 approximations on Qwen3-4B-Base, and RLVR settles
+  into a linear low-dimensional drift); direct LoRA-vs-full-FT equivalence under RL. For
+  the open question "is 4B + LoRA r16 capacity-bound below 59%?" the literature's answer
+  is: not in storage. A uniform rank raise should not be the first spend — and if tried,
+  it needs an SVD-based estimate of the actual delta rank to be interpretable.
+- **The live capacity risk is dynamic, not static.** GRPO's group-mean baseline
+  concentrates the LoRA singular spectrum — effective rank shrinks as training proceeds
+  even at nominal r16 — a plausible feed into our search-breadth collapse (3.19 -> 1.56)
+  and entropy decay (0.46 -> 0.31). The literature offers a targeted countermeasure
+  (flatten the update spectrum outside the current adapter span) and warns against the
+  wrong one (importance-based per-layer rank allocation backfires under GRPO: -4.5 pts).
+- **Module coverage beats rank.** LoRA matches full FT only when applied to all layers,
+  MLP-inclusive; attention-only underperforms even at matched parameters. Our
+  GatedDeltaNet + attention + MLP coverage matches the recipe — but no study covers
+  gated-delta / linear-attention hybrids as LoRA targets, so treat that as hypothesis.
+- **Restraint-vs-completion is probably an interference problem, and PEFT has a native
+  fix.** Reasoning and tool-use gradients misalign under shared parameters in agentic RL,
+  and separating them into distinct low-rank modules recovers most of a two-agent upper
+  bound. The same architecture — separate adapters for act vs abstain behaviors, merged
+  at serve time — fits the base + LoRA serving constraint and the no-test-time-ensembling
+  rule while splitting the gradients that currently fight inside one adapter.
+- **Sequential stages have a known failure signature.** LoRA accumulates intruder
+  dimensions under sequential training, and forgetting concentrates there; the staged
+  re-banding curriculum is exactly that regime. Cheap diagnostics (SVD of accumulated
+  deltas at stage boundaries) and interventions (intruder scale-down, null-space
+  constraints, EMA anchors) exist before any expensive re-run.
+- **Merging helps a little, early, and predictably — but cannot compose rare knowledge.**
+  Weight averaging across checkpoints/runs improves RL policies and would damp
+  checkpoint-level eval noise within protocol; returns follow ~1/k, so stop after the
+  first few merges. But data-free merging fails precisely on knowledge underrepresented
+  in pretraining — the carrier-task shape. Converting the never-pass pool must come from
+  the reward/training signal, not merge arithmetic.
+- **Our exploration metrics may be telling two different stories.** Raw entropy conflates
+  degeneration with valid exploration; the validity-aware view plus our channels-tried
+  metric suggest checking whether entropy decay is healthy denoising before
+  intervening. Relatedly, LoRA's own regularization preserves generation diversity
+  better than full FT — one more reason not to abandon adapters for this project.
+- **Extrapolation is a free lever for the staged loop.** If our runs inherit the linear
+  low-dimensional regime, checkpoint extrapolation can pre-screen checkpoints before
+  nine-block evals and late-stage collapse can be detected (or bypassed) — a direct
+  answer to eval-noise-driven decision costs. Deterministic single-check failures (zero
+  GRPO variance) should make our trajectories *more* predictable than math RLVR, not
+  less.
+
+## Open questions / gaps
+
+- **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
+  rewards and softmax-attention transformers. Multi-turn (25-turn) tool-agent RL with
+  partial-credit per-assertion rewards — higher bits-per-episode, group-relative
+  advantages over heterogeneous trajectories — is unstudied.
+- **GatedDeltaNet / linear-attention hybrids as LoRA targets: zero literature found.**
+  Our module mix is untested territory; published module-coverage conclusions are
+  hypotheses here, not guarantees.
+- **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
+  matters for the staged curriculum and for the one-deterministic-failing-check failure
+  mode.
+- **Effective vs nominal rank.** Spectral concentration means nominal r16 may behave like
+  far less late in training. No paper measures whether raising nominal rank delays
+  concentration, or whether the spectrum-flattening regularizer substitutes for it —
+  worth one controlled pass on our stack.
+- **Rank x LR sweeps under RL.** With alpha/r scaling, optimal LR is predicted
+  ~rank-independent; no RL study sweeps rank x LR at fixed data volume. A rank ablation
+  without an LR check risks a false negative.
+- **Merging under verifiable-reward RL.** WARP is RLHF/KL-based; EMA/SLERP/checkpoint
+  merging under GRPO with verifiable rewards is untested — including whether it helps
+  or hurts never-pass task conversion.
+- **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
+  analog (diversity within passing/solvable rollouts) is missing but buildable from our
+  channels-tried metric.
+- **Unverified leads surfaced in search, not yet ingested:** K-Merge, online continual
+  adapter merging ([arXiv:2510.13537](https://arxiv.org/abs/2510.13537)); geometric-alignment
+  merging of preference deltas ([arXiv:2606.00357](https://arxiv.org/abs/2606.00357));
+  GRPO aggregation-bias correction ([arXiv:2605.04077](https://arxiv.org/abs/2605.04077));
+  entropy-dynamics diagnosis of RLVR instability ([arXiv:2611.36306](https://arxiv.org/abs/2611.36306));
+  Exploration Hacking ([arXiv:2604.28182](https://arxiv.org/abs/2604.28182)); and the
+  Shi et al. (2024) SFT layer-concentration claim (top 30% of layers carry >80% of
+  gradient signal) cited second-hand by arXiv:2605.07366.

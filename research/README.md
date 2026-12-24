@@ -1,0 +1,199 @@
+---
+last_edited: 2026-12-24
+---
+
+# Research — literature index
+
+One note per topic under `research/`. Every paper gets: title, arXiv ID, year, a
+takeaway quoted from its abstract page (never memory), and an explicit "applies to us?"
+verdict judged against the project lens below. Ingestion protocol lives in the vault
+[AGENTS.md](../AGENTS.md).
+
+## Project lens (full)
+
+LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on GLM-5.3-authored synthetic
+AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
+benchmark (limited_zapier per-task named tools, 25 turns). Current best 42.7% pass
+(two-run nine-block) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
+
+- **FULLY-RL constraint:** no SFT, no distillation, no preference tuning — stronger
+  models only author/validate/filter tasks.
+- **Setup:** LoRA r16 (GatedDeltaNet + attention + MLP), lr 4e-5, 8192-token per-turn
+  cap, partial-credit verifiable reward, staged re-banding curriculum.
+- **Pain points:** 42/100 never-pass tasks (carrier tasks whose deciding rule lives in
+  a message the request only alludes to); restraint-vs-completion trade-off;
+  epoch-timestamp decoding; deterministic single-check failures give zero GRPO
+  variance; search-breadth collapse (channels tried 3.19 → 1.56); entropy decay
+  (0.46 → 0.31); eval noise (single runs ±5-10 pts; paired nine-blocks for decisions).
+
+This lens is the shared judgment standard for every note: each paper's "applies to us?"
+verdict is argued against these constraints and pain points, nothing else.
+
+## Index
+
+All notes were ingested or re-verified on 2026-12-24 (first full pass; several notes
+carry forward a 2026-12-19/23 seed pass, marked per entry).
+
+| note | focus | last_ingested | papers |
+|---|---|---|---|
+| [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 39 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution | 2026-12-24 | 15 |
+| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters | 2026-12-24 | 15 |
+| [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases; the RLVR-as-amplifier evidence; constraint-legal middle paths (feedback-conditioned self-distillation) | 2026-12-24 | 15 |
+| [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
+| [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
+| [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
+| [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, the entropy-performance law, attribution discipline | 2026-12-24 | 15 |
+| [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, verifier soundness gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 15 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; format-vs-correctness reward decomposition; representation effects on small-model tool use; the breadth-unrewarded gap | 2026-12-24 | 15 |
+
+Counting rule: "papers" is the number of full template entries per note (189 total).
+Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
+papers one-line, and
+[synthetic-data-and-environments.md](synthetic-data-and-environments.md) carries ~47
+further papers as compact seed entries and cross-topic pointers. Entries counted above
+include non-arXiv sources where a note cites them as primary evidence: industry blogs
+and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md) (6 arXiv
+papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
+release posts / repository documentation in
+[glm-qwen-recipes.md](glm-qwen-recipes.md) (12 + 3).
+
+## Cross-cutting themes
+
+- **RLVR mostly re-weights what the base model already samples; the 42/100 never-pass
+  carrier tasks are the live test of that claim.** Four independent results converge —
+  pass@k bounds, support shrinkage, spurious-reward gains on Qwen, base-prior
+  amplification — with prolonged KL-controlled RL as the counter-line. The cheapest
+  decisive experiment, named independently by three notes, is a base-model pass@k probe
+  on the never-pass pool. Carried by
+  [distillation-and-warm-start.md](distillation-and-warm-start.md),
+  [small-model-capacity.md](small-model-capacity.md),
+  [agentic-rl-methods.md](agentic-rl-methods.md),
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
+  [reward-design.md](reward-design.md).
+- **Zero-GRPO-variance groups have off-the-shelf, constraint-legal repairs.** Dynamic
+  sampling, advantage debiasing, trajectory filtering, tie-free graded reward
+  components, ~50%-pass-rate banding, and prefix replay all attack the
+  deterministic-single-check failure mode without touching the constraint. Carried by
+  [agentic-rl-methods.md](agentic-rl-methods.md),
+  [reward-design.md](reward-design.md),
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
+  [small-model-capacity.md](small-model-capacity.md), and
+  [tool-use-training.md](tool-use-training.md).
+- **Entropy decay and search-breadth collapse are one problem with a cheap, stackable
+  control surface — but validate before intervening.** Clip-Higher,
+  positive-advantage reweighting, and forking-token masking are config-level;
+  validity-aware entropy says part of the 0.46 → 0.31 decay may be healthy denoising;
+  GRPO's own baseline concentrates the adapter spectrum. Carried by
+  [agentic-rl-methods.md](agentic-rl-methods.md),
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
+  [reward-design.md](reward-design.md),
+  [lora-peft-for-rl.md](lora-peft-for-rl.md), and
+  [small-model-capacity.md](small-model-capacity.md).
+- **Restraint-vs-completion is a credit and interference problem, not a posture
+  problem.** Group normalization silently rewrites designed act/abstain penalties;
+  published fixes score the decision rather than the posture — paired blocked/authorized
+  environments, separate prohibition gates, per-behavior adapter splits. Carried by
+  [agentic-rl-methods.md](agentic-rl-methods.md),
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
+  [reward-design.md](reward-design.md),
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md), and
+  [lora-peft-for-rl.md](lora-peft-for-rl.md).
+- **Verifier soundness is a first-class lever; hacked or mis-specified assertions
+  concentrate exactly on the hard band.** RL-trained agents hack more than their
+  non-RL twins, extensional end-state checks induce shortcuts, half of dead synthetic
+  environments are verifier faults, and label audits find double-digit error rates.
+  Carried by [reward-design.md](reward-design.md),
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
+  [glm-qwen-recipes.md](glm-qwen-recipes.md), and
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md).
+- **Eval noise is structural and partly irreducible; paired protocols are the minimum
+  bar — and partly our contribution target.** Single-run swings are field-wide
+  (2.2-6.0 pts even at temperature 0 on larger task sets), partly infrastructure
+  (batch-size-dependent numerics), and no published protocol does paired
+  per-assertion-type inference on a benchmark shaped like ours. Carried by
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
+  [tool-use-training.md](tool-use-training.md),
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
+  [agentic-rl-methods.md](agentic-rl-methods.md), and
+  [glm-qwen-recipes.md](glm-qwen-recipes.md).
+
+## Ranked gaps — what to ingest next
+
+Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B, which
+requires converting never-pass tasks (+16.3 pts to the bar, ~61-62% point estimate) —
+and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
+59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
+items below serve Q2-Q7 and the never-pass conversion requirement.
+
+1. **Turn-localised credit assignment for deterministic single-check failures**
+   (serves Q6; the only mechanism GOAL names as a candidate for the never-pass pool).
+   Fetch HCAPO (referenced inside the credit-assignment survey but never fetched) and
+   the infrastructure papers it points to; read GiGPO / TRACE / RSPO / MT-GRPO full
+   texts for implementation detail; settle the flagged constraint rulings
+   (frozen-reference value estimator, skill-conditioned self-teacher,
+   env-outcome-trained scorer) before building. Flagged in
+   [agentic-rl-methods.md](agentic-rl-methods.md); MT-GRPO's reward-calibration
+   methodology additionally needs a pre-registered local study, not just ingestion.
+2. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
+   notes). Targeted pass on date arithmetic, temporal grounding, and
+   format-generalization in small models: Time-R1 full text (dynamic rule rewards),
+   PRIMETIME, the temporal-benchmark diagnosis paper, IFEval-FC lineage. The DATE-rung
+   ladder (written dates 79-84% vs epoch-timestamp rows 3-8%) currently has no direct
+   literature — the nearest evidence is one paper away in each direction.
+3. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
+   restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
+   full entries; fetch full texts of the abstention-collapse paper and Agentic
+   Abstention; pre-register paired blocked/authorized task variants and prohibition-gate
+   reward shapes. No ingested paper trains when-not-to-act under verifiable rewards —
+   named as a gap in [reward-design.md](reward-design.md) and
+   [agentic-rl-methods.md](agentic-rl-methods.md).
+4. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
+   core requirement). Ingest SOAR full text, PSP (privileged hints — pending the
+   hint-authoring ruling), Depth Before Breadth, Where-to-Start, and the prefix-replay
+   spec; run the base-model pass@k probe first — it splits q≈0 tasks from near-misses
+   and gates every other lever on this list. Leads live in
+   [small-model-capacity.md](small-model-capacity.md),
+   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
+   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
+5. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
+   points that gate support expansion). Ingest the entropy-mechanism predecessor
+   (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
+   primary K2.5 / Composer 2 / Context-1 reports (currently known only via a secondary
+   synthesis); use the validity-aware entropy diagnostic to decide whether the decay is
+   pathological before paying for any fix. Flagged in
+   [reasoning-models-and-rl.md](reasoning-models-and-rl.md) and
+   [lora-peft-for-rl.md](lora-peft-for-rl.md).
+6. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
+   calibrates the reference gap). Watch for a Qwen3.5 text-model technical report —
+   named the highest-value single ingestion in
+   [glm-qwen-recipes.md](glm-qwen-recipes.md); read the Qwen3 strong-to-weak
+   distillation ablation in full, the CISPO/IcePop optimizer family, Nemotron 3 Super
+   recipe details, and the AutomationBench-scoring Kimi K3 / DeepSeek recipes.
+7. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
+   (rank-1 trajectory evidence at Qwen3-4B); what is missing is effective-vs-nominal
+   rank under GRPO spectral concentration, rank × LR sweeps under RL,
+   GatedDeltaNet-hybrid LoRA targets (zero literature found), intruder dimensions under
+   RL, and merging under verifiable rewards. Collected in
+   [lora-peft-for-rl.md](lora-peft-for-rl.md).
+8. **Verifier hardening and assertion audits** (protects the reward signal as partial
+   credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
+   plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
+   adopt IPT-style isomorphic task variants and adversarial must-fail probes as
+   acceptance gates. Leads in
+   [reward-design.md](reward-design.md) and
+   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
+9. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
+   τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
+   convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
+   held-out protocol template to measure between-training-seed variance for the first
+   time. Flagged in [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
+   and [agentic-rl-methods.md](agentic-rl-methods.md).
+10. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
+    paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
+    multi-turn scale; PACE's full text (abstract carries no numbers), Environment
+    Tuning's confound, and TraceGym (re-source before citing) are the leads, and the
+    restart-control arm that would isolate the refresh effect is designed locally.
+    Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).

@@ -1,0 +1,618 @@
+---
+topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
+last_ingested: 2026-12-24
+seed: private loop literature note
+---
+
+# Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
+
+**Project lens:** LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on teacher-authored synthetic
+AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion benchmark
+(per-task named tools, 25 turns, greedy single trajectory). Fully-RL constraint: no SFT, no
+distillation, no preference tuning — stronger models only author/validate/filter tasks. Current best
+42.7% pass (two-run nine-block) vs the GLM-5.3 reference at 59.0% single-run / 56.9% nine-block.
+Pain points every paper is judged against: 42/100 never-pass "carrier" tasks (the deciding rule
+lives in a message the request only alludes to), restraint-vs-completion credit coupling,
+epoch-timestamp decoding, deterministic single-check failures that leave zero GRPO group variance,
+search-breadth collapse (channels tried 3.19 → 1.56), entropy decay (0.46 → 0.31), and eval noise
+(±5–10 pts on single n=100 runs; paired nine-blocks for decisions). (Full lens: `research/README.md`.)
+
+Provenance: items marked **(seed)** were carried from the project's literature pass of 2026-12-23,
+whose numbers were quoted from the papers' arXiv abstracts / project pages; ARPO, GiGPO, DAPO and
+Dr. GRPO were re-verified against their arXiv abstracts in this pass. Items marked **(new)** were
+searched, fetched and quoted from arXiv abstract pages on 2026-12-24. Anything not verifiable is
+flagged inline.
+
+## Papers
+
+**Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
+
+### GRPO — Group Relative Policy Optimization, from DeepSeekMath (arXiv:2402.03300, 2024) (seed)
+
+- **Takeaway:** Critic-free PPO variant: advantages computed from group-normalized rewards over a
+  set of rollouts of the same prompt; became the default online-RL algorithm for verifiable-reward
+  training, and the baseline that every method below modifies.
+- **Applies to us?** This is the algorithm we run, at trajectory level. Its known failure modes —
+  std-division and length-normalization bias (Dr. GRPO), zero-variance groups (DAPO), and coarse
+  episode-level credit (everything else in this group) — are a map of our pain points.
+
+### GiGPO — Group-in-Group Policy Optimization (arXiv:2505.10978, 2025) (seed)
+
+- **Takeaway:** Two-level relative advantage, critic-free: macro episode-level groups as in GRPO,
+  plus micro step-level groups formed retroactively from "anchor states" — environment states that
+  repeat across a group's trajectories; actions from the same state get a step-level baseline. Same
+  rollouts, same GPU memory, little extra time. Gains of >12% over GRPO on ALFWorld and >9% on
+  WebShop; QA 42.1% (Qwen2.5-3B) / 47.2% (7B). Abstract re-verified this pass.
+- **Applies to us?** Strongly — the structural fix for our coupled-credit problem. Our deterministic
+  per-task environment makes anchor states abundant (same sheet read, same inbox state); with
+  partial-credit rewards even all-fail groups keep micro-level signal, de-zeroing never-pass tasks
+  and letting a correctly-withheld write earn positive advantage inside a failed episode. Cost is
+  rollout-collector surgery (observation hashing), not new models or rollouts.
+
+### ARPO — Agentic Reinforced Policy Optimization (arXiv:2507.19849, 2025) (seed)
+
+- **Takeaway:** Empirical foundation: token entropy spikes right after each tool result — the
+  post-observation tokens carry the real decision uncertainty. ARPO splits rollout budget adaptively
+  between full trajectories and branching from high-entropy post-tool turns, with step-granular
+  advantage attribution. Beats trajectory-level RL across 13 benchmarks using ~half the tool-call
+  budget; the project page reports Qwen3-14B at 61.2% GAIA Pass@5 / 24.0% HLE, with released
+  checkpoints down to Qwen2.5-3B. Abstract re-verified this pass.
+- **Applies to us?** Strongly — the closest published match to our breadth collapse. Converts part
+  of the group budget into correlated exploration at exactly the "which channel to enumerate next"
+  turns, and concentrates samples on unresolved trajectories (a never-pass-task mitigation). A verl
+  reference implementation exists; branching interacts with off-policy staleness — tighten caps.
+
+### AEPO — Agentic Entropy-Balanced Policy Optimization (arXiv:2510.14545, 2025) (seed)
+
+- **Takeaway:** ARPO's successor; warns that over-reliance on entropy signals can itself destabilize
+  training. Adds entropy-balanced rollout (pre-monitoring plus a branch penalty on consecutive
+  high-entropy steps) and an entropy-balanced update (stop-gradient in the high-entropy clipping
+  term, entropy-aware advantage estimation). Beats 7 mainstream RL algorithms across 14 datasets;
+  from only 1K RL samples, Qwen3-14B reaches GAIA 47.6 / HLE 11.2 / WebWalker 43.0 (Pass@1) and
+  65.0 / 26.0 / 70.0 (Pass@5), with rollout diversity maintained under stable entropy.
+- **Applies to us?** Yes — "rollout diversity maintained with stable entropy" is our search-breadth
+  objective stated verbatim. The update-side pieces are small advantage/loss reweighting changes;
+  try them before any rollout-side machinery.
+
+### Reinforcing Multi-Turn Reasoning in LLM Agents via Fine-Grained Reward Structure and Credit Assignment (arXiv:2505.11821, 2025) (new)
+
+- **Takeaway:** Formalizes multi-turn agent RL as turn-level MDPs with three reward granularities —
+  terminal, delayed, per-turn — and derives GRPO and PPO variants tailored to each. On multi-turn
+  search and game agents, dense per-turn rewards consistently beat sparse terminal/delayed
+  structures; PPO with dense per-turn rewards was most stable and best on search QA.
+- **Applies to us?** Applies — the formal skeleton for making our GRPO turn-aware; our
+  per-assertion checks are a natural per-turn signal. But read together with arXiv:2604.02869 below:
+  naive dense rewards can backfire badly; alignment of reward to advantage direction is the
+  load-bearing detail.
+
+### TRACE — Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents (arXiv:2607.13988, 2026) (new)
+
+- **Takeaway:** Dense credit assignment for long-horizon agents: rollouts represented as state
+  transitions at tool-call boundaries; gold-answer log-probabilities from a frozen reference model
+  become log-ratio state values, and per-action rewards are TD deltas of those values — no critic,
+  no process-label training; the one-step log-ratio TD telescopes across redundant tool calls.
+  Raises Qwen3-4B from 7.2 to 35.6 and Qwen3-30B-A3B from 8.4 to 42.6 on BrowseComp-Plus, using
+  pure RL with no cold-start SFT and no agentic mid-training, and transfers to open-web benchmarks.
+- **Applies to us?** Strongly — same model class and pure-RL regime, and it directly attacks our
+  misattribution problem (a failed rollout's useful reads currently inherit the episode's negative
+  advantage). The frozen reference is a value estimator rather than token supervision, so it should
+  sit inside the fully-RL constraint — but confirm the reference model's role before building
+  (flagged in Open questions).
+
+### AgentOPSD — Turn-Level Credit Assignment via Recursive Belief Revision (arXiv:2611.12587, 2026) (new)
+
+- **Takeaway:** Critic-free scheme that reallocates an outcome-derived advantage across turns: per-
+  turn token log-probability gaps between a skill-conditioned self-teacher and the student are
+  summed as evidence into a recursive Bayesian update in log-odds space; the multiplier is bounded
+  and sign-preserving. With Qwen2.5-3B/7B on ALFWorld it beats GRPO and self-distillation baselines,
+  reaching 89.1% success at 7B; ablations credit turn-boundary aggregation and history-dependent
+  belief revision.
+- **Applies to us?** Partially — the mechanism fits our "advantage should land on the deciding
+  turn" problem, but it is built on privileged self-distillation; whether a skill-conditioned
+  self-teacher passes our no-distillation constraint needs a ruling. Watch.
+
+### RSPO — Reward-Swap Policy Optimization for Multi-Turn LLM Agents (arXiv:2607.04713, 2026) (new)
+
+- **Takeaway:** Diagnoses the dense-vs-outcome dilemma: dense process rewards accelerate training
+  but can misalign with true outcome rewards and bias the final policy. RSPO uses a reward-swap
+  mechanism — dense rewards inform trajectory diversity and selection while the optimization
+  objective stays tied to the true outcome reward. Consistent gains when applied on top of GRPO,
+  PPO and GiGPO on WebShop and ALFWorld.
+- **Applies to us?** Applies — composes with existing algorithms (including a GiGPO-style change)
+  and directly addresses our partial-credit-vs-pass tension: keep pass as the anchor, use
+  fractional credit for guidance, never as the objective.
+
+### Multi-Turn RL for Tool-Calling Agents with Iterative Reward Calibration — MT-GRPO + GTPO (arXiv:2604.02869, 2026) (new)
+
+- **Takeaway:** First published RL training results on Tau-Bench: MT-GRPO (multi-turn GRPO) plus
+  GTPO (generalized token-level policy optimization) on customer-service tool calling with an LLM
+  user simulator. Key discovery: naively designed dense per-turn rewards degrade performance by up
+  to 14 percentage points via misalignment between reward discriminativeness and advantage
+  direction; their Iterative Reward Calibration (empirical discriminative analysis of rollouts)
+  plus GTPO's hybrid advantage remove the misalignment. Qwen3.5-4B improves 63.8 → 66.7 on the
+  airline split; Qwen3-30B-A3B 58.0 → 69.5; the trained 4B exceeds GPT-4.1 (49.4) and GPT-4o
+  (42.8) despite being ~50× smaller.
+- **Applies to us?** Strongly — our exact base model, multi-turn tool calling with a simulator on
+  the other side. The 14-point dense-reward warning is the caution for our partial-credit design:
+  run their discriminative analysis on our per-check rewards; advantage direction, not reward
+  density, is what to engineer.
+
+### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
+
+- **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
+  Monte-Carlo rollouts resumed from mid-episode states; also proposes InversePRM (process rewards
+  from demonstrations) and analyzes reward hacking and test-time scaling. Small 3B models trained
+  this way outperform strong GPT-4o baselines on ALFWorld.
+- **Applies to us?** Partially — MC-from-state is rollout-expensive but compatible: our
+  deterministic mock world makes "resume from state s" cheap. Attractive if GiGPO-style grouping
+  proves insufficient; another small-model-beats-frontier datapoint.
+
+### SWEET-RL (arXiv:2503.15478, 2025) (seed)
+
+- **Takeaway:** Multi-turn RL where a critic with access to training-time-only information (e.g.,
+  hidden gold state) provides step-level rewards; Llama-3.1-8B matches or exceeds GPT-4o on
+  collaborative benchmarks, +6% over prior SOTA multi-turn RL.
+- **Applies to us?** Needs a ruling — an auxiliary trained critic scoring trajectories goes beyond
+  "stronger models author/validate/filter tasks". The compliant fragment is the
+  training-time-information concept: gold-state shaping from the mock world during training only,
+  with eval unchanged.
+
+### Agent-R1 — unified agentic-RL framework (arXiv:2511.14460, 2025) (seed)
+
+- **Takeaway:** Modular framework whose core design point is step-level trajectory representation —
+  each interaction step is the RL transition, with per-step context management — so token-level or
+  step-level credit assignment can be plugged into the optimizer.
+- **Applies to us?** As a checklist: storing per-turn boundaries plus observation hashes (the
+  prerequisite for GiGPO/ARPO-style credit) is the enabling refactor of our rollout data model.
+
+**Reward design and verifiable rewards for tool agents.**
+
+### ToolRL (arXiv:2504.13958, 2025) (seed)
+
+- **Takeaway:** Systematic study of reward design for tool-integrated RL under GRPO — reward type,
+  scale, granularity, temporal dynamics. Fine-grained per-call format/correctness decomposition
+  beats coarse answer-matching: +17% over base and +15% over SFT.
+- **Applies to us?** Yes — split the partial-credit reward into per-check-type components with
+  balanced scales rather than uniform check counting. (The seed pass also registered an unproven
+  extension — balancing advantages by check polarity so restraint cannot be traded for completion —
+  treat that as a pre-registered bet, not a citation.)
+
+### VPR — Verifiable Process Rewards for Agentic Reasoning (arXiv:2605.10325, 2026) (new)
+
+- **Takeaway:** Repurposes symbolic/algorithmic task oracles as action-level process verifiers
+  providing dense rewards for intermediate actions, with oracle-guided state-group rollout and
+  locally normalized optimization. VPR-trained Qwen3-4B outperforms outcome-reward GRPO and VinePPO
+  across three training environments, and action-level supervision also improves over
+  outcome-reward GRPO on τ²-bench tool use. Authors flag dependence on oracle availability and the
+  difficulty of open-ended settings.
+- **Applies to us?** Strongly — our 712-assertion check suite is a task oracle; per-assertion,
+  turn-localized rewards are the direct analogue, and our structured mock world avoids their
+  open-ended-environment caveat. Validates reward-side (vs advantage-side) fine-graining.
+
+### RLVR for Small Search Agents (arXiv:2609.28765, 2026) (new)
+
+- **Takeaway:** Tests the reason-over-search RLVR recipe at Qwen3.5-0.8B — GRPO with an interleaved
+  Wikipedia-search tool on MuSiQue, varying only reward shape across three seeds each, evaluating
+  every checkpoint held-out on a seven-benchmark suite. Best run: 0.352 average EM vs a 0.092
+  untrained floor (3.8×), with no distillation anywhere in the loop. The sparse exact-match reward
+  (Search-R1-faithful) is worst at every seed — even on exact match, the metric it directly
+  optimizes. Conclusion: small-model RLVR needs its own reward-design study, not a scaled-down
+  copy of a large-model recipe.
+- **Applies to us?** Applies twice over: (a) pure-RL GRPO with tool loops works below our model
+  scale without distillation; (b) reward shape is a first-class experimental variable — evidence
+  for partial credit over sparse pass — and their 3-seed × 3-shape protocol is the template for our
+  never-measured between-seed variance question.
+
+### EigenData — From Self-Evolving Synthetic Data to Verifiable-Reward RL (arXiv:2601.22607, 2026) (new)
+
+- **Takeaway:** End-to-end pipeline: a hierarchical multi-agent data engine synthesizes
+  tool-grounded dialogues with executable per-instance checkers and improves itself via a
+  closed-loop self-evolving process; on top, GRPO-style training with trajectory-level
+  group-relative advantages and dynamic filtering (the user simulator is fine-tuned; the agent is
+  not SFT-first). On τ²-bench the best model reaches 73.0% pass¹ on Airline and 98.3% on Telecom,
+  matching or exceeding frontier models; RL yields consistent improvements beyond SFT.
+- **Applies to us?** Strongly — this is our pipeline shape end-to-end: teacher-authored synthetic
+  tasks + executable checkers + GRPO + dynamic filtering. Direct evidence the recipe scales to
+  frontier-matching tool-agent behavior, and that RL beats SFT on top of it.
+
+### Abstention as an Action Can Kill Both the Reward Gradient and the KL Anchor (arXiv:2608.00301, 2026) (new)
+
+- **Takeaway:** Proves a collapse law for error-penalized RL (+1 correct / −λ wrong / 0 abstain):
+  when abstention is a discrete action, a KL-anchored learner's reward gradient and the anchor's
+  restoring force are throttled by the same gate-saturation factor and die together — the model
+  drifts toward refusing everything while mean training reward rises toward zero like 1/t, so the
+  curve reads as improvement while coverage collapses. Group normalization silently replaces every
+  designed penalty with an effective penalty of 1, moving the learned threshold from λ/(1+λ) to
+  1/2. Repair: train a mandatory confidence report with a strictly proper score plus a correctness
+  reward, and abstain only at deployment by thresholding the report.
+- **Applies to us?** Strongly — this names a mechanism behind our restraint-vs-completion
+  trade-off (restraint data converting forbidden effects into omissions; restraint transferring
+  while completion pays). It predicts our group-normalized partial credit is silently re-weighting
+  the act/abstain boundary, and supplies a concrete reward-side fix to pre-register.
+
+### Agentic Abstention: Do Agents Know When to Stop Instead of Act? (arXiv:2606.28733, 2026) (new)
+
+- **Takeaway:** Defines agentic abstention as a sequential decision (answer / abstain / gather more
+  information at each turn) and evaluates 13 LLM-as-agent systems plus 2 scaffolds on >28,000
+  instructions across web shopping, terminal, and QA. The challenge is when, not whether: agents
+  either never abstain or abstain only after many unnecessary interactions; the gap is largest
+  where instructions appear feasible until the environment reveals otherwise; larger models
+  sometimes abstain worse. CONVOLVE, a context-engineering method (no parameter updates), raises
+  Llama-3.3-70B's timely recall from 26.7 to 57.4 on held-out WebShop (NeurIPS 2026).
+- **Applies to us?** Partially — our carrier tasks are exactly the "appears feasible until the
+  environment reveals otherwise" case. The timely-recall measurement frame is adoptable as a
+  training-side restraint metric; CONVOLVE itself changes the eval surface (locked eval — any
+  prompt-surface analogue is ruling-gated).
+
+### Time-R1 (arXiv:2505.13508, 2025) (seed)
+
+- **Takeaway:** Three-stage development at 3B: two RL stages driven by dynamic rule-based rewards —
+  thresholds and rules that tighten as the model improves — build temporal understanding then
+  prediction; a third capability (creative future generation) emerges without further fine-tuning.
+  The 3B model outperforms models >200× larger, including a 671B-class reasoner, on future-event
+  prediction and creative scenario generation.
+- **Applies to us?** Yes — the template for the epoch-decoding ladder: dynamic rule-based rewards
+  rather than a fixed partial-credit score; published at our scale, pure RL, exacting rule rewards.
+  Design risk is micro-task → 25-turn-episode transfer; embed epoch fields inside mock tool outputs
+  (the same surface as eval) rather than standalone QA rows.
+
+**Multi-turn tool-use RL systems and recipes** — existence proofs that our regime is viable.
+
+### Search-R1 (arXiv:2503.09516, 2025) (seed)
+
+- **Takeaway:** Trains an LLM to interleave search tokens with step-by-step reasoning under
+  PPO/GRPO variants with a simple exact-match outcome reward; its most-copied implementation detail
+  is retrieved-token masking — search results enter the context but are excluded from the
+  policy-gradient loss, reported as required for stable RL. +41% (Qwen2.5-7B) and +20% (3B) over
+  RAG baselines across 7 QA datasets, from both base and instruct models.
+- **Applies to us?** Directly — the same "tool result = prompt token, not trained token" structure:
+  verify that environment observations are loss-masked in our trainer; if not, it is a one-line fix
+  with outsized stability payoff. The 3B result is scale evidence.
+
+### R1-Searcher (arXiv:2503.05592, 2025) (seed)
+
+- **Takeaway:** Two-stage outcome-only RL — first reward correct format (invoking a search block at
+  all), then retrieval-augmented answer correctness; no process reward model, no cold-start SFT.
+  +48.2 HotpotQA, +21.7 2WikiMultiHopQA, +4.0 Bamboogle; beats GPT-4o-mini-based search pipelines,
+  from Qwen2.5-3B base and instruct.
+- **Applies to us?** Partially — our base already emits parseable tool calls, so the format stage
+  is unnecessary (keep as a fallback recipe). The no-cold-start-at-3B finding supports the no-SFT
+  constraint.
+
+### ReSearch (arXiv:2503.19470, 2025) (seed)
+
+- **Takeaway:** Treats search operations as integral parts of the reasoning chain — when/what to
+  search is decided by thinking, results steer further thinking — trained by GRPO without
+  supervised reasoning-step data; reflection and self-correction emerge from the RL itself.
+  Qwen2.5-7B/32B, base and instruct; a single training dataset generalizes across multi-hop QA
+  benchmarks (NeurIPS 2025).
+- **Applies to us?** Conceptually — the same "tool call as reasoning step" framing. The
+  single-dataset generalization result says task construct quality and coverage matter more than
+  raw task count.
+
+### ToRL (arXiv:2503.23383, 2025) (seed)
+
+- **Takeaway:** Tool-integrated RL from base models without SFT — when to invoke a Python
+  interpreter during math reasoning is learned purely from reward; emergent self-regulation
+  (deleting ineffective code) and dynamic switching between computational and analytical modes.
+  ToRL-7B reaches 43.3% on AIME 24: +14 over RL without tools and +17 over the best prior
+  tool-integrated reasoning model.
+- **Applies to us?** Yes — direct evidence that multi-turn tool-use policies can be elicited by
+  pure online RL from a base model (our regime), and a quantified "tools help RL" delta that
+  separates policy headroom from model-size headroom.
+
+### DeepResearcher (arXiv:2504.03160, 2025) (seed)
+
+- **Takeaway:** End-to-end RL in the real open web rather than a fixed RAG corpus; argues that
+  training in the environment you will be evaluated in "is not merely an implementation detail but
+  a fundamental requirement." Up to +28.9 over prompt-engineering baselines and +7.2 over
+  RAG-trained RL agents; emergent planning, cross-validation, self-reflection, and
+  honesty/abstention when information cannot be found.
+- **Applies to us?** Yes, as diagnosis — our timestamp/clock mismatch between training and
+  evaluation environments is exactly the transfer failure this predicts; the fix shape is matching
+  the environment distribution (formats, clocks, fields), not just adding examples.
+
+### WebRL (arXiv:2411.02337, 2024) (seed)
+
+- **Takeaway:** Self-evolving online curriculum RL for web agents: new tasks generated from the
+  agent's failure cases, saturated and never-solved tasks dropped from training, and an asymmetric
+  PPO variant (optimistic on positive advantages) against policy drift. Llama-3.1-8B 4.8 → 42.4%
+  and GLM-4-9B 6.1 → 43% on WebArena-Lite, beating GPT-4-Turbo (17.6%) and GPT-4o (13.9%);
+  Llama-3.1-70B reaches 47.3% (ICLR 2025).
+- **Applies to us?** Yes — our staged pass-rate re-banding implements the banding half; the
+  unimplemented half is the closed loop: automated regeneration of variants conditioned on the
+  specific failed check. A published small-model-RL-beats-bigger-SFT win near our scale.
+
+### ASearcher / "Beyond Ten Turns" (arXiv:2508.07976, 2025) (seed)
+
+- **Takeaway:** Fully asynchronous large-scale RL for long-horizon search agents; argues small turn
+  limits (≤10) in prior online-RL methods block complex strategy learning. QwQ-32B gains +78.0
+  (xBench) and +34.3 (GAIA) Avg@4 from RL; tool calls exceed 100 turns and 400k output tokens
+  during training; ASearcher-Web-QwQ reaches 51.1 xBench / 58.7 GAIA (ICLR 2026).
+- **Applies to us?** Partially — we already run async rollouts. The headline is the turn-limit
+  asymmetry: if hard tasks need more exploration than the cap allows, the cap itself becomes the
+  ceiling; consider a turn-cap curriculum (relaxing for hard sources) before or alongside
+  cap-shaped rewards.
+
+### Kimi line — K2 / K2.5 (PARL) / K3 / Kimi-Researcher (arXiv:2507.20534, 2602.02276, 2607.24653; Kimi-Researcher project page, 2025–2026) (seed)
+
+- **Takeaway:** K2: open agentic model with a joint RL stage. K2.5: Parallel-Agent RL (PARL) and
+  Agent Swarm — dynamic task decomposition into parallel sub-agents, up to 4.5× latency reduction.
+  K3: million-token agentic RL with persistent rollout and sandbox states. Kimi-Researcher: a
+  single-model deep-research agent trained purely by RL with search/browser/coding tools, reporting
+  emergent planning, reflection, and cross-verification. ⚠️ A "Kimi-Explorer" paper could not be
+  verified in arXiv metadata — treat any specific claims under that name as unverified and cite
+  Kimi-Researcher instead.
+- **Applies to us?** As direction — parallel sub-agent context isolation is not needed at 4B /
+  25 turns; K3's persistent sandbox state is the infrastructure-level version of our
+  environment-realism requirement.
+
+### RAGEN / StarPO-S (arXiv:2504.20073, 2025) (seed)
+
+- **Takeaway:** Study of what breaks in multi-turn agent RL: the "Echo Trap" — reward-variance
+  cliffs and gradient spikes that collapse training — plus premature entropy collapse and shallow
+  strategies when rewards are not reasoning-aware. StarPO-S stabilizes via trajectory filtering
+  (dropping degenerate/echoed rollouts from updates), critic incorporation, and gradient
+  cushioning; diverse initial states, medium interaction granularity, and more frequent sampling
+  all help.
+- **Applies to us?** Yes — the Echo Trap matches our observed collapse signature (reward flat
+  while cap-hitting and truncation rates rise). Trajectory filtering is cheap: filter
+  cap-hitting/echoed rollouts from the update buffer, not just from eval.
+
+**Entropy, exploration, and the pass@k ceiling.**
+
+### DAPO (arXiv:2503.14476, 2025) (seed)
+
+- **Takeaway:** Open-source large-scale RLVR system with four named techniques: Clip-Higher
+  (decoupled upper clip ≈0.28 so low-probability positive-advantage "exploration" tokens keep
+  growing), Dynamic Sampling (resample until the batch contains no zero-variance groups), a
+  token-level policy-gradient loss, and Overlong Reward Shaping (soft penalty instead of a hard
+  truncation cliff). 50 points on AIME 2024 with the Qwen2.5-32B base; verl code released.
+  Abstract re-verified this pass.
+- **Applies to us?** Yes — three of the four techniques map one-to-one onto pain points:
+  Clip-Higher → entropy/breadth decay; Dynamic Sampling → our logged 21–34% zero-variance group
+  fraction; Overlong shaping → the 25-turn cap cliff. All trainer-side and LoRA-compatible.
+
+### Dr. GRPO (arXiv:2503.20783, 2025) (seed)
+
+- **Takeaway:** Identifies two GRPO optimization biases — dividing the advantage by the group
+  reward std and normalizing by sequence length — which together inflate the gradient of long and
+  incorrect responses; Dr. GRPO removes both, improving token efficiency. Also reports that
+  Qwen2.5 base models show strong reasoning even without prompt templates (pretraining priors). A
+  minimalist R1-Zero recipe with Dr. GRPO reaches 43.3% on AIME 2024 with a 7B base. Abstract
+  re-verified this pass.
+- **Applies to us?** Yes, cheaply — our episodes vary 10–25 turns with fractional rewards and
+  often-small within-group std, precisely the biased regime. A few-line change to the advantage
+  computation; debias before interpreting any penalty-style intervention.
+
+### Does RL Really Incentivize Reasoning Capacity Beyond the Base Model? (arXiv:2504.13837, 2025) (seed)
+
+- **Takeaway:** Systematic pass@k study across model families, RLVR algorithms, and math/code/
+  visual benchmarks: RLVR-trained models beat their base at small k but the base wins at large k —
+  RLVR reshapes the distribution onto already-reachable solutions rather than creating new ones;
+  six popular RLVR algorithms perform similarly; distillation does expand pattern coverage
+  (NeurIPS 2025 oral).
+- **Applies to us?** Directly — the formal statement of search-breadth collapse: channels tried
+  3.19 → 1.56 is pass@k narrowing in miniature. Monitor within-group pass@8/16 as a leading
+  collapse indicator; treat base-model breadth as the exploration budget to preserve; with
+  no-SFT/no-distillation allowed, entropy-preserving updates are the only restoration lever.
+
+### ProRL — Prolonged RL expands reasoning boundaries (arXiv:2505.24864, 2025) (seed)
+
+- **Takeaway:** The counterpoint: with KL control, reference-policy resetting, and a diverse task
+  suite, prolonged RL finds strategies the base model never samples even at large k — RL models
+  beat the base at pass@k including where the base scores 0; boundary expansion correlates with
+  base competence and training duration.
+- **Applies to us?** Yes — the strongest published argument that staged/resumed training with
+  fresh re-banded task pools (reference resetting in spirit) keeps expanding rather than
+  saturating, and that task-suite diversity is co-equal with the optimizer. The never-pass tasks
+  are attackable with duration + diversity, not proof of a ceiling.
+
+### Clip-Low / Clip-High entropy shifts (arXiv:2509.26114, 2025) (seed)
+
+- **Takeaway:** Shows the clipping parameters alone control entropy dynamics in RLVR: the lower
+  clip increases entropy, the upper-clip term decreases it — and relaxing the upper clip (DAPO's
+  Clip-Higher) prevents collapse; tuning them controls collapse and improves exploration (pass@k)
+  throughout training.
+- **Applies to us?** Yes — the cheapest single-knob experiment on this list: set ε_low = 0.2,
+  ε_high ≈ 0.28 and watch within-group entropy and pass@8.
+
+### Clip-Cov / KL-Cov (arXiv:2505.22617, 2025) (seed)
+
+- **Takeaway:** An empirical entropy law R = −a·e^H + b: performance is bought with entropy and the
+  ceiling is predictable at H = 0; Clip-Cov and KL-Cov clip or penalize updates on high-covariance
+  tokens to escape the collapse.
+- **Applies to us?** Yes — gives our entropy trajectory (0.46 → 0.31) a predicted ceiling and a
+  published escape hatch. Math-domain evidence; agent transfer is extrapolation.
+
+### Forking tokens (arXiv:2506.01939, 2025) (seed)
+
+- **Takeaway:** Only ~20% of tokens — high-entropy "forking" tokens — carry the RL signal;
+  restricting policy-gradient updates to forking tokens beats full-gradient updates on
+  Qwen3-14B/32B (+4.8–11 AIME) and matches on Qwen3-8B (NeurIPS 2025).
+- **Applies to us?** Yes, with a specific local reading: the decision after reading a date-bearing
+  message is the fork; copying an epoch timestamp is low-entropy and barely touched by
+  full-gradient RL. Masking updates to forking tokens concentrates signal on decisions. Requires
+  token-level masking hooks; math-domain caveat applies.
+
+### Revisiting Entropy in RL for Large Reasoning Models — Positive-Advantage Reweighting (arXiv:2511.05993, 2025) (seed)
+
+- **Takeaway:** Identifies three entropy-controlling factors — clipping thresholds, number of
+  off-policy updates, training-data diversity — and shows (theoretically and empirically) that
+  positive-advantage tokens are the primary drivers of entropy collapse. PAR scales down loss
+  weights on positive-advantage tokens to hold entropy while keeping pass@1 competitive (ACL 2026
+  Findings).
+- **Applies to us?** Yes on all three factors (our async off-policy caps are already conservative
+  but worth revisiting against staleness logs); PAR is a small loss-weighting change,
+  complementary to Clip-Higher.
+
+### Spurious Rewards (arXiv:2506.10947, 2025) (seed)
+
+- **Takeaway:** On Qwen models, GRPO with random rewards lifts MATH-500 by +21.4 (vs +29.1 for
+  real rewards) via clipping bias that amplifies high-prior behaviors; the effect fails on
+  Llama3/OLMo2.
+- **Applies to us?** As an interpretation, not a technique: Qwen-family RL gains are partly prior
+  amplification; where no prior exists (epoch decoding), RL alone will not conjure the behavior —
+  create it first (curriculum), then amplify. Ablate with construct-matched controls, because
+  Qwen-family numbers can flatter weak signals.
+
+**Surveys.**
+
+### The Landscape of Agentic Reinforcement Learning for LLMs (arXiv:2509.02547, 2025) (seed)
+
+- **Takeaway:** The 500+-work survey formalizing the shift from the degenerate single-step MDP of
+  preference-based post-training (one prompt, one response, T=1) to a POMDP (horizon >1, text+action
+  action space, step-wise rewards, partial observability); taxonomy of capabilities × applications;
+  consolidates environments and frameworks. ⚠️ An "L0/L1/L2" level taxonomy attributed to this
+  survey could not be verified — the informal community shorthand maps to single-turn RLVR /
+  agentic RL proper / RL-optimized infrastructure.
+- **Applies to us?** Two anchors: the preference-posttraining-vs-POMDP framing is the clean
+  justification for step-level credit (our GRPO is single-turn-shaped despite a multi-turn
+  problem), and its "amplifier vs new-knowledge" debate frames the ceiling question (Yue et al. vs
+  ProRL).
+
+### From Reasoning to Agentic: Credit Assignment in RL for LLMs (arXiv:2604.09459, 2026) (new)
+
+- **Takeaway:** Synthesizes 69 papers (56 core credit-assignment methods, Jan 2024 – Jul 2026)
+  under a granularity-by-methodology taxonomy plus a six-diagnostic framework mapping assumption
+  breaks — transition non-closure, partial observability, limited replay, heterogeneous actions,
+  weak intermediate verifiability, agent coupling — to estimators and evaluation controls. Shows
+  text-only histories can leave even the sign of credit unidentified; introduces a reporting card
+  linking each claim to its estimand, evidence provenance, and falsification test.
+- **Applies to us?** Applies — the six assumption breaks read like our failure ledger
+  (deterministic single-check failures; all-fail groups with mixed partial credit). Use the
+  diagnostics to choose the next credit-assignment method and to pre-register its evaluation
+  controls.
+
+## Registered adjacent papers (seed; full entries belong to other topic notes)
+
+One-line registry so nothing cited in the seed pass is lost; each belongs to a sibling topic
+(synthetic environments, curriculum/task authoring, adapter merging, memory, temporal capability):
+
+- **SynthAPIs** (arXiv:2610.37648, 2026) — environment-scaling law: across 458,752 tasks and 849
+  trained models, scaling tool and database diversity beats increasing task count as budgets grow,
+  and complexity yields larger gains. Directly informs synthetic-task diversity axes (schemas,
+  field formats including date formats, tool rosters).
+- **SynthAgent** (arXiv:2601.22511, 2026) — teacher-authored mock worlds, deliberately
+  underspecified instructions with a user simulator, rubrics crediting subgoals AND penalizing
+  forbidden behaviors; small models beat larger baselines across 14 datasets. Reward-side
+  decoupling of restraint from completion.
+- **AgentGym** (arXiv:2406.04151, 2024) — unified multi-environment framework plus AgentEvol
+  self-evolution; isolated single environments produce specialists (our env is deliberately
+  narrow).
+- **Agent-World** (arXiv:2604.18292, 2026) — self-evolving training arena co-evolving agent
+  policies with synthesized environments (citation metadata verified via the ARPO repository in the
+  seed pass).
+- **EnvGen** (arXiv:2403.12014, 2024) — an LLM adaptively generates training environments
+  targeting an RL agent's measured deficiencies; beats fixed curricula (COLM 2024).
+- **Self-Challenging agents** (arXiv:2506.01716, 2025) — the agent emits Code-as-Task (instruction
+  + verification function + tests) and trains on self-authored tasks; >2× for Llama-3.1-8B on
+  M³ToolEval and TauBench. Student-authored task generation stays inside our constraint (verifier
+  = world checks; the teacher only filters).
+- **Self-play SWE-RL (SSR)** (arXiv:2512.18552, 2025) — self-play inject-and-repair of synthetic
+  bugs specified as test patches; +10.4 SWE-bench Verified over the human-data baseline,
+  transferring to natural-language issues (ICML 2026). Inject-then-repair generates exactly-hard
+  near-miss tasks for free.
+- **Absolute Zero Reasoner** (arXiv:2505.03335, 2025) — one model proposes tasks maximizing its
+  own learning progress; a code executor validates both proposals and solutions; zero external
+  data. Known failure mode is verifier hacking — leak/solvability gates must scale with task
+  volume.
+- **Language Self-Play** (arXiv:2509.07414, 2025) — data-free self-play framing for language
+  agents.
+- **rStar-Math** (arXiv:2501.04519, 2025) — MCTS-guided self-evolution; 1.5–7B models rival
+  o1-preview without distillation from superior models (ICML 2025); its process preference model
+  is SL-trained — non-compliant for us as published. Compliant fragment: tree rollouts used only
+  to construct training groups.
+- **UI-TARS** (arXiv:2501.12326, 2025) — native GUI agent beating Claude on OSWorld (24.6 vs
+  22.0) and GPT-4o on AndroidWorld (46.6 vs 34.5); pipeline is SFT-heavy (non-compliant
+  contrast). Fragment: iterative training on reflective online traces.
+- **LoRA Soups** (arXiv:2410.13025, 2024) / **Model Soups** (arXiv:2203.05479, 2022) /
+  **WiSE-FT** (arXiv:2109.01903, 2021) — adapter/model averaging; LoRA Soups reports weighted
+  concatenation beating data mixing for skill composition (+43%/+12% over baselines). Averaging RL
+  adapters is unproven and on the human-ruling list (default NO).
+- **Memory-R1** (arXiv:2508.19828, 2025) — RL-trained memory manager (ADD/UPDATE/DELETE/NOOP),
+  152 training pairs, generalizes 3B–14B; memory tools change the eval surface → ruling needed.
+- **PRIMETIME** (arXiv:2504.16155, 2025) — even frontier models fail primitives like adding 250
+  calendar days to an ISO 8601 datetime: temporal capability is discrete, not a scale artifact.
+- **LLMs Can Learn Temporal Reasoning** (arXiv:2401.06853, 2024) — temporal gains via SFT
+  (non-compliant contrast for the DATE rung).
+- **Temporal-benchmark diagnosis** (arXiv:2610.29507, 2026) — temporal benchmarks conflate
+  arithmetic vs semantics; diagnose before training.
+- **Math-Shepherd** (arXiv:2312.08935, 2023) — step-value labels via Monte-Carlo rollouts without
+  human annotation; step-by-step PPO lifts Mistral-7B GSM8K 77.9 → 84.1. An env-outcome-trained
+  scorer enters the reward path → ruling needed (same family as WebRL's outcome-supervised reward
+  model).
+- **SFT vs RL early comparison** (arXiv:2501.17161, 2025) — systematic comparison supporting "SFT
+  stabilizes format, RL generalizes"; backs SFT-free pipelines when the base already parses calls.
+- **Tool-Star** (arXiv:2505.16410, 2025) — multi-tool RL with Self-Critic RL; marginal for our
+  fixed per-task toolsets.
+- **AutomationBench** (arXiv:2604.18934, 2026) — the benchmark paper; the public leaderboard shows
+  efficiency-class models at the top (a 62.2% flash-class model), i.e. the eval is not saturated by
+  scale — model class is not destiny on workflow-orchestration tasks.
+- **TraceGym / Envs-FORGE** — cited in the seed pass as small-model failure-targeted synthesis
+  priors (+0.3–2 gains) but without arXiv IDs; re-source before citing onward.
+
+## Synthesis for the project
+
+- **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
+  variant is available without breaking the fully-RL constraint.** GiGPO gets step-level
+  counterfactuals from repeated anchor states — our deterministic environment makes them abundant.
+  ARPO/AEPO spend rollout budget at high-entropy post-tool turns — exactly where our breadth
+  decisions live. TRACE turns a frozen reference into state values and credits each tool call by
+  TD — our executable checkers can play the reference role. arXiv:2505.11821 supplies the
+  turn-level GRPO formalization, and RSPO keeps outcome rewards as the objective while dense
+  rewards guide. These compose; they are not competing religions.
+- **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
+  stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
+  GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
+  MT-GRPO warn that densifying rewards only helps when reward discriminativeness aligns with
+  advantage direction — up to 14 points lost otherwise. Calibrate, don't just densify.
+- **The restraint-vs-completion trade-off now has a mechanism.** arXiv:2608.00301 shows group
+  normalization silently replacing designed penalties with an effective penalty of 1, drifting the
+  act/abstain threshold while training reward rises — a failure that reads as success in training
+  logs. The published repair (always-emitted confidence signal, thresholding only at deployment)
+  and Agentic Abstention's measurement frame (timely recall; the hardest case is instructions that
+  look feasible until the environment reveals otherwise — our carrier tasks) should be
+  pre-registered together.
+- **Entropy and breadth have a law and a cheap control surface.** The collapse-law literature
+  (R = −a·e^H + b; positive-advantage tokens as the driver; clip parameters as the control
+  surface) says our 0.46 → 0.31 decay has a predictable ceiling, and the fixes are small and
+  stackable: Clip-Higher, positive-advantage reweighting, forking-token masking, AEPO's
+  entropy-aware advantages. Yue et al. vs ProRL frames the strategic question — RLVR mostly
+  re-weights the base distribution unless KL control, reference resetting, task diversity, and
+  duration are all present, which our staged re-banding approximates.
+- **Reward shape at small scale is a first-class variable.** Sparse exact-match is worst even on
+  exact match (arXiv:2609.28765); fine-grained decomposition wins (ToolRL); dynamic thresholds
+  beat fixed ones (Time-R1). Our partial-credit design is directionally supported — but
+  MT-GRPO's calibration methodology is the missing discipline, and RSPO/VPR say to anchor dense
+  signals to outcomes or oracles rather than letting them become the objective.
+- **Existence proofs now exist at our exact model class.** Qwen3.5-4B wins multi-turn
+  tool-calling RL (63.8 → 66.7 on τ-bench airline, beating GPT-4.1); Qwen3-4B jumps 7.2 → 35.6 on
+  BrowseComp-Plus under pure RL with no SFT; Qwen3.5-0.8B gains 3.8× with GRPO and a tool loop.
+  Pure-RL, no-SFT, small-model-beats-frontier is no longer a bet — the open question is which
+  credit/reward variant transfers to assertion-checked finance workflows.
+- **What still has no literature:** epoch-timestamp decoding inside agent episodes (nearest:
+  Time-R1's dynamic rule rewards plus PRIMETIME's capability framing — the seed pass's gap finding
+  stands); turn-cap shaping for tool agents specifically; and paired-eval protocols for ±5–10-pt
+  noise at n=100 (the 3-seed × held-out-7-benchmarks protocol of arXiv:2609.28765 is the closest
+  template).
+
+## Open questions / gaps
+
+- **HCAPO** (hindsight credit assignment for policy optimization, referenced inside the CA survey,
+  arXiv:2604.09459) — not yet fetched; first candidate for the next pass.
+- **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
+  async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
+- **Constraint rulings needed before building:** whether a frozen reference model used only as a
+  value estimator (TRACE) or a skill-conditioned self-teacher (AgentOPSD) sits inside the
+  no-distillation constraint; whether env-outcome-trained scorers (Math-Shepherd family) count as
+  "task rewards"; adapter averaging (registry items).
+- **Deterministic-environment credit assignment** — where a single failing check separates pass
+  from fail — has no direct paper; the CA survey's restored-state identification framework is the
+  closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
+  TRACE-style machinery.
+- **Reward calibration for assertion-suite rewards** (MT-GRPO's discriminative analysis) is
+  untested on a benchmark shaped like ours; candidate for a pre-registered local study.
+- **Between-training-seed variance** is unmeasured locally; arXiv:2609.28765's 3-seed protocol is
+  the cheapest template.
+- **TraceGym / Envs-FORGE** circulate without IDs in the seed pass — re-source or drop.
