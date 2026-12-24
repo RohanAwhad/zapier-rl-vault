@@ -18,7 +18,13 @@ products land in the private repo's files, which the vault distills.
   pre-registered predictions and binary verdicts (SUPPORTED / WEAKLY SUPPORTED /
   INCONCLUSIVE / REFUTED; KEEP / REVERT).
 - How it should use this vault: ask questions via the Q&A protocol (root `AGENTS.md`);
-  its research stage should read `research/` instead of re-searching from scratch.
+  its research stage starts from `research/` (pre-graded literature with
+  applies-to-us verdicts) and searches externally only for what the vault lacks;
+  `projects/finance-rl/findings.md` and `experiment-register.md` answer most
+  "what do we already know" questions faster than devlogs.
+- Loop → vault: it appends open research questions to
+  `research/loop-questions.md` (the one file it owns); the keeper routes them into
+  the gap list and its 8-hourly topic passes target them.
 - Vault → loop: `research/` notes are citable inputs for its research stage; the
   experiment register mirrors the private `EXPERIMENTS.log` (sanitized).
 - It should never wait on the vault to make decisions — the vault is a read-mostly

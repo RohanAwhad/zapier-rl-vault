@@ -46,6 +46,7 @@ note (`projects/finance-rl/history/`, `research/`) and read it before answering.
 | `projects/finance-rl/recipes-and-gotchas.md` | transferable mechanics (sanitized) |
 | `projects/finance-rl/history/` | era-by-era distilled history (append-only) |
 | `research/` | literature survey notes, one file per topic |
+| `research/loop-questions.md` | research requests from the autoresearch loop; keeper routes + answers |
 | `people/` | durable notes about the humans/agent sessions involved |
 | `templates/` | note templates (`era_note.md`, `research_note.md`) |
 
@@ -121,6 +122,10 @@ The vault continuously absorbs relevant literature (arXiv and beyond):
   near-duplicate. Follow `templates/research_note.md`. Every paper gets: title, arXiv
   ID, year, 2-3 line takeaway, and an explicit **"applies to us?"** verdict judged
   against the project lens in `research/README.md`.
+- **Loop questions:** the autoresearch loop appends research requests to
+  `research/loop-questions.md` (the one file it owns). The sync pass routes unanswered
+  ones into the ranked gap list in `research/README.md`; topic passes answer them in
+  their notes and mark the entries `answered in <note>`.
 - **After each pass:** update `research/README.md` (index + `last_ingested` dates),
   commit, push.
 
