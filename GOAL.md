@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-24
-synced_from: private autoresearch/GOAL.md + STATE.md, 2026-12-24
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-24 (evening sync)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -25,6 +25,12 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
   the 4B's never-pass dev tasks — that sub-pool is the learnable target.
+- In flight: stage 7 (#E076, exp084) training from s650, steps 651-780. The registered
+  cap-share trigger fired ~s677, forcing a halfway eval of s672: 40.6% / 0.772 (single
+  nine-block; eval turn-cap share 8.6%) — no stop condition met. Checkpoints are
+  s672/s704/s736/s768/s780 (interval 32 — there is no s715); the s736 exploratory read
+  is armed, then s780 primary + confirmation early Dec 25 (UTC). Pre-registered
+  prediction: +7 [+3, +11] two-run.
 
 ## Constraints
 
@@ -78,3 +84,6 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 - **2026-12-21:** staged RL with data refresh → exp071 s325: 34.9% / 0.738.
 - **2026-12-22 (current):** bar raised to GLM-5.3's 59.0%. Cycles 1-3 → stage-6 K-v2
   (exp083 s650): 42.7% two-run. Stage 7 (#E076, exp084) training as of 2026-12-24.
+- **2026-12-24 (evening):** stage-7 halfway check — the registered trigger forced an
+  s672 eval: 40.6% / 0.772 single nine-block, no stop condition met; training
+  continues toward s780. No new best; the bar and current best are unchanged.

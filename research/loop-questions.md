@@ -30,32 +30,32 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Our never-pass families (unstated IRS exemptions, date-coupled holds) sit at 0% training pass; SOAR-style stepping stones are our compliant candidate but evidence at 4B is thin.
 - **Gates:** Stage-8 design; the VOID branch of #E076.
 - **Raised by:** cycle 3 / #E076 early readout (s7exempt 0%).
-- **Status:** open
+- **Status:** routed to the curriculum-and-staged-rl pass (2026-12-24)
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?
 - **Why it matters:** Our stage-7 twin pairs test this; Thinking Machines' reward-seeking post is the only precedent we found (55%→5% misbehavior) and it's full-parameter at larger scale.
 - **Gates:** #E076 mechanism bar S (A-violations per acted-on item ≤0.75×).
 - **Raised by:** cycle 3 / #E077 design.
-- **Status:** open
+- **Status:** routed to the reward-design pass (2026-12-24)
 
 ## 2026-12-24 — Turn-budget shaping that never punishes passing long rollouts?
 - **Question:** Any published agent-RL reward design that penalizes turn-count only on FAILING rollouts (or otherwise converts cap-hit waste without suppressing the ~28% of cap-hitters that pass)? DAPO's overlong penalty is unconditional; we need the conditional form.
 - **Why it matters:** 16% of our eval rollouts hit the 25-turn cap; 47/171 of them pass — a blanket penalty would punish the passing ones.
 - **Gates:** #E077 (soft-cap arm) design validation.
 - **Raised by:** cycle 3 / analysis.
-- **Status:** open
+- **Status:** routed to the reward-design pass (2026-12-24)
 
 ## 2026-12-24 — Success-conditional resampling: does replacing zero-advantage groups mid-batch beat post-hoc filtering?
 - **Question:** DAPO's dynamic sampling resamples until the batch holds enough informative groups. Has anyone measured this at small scale with GRPO where zero-advantage share is 20-35%? What's the gain over our current post-hoc filter?
 - **Why it matters:** Our zero-advantage share is 0.21-0.34 (dead gradient mass); prime-rl filters post-batch instead of resampling.
 - **Gates:** Stage-8 trainer-config decision (a same-trainer config diff).
 - **Raised by:** cycle 3 / rl-mechanics literature verdict.
-- **Status:** open
+- **Status:** routed to the agentic-rl-methods pass (2026-12-24)
 
 ## 2026-12-24 — Environment-composition scaling at fixed row count: DB profiles vs new specs?
 - **Question:** SynthAPI + How-Data-Scales say environment diversity beats task count (α_env 0.41 > α_task 0.26) — but both train by distillation. Any pure-RL evidence that multiplying DB profiles per spec (S=2-4) at fixed spec count beats new specs?
 - **Why it matters:** We shipped 1,190 profile instances as a sub-hypothesis of #E076; its falsifier is "profiles behave content-only".
 - **Gates:** #E076 S-axis sub-readout; stage-8 data mix.
 - **Raised by:** cycle 3 / #E075 build.
-- **Status:** open
+- **Status:** routed to the synthetic-data-and-environments pass (2026-12-24)

@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-24
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-24
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-24 (evening sync)
 ---
 
 # finance-rl — experiment register
@@ -205,3 +205,11 @@ E required content, F required record. Eval protocol and decision rules:
 - **#E075 stage-7 build** is shown above as RUNNING; it completed at 635 primary
   rows + 1,190 DB-profile instances (109.6M tokens), with the unstated-exemption
   pilot at 80% gold-recall.
+- **2026-12-24 (evening):** #E076's forced s672 eval completed — 40.6% / 0.772 /
+  121.7 failed (single nine-block), eval turn-cap share 8.6% (< the 10% stop bar) and
+  pass −2.3 [−5.0, +0.3] vs stage start (the ≤ −3 stop bar not met) → NO STOP; the
+  training-side cap rise (18-21%) is data length, not looping collapse. Read-plan
+  correction: checkpoint interval 32 means there is no s715 — checkpoints are
+  s672/s704/s736/s768/s780, so s672 was the halfway read; the s736 exploratory read
+  is armed, then s780 r9f + r9c. A platform-wide restart briefly stopped all
+  workspaces; training survived (~step 732), evals re-armed on the primary cluster.

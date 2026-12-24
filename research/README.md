@@ -153,7 +153,9 @@ Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B,
 requires converting never-pass tasks (+16.3 pts to the bar, ~61-62% point estimate) —
 and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
-items below serve Q2-Q7 and the never-pass conversion requirement.
+items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
+marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
+2026-12-24 (evening sync).
 
 1. **Turn-localised credit assignment for deterministic single-check failures**
    (serves Q6; the only mechanism GOAL names as a candidate for the never-pass pool).
@@ -164,6 +166,13 @@ items below serve Q2-Q7 and the never-pass conversion requirement.
    env-outcome-trained scorer) before building. Flagged in
    [agentic-rl-methods.md](agentic-rl-methods.md); MT-GRPO's reward-calibration
    methodology additionally needs a pre-registered local study, not just ingestion.
+   *Loop inbox (2026-12-24, routed to the agentic-rl-methods pass):* success-conditional
+   resampling — does DAPO-style mid-batch dynamic sampling beat post-hoc
+   zero-advantage filtering at small scale (our zero-advantage share is 0.21-0.34)?
+   GiGPO itself drops in priority: its anchor-state credit is dead for this program
+   (a free pre-check on existing traces failed the shared-anchor bar, #E078,
+   2026-12-24 — the s650 policy is high-entropy from turn 1); TRACE / RSPO / MT-GRPO
+   stay.
 2. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -177,6 +186,10 @@ items below serve Q2-Q7 and the never-pass conversion requirement.
    reward shapes. No ingested paper trains when-not-to-act under verifiable rewards —
    named as a gap in [reward-design.md](reward-design.md) and
    [agentic-rl-methods.md](agentic-rl-methods.md).
+   *Loop inbox (2026-12-24, routed to the reward-design pass):* published ablations of
+   restricted/authorized task-twin training (same world, hold present vs removed) at
+   small scale under partial-credit rewards — gates #E076's mechanism bar S
+   (A-violations per acted-on item ≤ 0.75×).
 4. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
    core requirement). Ingest SOAR full text, PSP (privileged hints — pending the
    hint-authoring ruling), Depth Before Breadth, Where-to-Start, and the prefix-replay
@@ -185,6 +198,11 @@ items below serve Q2-Q7 and the never-pass conversion requirement.
    [small-model-capacity.md](small-model-capacity.md),
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
+   *Loop inbox (2026-12-24, routed to the curriculum-and-staged-rl pass):* RL-only
+   scaffolds for q≈0 families — stepping stones, partial cues in the environment
+   rather than the prompt, reward-side gating — without teacher hints in the training
+   prompt (pending ruling). Gates stage-8 design and #E076's VOID branch (s7exempt
+   training pass 0%).
 5. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -224,3 +242,16 @@ items below serve Q2-Q7 and the never-pass conversion requirement.
     Tuning's confound, and TraceGym (re-source before citing) are the leads, and the
     restart-control arm that would isolate the refresh effect is designed locally.
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
+11. **Conditional turn-budget shaping** (gates #E077, the queued soft-cap arm; routed
+    to the reward-design pass, thinking-token-budget angle to
+    [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL
+    reward that penalizes turn count only on failing rollouts — DAPO's overlong
+    penalty is unconditional, and 47/171 of our cap-hitting rollouts pass, so a
+    blanket penalty punishes them. *Loop inbox (2026-12-24).*
+12. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
+    sub-readout and the stage-8 data mix; routed to the
+    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).
+    Environment diversity beats task count in the distillation-trained scaling
+    studies (α_env 0.41 > α_task 0.26) — is multiplying DB profiles per spec (S=2-4)
+    at fixed spec count better than new specs under online RL? *Loop inbox
+    (2026-12-24).*

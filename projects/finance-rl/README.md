@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-24
-synced_from: private autoresearch/STATE.md + README.md + devlogs.md, 2026-12-24
+synced_from: private autoresearch/STATE.md + README.md + EXPERIMENTS.log + devlogs.md, 2026-12-24 (evening sync)
 ---
 
 # finance-rl — current status
@@ -37,10 +37,20 @@ difficulty-filter training tasks. Full contract, constraints, open questions:
 - **Running now:** stage 7 (#E076, exp084) training from exp083 s650, steps 651-780,
   on a dedicated 8xH100 cloud workspace — restraint constructs paired with completion
   pressure (twin rows), search-rewarding enumeration rows, never-pass forms, on a
-  replay-heavy anchor pool. Reads: s715 exploratory ~18:30 UTC today; s780 primary +
-  confirmation early Dec 25 (UTC), vs exp083 s650's own two nine-blocks. Pre-registered
-  prediction: +7 [+3, +11] two-run. Queued: #E077 soft-cap arm (exp085); #E078
-  (GiGPO-style anchor-state credit) not funded this cycle.
+  replay-heavy anchor pool. Pre-registered prediction: +7 [+3, +11] two-run vs exp083
+  s650's own two nine-blocks.
+- **Stage-7 halfway read (forced, 2026-12-24 evening):** the registered cap-share
+  trigger fired ~s677 (training cap share 18-21% vs the 6.8% early-stage baseline),
+  forcing an eval of s672: **40.6% / 0.772 / 121.7 failed** (single nine-block) —
+  eval turn-cap share 8.6% and pass −2.3 [−5.0, +0.3] vs stage start; neither stop
+  bar met (cap > 10%, or pass ≤ −3 with CI excluding 0) → **no stop**. The
+  training-side cap rise is data length, not looping collapse (eval cap 8.6% vs the
+  s650 base's 16.3%). Read-plan correction: checkpoint interval 32 means there is no
+  s715 — s672 was the halfway read; the s736 exploratory read is armed, then s780
+  primary + confirmation early Dec 25 (UTC). A platform-wide restart briefly stopped
+  all workspaces; training survived (~step 732) and the evals were re-armed on the
+  primary cluster. Queued: #E077 soft-cap arm (exp085); #E078 (GiGPO-style
+  anchor-state credit) not funded this cycle.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -155,9 +165,11 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 
 ## Next steps
 
-- **Read stage 7** (#E076, exp084) at s780 — primary + confirmation nine-blocks vs
-  exp083 s650's own two nine-blocks, expected early Dec 25 (UTC); the s715 exploratory
-  read lands ~18:30 UTC today. Pre-registered prediction: +7 [+3, +11] two-run.
+- **Read stage 7** (#E076, exp084): s736 exploratory read armed (on the primary
+  cluster, post-restart); s780 primary + confirmation nine-blocks vs exp083 s650's
+  own two nine-blocks, expected early Dec 25 (UTC). Pre-registered prediction:
+  +7 [+3, +11] two-run. The forced s672 halfway read (40.6%, no stop) is recorded
+  in the Status section above.
 - **#E077 soft-cap arm** (exp085) queued for the first free training lane once exp084
   is stable.
 - **Stage-8 candidates from the cycle-3 literature review (~110 papers):** coarse→fine
