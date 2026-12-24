@@ -46,13 +46,13 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, the entropy-performance law, attribution discipline | 2026-12-24 | 15 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, verifier soundness gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 15 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (228 total).
+Counting rule: "papers" is the number of full template entries per note (237 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~47 further papers as compact seed entries, and
+carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass), and
 [prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers. Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
@@ -115,7 +115,9 @@ release posts / repository documentation in
   concentrate exactly on the hard band.** RL-trained agents hack more than their
   non-RL twins, extensional end-state checks induce shortcuts, half of dead synthetic
   environments are verifier faults, and label audits find double-digit error rates.
-  Carried by [reward-design.md](reward-design.md),
+  Generated verifiers add the mirror failure — they reject invalid solutions more
+  reliably than they accept valid ones, and gold-only self-testing hides it
+  (VerifierBench). Carried by [reward-design.md](reward-design.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [glm-qwen-recipes.md](glm-qwen-recipes.md), and
@@ -242,8 +244,12 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
 8. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
-   adopt IPT-style isomorphic task variants and adversarial must-fail probes as
-   acceptance gates. Leads in
+   adopt IPT-style isomorphic task variants, adversarial must-fail probes, and
+   VerifierBench-style alternative-valid-solution checks as acceptance gates
+   (VerifierBench is now a full entry in
+   [synthetic-data-and-environments.md](synthetic-data-and-environments.md): generated
+   verifiers reject invalid solutions more reliably than they accept valid ones, and
+   gold-only self-testing shares the verifier's assumptions). Leads in
    [reward-design.md](reward-design.md) and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 9. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
@@ -275,4 +281,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     Environment diversity beats task count in the distillation-trained scaling
     studies (α_env 0.41 > α_task 0.26) — is multiplying DB profiles per spec (S=2-4)
     at fixed spec count better than new specs under online RL? *Loop inbox
-    (2026-12-24).*
+    (2026-12-24).* **Partially answered by the 2026-12-24 synthetic-data pass**
+    (new full entries: Harness Scaling 2610.29458, Endless Terminals 2601.16443,
+    Paying Less Generalization Tax 2601.18217, EnvLunch 2610.33817, DIVE 2603.11076,
+    EnvFactory 2605.18703, WildAWM 2610.26828, OfficeRL 2612.13448, VerifierBench
+    2610.28679; compact: Banyan 2606.00880): pure-RL structural-diversity scaling is
+    published for adjacent axes — structured harness variation at fixed
+    task+environment, environment-count scaling with vanilla PPO, state-richness
+    randomization — and diversity beats quantity at matched budget (DIVE, SFT-heavy);
+    a direct S-axis pure-RL ablation is still missing, so the #E076 sub-readout
+    remains the decisive local experiment.

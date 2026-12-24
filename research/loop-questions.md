@@ -65,4 +65,15 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** We shipped 1,190 profile instances as a sub-hypothesis of #E076; its falsifier is "profiles behave content-only".
 - **Gates:** #E076 S-axis sub-readout; stage-8 data mix.
 - **Raised by:** cycle 3 / #E075 build.
-- **Status:** routed to the synthetic-data-and-environments pass (2026-12-24)
+- **Status:** partially answered in synthetic-data-and-environments.md (2026-12-24) — no
+  published ablation multiplies DB profiles per spec under pure RL. Nearest pure-RL
+  evidence, now ingested: structured per-task variation at fixed task+environment
+  generalizes when organized as balanced factorial coverage (Harness Scaling,
+  arXiv:2610.29458); vanilla-PPO environment-count scaling with no SFT or distillation
+  (Endless Terminals, arXiv:2601.16443); state information richness — not realism —
+  predicts cross-domain generalization, with distractive-feature randomization as a
+  cheap lever (arXiv:2601.18217); diversity beats quantity at 4x less data but under
+  an SFT-heavy mix (DIVE, arXiv:2603.11076); 85 verified environments beat 5x more
+  (EnvFactory, arXiv:2605.18703). Diversity plateaus exist in continual RL (Banyan,
+  arXiv:2606.00880) — pre-register a saturation readout. A direct S-axis pure-RL
+  ablation remains open; the #E076 sub-readout stays decisive.
