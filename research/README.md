@@ -42,20 +42,21 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases; the RLVR-as-amplifier evidence; constraint-legal middle paths (feedback-conditioned self-distillation) | 2026-12-24 | 15 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
+| [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, the entropy-performance law, attribution discipline | 2026-12-24 | 15 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, verifier soundness gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 15 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (201 total).
+Counting rule: "papers" is the number of full template entries per note (217 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
-papers one-line, and
-[synthetic-data-and-environments.md](synthetic-data-and-environments.md) carries ~47
-further papers as compact seed entries and cross-topic pointers. Entries counted above
-include non-arXiv sources where a note cites them as primary evidence: industry blogs
-and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md) (6 arXiv
-papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
+papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
+carries ~47 further papers as compact seed entries, and
+[prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers. Entries
+counted above include non-arXiv sources where a note cites them as primary evidence:
+industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
+(6 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
 release posts / repository documentation in
 [glm-qwen-recipes.md](glm-qwen-recipes.md) (12 + 3).
 
@@ -120,7 +121,8 @@ release posts / repository documentation in
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [tool-use-training.md](tool-use-training.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
-  [agentic-rl-methods.md](agentic-rl-methods.md), and
+  [agentic-rl-methods.md](agentic-rl-methods.md),
+  [prompt-optimization.md](prompt-optimization.md), and
   [glm-qwen-recipes.md](glm-qwen-recipes.md).
 - **The tool interface is a causal variable, and training-data coverage bounds
   schema robustness.** Rendering, naming, and factoring of the same executable
@@ -131,6 +133,19 @@ release posts / repository documentation in
   training data" — so schema/naming diversity in synthetic task authoring is a
   first-class requirement, not cosmetics. Carried by
   [tool-use-training.md](tool-use-training.md).
+- **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
+  and transfer to a held-out real benchmark fails unless the protocol meets named
+  conditions.** The failure mode is now literature-backed (prompt distributional
+  overfitting — longer prompts, sample-specific rules, poor OOD generalization) and
+  matches era-06 exactly: scalar-metric selection on an entity-overlapping synthetic val
+  bought +15.9% rel val and lost ~24 net tasks on the real set; even real-data
+  optimization overfit a 50/50 split at a 300-call budget. Transfer conditions the
+  era violated: topic-disjoint splits, decomposed per-dimension feedback (scalar
+  rewards make held-out transfer negative), selection sets where prompt variance
+  dominates response variance, and length/scope regularization. Under eval noise, RL
+  retains most of its attainable gain where prompt selection reads noise — endorsing
+  the pivot. Carried by
+  [prompt-optimization.md](prompt-optimization.md); couples to the eval-noise theme.
 
 ## Ranked gaps — what to ingest next
 
