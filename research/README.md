@@ -39,7 +39,8 @@ overnight and midday passes; benchmarks-and-eval-methodology in the 2026-12-25 m
 landscape, and midday passes and in the midday landscape re-check; glm-qwen-recipes in the 2026-12-25 early-morning and midday passes;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning and midday architectures passes; tool-use-training in the
-2026-12-25 morning tools pass; prompt-optimization in the 2026-12-25 morning pass;
+2026-12-25 morning and afternoon tools passes; prompt-optimization in the
+2026-12-25 morning pass;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight and
 morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
 2026-12-25 overnight and morning passes.
@@ -57,9 +58,9 @@ morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 33 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 25 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 34 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; the breadth-unrewarded gap | 2026-12-25 | 44 |
 
-Counting rule: "papers" is the number of full template entries per note (458 total).
+Counting rule: "papers" is the number of full template entries per note (464 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~61 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -290,7 +291,19 @@ release posts / repository documentation in
   (DIVER/DPEPO/PSE) as a constraint-legal #E080 candidate. Counterpoint: in
   repository navigation, depth of execution-aware exploration beat breadth of tool
   diversity (RepoNavigator, arXiv:2512.20957) — breadth's value is domain-dependent,
-  so the local validity-aware diagnosis still gates any intervention. Carried by
+  so the local validity-aware diagnosis still gates any intervention.
+  *Update (2026-12-25 afternoon tools pass, tools note):* breadth now has
+  explicit-objective neighbors and a mechanism link — SPaRK (arXiv:2507.11371)
+  trains a dual answer-quality + tool-diversity reward (offline PPO, 8B,
+  GPT-4o-judged, rarity-first exploitation → higher tool-selection entropy),
+  Diversity Over Frequency (arXiv:2606.00096) documents training-time
+  tool-use collapse in VLM agents and shows incentivizing usage frequency
+  yields "only marginal gains" while entropy regularization on rollout
+  diversity carries the performance, and TRUST (arXiv:2606.06976) ties
+  decision-oriented RL to "weaker exploration signals" via weakened
+  uncertainty separation — none at 4B/LoRA/partial-credit, so the
+  validity-aware diagnosis still gates, now with a published
+  frequency-vs-diversity warning for #E080's design. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -610,6 +623,17 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    (arXiv:2611.24697, agentic-rl-methods.md) — while reads-style breadth retained across
    stage transitions in a multi-turn partial-credit agent remains measured nowhere; the
    R3 gate stays locally novel with three instrument templates to adapt.
+   *Update (2026-12-25 afternoon tools pass, tool-use-training.md):* the
+   reward-side menu gained its first explicit tool-diversity entries — SPaRK
+   (arXiv:2507.11371: offline PPO at 8B, judge-scored rarity-first diversity
+   reward, higher tool-selection entropy at competitive accuracy),
+   Diversity Over Frequency (arXiv:2606.00096: entropy regularization; usage
+   incentives bought "marginal gains" while rollout diversity carried
+   performance), ParaManager (arXiv:2604.17009: diversity in a four-objective
+   RL balance, SFT+RL orchestration) — all far from
+   4B/LoRA/online-GRPO/partial-credit, and none measures reads-style breadth
+   or retention across stages; the R3 gate stays decisive, with #E080's
+   re-dose now warned to key on distinct reads, not call counts.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -728,6 +752,14 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    YAML worlds simulated by LLMs), an external calibration point for the never-pass
    carrier pool and a copyable authoring pattern; training-side conversion machinery
    for allusion-reading remains unpublished.
+   *Update (2026-12-25 afternoon tools pass, tool-use-training.md):* the
+   training-side adjacent shape now exists — TTExplore (arXiv:2605.24828)
+   RL-trains a 7B thinker to infer implicit rules from interaction history
+   (task-level scores as indirect rewards, one thinking node per trajectory;
+   +14-19 points over five embodied tasks), the hidden-rule-inference
+   family's first training result — but its mechanism is
+   feedback-inference, not pointer-following, so allusion-reading
+   conversion machinery stays unpublished.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the

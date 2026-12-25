@@ -37,6 +37,19 @@ tool-response interruption training (TRIAL), a single-tool action-abstraction RL
 against their arXiv abstract pages on 2026-12-25; RepoNavigator's v6 full text was also
 read. One compact registration (ToolSearcher) added in the gaps.
 
+Ingestion pass 5 (2026-12-25, afternoon): +6 entries marked **(new)** — the
+first explicit tool-diversity reward objective in this note (SPaRK), a VLM
+tool-use-collapse study that separates usage frequency from rollout diversity
+(Diversity Over Frequency), uncertainty-aligned decision rewards (TRUST),
+failure-conditioned recovery RL at our exact base class (FC-SWE),
+execution-grounded action-level credit with a named zero-advantage diagnosis
+(AnyTool-Agent/EGPO), and the first training-side result in the implicit-rule
+family (TTExplore). One compact registration (ParaManager) added in the gaps;
+the recovery-vs-decision-quality decomposition surfaced by search (BudgetMix,
+arXiv:2611.06483) was found already cross-registered in
+[small-model-capacity.md](small-model-capacity.md) and was not re-added. All
+new entries were verified against their arXiv abstract pages on 2026-12-25.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -153,6 +166,31 @@ read. One compact registration (ToolSearcher) added in the gaps.
   step-level supervision, multi-turn). Evidence that when-to-call restraint and
   which-tool selection can emerge from outcome reward alone, i.e. we do not need
   process rewards to target the restraint axis.
+
+### Step-wise Policy for Rare-tool Knowledge (SPaRK): Offline RL that Drives Diverse Tool Use in LLMs (arXiv:2507.11371, 2025) (new)
+
+- **Takeaway:** "a reinforcement learning framework that teaches large
+  language models to explore diverse tool usage patterns beyond conventional
+  high-temperature sampling." A "dual-objective reward system that
+  simultaneously optimizes for answer quality and tool diversity" trains
+  Llama-3.1 8B through offline PPO on synthetic MMLU-Pro trajectories, with
+  "a rarity-first exploitation strategy where a GPT-4o judge scores candidate
+  actions across eight distinct tools plus chain-of-thought reasoning, with
+  the policy favoring less-frequently used but still viable tools." Result:
+  "competitive performance across 14 MMLU-Pro categories while exhibiting
+  significantly higher entropy in tool selection" than baseline and SFT.
+- **Applies to us?** Partially — the first entry in this note that makes
+  tool diversity an *explicit* reward objective, which reframes the breadth
+  gap: published, but in a configuration far from ours (offline PPO,
+  full-parameter 8B Llama, GPT-4o-judged action scoring, single-step
+  QA-style tasks — not online GRPO, not 4B/LoRA, not multi-turn partial
+  credit, not verifier-scored). Transferable fragments: the dual-objective
+  shape (quality + diversity) is a constraint-legal reward add-on candidate
+  for #E080's breadth re-dose, and rarity-first exploitation (favor
+  rarely-used-but-viable tools) is a concrete knob our reward lacks.
+  Verification caveat: the abstract carries no headline numbers, the
+  diversity signal is model-judged rather than executable, and the full
+  text is unread.
 
 ### Advancing SLM Tool-Use Capability using Reinforcement Learning (arXiv:2509.04518, 2025)
 
@@ -538,6 +576,31 @@ read. One compact registration (ToolSearcher) added in the gaps.
   reduction quantifies the prompt-side schema cost small models pay, supporting
   the schema-rendering ablation already flagged.
 
+### Test-Time Deep Thinking to Explore Implicit Rules (TTExplore / Exp-Thinker) (arXiv:2605.24828, 2026) (new)
+
+- **Takeaway:** Agents "often fail in environments governed by implicit
+  rules -- hidden constraints that cannot be observed directly and must be
+  inferred through interaction," falling "into repetitive trial-and-error
+  loops, ultimately leading to task failure." TTExplore adds "a thinker
+  component [that] analyzes interaction history to infer these implicit
+  rules and guide an actor," trained by "a novel and stable reinforcement
+  learning pipeline" that uses "accurate task-level scores as indirect
+  rewards to bypass the difficulty of evaluating intermediate reasoning"
+  and retains "only a single thinking node per trajectory to alleviate
+  reward sparsity." The trained 7B Exp-Thinker "improves baseline agent
+  performance by an average of 14-19 points" across five text-based
+  embodied tasks.
+- **Applies to us?** Partially — the carrier gap's first *training-side*
+  result: RL can train environment-side implicit-constraint handling when
+  the reward bypasses intermediate-reasoning evaluation (task-level scores
+  only, one thinking node per trajectory — the same sparsity logic as our
+  executable outcome reward). But the mechanism is rule *inference from
+  interaction feedback*, not pointer-following: nothing here reads a
+  message the request only alludes to, so the allusion-reading shape our
+  never-pass carriers need stays untrained in print. Domain caveats:
+  embodied text tasks, a thinker-actor split (an extra model at
+  inference), 7B full-parameter.
+
 ### Notation Matters: A Benchmark Study of Token-Optimized Formats in Agentic AI Systems (arXiv:2605.29676, 2026)
 
 - **Takeaway:** Benchmarks token-optimized notations (TOON, TRON) against JSON on
@@ -554,6 +617,30 @@ read. One compact registration (ToolSearcher) added in the gaps.
   + parser pair across training and eval — a mismatch there is a silent killer
   (our own parser choice already proved load-bearing: the wrong parser silently
   yields zero valid calls, i.e. zero reward signal).
+
+### Diversity Over Frequency: Rethinking Tool Use in Visual Chain-of-Thought Agents (arXiv:2606.00096, 2026; ICML 2026) (new)
+
+- **Takeaway:** Identifies "a tool-use collapse phenomenon: models
+  progressively stop using tools while still achieving higher task
+  accuracy," plus "a clear asymmetry: (i) completely eliminating tool use
+  degrades performance, whereas (ii) incentivizing tool use yields only
+  marginal gains despite substantially increasing usage." The mechanism:
+  "vanilla training and tool-use encouragement both reduce rollout
+  diversity." Adding "an entropy regularization term to encourage diverse
+  rollout exploration" achieves the best performance "despite gradually
+  declining tool usage" — a training-time view of tools as scaffolding,
+  where broader exploration over generation and tool invocation is the
+  operative variable.
+- **Applies to us?** Directly, mechanistically — the published twin of our
+  3.19 → 1.56 channel collapse (tool use collapsing during training while
+  headline accuracy rises), and the sharpest design warning yet for #E080:
+  incentivizing *usage frequency* bought almost nothing, while restoring
+  *rollout diversity* (entropy regularization) carried the gains — so a
+  breadth re-dose must key on distinct reads (diversity), not call counts
+  (frequency), exactly the R3-vs-traffic distinction our gate encodes.
+  Entropy regularization is config-level and constraint-legal. Domain
+  caveat: visual CoT agents (3D spatial reasoning, medical VQA), not
+  finance tool-calling.
 
 ### On Effectiveness and Efficiency of Agentic Tool-calling and RL Training (arXiv:2606.00135, 2026; ICML 2026)
 
@@ -586,6 +673,33 @@ read. One compact registration (ToolSearcher) added in the gaps.
   are worse supervision than clean single-turn, so multi-turn synthetic data
   needs the same banding discipline as everything else. Trained at our scale
   class (Qwen3-4B multi-turn).
+
+### Exploring Agentic Tool-Calling Decisions via Uncertainty-Aligned Reinforcement Learning (TRUST) (arXiv:2606.06976, 2026) (new)
+
+- **Takeaway:** Agents make "suboptimal tool-use decisions, including
+  unsupported tool invocation and hallucinated direct responses," errors
+  that "accumulate ... throughout multi-step interactions"; prior fixes
+  (inference-time correction, outcome/checklist rewards) "leav[e] the
+  uncertainty characteristics of agent decisions underexplored." Key
+  observation: "decision-oriented reinforcement learning tends to weaken
+  the uncertainty separation between correct and incorrect actions,
+  resulting in overconfident mistakes and weaker exploration signals."
+  TRUST "incorporates uncertainty quantification into reward design as a
+  repulsive force for maintaining uncertainty separation," with
+  "lightweight key-turn annotations" for unified multi-turn post-training;
+  it "consistently enhances both decision quality and agent performance
+  while maintaining more reliable uncertainty estimates."
+- **Applies to us?** Partially — a mechanism link this note was missing:
+  reward design that ignores decision uncertainty actively degrades the
+  separation that exploration signals ride on, connecting our entropy decay
+  (0.46 → 0.31) and breadth collapse in one reward-side cause. Its failure
+  pair (unsupported invocation / hallucinated direct response) is also the
+  restraint axis restated as a decision-uncertainty problem.
+  Uncertainty-as-repulsive-force is reward-side and constraint-legal;
+  key-turn annotations are lightweight labels, the same class as our
+  per-assertion tags. Verification caveat: the abstract carries no numbers
+  and leaves scale/algorithm unstated — qualitative support only until the
+  full text is read.
 
 ### Getting the Parameters Right: A Difficulty-Graded Benchmark and Probe-Guided Training for LLM Tool Calls (arXiv:2608.03071, 2026)
 
@@ -698,6 +812,37 @@ read. One compact registration (ToolSearcher) added in the gaps.
   calling — transfer is by analogy, and the either-reward-alone-underperforms
   finding is the design warning.
 
+### FC-SWE: Failure-Conditioned RL for Long-Horizon Software Engineering Agents (arXiv:2610.07898, 2026) (new)
+
+- **Takeaway:** GRPO-trained SWE agents "independently sample multiple
+  trajectories per issue, test the resulting patches, and compare terminal
+  rewards within a fixed group," but "this training setup does not reuse
+  verifier feedback from failed patches as context for subsequent
+  attempts." FC-SWE restores the repository after a failed patch and
+  conditions a recovery trajectory on the failed patch plus verifier
+  feedback, adapting GRPO to these attempt chains via two mechanisms:
+  "Trajectory-local rewards preserve each attempt's verifier outcome,
+  preventing recovery success from rewarding an earlier failed patch," and
+  "Active-set advantage estimation forms a comparison group from all
+  initial and recovery trajectories actually executed for the same issue."
+  With Qwen3.5-4B + SWE-agent on all 500 SWE-bench Verified tasks
+  (verifier-assisted protocol): "41.7% Resolved@1 and 52.8% Resolved@2,
+  compared with 38.9% and 48.5% for GRPO," reaching "70.7% Resolved@11" at
+  an eleven-attempt test budget.
+- **Applies to us?** Directly on scale, partially on domain — our exact
+  base class (Qwen3.5-4B, GRPO, multi-turn tool use). Three transfers:
+  (a) verifier feedback as *conditioning context* for recovery is the
+  training-side version of what our empty-success misread lacks — the
+  failed observation is information, and conditioning on it is trainable;
+  (b) active-set advantage estimation manufactures mixed groups from
+  attempt chains instead of resampling — a zero-variance repair shape that
+  keeps failed attempts inside the group; (c) trajectory-local rewards are
+  the credit-discipline guard any chained rollout needs (recovery success
+  must not pay for the failure that triggered it). Caveats: SWE domain,
+  binary verifier rewards (no partial credit), a verifier-assisted
+  protocol, and chains change rollout economics (at most two attempts per
+  chain in training).
+
 ### Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents (arXiv:2611.30624, 2026)
 
 - **Takeaway:** The same tool-call bytes are parsed repeatedly "by the provider,
@@ -713,6 +858,39 @@ read. One compact registration (ToolSearcher) added in the gaps.
   the environment executes — otherwise the policy optimizes one grammar while the
   executor reads another. Their parse-once-then-normalize recommendation is the
   right shape for our reward pipeline.
+
+### AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization (EGPO) (arXiv:2612.12533, 2026) (new)
+
+- **Takeaway:** Names two GRPO failure modes for tool agents on unfamiliar
+  APIs: "the scarcity of demonstrations ... limits the initial policy's
+  ability to generate successful trajectories. Under binary outcome
+  rewards, GRPO assigns zero advantages when all rollouts in a group fail,"
+  and "vanilla GRPO assigns a uniform trajectory-level advantage across
+  generated tokens, overlooking differences among necessary, redundant, and
+  erroneous API calls." EGPO "combines reference matching, deterministic
+  execution feedback, and within-group scarcity weighting of reference APIs
+  to score actions without additional model inference during RL," with
+  "centered action scores multiplicatively reweigh[ing] the outcome
+  advantage while preserving the sum of action-level advantages within each
+  trajectory." On AppWorld, EGPO improves avg@4 over vanilla GRPO by
+  "2.53-6.60" points across three backbones and "3.81-7.38" on two BFCL
+  multi-turn backbones, "from matched SFT initializations"; its API-guided
+  synthesis covers "2.4 times as many distinct APIs as random exploration."
+- **Applies to us?** Partially — the zero-advantage diagnosis is our
+  deterministic-single-check failure verbatim, and EGPO is a published
+  action-level credit scheme built from executable signals (execution
+  feedback + reference matching), anchored against drift by preserving the
+  outcome advantage's within-trajectory sum — adjacent implementation
+  evidence for the open SCPO/DARS step-credit loop question (routed to the
+  reward-design pass). Note the all-fail case is repaired pipeline-wide
+  (synthesis + SFT cold start make all-fail groups rare), not by the
+  estimator alone. Two constraint caveats: EGPO's gains are measured from
+  matched *SFT* initializations (SFT-then-RL pipeline; EGPO is the RL
+  stage), and reference matching scores actions against verified reference
+  API sequences — a reference-based reward component needing the same
+  ruling as Anchored Feedback (scored against reference outcomes, never
+  trained on reference traces). Backbones and LoRA-vs-full unstated in the
+  abstract.
 
 ### Active Tool Discovery and Retrieval for LLM Agents: From Relevance to Execution (arXiv:2612.22756, 2026) (new)
 
@@ -882,6 +1060,16 @@ read. One compact registration (ToolSearcher) added in the gaps.
   plus a domain counterpoint (RepoNavigator: depth beat breadth in repository
   navigation), so breadth's value for our carrier tasks must be argued, not
   assumed; see the breadth gap below.
+  *Update (pass 5, 2026-12-25):* breadth now has explicit-objective
+  neighbors too — SPaRK's dual quality+diversity reward (offline, 8B,
+  judge-scored, rarity-first), Diversity Over Frequency's entropy
+  regularization (VLM; usage incentives and diversity incentives come
+  apart, and only the diversity arm pays), and ParaManager's four-objective
+  RL balance (compact, gaps) — plus TRUST's mechanism link from
+  decision-oriented RL to "weaker exploration signals" via weakened
+  uncertainty separation. None runs at 4B/LoRA/online-GRPO/partial-credit;
+  the local question stays whether #E080's re-dose keys breadth to distinct
+  reads — DoF's asymmetry says it must.
 - **Eval noise is a documented field-wide property.** The ICML 2026
   effectiveness/efficiency paper independently reaches our protocol conclusions:
   single runs are unreliable, and the sensitivity sources are enumerable (seed,
@@ -903,6 +1091,12 @@ read. One compact registration (ToolSearcher) added in the gaps.
   model below its zero-shot baseline. Filtering and re-banding these out of
   rollout batches is literature-supported; our staged re-banding curriculum
   is the right vehicle.
+  *Update (pass 5):* two more GRPO-native repair shapes — EGPO's centered
+  action scores (execution feedback + reference matching + scarcity
+  weighting, preserving the outcome-advantage sum) differentiate credit
+  inside mixed groups without extra model inference, and FC-SWE's
+  active-set advantage estimation manufactures mixed groups from attempt
+  chains — both credit-side, complementary to filtering and queueing.
 - **The pipeline around the policy (schemas, parsers, prompts, eval config) is as
   load-bearing as the policy.** TSCG, Notation Matters, IFEval-FC, and the
   smuggling paper all manipulate non-policy components and move results by tens
@@ -976,6 +1170,10 @@ read. One compact registration (ToolSearcher) added in the gaps.
   is whether any component of our partial credit implicitly punishes trying
   another channel, and no paper here yet trains breadth as an explicit
   objective.
+  *Update (pass 5):* that last claim is now superseded in a far
+  configuration — SPaRK optimizes tool diversity explicitly (offline PPO,
+  8B, judge-scored), and DoF shows the dial matters: usage incentives and
+  diversity incentives dissociate, with only the diversity arm paying.
 - **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
   TRIAL taxonomizes interruptions (runtime execution, response integrity, content
   consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
@@ -988,6 +1186,16 @@ read. One compact registration (ToolSearcher) added in the gaps.
   rewardable under partial credit — with the switch and abstain arms doubling as
   breadth and restraint training. Unpublished at our scale: interruptions inside a
   25-turn partial-credit agent at 4B/LoRA.
+  *Update (pass 5):* FC-SWE (arXiv:2610.07898) adds the group-structure arm
+  at our exact base class — verifier feedback as recovery-conditioning
+  context, trajectory-local rewards, active-set advantages over executed
+  attempt chains (41.7% vs 38.9% Resolved@1 at Qwen3.5-4B) — and the
+  recovery-vs-single-step decomposition of multi-turn RL gains (BudgetMix,
+  arXiv:2611.06483, cross-registered in
+  [small-model-capacity.md](small-model-capacity.md): RL's "strength
+  concentrates in error recovery and long-horizon resilience") says
+  recovery is where multi-turn RL pays, which is why this cluster is
+  load-bearing for the never-pass pool.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -1025,6 +1233,24 @@ read. One compact registration (ToolSearcher) added in the gaps.
   channel-breadth as an explicit training objective in a multi-tool partial-credit
   agent at small scale, and any breadth mechanism tied to retention across stage
   transitions.
+  **Update (2026-12-25, pass 5): breadth-as-explicit-objective is now published —
+  but only in configurations far from ours.** SPaRK (arXiv:2507.11371, full
+  entry above) trains a dual answer-quality + tool-diversity reward (offline
+  PPO, Llama-3.1 8B, GPT-4o-judged actions, rarity-first exploitation →
+  higher tool-selection entropy at competitive accuracy); Diversity Over
+  Frequency (arXiv:2606.00096, full entry above) documents training-time
+  tool-use collapse in VLM agents and dissociates usage frequency from
+  rollout diversity — incentivizing use bought "marginal gains" while
+  entropy regularization restored diversity and carried performance;
+  ParaManager (arXiv:2604.17009, compact below) balances diversity as one of
+  four explicit RL objectives in a small-model orchestrator; TRUST
+  (arXiv:2606.06976, full entry above) names the mechanism link:
+  decision-oriented RL "weaken[s] the uncertainty separation between correct
+  and incorrect actions," producing "overconfident mistakes and weaker
+  exploration signals." Still unpublished: 4B/LoRA/online-GRPO/partial-credit
+  multi-turn, and any breadth mechanism tied to retention across stage
+  transitions. #E080's design constraint sharpened by DoF: key the re-dose to
+  distinct reads (diversity), not call counts (frequency).
 - **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
   UserRL fills the user-interaction RL slot this gap named (the τ²-bench
   benchmark itself, arXiv:2506.07982, is already a full entry in
@@ -1051,6 +1277,15 @@ read. One compact registration (ToolSearcher) added in the gaps.
   The hidden-rule-inference family surfaced by search (Game of Hidden Rules,
   arXiv:2509.06213) is a different shape — rules inferred from environment
   feedback, not pointers read from alluded-to messages — and was left unregistered.
+  **Update (2026-12-25, pass 5):** the training-side *adjacent* shape now
+  exists — TTExplore (arXiv:2605.24828, full entry above) RL-trains a 7B
+  thinker to infer implicit rules from interaction history (task-level
+  scores as indirect rewards, one thinking node per trajectory; +14-19
+  points over five embodied tasks). The mechanism stays
+  feedback-inference — the Game-of-Hidden-Rules family, now with a
+  training result — so pointer-following allusion-reading (the deciding
+  rule lives in a message the request only alludes to) remains untrained
+  in print.
 - **Tool-R1 (arXiv:2509.12867) elevated to a full entry (2026-12-24, pass 3)** —
   full text read: the dynamic sample queue (FIFO reuse, 0.2-0.8 pass-rate
   banding, 41.5h → 22.3h) and the difficulty-filtering ablation (vanilla GRPO
@@ -1111,9 +1346,31 @@ read. One compact registration (ToolSearcher) added in the gaps.
   search-selection process." Marginal for our per-task named tools (catalog-scale
   search, ToolDerive's setting); the credit-allocation fragment routes to the
   credit-assignment cluster in [agentic-rl-methods.md](agentic-rl-methods.md).
+- **ParaManager registered compact (2026-12-25, pass 5):** Agent-as-Tool
+  orchestration (arXiv:2604.17009, 2026) — a "lightweight orchestrator" over a
+  unified, protocol-normalized action space for agents and tools, trained
+  SFT-then-RL to "an optimal balance among task success, protocol compliance,
+  diversity, and reasoning efficiency." Diversity is a named RL objective —
+  the third datapoint (with SPaRK and Diversity Over Frequency) that
+  breadth/diversity is entering recipe objectives — but the setting
+  (multi-agent orchestration, parallel subtask decomposition) and the SFT
+  warm start do not transfer under FULLY-RL.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
   and domain-generic); any interruption-recovery study inside a partial-credit
   multi-turn agent at small scale; fresh December 2026 tool-calling training
   postings beyond TRIAL (2612.23508) and TIO (2612.35696).
+- **Pass-5 remainder (2026-12-25, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest now SPaRK: 8B offline, judge-scored; DoF: VLM,
+  entropy-regularized); RL training of pointer-following allusion-reading
+  (nearest now TTExplore: feedback-inference); any breadth mechanism tied
+  to retention across stage transitions; interruption-recovery inside a
+  partial-credit multi-turn agent at small scale (FC-SWE is binary-reward
+  SWE; TRIAL's model scales still unread). EGPO (2612.12533) and FC-SWE
+  (2610.07898) supply adjacent implementation evidence for the open
+  SCPO/DARS step-credit loop question — routed to the reward-design pass.
+  Searched and left unregistered: SINKFLEX-RL (arXiv:2608.10357 —
+  training-systems/attention-kernel paper, off-lens for formats, parsers,
+  and reward design).
