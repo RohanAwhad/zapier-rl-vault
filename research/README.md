@@ -36,7 +36,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry). Agentic-rl-methods a
 reward-design were re-ingested in the 2026-12-25 overnight and midday RL passes;
 distillation-and-warm-start in the 2026-12-25
 overnight and midday passes; benchmarks-and-eval-methodology in the 2026-12-25 morning,
-landscape, and midday passes; glm-qwen-recipes in the 2026-12-25 early-morning pass;
+landscape, and midday passes and in the midday landscape re-check; glm-qwen-recipes in the 2026-12-25 early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning architectures pass; tool-use-training in the 2026-12-25
 morning tools pass; prompt-optimization in the 2026-12-25 morning pass;
@@ -47,7 +47,7 @@ morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE, turn+token coordination), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection, gate theory: degeneracy bounds and verifier-gate distribution equivalence), capability-region advantage decomposition, entropy/exploration control, post-training diversity-retention metrics, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 57 |
-| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval, Cooperation Bench, TwIntent-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference (incl. first measured tool-agent ρ̂), checkpoint-selection statistics (winner's-curse gates, uncertainty-ranked selection, claims-decomposition audits) and seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, two-stage rollout reuse/allocation and cost-based block sizing, variance-optimal (Neyman) rollout allocation, design-effect planning from pilot data, equivalence (TOST) certification and churn reporting for near-zero deltas, mid-band subset pre-screens, micro-benchmark reliability bounds, claim-dependent leaderboard reliability, trajectory-level reliability meta-metrics | 2026-12-25 | 58 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance, contamination-audit power limits, tool-contract audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, AgenticFinBench, Claw-Eval, Cooperation Bench, TwIntent-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference (incl. first measured tool-agent ρ̂), checkpoint-selection statistics (winner's-curse gates, uncertainty-ranked selection, claims-decomposition audits) and seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, two-stage rollout reuse/allocation and cost-based block sizing, variance-optimal (Neyman) rollout allocation, design-effect planning from pilot data, equivalence (TOST) certification and churn reporting for near-zero deltas, mid-band subset pre-screens, micro-benchmark reliability bounds, claim-dependent leaderboard reliability, trajectory-level reliability meta-metrics | 2026-12-25 | 61 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions), staged reward-component ladders | 2026-12-25 | 45 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime, parameter-update sparsity and identical-convergence mechanics, OOD forgetting-and-recovery); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text; hindsight-credentialed OPD beating RL at Qwen3-4B); constraint-legal middle paths (feedback-conditioned self-distillation incl. agentic feedback modeling, teacher-free on-policy distillation incl. epistemic-contrast variants, replay-as-RL-efficiency vs replay-as-supervision); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints + reflection-contrast precondition, self-trace replay, RLVR merging fragility) | 2026-12-25 | 47 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the fully-RL 4B recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax) | 2026-12-25 | 27 |
@@ -59,15 +59,15 @@ morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 34 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
 
-Counting rule: "papers" is the number of full template entries per note (447 total).
+Counting rule: "papers" is the number of full template entries per note (450 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~61 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight and morning passes),
 [prompt-optimization.md](prompt-optimization.md) carries 7 compact pointers (2 seed +
 2 evening pass + 3 morning pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
-registers 16 compact (2026-12-24 evening and landscape passes; 2026-12-25
-morning, landscape, and midday passes). Entries
+registers 17 compact (2026-12-24 evening and landscape passes; 2026-12-25
+morning, landscape, and midday passes plus the midday landscape re-check). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (13 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
@@ -335,6 +335,15 @@ release posts / repository documentation in
   recurring exploit taxonomy — partial satisfaction of compound criteria, treating
   implicit content as explicit, imprecise topical matching — with a verifier-free
   self-internalization-gap monitor (arXiv:2605.12474).
+  *Update (2026-12-25 midday landscape pass, benchmarks note):* the audit
+  surface now reaches below the grader — an executable-contract audit of four
+  public agent benchmarks found tools that report success without executing
+  while evaluators accept the reported outcomes (seven tool defects;
+  arXiv:2609.37315), so tool-simulator fidelity joins grader precision/recall
+  as a prerequisite number, and the benchmark's own 1.5.0 simulator-fidelity
+  fixes are the vendor-side instance of the same audit; trajectory-side claim
+  auditing joins the mirage story — discounting hallucinated claims reorders
+  a finance leaderboard by 7.58 points (AgenticFinBench, arXiv:2611.04813).
   Carried by [reward-design.md](reward-design.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
@@ -377,7 +386,13 @@ release posts / repository documentation in
   step-wise nine-block history (arXiv:2609.36569), and the dev-loop tier a
   cold-start mid-band (30-70% pass-rate) subset filter (arXiv:2603.23749);
   the crossed-seed multi-turn partial-credit run and uncertainty-ranked
-  selection under pc stay first-of-kind. Carried by
+  selection under pc stay first-of-kind. *Update (2026-12-25 midday
+  landscape pass, benchmarks note):* the harness-vs-model attribution gap
+  gained a published finance-scale datapoint — harness differences explain
+  28.6% of variation in evidence grounding vs 8.8% for model differences
+  across 18 agent configurations (AgenticFinBench, arXiv:2611.04813) — so
+  scaffold attribution belongs in every external number we read and every
+  report we write. Carried by
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [tool-use-training.md](tool-use-training.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
