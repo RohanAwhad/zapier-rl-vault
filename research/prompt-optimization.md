@@ -306,6 +306,195 @@ budgets), real 100-task set held out as the transfer test throughout.
   of the era-06→era-07 pivot: budget spent *selecting* prompts under our noise was
   budget spent amplifying noise; RL training absorbs it.
 
+### RLMOpt: Adaptive Prompt Optimization via Recursive Language Models (arXiv:2608.10471, 2026)
+
+- **Takeaway:** Makes the search policy itself language-model-driven: a recursive-LM
+  agent runs "inspecting task information, analyzing failures, generating candidates,
+  allocating evaluation budget, and deciding when to stop," inside a deterministic
+  harness that enforces "objective scoring, Pareto-based selection, and regression
+  constraints." Best held-out score on all four benchmarks (clinical extraction,
+  HotpotQA, IFBench-2025, and multi-turn tool-calling BFCL); four-task mean 0.610 vs
+  0.589 for GEPA; across 11 benchmark-seed runs RLMOpt beats GEPA in 9 and "never
+  produced a prompt that underperformed its seed, whereas GEPA fell below its starting
+  point twice." Its prompts are "27-79% the size of those produced by GEPA," and
+  "optimization gains are determined primarily by the headroom available in the seed
+  prompt, rather than by the search budget."
+- **Applies to us?** Yes, three times over. (1) The regression constraint — never lose
+  to the seed — is the exact safety rail exp10 lacked (our GEPA-best scored 2/100 vs
+  the seed's 12/100). (2) BFCL multi-turn tool calling is in the eval suite, the
+  closest agentic setting any ingested optimizer reports. (3) Headroom-not-budget
+  echoes p1 from the selection side: our 1k–50k-call budget sweep was chasing the
+  wrong resource. Caveat: "held-out" here means held-out items within each benchmark,
+  not our disjoint-real-benchmark regime.
+
+### Do We Need Specialized Prompt Optimizers Anymore? PS-Harness (arXiv:2612.22663, 2026)
+
+- **Takeaway:** Replaces specialized optimizers with "an off-the-shelf coding agent,
+  equipped only with standard file and shell tools" under bounded evaluation budgets,
+  and names the complementary failure modes it fixes: "specialized optimizers
+  routinely overrun evaluation caps and bloat prompts, whereas unconstrained coding
+  agents overfit to training traces and copy sensitive examples into the prompt."
+  PS-Harness bounds the agent with "structural length constraints, paired micro-batch
+  screening, and sequential validation racing," matching or outperforming specialized
+  optimizers "while enforcing strict budget compliance, producing compact
+  instructions, and eliminating training-data memorization."
+- **Applies to us?** Yes — it independently names both halves of era-06's failure
+  (evaluation-cap overruns + prompt bloat; trace overfitting + memorized entities:
+  our 12,179-char prompt with 79/89 hardcoded v6 entities) and shows both are
+  preventable by harness constraints rather than optimizer cleverness. Paired
+  micro-batch screening and sequential validation racing formalize the >2-SE
+  acceptance gate we derived the hard way. Fresh posting (2026-12-14).
+
+### Beyond Prompts: Measuring and Optimizing LLM Tool-Agent Harnesses — PRISM (arXiv:2609.05736, 2026)
+
+- **Takeaway:** Studies "resource-bounded harness selection for fixed-model
+  multi-turn tool agents," with the search surface scoped to prompts plus
+  tool-boundary middleware ("edits are guarded intercepts at the tool boundary").
+  The optimizer-agnostic protocol reports "mean held-out lift, worst-condition lift,
+  repeatability, logged cost diagnostics, and RelLift95(B), a conservative estimate
+  of the held-out gain of the harness selected under budget B." PRISM clusters
+  failures and routes repairs to prompt, middleware, or joint edit surfaces within a
+  Pareto search: mean held-out lifts of 14.2 (BFCL multi-round), 14.9 (tau2-Retail),
+  and 10.1 (tau2-Telecom) percentage points, with the margin "chiefly attributed to
+  failure-surface routing and the edit-pattern constraint."
+- **Applies to us?** Yes — this is the reporting protocol era-06 lacked. RelLift95(B)
+  is the conservative held-out-gain-at-budget number we never computed;
+  worst-condition lift would have exposed exp016's never-reproduced win as brittle.
+  Its closing warning — "some search procedures can occasionally find large gains but
+  still choose brittle updates, so the reliability of the chosen harness should be
+  reported alongside average held-out lift" — is our exp016→exp018/exp020 story
+  verbatim. Benchmarks are in our family (tau2/BFCL-style multi-turn tool agents).
+
+### Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards — ProPO (arXiv:2612.18356, 2026)
+
+- **Takeaway:** Attacks the "result-oriented nature" of existing optimizers:
+  training-free methods converge to suboptimal prompts while "training-based methods
+  suffer from reward sparsity and lack supervision of the optimization process."
+  ProPO supervises the optimization process itself with "multi-dimensional composite
+  rewards": historical trajectory reflection over successful and failed optimization
+  experiences, "adaptive rubric rewards" for fine-grained supervision, and a "Process
+  Logic Reward" supervising the optimization process's consistency. "ProPO, integrated
+  with GRPO, establishes new state-of-the-art performance" — 71.11% on AIME-2026,
+  +25.70% over zero-shot on Subj — with multi-dimensional rewards providing
+  "finer-grained and denser supervision signals." NeurIPS 2026.
+- **Applies to us?** Partially — a second, independent optimizer family (after
+  2610.12601's finding) built with decomposed multi-dimensional feedback as the
+  design center; its adaptive rubric rewards are the same shape as our per-assertion
+  partial credit. But the evidence is in-distribution task accuracy, there is no
+  held-out-transfer claim, and it trains the optimizer model itself (constraint-legal
+  the way CAPO's DCAPO rewriter is — the task agent stays frozen). Raises, doesn't
+  answer, the decomposed-feedback-transfer gap.
+
+### Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Trajectories — UPO (arXiv:2612.06387, 2026)
+
+- **Takeaway:** Removes sample-level labels from meta-prompting: "a reviewer adds
+  feedback to patterns that cluster together samples with similar trajectories
+  produced by the executor model. The unit of review shifts from a sample to a
+  pattern." Evaluated on six benchmarks "spanning classification, generation, and
+  agentic tool use, with two executor models from different model families" (Claude
+  Haiku 4.5, GPT-5.6 Luna); "competitive performance compared to state-of-the-art
+  baselines while requiring up to 195× fewer review units."
+- **Applies to us?** Partially — feedback structuring at tractable review cost:
+  pattern-clustered trajectory feedback is a third decomposition axis alongside
+  per-dimension (2610.12601) and our per-assertion reflection columns, and 195× fewer
+  review units matters if reflection cost ever gates a reopened line. Executors are
+  large API models rather than a 4B policy, and there is no held-out-transfer test.
+  Fresh posting (2026-12-03).
+
+### Evolutionary System Prompt Learning for Reinforcement Learning in LLMs — E-SPL (arXiv:2602.14697, 2026)
+
+- **Takeaway:** Unifies the two self-improvement channels: "In each RL iteration,
+  E-SPL samples trajectories under multiple system prompts in parallel, then uses
+  them to jointly update the weights with RL and evolve the system prompts with
+  self-reflection," encouraging "a natural division between procedural knowledge in
+  weights and interpretable declarative knowledge in system prompts." In an
+  easy-to-hard generalization setting (AIME → BeyondAIME) it improves RL success
+  38.8% → 45.1%; also AIME 2025 56.3% → 60.6%, HMMT 2025 50.0% → 52.7%, and agentic
+  search 44.2% → 48.6% (gpt-oss-120b). "E-SPL outperforms both RL-only and
+  evolution-only baselines, demonstrating that weight updates and context updates are
+  deeply synergistic." NeurIPS 2026.
+- **Applies to us?** Yes — the strongest available answer to "prompt search after
+  RL": don't sequence it, interleave it. Two project-specific hooks: (1) its
+  multi-prompt rollout groups inject prompt-induced variation into every RL group —
+  the same repair our deterministic zero-variance groups need (FST makes the
+  identical observation); (2) the easy-to-hard transfer gain is the never-pass-pool
+  question in miniature. Constraint ruling needed first: in-loop prompt reflection
+  uses a stronger model mid-training, which may fall outside the "stronger models
+  only author/validate/filter tasks" scope.
+
+### Learning, Fast and Slow: Towards LLMs That Adapt Continually — FST (arXiv:2605.12484, 2026)
+
+- **Takeaway:** Parameters as slow weights, optimized context as fast weights: "FST
+  is up to 3× more sample-efficient than only slow learning (RL) across reasoning
+  tasks, while consistently reaching a higher performance asymptote," with up to 70%
+  less KL divergence from the base model, less forgetting, and preserved plasticity —
+  "in continual learning scenarios, where task domains change on the fly, FST
+  continues to acquire each new task while RL stalls." Instantiated as RLVR (CISPO,
+  Qwen3-8B) interleaved with GEPA cycles over a K-prompt population; rollout groups
+  mix prompt-induced and sampling-induced variation in one advantage computation.
+  Appendix B.3 runs our exact question on HoVer-hard (pass@1 over 8 samples, 221 test
+  problems): RL alone 16.4%; running GEPA on the RL checkpoint afterwards 19.3%; joint
+  FST with its evolved prompt 21.2%; and handing FST's weights "a prompt that was
+  instead optimized for the base model lowers their accuracy to 17.9%" — "the weights
+  and the prompt were adapted to each other during training, and neither order of
+  sequential optimization reproduces that pairing." The cycle-length ablation shows
+  prompts go stale as weights move (T=12 gives back over half the advantage of T=6).
+- **Applies to us?** Yes — the gap-(c)+(d) paper. It quantifies both directions we
+  never measured: a base-optimized prompt actively degrades trained weights (17.9 vs
+  21.2 matched), and post-RL prompt optimization recovers only part of what joint
+  training gets (19.3 vs 21.2). Its multi-prompt groups doubling as a zero-variance
+  repair are directly relevant to our deterministic single-check failures. Caveats:
+  reasoning tasks (not 25-turn tool agents), 8B full-parameter, and the same
+  constraint ruling as E-SPL applies to the in-loop reflection channel.
+
+### On Language Drift during RLVR Post-Training (arXiv:2610.02015, 2026)
+
+- **Takeaway:** Proves "RLVR optimization pressure permits unbounded language drift,
+  while supervised fine-tuning does not"; shows empirically that drift "specifically
+  arises during RLVR on novel reasoning tasks — i.e. when the target behavior cannot
+  be drawn out of the base model"; and proves "it is not possible to constrain
+  language drift without constraining expected reward."
+- **Applies to us?** Yes, mechanism-level, to the drift and prompt-after-RL gaps: an
+  RLVR-trained policy's behavior under an unchanged prompt drifts most exactly on
+  tasks beyond base capability — our never-pass band — and the drift cannot be
+  regularized away for free (any drift constraint costs reward). Any future
+  base→adapter prompt-transfer check should expect drift, and no training-side drift
+  penalty should be assumed free.
+
+### Instruction-Tuned, but Not More Verifiable Instruction-Following: A Cross-Task Diagnosis for LoRA Adapters (arXiv:2603.22379, 2026)
+
+- **Takeaway:** Evaluates the same LoRA adapter across tasks and finds nominal
+  training labels "recurrently but not universally fail to predict" realized
+  capability gains. Strongest controlled example: an instruction-tuned adapter
+  improved off-target numeric benchmark performance "from 0.133 to 0.632 while not
+  improving verifiable instruction following on IFEval (ILA: 0.313 to 0.271; PLA:
+  0.250 to 0.143)" — labeled "capability drift." Prescription: "routine cross-task
+  evaluation before deployment" and never treating nominal labels as capability
+  proxies.
+- **Applies to us?** Partially — first ingested evidence that base→adapter
+  finetuning changes verifiable instruction-following, the substrate a system prompt
+  acts on; supplies the measurement recipe (a drift score on a verifiable metric) for
+  the PromptBridge-style base-vs-adapter check. Setting is instruction tuning (not
+  RLVR) and the paper is single-author — treat as a hypothesis generator for our
+  checkpoint check, not proof.
+
+### Where Do Prompt Perturbations Break Generation? A Segment-Level View of Robustness in LoRA-Tuned Language Models — S2R2 (arXiv:2605.01605, 2026)
+
+- **Takeaway:** Whole-sequence robustness hides the failure that matters: "a
+  perturbed response may remain globally similar to the clean one while drifting on a
+  critical entity, relation, or conclusion." S2R2 decomposes clean and perturbed
+  generations into semantic segments, aligns them with an optimal-transport objective,
+  penalizes the worst-drift segments, and adds an adapter-stability regularizer
+  "using LoRA norm control as a tractable proxy"; a PAC-Bayesian complexity view
+  argues controlling adapter growth supports transfer beyond observed perturbations.
+  Experiments are on summarization benchmarks; under review.
+- **Applies to us?** Partially — the aggregate-hides-segment-drift point is our
+  per-assertion partial-credit view applied to prompt sensitivity: aggregate
+  pass-rate comparisons between prompts can hide which assertions moved. The LoRA
+  norm-control knob couples to the spectral-concentration thread in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md). Summarization-only, no tool agents;
+  registered for the mechanism, not the numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -344,6 +533,28 @@ budgets), real 100-task set held out as the transfer test throughout.
   multi-seed), and the length constraint *before* spending the first rollout — the
   dataset-program iteration (v6.1→v6.4) that consumed most of the era would not have
   been the lever.
+- **Evening pass (2026-12-24): the sequencing question is closed at the literature
+  level — joint beats both sequential orders.** FST's ablation is the missing
+  experiment: neither prompt-then-RL nor RL-then-prompt reproduces a jointly adapted
+  weight–prompt pair (17.9% / 19.3% vs 21.2% matched on HoVer-hard), and prompts go
+  stale as weights move (cycle ablation); E-SPL generalizes the same result to agentic
+  search. Era-06's implicit plan — optimize the prompt, then train RL under it — is
+  now the empirically dominated order; if the prompt line ever reopens it should
+  interleave with RL, not precede or follow it. Constraint ruling needed first
+  (in-loop reflection by a stronger model).
+- **Optimizer design has converged on the guardrails era-06 paid to discover.**
+  Never-regress-to-seed (RLMOpt's regression constraints), conservative
+  held-out-gain-at-budget with worst-condition reporting (PRISM's RelLift95),
+  budget compliance + structural length caps + anti-memorization (PS-Harness), and
+  headroom-not-budget (RLMOpt, echoing p1). None of these shipped as a package in the
+  optimizers we ran.
+- **Decomposed feedback is spreading as a design center, but transfer evidence is
+  still single-source.** ProPO (multi-dimensional composite rewards), UPO
+  (pattern-level review units), and our per-assertion columns share the thesis; only
+  2610.12601 ties decomposition to held-out transfer. New second-order observation:
+  FST and E-SPL both run multi-prompt rollout groups that mix prompt-induced and
+  sampling-induced variation inside one GRPO group — a zero-variance repair that
+  doubles as prompt search (couples to the zero-GRPO-variance theme).
 
 ## Open questions / gaps (2026-12-24)
 
@@ -353,37 +564,89 @@ budgets), real 100-task set held out as the transfer test throughout.
   pass-rate). Whether decomposed per-dimension feedback flips our negative transfer is
   unknown — one paper (2610.12601, a citation-verifier research agent) says yes; nothing
   tests it on a 25-turn tool-agent benchmark.
+  - *2026-12-24 evening:* two more optimizers adopt decomposed feedback as the design
+    center — ProPO's multi-dimensional composite rewards (rubric + process-logic;
+    in-distribution evidence only) and UPO's pattern-clustered review units (up to
+    195× fewer review units). Held-out-transfer evidence remains single-source
+    (2610.12601); the local per-assertion ablation on the real set remains the top
+    reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
   capped flailing. Genuine gap; CAPO's constraint encoding is the nearest preventive.
+  - *2026-12-24 evening:* still no paper — targeted searches surfaced only engineering
+    blog posts and repository issues about repeated-tool-failure loops. Preventive
+    machinery now exists (PS-Harness budget compliance; RLMOpt budget allocation and
+    stop decisions), but turn-capped flailing itself remains unstudied in the
+    literature.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
+  - *2026-12-24 evening: largely answered at the literature level.* FST's Appendix
+    B.3 is the direct experiment: a prompt optimized for the base model scores 17.9%
+    on FST-trained weights vs 21.2% for the matched prompt (HoVer-hard, pass@1 over 8
+    samples, 221 test problems), and its cycle ablation shows prompts mistune as the
+    weights move. Supporting mechanisms: capability drift in LoRA adapters
+    (arXiv:2603.22379), segment-level prompt-perturbation drift after LoRA
+    (arXiv:2605.01605), and the RLVR language-drift impossibility result
+    (arXiv:2610.02015 — drift is worst on tasks beyond base capability and cannot be
+    constrained without paying reward). The local check (score the seed prompt on base
+    vs the best checkpoint) is now literature-motivated, not just hygiene.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
   points.
+  - *2026-12-24 evening: answered.* FST runs both sequential orders — RL-then-GEPA
+    recovers only part of the joint gain (16.4% → 19.3% vs 21.2% joint on HoVer-hard),
+    and neither sequential order reproduces a jointly adapted weight–prompt pairing —
+    while E-SPL shows interleaved prompt evolution beats both RL-only and
+    evolution-only baselines, including an agentic search setting. Neither is a
+    25-turn tool agent at 4B/LoRA, and both need the constraint ruling first
+    (in-loop reflection by a stronger model vs the author/validate/filter scope). The
+    multi-prompt-rollout-group side effect (a zero-variance repair) may make this
+    doubly attractive.
 - **Never-pass tasks are outside every paper's scope.** p1's variance theory predicts
   prompt search fails when response variance dominates — the 42/100 never-pass pool is
   the extreme case; no paper addresses prompt optimization for tasks the model has
   never solved.
+  - *2026-12-24 evening:* unchanged. The nearest new neighbor is FST's star-graph
+    demonstration that early prompt-evolution cycles can extract task structure from
+    a handful of rollouts and bootstrap RL's reward signal on a task with near-zero
+    base reward — a q≈0 mechanism, but on a synthetic graph task, not never-pass
+    carriers.
 - **"PASTA" unverified.** The ingestion brief named a PASTA prompt optimizer; arXiv
   search surfaces only unrelated papers under that acronym (diffusion sampling
   arXiv:2610.32390, a narrative-state dataset arXiv:2208.00329). Either misnamed or
   non-arXiv; not registered as an entry.
+  - *2026-12-24 evening:* re-confirmed — the only arXiv PASTA remains the
+    diffusion-sampling paper (2610.32390). Keep flagged as misnamed or non-arXiv.
 - Compact pointers to profile next pass: the APO survey's "underexplored frontiers in
   constrained optimization and agent-oriented prompt design" section (arXiv:2502.11560);
   the DSPy five-use-case study (arXiv:2507.03620) for its per-task variance framing.
+- Compact pointers added 2026-12-24 (evening): GPS (arXiv:2602.01970) — "prompt
+  selection" in the curriculum sense (Bayesian prompt-difficulty inference for
+  informative-batch selection during RL post-training); belongs in
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), listed here only to keep
+  the two senses of "prompt selection" from colliding. ProPS (arXiv:2511.21928) — an
+  LLM inside the policy-optimization loop itself (linguistic + numerical reasoning),
+  evaluated on Gymnasium control tasks; a lineage pointer for the prompt-search-vs-RL
+  axis, not LLM-agent scale.
 
 ## Verification notes
 
 - All 16 full entries were verified against their arXiv abstract pages on 2026-12-24;
   every quoted number comes from those pages, not memory. Two compact pointers
   (arXiv:2502.11560, arXiv:2507.03620) were also abstract-verified on 2026-12-24.
+- Evening pass (2026-12-24): 10 new full entries verified against their arXiv
+  abstract pages (arXiv:2608.10471, 2612.22663, 2609.05736, 2612.18356, 2612.06387,
+  2602.14697, 2605.12484, 2610.02015, 2603.22379, 2605.01605), plus two compact
+  pointers (arXiv:2602.01970, 2511.21928). FST's Appendix B.3 numbers (16.4% / 19.3%
+  / 21.2% / 17.9% on HoVer-hard, pass@1 over 8 samples, 221 test problems), the
+  cycle-staleness ablation, and the star-graph q≈0 demonstration were verified
+  against the paper's full text (arXiv HTML v3, 2026-10-14), not the abstract alone.
 - GEPA (arXiv:2507.19457) quotes are from v2 (revised 2026-02-14, ICLR 2026 Oral).
 - "PASTA" could not be verified as a prompt-optimization paper — flagged above, not
-  counted as an entry.
+  counted as an entry. Re-checked on the evening pass with the same result.
 - Era-06 numbers (exp10–exp021, real-100 series, noise bands) are quoted from
   [era-06-gepa-prompt-optimization.md](../projects/finance-rl/history/era-06-gepa-prompt-optimization.md)
   (last_edited 2026-12-24), the vault's sanitized distillation of the private devlogs;

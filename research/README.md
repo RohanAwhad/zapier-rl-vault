@@ -42,20 +42,20 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR | 2026-12-24 | 18 |
-| [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
+| [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 26 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, information-theoretic view of zero-variance groups | 2026-12-24 | 22 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, RL plumbing failure modes | 2026-12-24 | 19 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (309 total).
+Counting rule: "papers" is the number of full template entries per note (319 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
-[prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers, and
-[benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) registers 6
-compact (2026-12-24 evening and landscape passes). Entries
+[prompt-optimization.md](prompt-optimization.md) carries 4 compact pointers (2 seed +
+2 evening pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
+registers 6 compact (2026-12-24 evening and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (13 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
@@ -118,12 +118,18 @@ release posts / repository documentation in
   single-turn tool calling), and Tool-R1's pass-rate-banded dynamic sample
   queue (training time 41.5h→22.3h; unfiltered vanilla GRPO degraded the model
   below its zero-shot baseline) (arXiv:2606.00135, arXiv:2509.12867,
-  tool-use-training.md). Carried by
+  tool-use-training.md). *Update (2026-12-24 evening prompt pass):* prompt-population
+  rollout groups are a new, doubly-purposeful repair — FST and E-SPL sample K system
+  prompts per problem and mix prompt-induced with sampling-induced variation inside
+  one GRPO group, so every group carries conditioning variance even when the reward
+  is deterministic (arXiv:2605.12484, arXiv:2602.14697, prompt-optimization.md).
+  Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
-  [small-model-capacity.md](small-model-capacity.md), and
-  [tool-use-training.md](tool-use-training.md).
+  [small-model-capacity.md](small-model-capacity.md),
+  [tool-use-training.md](tool-use-training.md), and
+  [prompt-optimization.md](prompt-optimization.md).
 - **Entropy decay and search-breadth collapse are one problem with a cheap, stackable
   control surface — but validate before intervening.** Clip-Higher,
   positive-advantage reweighting, and forking-token masking are config-level;
@@ -216,7 +222,15 @@ release posts / repository documentation in
   rewards make held-out transfer negative), selection sets where prompt variance
   dominates response variance, and length/scope regularization. Under eval noise, RL
   retains most of its attainable gain where prompt selection reads noise — endorsing
-  the pivot. Carried by
+  the pivot. *Update (2026-12-24 evening pass):* the prompt×RL sequencing question is
+  now answered at 8B reasoning scale — neither sequential order (prompt-then-RL,
+  RL-then-prompt) matches joint interleaved optimization, and a prompt optimized for
+  the base model actively degrades trained weights (17.9% vs 21.2% matched on
+  HoVer-hard; arXiv:2605.12484); joint context+weight evolution is synergistic incl.
+  an agentic search setting (arXiv:2602.14697). Optimizer-side guardrails also
+  converged on era-06's discovered needs: regression constraints, RelLift95 held-out
+  reporting, budget compliance, headroom-not-budget (arXiv:2608.10471,
+  arXiv:2609.05736, arXiv:2612.22663). Carried by
   [prompt-optimization.md](prompt-optimization.md); couples to the eval-noise theme.
 
 ## Ranked gaps — what to ingest next
