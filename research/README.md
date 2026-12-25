@@ -38,7 +38,7 @@ overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning and
 landscape passes; glm-qwen-recipes in the 2026-12-25 early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning architectures pass; tool-use-training in the 2026-12-25
-morning tools pass.
+morning tools pass; prompt-optimization in the 2026-12-25 morning pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -48,20 +48,20 @@ morning tools pass.
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text); constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints, self-trace replay, RLVR merging fragility) | 2026-12-25 | 36 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the fully-RL 4B recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax) | 2026-12-25 | 27 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR (incl. recurrent-state instability mechanisms and SFT-vs-RL fine-tuning-type fragility); PEFT-method evaluations under RLVR, effective-rank maximization, spectral preconditioning, rank×LR scaling | 2026-12-25 | 24 |
-| [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 26 |
+| [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), the conditions under which optimized prompts transfer vs overfit, selection-statistics audits of reported gains, and agent-loop flailing/termination mechanics | 2026-12-25 | 36 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL, multi-turn trace reliability, information-theoretic view of zero-variance groups | 2026-12-25 | 26 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards, conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 27 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes | 2026-12-25 | 22 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
 
-Counting rule: "papers" is the number of full template entries per note (396 total).
+Counting rule: "papers" is the number of full template entries per note (406 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight pass),
-[prompt-optimization.md](prompt-optimization.md) carries 4 compact pointers (2 seed +
-2 evening pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
+[prompt-optimization.md](prompt-optimization.md) carries 7 compact pointers (2 seed +
+2 evening pass + 3 morning pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 12 compact (2026-12-24 evening and landscape passes; 2026-12-25
 morning and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
@@ -357,7 +357,21 @@ release posts / repository documentation in
   an agentic search setting (arXiv:2602.14697). Optimizer-side guardrails also
   converged on era-06's discovered needs: regression constraints, RelLift95 held-out
   reporting, budget compliance, headroom-not-budget (arXiv:2608.10471,
-  arXiv:2609.05736, arXiv:2612.22663). Carried by
+  arXiv:2609.05736, arXiv:2612.22663). *Update (2026-12-25 morning pass):* the
+  selection side now has its own audit literature — best-prompt gains can sit
+  below the selection null (1.9 vs 2.7 points expected by chance, with
+  significant gains vanishing under random repartitioning or a model swap;
+  arXiv:2611.40858), and one bit of benchmark feedback per round inflates a
+  fixed validation set while independent test stays at chance, with fresh
+  validation batches per round the published repair (arXiv:2612.18423). The
+  era's dominant failure shape is also now literature-backed as a harness
+  mechanism, not a prompt defect: small agents repeat calls they just watched
+  fail (0.06 → 0.54), prompt-side "do not repeat" instructions do not move
+  it, and rewriting the failure record removes 76% (arXiv:2608.23651) —
+  turn-cap flailing is repairable at the tool boundary without touching
+  weights. At our model family's scale, LoRA fine-tuning overtakes GEPA on
+  narrow tasks by ~50 labeled samples, with the crossover latest at 4B
+  (arXiv:2612.05231). Carried by
   [prompt-optimization.md](prompt-optimization.md); couples to the eval-noise theme.
 
 ## Ranked gaps — what to ingest next

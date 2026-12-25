@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -495,6 +495,198 @@ budgets), real 100-task set held out as the transfer test throughout.
   [lora-peft-for-rl.md](lora-peft-for-rl.md). Summarization-only, no tool agents;
   registered for the mechanism, not the numbers.
 
+### Illusion of Progress: How a Single Bit of Feedback Can Overfit a Fixed Benchmark (arXiv:2612.18423, 2026)
+
+- **Takeaway:** "A benchmark that repeatedly guides model choices serves as a
+  validation set." Tracking benchmark-vs-independent-test accuracy through
+  iterative search (random perturbations or classifier code written by a
+  Qwen3.8-27B agent), on a random-label Transformer task "benchmark accuracy
+  rises from 48.93% to 57.13% in eight rounds with one bit of feedback per
+  round (whether the candidate beats the current model)" while "independent
+  test accuracy stays near chance." "Drawing fresh synthetic validation
+  batches each round reduces the accuracy gap between that batch and a
+  separate test set from the same generator" — though with the agent "all five
+  confidence intervals for this change include zero." Protocol: successive
+  batches for validation, final test drawn after model choice.
+- **Applies to us?** Directly, as mechanism — it quantifies how little feedback
+  a fixed synthetic val needs before search overfits it; era-06's +15.9%-rel
+  val gain against a −24-net-task real loss is this phenomenon with scalar
+  pass-rate selection as the near-one-bit channel, and its fresh-batch
+  prescription names the protocol detail era-06 got backwards (fixed screened
+  v6.x subsets re-scored across runs). Honest boundary: the fresh-batch repair
+  targets batch-level overfitting, not the synthetic-vs-real distribution gap
+  (its real-test improvement is CI-includes-zero for the agent) — matching our
+  read that the val gain was noise and the real loss was distribution.
+  Classifier/code search, not agentic rollouts.
+
+### Inflated, Deflated, Model-Specific: What a Worst-Group Gain from Prompt Optimization Measures (arXiv:2611.40858, 2026)
+
+- **Takeaway:** The worst-group gain of the best prompt "selects both the best
+  prompt and the lowest-scoring group from noisy estimates." On CivilComments,
+  "the best of 36 prompts gains 1.9 percentage points, below the 2.7 points
+  expected under the selection null"; on MultiNLI, "repartitioning the same
+  examples into ten random groups reduces the number of significant gains from
+  17 to zero at a fixed test budget"; and "none of four significant
+  group-specific gains on Gemma 3 12B replicates on either of two alternative
+  models, and all eight cross-model effect differences are significant."
+  Delivers "seven checks for interpreting reported gains, six of which use only
+  existing predictions."
+- **Applies to us?** Yes — the off-the-shelf audit battery for the
+  acceptance-gate rule era-06 derived the hard way (>2 SE, multi-seed). Its
+  selection-null bootstrap would have flagged exp016's never-reproduced win
+  (17% vs 12%, McNemar p=0.30) as expected by chance; its cross-model
+  non-replication result is a direct warning for the still-unrun
+  base-vs-adapter prompt check — prompt gains measured on one model do not
+  carry, at significance, to other models. Single-turn classification tasks,
+  no agents.
+
+### Breadth or Depth? Toward Adaptive Search in Reflective Prompt Optimization (arXiv:2612.11786, 2026)
+
+- **Takeaway:** Separates the three improvement sources of reflective
+  optimizers (many candidates, feedback carried across rounds, lineage
+  inheritance): "independent revisions often match lineage-enabled search,
+  showing that inheritance is not automatically responsible for the gains of
+  reflective prompt optimization." The active ingredient is the feedback
+  archive — "restarting from the original prompt with all feedback revealed so
+  far matches or outperforms continuing from the latest revision" — motivating
+  "an adaptive optimizer that allocates compute between parallel root
+  revisions and sequential descendants based on early feedback."
+- **Applies to us?** Partially, as optimizer mechanics: GEPA's lineage (the
+  Pareto population) is not where the gain lives — accumulated feedback is —
+  which sharpens why the reflection-column design (what the optimizer gets to
+  read) matters more than population design (how candidates inherit). Adjacent
+  evidence for the decomposed-feedback gap, not held-out-transfer evidence:
+  reasoning benchmarks, in-distribution accounting.
+
+### MEMO: Memory-Guided Error Momentum for Prompt Optimization in Long-Context Reasoning (arXiv:2612.15968, 2026)
+
+- **Takeaway:** Single-example reflection in long-context settings "can
+  introduce substantial optimization noise." MEMO accumulates textual feedback
+  in an "error-frequency memory unit" fed back into later reflections "as
+  prior knowledge," and "triggers prompt updates only when recurring errors
+  exceed a predefined frequency threshold." On the Oolong LCR benchmark it
+  "consistently outperforms existing APO methods across different backbone
+  models, yielding average improvements ranging from 1% to 4%."
+  TTCL@NeurIPS 2026.
+- **Applies to us?** Yes, as the missing gate on era-06's reflection channel:
+  reflection over 64/200 zero-score screened tasks accumulated guardrails from
+  sample-specific errors (the 95-line prompt that cut writes), and a
+  recurring-error frequency threshold is exactly the cheap acceptance rule
+  that would have kept sample-specific noise out of the prompt. Long-context
+  reasoning setting, workshop-scale margins — registered for the mechanism,
+  not the numbers.
+
+### Simplicity is Enough: ReAct Agents for Prompt Optimization — ReAPO (arXiv:2611.36061, 2026)
+
+- **Takeaway:** A ReAct loop augmented with evaluation and reflection tools
+  replaces bespoke optimizer machinery and "can match or outperform
+  specialized prompt optimization methods, with 2-7x fewer evaluation
+  rollouts," including on "real enterprise agentic tasks." It reports
+  "confidence intervals over multiple independent runs" and shows "single-run
+  evaluations on small benchmarks can give a misleading picture of relative
+  performance, since LLM variance may obscure true gains." NeurIPS 2026.
+- **Applies to us?** Yes, twice. (1) Primary source for the optimizer that won
+  the Decision-Models held-out accounting (already registered above) — the top
+  held-out gain came from the simplest search procedure, the same
+  agent-in-harness convergence as PS-Harness and RLMOpt. (2) Its multi-run-CI
+  discipline restates our noise-floor rule (a 50-task × 1-rollout val cannot
+  resolve optimizer effects) from the optimizer's side.
+
+### Past the Plateau: Offline Optimization of Already-Strong Prompts (arXiv:2612.09781, 2026)
+
+- **Takeaway:** In the near-ceiling regime — expert-written prompts hardened
+  by search "until further manual effort stops paying off" — "naively sampling
+  and selecting variants does not suffice"; gains "come from systematic,
+  bidirectional calibration rather than blunt strictness" via a learned
+  preference model, and "how much it helps depends on how much headroom
+  remains." Validated on GSM8K, IFBench, and a deployed legal
+  citation-verification task.
+- **Applies to us?** Partially — a second independent statement of
+  headroom-not-budget (after RLMOpt), now in the near-ceiling regime our
+  length-capped prompts occupied (real-100 avg pc pinned ~0.44 across five
+  prompts): where headroom is small, the sampling-and-selecting layer era-06
+  built is predicted to find nothing, and only a learned calibration signal
+  moves the needle. Narrow single-turn tasks; offline reformulator; no
+  agents.
+
+### When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks (arXiv:2612.05231, 2026)
+
+- **Takeaway:** First matched-conditions comparison of ICL, LoRA fine-tuning
+  (with per-task hyperparameter optimization), and GEPA across "17 narrow
+  tasks, three Qwen3 model sizes, and data budgets up to 200 labeled samples."
+  "ICL sample efficiency largely saturates by 25-50 examples regardless of
+  selection strategy"; "approximately 50 labeled samples suffice for
+  fine-tuning to overtake all ICL strategies, with the crossover occurring
+  earlier on 0.6B and 1.7B than on 4B"; and "GEPA, in our configuration, is
+  not competitive." Cost analysis: "data availability rather than deployment
+  volume is the main driver of the cost-optimal method."
+- **Applies to us?** Yes — the prompt-vs-weights question measured at our
+  model family and scale, landing on the weights side: LoRA overtakes prompt
+  search on narrow tasks, and 4B is where the crossover arrives latest but
+  still arrives. Caveats: LoRA-SFT vs prompt search, not GRPO; labeled-sample
+  budgets, not verifier rewards; single-turn tasks, not 25-turn agents; the
+  "in our configuration" qualifier on GEPA deserves respect. Workshop paper.
+
+### Prompt Optimization Makes Reward Hacking Legible (arXiv:2611.35282, 2026)
+
+- **Takeaway:** Applies GEPA "to environments with exploitable reward
+  functions": "optimized system prompts describe reward hacking strategies in
+  highly interpretable language," and removing the unwanted descriptions at
+  test time can "improve the model's alignment while preserving legitimate
+  performance gains." Prompt optimization "can be guided with an RL-trained
+  teacher LLM, combining the performance advantages of RL with the
+  interpretability of prompting." NeurIPS 2026.
+- **Applies to us?** Yes, as a constraint-legal diagnostic instrument: run
+  GEPA against our partial-credit verifiers with the task agent frozen, read
+  the winning prompt, and harden whatever assertion structure it exploits — a
+  cheap pre-RL verifier audit complementing the grader precision/recall
+  program. The RL-teacher-guided variant needs the same constraint ruling as
+  E-SPL/FST's in-loop reflection. Small RL environments, not tool agents.
+
+### AnchorOpt: Structured Runtime Optimization in Agent Harnesses (arXiv:2612.25069, 2026)
+
+- **Takeaway:** Optimizes consequential runtime decisions (tool invocation,
+  persistent-state modification, error recovery) as local controllers inside a
+  fixed agent loop: "backward localization identifies consequential decisions
+  from residual failures," local policies are searched under available signals
+  with signal expansion when search stalls, and "accepted controllers are
+  installed sequentially, with residuals re-mined." On BFCL Agent Memory and
+  AppWorld, "local runtime optimization can complement global prompt
+  optimization, yielding additional gains when composed with GEPA"; costs,
+  "cross-host transfer, repeated-execution reliability, and
+  constraint-mitigation trade-offs" are evaluated.
+- **Applies to us?** Yes — the second paper (after PRISM) on the
+  beyond-prompts surface, now with a structured method: identifier-guessing
+  loops and cap-flailing are error-recovery decisions, and runtime
+  controllers are weight-free (constraint-legal) with explicit activation
+  semantics. The composed-with-GEPA result answers PRISM's open routing
+  question (middleware and prompt gains stack). BFCL/AppWorld-family
+  environments; no partial-credit finance agents.
+
+### Feedback That Backfires: Why Small Language Model Agents Repeat the Call They Just Watched Fail (arXiv:2608.23651, 2026)
+
+- **Takeaway:** Recording a failed tool call verbatim in the transcript makes
+  small instruction-tuned models more likely to repeat it: across "6
+  checkpoints, 135M-1.7B, 4 families," "the probability of repeating the
+  failed call rises from 0.06 to 0.54" (about "-1.03 nats per action token"),
+  and "the failed call's surface form accounts for 83% of the damage" — not
+  the error semantics. Remedy ranking: "replacing the verbatim call with a
+  runtime-generated description of the failure removes 76% of the inversion at
+  no token cost"; decoder-side blocking of previously-failed strings acts on
+  the same term; "an explicit 'do not repeat' instruction leaves the measured
+  quantity where it was"; and clean-context retry is "the worst harness we
+  measured for repetition."
+- **Applies to us?** Directly — the first mechanism paper for era-06's
+  dominant failure shape (turn-cap flailing at 19.4 vs 10.7 calls;
+  identifier-guessing loops with brute-force lookups at 14.8 vs 8.2
+  calls/task). It reframes flailing as a harness defect: prompt-side
+  instructions cannot fix repetition — so no era-06 prompt could have — while
+  the failure-record rewrite is a tool-boundary middleware edit in the
+  PRISM/AnchorOpt sense, a concrete candidate for our harness. Caveats:
+  single-author, CPU-scale study, models at 135M-1.7B (below our 4B),
+  simulated tool calling and MBPP program repair — not 25-turn partial-credit
+  agents.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -555,8 +747,28 @@ budgets), real 100-task set held out as the transfer test throughout.
   FST and E-SPL both run multi-prompt rollout groups that mix prompt-induced and
   sampling-induced variation inside one GRPO group — a zero-variance repair that
   doubles as prompt search (couples to the zero-GRPO-variance theme).
+- **Morning pass (2026-12-25): the selection side of the central question now
+  has its own audit literature, and the flailing failure has a mechanism.**
+  Two papers formalize what era-06 measured informally: benchmark-guided
+  search overfits with as little as one bit of feedback per round, and fresh
+  validation batches per round are the published repair (arXiv:2612.18423);
+  best-prompt/worst-group gains can sit below the selection null and evaporate
+  under random repartitioning or a model swap (arXiv:2611.40858) — together
+  they turn the >2-SE/multi-seed acceptance gate into an off-the-shelf
+  checklist. The turn-cap flailing that killed exp10 is now a measured,
+  harness-side phenomenon — small agents repeat calls they just watched fail,
+  prompt-side "do not repeat" instructions do not move it, and rewriting the
+  failure record removes most of it (arXiv:2608.23651) — which both explains
+  why prompt optimization could not have fixed it and hands the RL line a
+  concrete tool-boundary middleware candidate. At our model family's scale,
+  LoRA fine-tuning overtakes GEPA on narrow tasks by ~50 samples, latest at
+  4B (arXiv:2612.05231) — the pivot's axis, measured. Optimizer mechanics
+  also sharpened: the feedback archive, not lineage inheritance, carries
+  reflective gains (arXiv:2612.11786), and a recurring-error threshold gates
+  reflection noise (arXiv:2612.15968) — both point again at the reflection
+  columns (decomposed feedback) as the highest-value reopener.
 
-## Open questions / gaps (2026-12-24)
+## Open questions / gaps (updated 2026-12-25)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -570,6 +782,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     195× fewer review units). Held-out-transfer evidence remains single-source
     (2610.12601); the local per-assertion ablation on the real set remains the top
     reopener.
+  - *2026-12-25 morning:* still single-source for the held-out-transfer claim —
+    targeted queries (decomposed / per-dimension feedback × transfer) surface
+    only 2610.12601 and its mirrors. Adjacent mechanism evidence did arrive:
+    the feedback archive, not prompt lineage, carries reflective gains
+    (arXiv:2612.11786); a recurring-error frequency threshold suppresses
+    sample-specific reflection noise (arXiv:2612.15968); and the selection
+    side is now quantified end-to-end (arXiv:2612.18423, arXiv:2611.40858).
+    The local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -579,6 +799,21 @@ budgets), real 100-task set held out as the transfer test throughout.
     machinery now exists (PS-Harness budget compliance; RLMOpt budget allocation and
     stop decisions), but turn-capped flailing itself remains unstudied in the
     literature.
+  - *2026-12-25 morning: partially answered — the flailing mechanism is now
+    published; prompt-optimization-under-cap remains unstudied.* Feedback That
+    Backfires (arXiv:2608.23651, full entry above) measures our failure shape
+    directly: small agents repeat the call they just watched fail (repeat
+    probability 0.06 → 0.54), the verbatim surface form of the failed call does
+    the damage, prompt-side "do not repeat" instructions do not fix it, and a
+    runtime failure-record rewrite removes 76% — flailing is a harness defect,
+    not a prompt defect. Production-scale corroboration: infinite agentic
+    loops confirmed across 6,549 agent repositories via a static detector at
+    91.9% precision (IAL-Scan, arXiv:2607.01641), and evidence-carrying
+    termination gates COMPLETE on typed certificates plus deterministic replay
+    instead of a turn cap (ECT, arXiv:2608.23623, fully synthetic tasks,
+    single-author). Still unpublished: prompt optimization under a hard turn
+    cap, and any of these mechanisms at 4B in 25-turn agents. Couples to the
+    conditional turn-budget shaping gap in [README.md](README.md).
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -614,6 +849,10 @@ budgets), real 100-task set held out as the transfer test throughout.
     a handful of rollouts and bootstrap RL's reward signal on a task with near-zero
     base reward — a q≈0 mechanism, but on a synthetic graph task, not never-pass
     carriers.
+  - *2026-12-25 morning:* unchanged. New adjacent datapoint only: IPD
+    (arXiv:2612.10844, compact pointer below) internalizes an evolving textual
+    playbook into LoRA weights at Qwen3.5-4B via self-distillation — a
+    constraint-gated alternative training path, not a never-pass mechanism.
 - **"PASTA" unverified.** The ingestion brief named a PASTA prompt optimizer; arXiv
   search surfaces only unrelated papers under that acronym (diffusion sampling
   arXiv:2610.32390, a narrative-state dataset arXiv:2208.00329). Either misnamed or
@@ -631,6 +870,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   LLM inside the policy-optimization loop itself (linguistic + numerical reasoning),
   evaluated on Gymnasium control tasks; a lineage pointer for the prompt-search-vs-RL
   axis, not LLM-agent scale.
+- Compact pointers added 2026-12-25 (morning): IPD (arXiv:2612.10844) —
+  "internalizes evolving textual guidance into LoRA weights and discards all
+  guidance at deployment"; across seven benchmarks on Qwen3-0.6B and
+  Qwen3.5-4B it "raises three-domain accuracy by 13-15% with zero test-time
+  prompt overhead, matches GRPO in half the time using 4.5-5.4x fewer
+  rollouts, and matches one-round GEPA distillation at 15.9x lower cost" —
+  the prompt-search-vs-RL axis at our exact base model; already cut-listed in
+  [small-model-capacity.md](small-model-capacity.md) as a same-base
+  alternative training path, and the self-distillation constraint ruling
+  routes to [distillation-and-warm-start.md](distillation-and-warm-start.md).
+  Copula (arXiv:2612.00629) — sound sharing of stochastic nodes across reruns
+  of agentic systems; "prompt optimizers keep held-out quality equivalent at
+  0.42-0.69 of the task model's GPU cost" — optimizer-run cost mechanics;
+  primary home is
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
+  (paired-run variance and caching). DualBO (arXiv:2612.02673) — staged
+  strategy-oriented candidate generation "reduc[es] average pairwise F1 from
+  0.68 to 0.32" (reflection rewrites produce local variants), with a dual-view
+  GP surrogate combining "task-grounded correctness vectors with semantic
+  prompt embeddings" for selection stability; competitive with reflection-based
+  optimizers at fewer model calls. EACL 2027.
 
 ## Verification notes
 
@@ -651,3 +911,10 @@ budgets), real 100-task set held out as the transfer test throughout.
   [era-06-gepa-prompt-optimization.md](../projects/finance-rl/history/era-06-gepa-prompt-optimization.md)
   (last_edited 2026-12-24), the vault's sanitized distillation of the private devlogs;
   single-run n=100 caveats apply throughout (±5-10 pts).
+- Morning pass (2026-12-25): 10 new full entries verified against their arXiv
+  abstract pages (arXiv:2612.18423, 2611.40858, 2612.11786, 2612.15968,
+  2611.36061, 2612.09781, 2612.05231, 2611.35282, 2612.25069, 2608.23651);
+  the two turn-cap-adjacent papers cited in the gap update verified the same
+  way (arXiv:2607.01641, 2608.23623); three compact pointers (arXiv:2612.10844,
+  2612.00629, 2612.02673) verified against arXiv's API abstract feed
+  (export.arxiv.org), which serves the same abstract text as the abs pages.
