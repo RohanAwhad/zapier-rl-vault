@@ -29,11 +29,23 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   smaller-scale models, while ensuring their highly competitive performance."
 - **Applies to us?** High (base-model lineage). The 4B class we train was produced
   strong-to-weak from the flagship; the report's small-model ablations (seen via search
-  snippets of the report; not re-verified in full text) report logit distillation beating
-  direct RL at Qwen3-8B scale — our no-distillation constraint takes the unpaved road, so
-  narrow domain focus and environment scale must compensate. The thinking-budget mechanism
-  also sets a train/eval consistency requirement: rollouts and eval must use the same
-  thinking mode.
+  snippets at seed time; Table 21 re-verified in full text below) report logit
+  distillation beating direct RL at Qwen3-8B scale — our no-distillation constraint
+  takes the unpaved road, so narrow domain focus and environment scale must compensate.
+  The thinking-budget mechanism also sets a train/eval consistency requirement: rollouts
+  and eval must use the same thinking mode.
+- **Re-verified (2026-12-24 evening pass; routed item from the distillation note):**
+  Table 21 read in full. From the same off-policy-distilled 8B checkpoint, math and code
+  only: reinforcement learning costs 17,920 GPU hours and lifts AIME'24 55.0 → 67.6,
+  AIME'25 42.8 → 55.5, LiveCodeBench v5 42.0 → 52.9 — but leaves pass@64 unchanged
+  (90.0 / 83.3); on-policy distillation costs 1,800 GPU hours (≈1/10) for 74.4 / 65.5 /
+  60.3 with pass@64 rising to 93.3 / 86.7. Verbatim: "distillation from teacher logits
+  enables the student model to expand its exploration space and enhance its reasoning
+  potential... In contrast, reinforcement learning does not lead to any improvement in
+  pass@64 scores." So the published price of our constraint at 8B math/code is precise:
+  RL amplifies pass@1 inside an unchanged pass@64 boundary. That makes the base-model
+  pass@k probe on the never-pass pool the decision instrument this result demands, and
+  DR-Tulu2 (below, this pass) is the first agentic-domain counter-datapoint.
 
 ### Qwen3-Coder-Next Technical Report (arXiv:2603.00729, 2026)
 
@@ -282,6 +294,187 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   model-authored; one adapter per task family (we train one adapter on one domain —
   similar concentration, and their per-family split is an ablation candidate).
 
+### Qwen3.5 release: "Towards Native Multimodal Agents" (Qwen blog + HF model cards, Feb 2026; no arXiv ID)
+
+- **Takeaway:** The release material for our base's family: an early-fusion multimodal
+  family with an "Efficient Hybrid Architecture: Gated Delta Networks combined with
+  sparse Mixture-of-Experts," "Reinforcement learning scaled across million-agent
+  environments with progressively complex task distributions for robust real-world
+  adaptability," and "asynchronous RL frameworks supporting massive-scale agent
+  scaffolds and environment orchestration." The 4B-Base card gives the layout we
+  LoRA-tune — 8 × (3 × (Gated DeltaNet → FFN) → 1 × (Gated Attention → FFN)), 262,144
+  native context — and notes its control tokens "were trained to allow efficient
+  LoRA-style PEFT with the official chat template, mitigating the need to finetune
+  embeddings."
+- **Applies to us?** Very high (base-model lineage). Million-agent environments with
+  progressively complex task distributions is the same recipe shape as GLM-5.3's
+  environment scaling, so the 4B post-trained checkpoint we start from already absorbed
+  large-scale environment RL — relevant priors for our re-banding curriculum. The
+  LoRA-friendly control-token claim validates our no-embedding-finetuning setup. No
+  text-model technical report accompanies the release: optimizer, reward design, and
+  environment details remain unpublished (watch item below).
+
+### Kimi K3: Open Frontier Intelligence (arXiv:2607.24653, 2026)
+
+- **Takeaway:** 2.8T-A104B MoE with native vision and 1M context; Kimi Delta Attention
+  and Attention Residuals plus Stable LatentMoE (16 of 896 experts per token) "yield an
+  approximately 2.5x improvement in overall scaling efficiency over Kimi K2."
+  "Post-training highlights reinforcement learning across general, agentic, and coding
+  domains and multiple reasoning-effort levels, enabling compositional generalization
+  and robust long-horizon execution," with infrastructure for "million-token agentic RL
+  with persistent rollout and sandbox states." Overall it "still trails the most
+  powerful proprietary models, namely Claude Fable 5 and GPT-5.6 Sol."
+- **Applies to us?** Medium-high. The other AutomationBench-scoring open lineage (46.7
+  in GLM-5.3's comparison table; also one-line-registered in
+  [agentic-rl-methods.md](agentic-rl-methods.md)) confirms the frontier recipe: RL
+  across general+agentic+coding domains at multiple reasoning-effort levels over
+  persistent-state sandboxes. Multi-effort-level RL is a knob we lack (single 8192-token
+  cap); persistent rollout/sandbox state parallels our environment-state handling.
+  Scale is 2.8T — one more calibration point that published agentic recipes live far
+  above 4B.
+
+### DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv:2606.19348, 2026)
+
+- **Takeaway:** Preview of V4-Pro (1.6T-A49B) and V4-Flash (284B-A13B), both 1M-context:
+  a "hybrid attention architecture that combines Compressed Sparse Attention (CSA) and
+  Heavily Compressed Attention (HCA)," "Manifold-Constrained Hyper-Connections (mHC),"
+  and "the Muon optimizer for faster convergence and greater training stability" on
+  "more than 32T" tokens, "followed by a comprehensive post-training pipeline." The 2026
+  OPD survey (arXiv:2604.00626; full entry in
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)) reports V4
+  "replacing its mixed RL stage with pure multi-teacher OPD" in consolidation — a claim
+  not stated in this abstract, so treat it as survey-reported.
+- **Applies to us?** Medium. The remaining AutomationBench-scoring lineage (V4Pro-0813
+  at 43.2 in GLM-5.3's table): its consolidation stage reportedly bet on distillation
+  where we bet on RL-only — the mirror-image decision, worth tracking as the
+  counterfactual arm. Muon is a pretraining-side optimizer choice (not our stage).
+  V4-Flash at 284B-A13B is the lineage's smallest tier; again nothing near 4B.
+
+### Nemotron 3 Super: Open, Efficient MoE Hybrid Mamba-Transformer for Agentic Reasoning (arXiv:2604.12374, 2026)
+
+- **Takeaway:** 120B-A12B hybrid Mamba-Attention MoE, "the first model in the Nemotron
+  3 family to 1) be pre-trained in NVFP4, 2) leverage LatentMoE... and 3) include MTP
+  layers for inference acceleration through native speculative decoding." Pre-trained on
+  "25 trillion tokens followed by post-training using supervised fine tuning (SFT) and
+  reinforcement learning (RL)"; up to 2.2× / 7.5× inference throughput vs GPT-OSS-120B /
+  Qwen3.5-122B; "datasets, along with the base, post-trained, and quantized checkpoints,
+  are open-sourced."
+- **Applies to us?** Medium. This is the base of our closest precedent (the Nemotron
+  LoRA fully-RL paper, arXiv:2611.22161): its SFT+RL post-training is what those rank-32
+  adapters started from, and the open datasets are a mineable resource for
+  multi-environment RLVR construction detail. Also a same-era datapoint that a
+  Qwen3.5-122B exists in the family we train. Full-text read for environment
+  construction details still pending (gap below).
+
+### MiniMax-M1 and the CISPO optimizer (arXiv:2506.13585, 2025)
+
+- **Takeaway:** 456B-A45.9B hybrid-attention (lightning attention) model trained with
+  "large-scale reinforcement learning (RL) on diverse problems including sandbox-based,
+  real-world software engineering environments"; introduces CISPO, "a novel RL
+  algorithm," which "clips importance sampling weights rather than token updates,
+  outperforming other competitive RL variants." Hybrid attention + CISPO let "full RL
+  training on 512 H800 GPUs... complete in only three weeks."
+- **Applies to us?** Medium-high (optimizer mechanics). CISPO is the optimizer inside
+  our closest precedent (Nemotron LoRA paper) and already ablated at 235B in a finance
+  GRPO recipe ([reasoning-models-and-rl.md](reasoning-models-and-rl.md): CISPO with
+  asymmetric clipping, +10.1% leave-one-out). Its principle — cap a token's importance
+  weight, never zero its gradient — is the same family as GLM-5's IcePop β=2 filter and
+  GLM-4.5's asymmetric clip: all keep rare/high-ratio tokens contributing. We stay
+  pinned to GRPO, but a clip-weights-not-tokens config diff is now specifiable against
+  our clip/ratio settings.
+
+### Every Step Evolves: Scaling RL for Trillion-Scale Thinking Models — Ring-1T and IcePop (arXiv:2510.18855, 2025)
+
+- **Takeaway:** 1T-A50B open thinking model. "IcePop stabilizes RL training via
+  token-level discrepancy masking and clipping, resolving instability from
+  training-inference mismatches"; "C3PO++ improves resource utilization for long
+  rollouts under a token budget by dynamically partitioning them"; ASystem is the
+  accompanying RL framework. Results include 93.4 on AIME-2025 and silver-medal-level
+  IMO-2025.
+- **Applies to us?** Medium-high. IcePop's origin paper — the ratio filter GLM-5 uses
+  (β=2, per the GLM-5 entry above) is the productionized descendant. The mechanism:
+  tokens whose train/inference probabilities disagree are masked rather than allowed to
+  poison advantages — an algorithmic mitigation for the exact failure slime's 1e-7
+  train/rollout logprob-consistency bar guards infrastructurally, directly relevant to
+  our tool-call parser fragility and any train/serve drift audit.
+
+### Deconstructing Off-Policy Ratios: Entropy-Normalized Trust Regions for Asynchronous RL (ENTR) (arXiv:2607.22186, 2026)
+
+- **Takeaway:** For asynchronous LLM RL: "the ratio's natural scale is set by token
+  entropy," and there is "an overlooked low-entropy regime that breaks this scaling,
+  where a near-zero probability amplifies train-inference mismatch into noise far
+  beyond what the local entropy admits" — a magnitude threshold "admits this noise and
+  discards the exploration." ENTR normalizes the trust region by entropy: +6.9% avg@1
+  on BrowseComp-Plus over the strongest baseline, "trains stably up to 30 policy
+  versions of staleness," and "matches synchronous GRPO at a 2.6× speedup."
+- **Applies to us?** Medium. We run synchronous online GRPO, so the staleness
+  machinery does not transfer directly. The transferable finding is the low-entropy
+  regime: at our entropy 0.31, near-zero-probability tokens carry amplified
+  train-inference mismatch noise — a mechanism by which our rare-success trajectories
+  (the 42 never-pass tasks) can produce noisy advantages even before zero-variance
+  filtering, and a principled argument that flat magnitude gating (CISPO/IcePop-style)
+  may be too blunt late in training.
+
+### DR Tulu 2: Scaling Simulated Environments for Deep Research Agents (arXiv:2612.02821, 2026)
+
+- **Takeaway:** DR-Anything co-designs research tasks, verifiers, and simulated search
+  environments from document collections plus seeds; local retrieval "reduces search
+  wait time per rollout 233-fold" (260-fold API cost cut) and — against prior reports
+  of a sim-to-real gap for local-search training — "we observe no sim-to-real gap
+  across the three domains" (general web search, financial filing investigation,
+  scientific literature synthesis). DR-Tulu2-4B "directly begins RL without any
+  further SFT" from Qwen3.5-4B, "the only open Deep Research agent in Table 1 trained
+  without any further SFT from the base model"; it "sets a new state of the art among
+  open Deep Research agents on 9 of 10 diverse benchmarks," averaging 49.3 vs 39.6 for
+  the strongest prior open agent, within 0.9 points of Qwen3.5-397B. Same-base
+  ablation: SFT-first QUEST-4B and ABSeeker-4B from the same Qwen3.5-4B average 35.4
+  and 35.9 vs 49.3 pure-RL. Algorithm: DPPO (a GRPO variant), 8 task prompts × 32
+  rollouts per update, prompt-level token-loss normalization, sequential multi-task
+  training. Environment findings: "expanding the corpus with web pages mined by
+  DR-Anything yields higher performance than training on a fixed local corpus such as
+  Wikipedia"; a weaker BM25 retriever "leads to more persistent search and higher
+  live-web accuracy" than a stronger dense retriever; "harder training environments
+  generalize to easier ones at test time"; each new environment improves the agent.
+- **Applies to us?** Highest. The strongest public evidence for our core bet:
+  fully-RL from our exact post-trained 4B base beats SFT-first pipelines from the same
+  base by double digits — in an agentic information-gathering domain including finance
+  filings, flipping the Qwen3 Table 21 ordering outside math/code. Its environment
+  findings are direct dataset-gen instructions: mine the corpus for pages the agent is
+  likely to query (environment composition over task count), prefer the weaker
+  retriever, author harder environments because they generalize downward. Caveats:
+  single-tool search-agent domain (not multi-tool APIs), binary verifiers, LoRA vs
+  full-parameter training not stated in what we read, and nothing AutomationBench-shaped
+  (25-turn, per-assertion partial credit).
+
+### OpenFrogNano: Training 4B Coding Agents via Loop RL (arXiv:2612.14924, 2026)
+
+- **Takeaway:** "An open-source 4B coding agent trained through three rounds of
+  reinforcement learning (RL) from the post-trained Qwen/Qwen3.5-4B checkpoint, without
+  additional supervised fine-tuning or teacher trajectory distillation." Ships three
+  successive checkpoints, 794 repository-grounded Python tasks, and the TaskPilot
+  Issue-First synthesis pipeline, which enforces an information barrier (a "blind
+  rewriting stage strips internal diagnosis and solution hints") after prototype hidden
+  tests "asserted unstated edge cases... that never appeared in the public issue —
+  falsely penalizing valid student patches during RL." Task admission targets the
+  learning frontier: "tasks with 2–5 successful rollouts, subject to at least two
+  naturally finished successful rollouts (final passes), are admitted into the training
+  split"; after each round "the selected checkpoint replaces the calibration solver for
+  the next synthesis round." Training: "asynchronous partial-rollout Binary-TV DPPO
+  over 370 optimizer steps," binary rewards, "strict zero-reward handling for
+  budget-truncated rollouts"; ≈5,330 H20 GPU-hours end-to-end. Results: 51.61% avg@3
+  SWE-bench Pro V2 (+19.68 pp over initialization), 61.33% SWE-bench Verified (+20.60
+  pp), a "9.0× reduction in budget-truncated failures," and +18.68 pp cross-language
+  transfer from Python-only training.
+- **Applies to us?** Highest. Our exact starting checkpoint and our exact constraint
+  (no SFT/distillation beyond what the base already absorbed), with our same
+  task-authoring shape: a stronger model authors tasks behind an information barrier,
+  difficulty is calibrated against the current policy (the 2–5-successful-rollouts
+  admission band is our informative-regime re-banding), and training proceeds in
+  rounds (our staged curriculum). Diffs to track: binary rewards vs our partial
+  credit, DPPO vs GRPO, full-parameter training (no LoRA mentioned), 794 tasks vs our
+  thousands, and their zero-reward-on-truncation discipline contrasts with our 47/171
+  cap-hitting rollouts that pass.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -327,6 +520,33 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (Terminal-Bench 3.0); the Nemotron LoRA paper's paired same-harness adapter-vs-base
   comparison matches our paired-block logic. Keep treating single n=100 runs as ±5-10-pt
   noise.
+- **(2026-12-24 evening pass) The fully-RL 4B bet now has public company — and it wins
+  head-to-head.** Two December 2026 recipes train our exact post-trained Qwen3.5-4B
+  checkpoint with RL-only: DR-Tulu2-4B (49.3 avg over 10 Deep Research benchmarks vs
+  35.4/35.9 for SFT-first pipelines from the same base; no sim-to-real gap; finance
+  filings among its environments) and OpenFrogNano (+19.7/+20.6 pp on SWE-bench Pro
+  V2/Verified). This supersedes the "exactly one public precedent" framing above — the
+  bet is no longer beyond the published envelope. But both are single-tool/search or
+  coding domains with binary rewards and (as far as we read) full-parameter training;
+  partial-credit multi-tool finance at LoRA rank 16 remains ours alone to test.
+- **(2026-12-24 evening pass) The optimizer knobs converge: cap the ratio, never zero
+  the token.** CISPO (clip importance weights, not updates), IcePop (mask discrepant
+  tokens, clip the rest), GLM-5's β=2 filter, GLM-4.5's asymmetric clip, and ENTR's
+  entropy-normalized trust region all preserve gradient flow from rare/high-ratio
+  tokens while bounding their influence. ENTR's low-entropy finding supplies the theory
+  for why our late-training advantages (entropy 0.31) may be noise-dominated exactly on
+  rare-success trajectories. A clip-vs-filter config diff on our GRPO is the cheap local
+  test.
+- **(2026-12-24 evening pass) The frontier lineages split on what happens after
+  pretraining, and none of it happens at 4B.** Kimi K3 scales RL across general,
+  agentic, and coding domains with multiple effort levels; DeepSeek-V4 reportedly swaps
+  its consolidation stage to pure multi-teacher OPD (survey-reported); Nemotron and
+  Qwen lineages still SFT-cold-start every agentic model, and the smallest active
+  parameter counts stay ≥12B (Nemotron Super) and 13B (V4-Flash). The fully-RL
+  small-model action has moved to independent academic and open-source recipes
+  (Nemotron LoRA paper, DR-Tulu2, OpenFrogNano) — our calibration claim narrows from
+  "nobody does this" to "no lineage does this, and the ones who do don't use LoRA or
+  partial credit."
 
 ## Open questions / gaps
 
@@ -334,17 +554,34 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv:2604.15804) — audio-visual, with a third "Interaction-Aligned RL" stage for
   interaction quality. Our base model's own recipe is undocumented; watch for it — it
   would be the highest-value single ingestion for this project.
+  **Still absent as of 2026-12-24 (evening pass):** checked via arXiv search and the
+  official blog/HF pages; the Feb 2026 release post and model cards are the only
+  sources (now registered above with partial recipe detail — million-agent environment
+  RL scale, GDN+MoE hybrid, async RL infra). Optimizer, reward design, and environment
+  construction details for the 4B post-training remain unpublished; keep watching.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
-  multi-environment RLVR construction details.
+  multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
+  pass):** Super is now a full entry above (abstract-verified); the full-text reads of
+  Super / Ultra / 3.5 for multi-environment RLVR construction detail remain open.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
+  **Answered (2026-12-24 evening pass):** origin papers ingested — CISPO (MiniMax-M1,
+  arXiv:2506.13585) and IcePop (Ring-1T, arXiv:2510.18855), plus ENTR
+  (arXiv:2607.22186) as the entropy-normalized successor. The config-level comparison
+  against our GRPO clip/ratio settings is now specifiable but not run.
 - Other AutomationBench-scoring lineages are unexplored: Kimi K3 (46.7) and
   DeepSeek-V4Pro-0813 (43.2) in GLM-5.3's comparison table. Neither lineage's RL recipe
-  is covered here.
+  is covered here. **Answered at abstract level (2026-12-24 evening pass):** Kimi K3
+  (arXiv:2607.24653) and DeepSeek-V4 (arXiv:2606.19348) are full entries above;
+  full-text RL-recipe reads remain open, and V4's OPD-for-RL consolidation swap is
+  survey-reported only (arXiv:2604.00626).
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
+  (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
+  sequential RL rounds and DR-Tulu2's sequential multi-task training both approximate
+  staged phases with a single model, but neither ablates adapter splits.)
 - GLM's block-and-dummy anti-hacking guard and pad-or-drop group rule are untested
   against our partial-credit reward; our known verifier edge cases make this a concrete
   robustness experiment.
@@ -353,7 +590,24 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   full paper, including its hybrid rubric-and-rule reward framework.
 - Qwen3's strong-to-weak distillation ablation (Table 21, per snippets) should be read in
   full text to quantify the RL-only gap we are accepting at 4B.
+  **Answered (2026-12-24 evening pass; routed from the distillation note):** Table 21
+  verified in full — RL lifts pass@1 (17,920 GPU hours) but leaves pass@64 unchanged,
+  while on-policy distillation expands pass@64 at ≈1/10 the GPU cost (numbers in the
+  Qwen3 entry above). What remains open: an agentic-domain replication — DR-Tulu2's
+  same-base pure-RL win over SFT-first pipelines is the first counter-datapoint, but in
+  a search-agent domain.
 - Partial credit vs binary reward remains an open fork: GLM calls binary rewards
   "reliable enough to train on directly" only after oracle/no-op/unsolved-state checks;
   no one publishes a partial-credit-vs-binary ablation in an agentic setting — we may
-  have to run it ourselves.
+  have to run it ourselves. (2026-12-24 evening pass: both new fully-RL 4B recipes —
+  DR-Tulu2, OpenFrogNano — train with binary rewards; the ablation is still missing.)
+- LoRA replication of the fully-RL 4B recipes is unpublished (added 2026-12-24 evening
+  pass). DR-Tulu2 and OpenFrogNano do not mention LoRA in what we read; the Nemotron
+  LoRA paper is rank-32 on a 12B-active base. No published fully-RL recipe combines
+  LoRA (any rank) with a ≤4B base — our rank-16 setting stays the only point on that
+  curve.
+- What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
+  pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
+  text-model technical report would reveal; until one ships, we cannot separate "what
+  the base already learned" from "what our GRPO adds" except via the base-model pass@k
+  probe — one more reason it is the cheapest decisive experiment.

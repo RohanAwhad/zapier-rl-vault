@@ -40,7 +40,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 38 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
-| [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
+| [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
@@ -49,7 +49,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (282 total).
+Counting rule: "papers" is the number of full template entries per note (291 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
@@ -60,7 +60,7 @@ counted above include non-arXiv sources where a note cites them as primary evide
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (6 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
 release posts / repository documentation in
-[glm-qwen-recipes.md](glm-qwen-recipes.md) (12 + 3).
+[glm-qwen-recipes.md](glm-qwen-recipes.md) (20 + 4).
 
 ## Cross-cutting themes
 
@@ -81,12 +81,20 @@ release posts / repository documentation in
   crossover-statistics audit finds most published crossovers not real (certified at 1.5B,
   absent at 7B) yet in same-base controlled runs GRPO fell behind at k≈200 with SFT ahead
   throughout (arXiv:2609.22547) — so the probe needs the paired-inference protocol and
-  should vary turn depth, not just k. Carried by
+  should vary turn depth, not just k. *Update (2026-12-24 evening pass,
+  frontier-recipes note):* the debate's two cleanest anchors now sit at opposite
+  poles — Qwen3's Table 21 (17,920 GPU-hours of RL lift pass@1 but leave pass@64
+  unchanged at 8B math/code; on-policy distillation expands pass@64 at ≈1/10 the
+  cost) versus DR-Tulu2 (pure RL from the post-trained Qwen3.5-4B beats SFT-first
+  same-base pipelines by ~14 points on deep-research benchmarks) — the boundary
+  question is domain-dependent, which sharpens what our pass@k probe must decide.
+  Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
   [agentic-rl-methods.md](agentic-rl-methods.md),
-  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and
-  [reward-design.md](reward-design.md).
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
+  [reward-design.md](reward-design.md), and
+  [glm-qwen-recipes.md](glm-qwen-recipes.md).
 - **Zero-GRPO-variance groups have off-the-shelf, constraint-legal repairs.** Dynamic
   sampling, advantage debiasing, trajectory filtering, tie-free graded reward
   components, ~50%-pass-rate banding, prefix replay, rollout-free virtual-sample
@@ -281,6 +289,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    [glm-qwen-recipes.md](glm-qwen-recipes.md); read the Qwen3 strong-to-weak
    distillation ablation in full, the CISPO/IcePop optimizer family, Nemotron 3 Super
    recipe details, and the AutomationBench-scoring Kimi K3 / DeepSeek recipes.
+   **Mostly answered by the 2026-12-24 evening pass** (glm-qwen-recipes.md): Qwen3
+   Table 21 verified in full (RL lifts pass@1 but leaves pass@64 unchanged at 8B
+   math/code; on-policy distillation expands the boundary at ≈1/10 GPU cost); CISPO
+   (MiniMax-M1, arXiv:2506.13585) and IcePop (Ring-1T, arXiv:2510.18855) origins plus
+   ENTR (arXiv:2607.22186) ingested; Nemotron 3 Super registered (arXiv:2604.12374);
+   Kimi K3 (arXiv:2607.24653) and DeepSeek-V4 (arXiv:2606.19348) ingested at abstract
+   level; and two fully-RL recipes on our exact post-trained base now exist (DR-Tulu2,
+   arXiv:2612.02821 — pure RL beats SFT-first same-base pipelines; OpenFrogNano,
+   arXiv:2612.14924 — +20 pp SWE-bench Verified, LoRA unmentioned). The Qwen3.5
+   text-model technical report remains absent as of 2026-12-24 — the watch continues.
 7. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
    (rank-1 trajectory evidence at Qwen3-4B); what is missing is effective-vs-nominal
    rank under GRPO spectral concentration, rank × LR sweeps under RL,
