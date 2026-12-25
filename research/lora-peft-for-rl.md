@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -314,6 +314,128 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Pairs with the alphaXiv study above, which shows the fragile end under unstable
   trainers.
 
+### Evaluating Parameter Efficient Methods for RLVR ([arXiv:2512.23165](https://arxiv.org/abs/2512.23165), 2025) (new, morning)
+
+- **Takeaway:** "The first comprehensive evaluation of over 12 PEFT methodologies
+  under RLVR" (DeepSeek-R1-Distill families, math reasoning). Three findings:
+  "structural variants, such as DoRA, AdaLoRA, and MiSS, consistently outperform
+  LoRA"; "a spectral collapse phenomenon in SVD-informed initialization
+  strategies (e.g., PiSSA, MiLoRA)," attributed to "a fundamental misalignment
+  between principal-component updates and RL optimization"; and "extreme
+  parameter reduction (e.g., VeRA, Rank-1) severely bottlenecks reasoning
+  capacity." Body tables (via the paper's HTML; flagged — not in the abstract):
+  full FT 44.9 vs LoRA (1.55% params) 42.5 vs rank-1 40.5 average accuracy, with
+  r16 at 43.9; the hierarchy holds in Qwen-7B scaling experiments.
+- **Applies to us?** **Yes — the sharpest LoRA-vs-full datapoint under RLVR yet.**
+  A consistent ~2-point LoRA-vs-full gap plus a rank-1 bottleneck sits in
+  tension with the rank-1-equivalence (LoRA Without Regret) and rank-1-trajectory
+  (RELEX) results — resolvable as: RLVR *deltas* may be low-rank, but
+  *constraining the search* to extreme low rank bottlenecks optimization. DoRA is
+  now the twice-named drop-in alternative (also Structure Over Scale), so the
+  cheap r16-vs-DoRA ablation is doubly motivated; SVD-style init tricks are
+  now contraindicated under RL. Caveats: distilled-reasoner bases, math domain,
+  scalar rewards.
+
+### FuRA: Full-Rank Parameter-Efficient Fine-Tuning with Spectral Preconditioning ([arXiv:2605.22869](https://arxiv.org/abs/2605.22869), 2026) (new, morning)
+
+- **Takeaway:** Identifies "spectral preconditioning as the missing ingredient:
+  reparameterizing each weight matrix through its full-rank singular value
+  decomposition (SVD) and freezing one singular basis constrains updates to the
+  pretrained column space, yielding a preconditioned optimization scheme that
+  outperforms unconstrained Full FT at the same trainable parameter count."
+  FuRA factorizes W = LSR with "the large core L fixed to the pretrained
+  block-wise SVD basis" and only R plus the singular values trained; it
+  "consistently outperforms Full FT across multiple settings, including ... LLM
+  reinforcement learning for mathematical reasoning," and the 4-bit QFuRA beats
+  QLoRA.
+- **Applies to us?** **Partially — the architectural answer to this note's
+  spectral-concentration core.** Where the spectrum-flattening regularizer
+  (2611.08414) fights GRPO's baseline-induced concentration inside the LoRA span
+  and the effective-rank regularizer (below) widens it, FuRA sidesteps both by
+  preserving the pretrained spectrum and adapting within it — beating *both*
+  LoRA and full FT under RL. Not drop-in for us (a new adapter class changes the
+  serving contract), but it names the design axis any r16 follow-up should
+  measure: spectral structure, not just parameter count.
+
+### Maximizing Capacity Utilization of LoRA Adapters for Mitigating the Learning-Forgetting Trade-off ([arXiv:2611.17191](https://arxiv.org/abs/2611.17191), 2026) (new, morning)
+
+- **Takeaway:** LoRA "often underperforms full fine-tuning, especially in
+  heterogeneous and continual-learning settings in which substantial forgetting
+  occurs"; the identified contributor is that "standard LoRA updates have
+  effective rank far below their configured rank, limiting how broadly the update
+  energy is distributed." Fix: "a simple, stable, differentiable, and SVD-free
+  Rényi-2 effective-rank regularizer" on the LM loss — in mixed-domain rank
+  sweeps on three models with multiple seeds, "a penalty weight of λ=0.01 lowers
+  mean Wiki perplexity at every tested rank of at least 16 relative to
+  unpenalized LoRA," and "effective rank is not only a post-hoc diagnostic of
+  adapter quality, but a trainable objective for improving the learning-forgetting
+  frontier."
+- **Applies to us?** **Yes — closes this note's effective-vs-nominal-rank open
+  from the SFT side, in our rank regime (≥16).** One differentiable penalty term
+  makes effective rank trainable; under GRPO the collapse mechanism differs
+  (group-mean baseline, 2611.08414), so its RL transfer is the open question —
+  but the paper's diagnostic (effective rank ≪ configured rank by default)
+  is exactly what our own SVD logging should expect to see at stage boundaries.
+
+### Learning Rate Scaling across LoRA Ranks and Transfer to Full Finetuning ([arXiv:2602.06204](https://arxiv.org/abs/2602.06204), 2026) (new, morning)
+
+- **Takeaway:** The μA framework characterizes how optimal LoRA LR should scale
+  with model width and adapter rank: "two regimes: one where the optimal learning
+  rate remains roughly invariant across ranks, and another where it scales
+  inversely with rank," with the regime set by initialization and the LoRA
+  scaling factor α. It also identifies "a configuration that allows learning rate
+  transfer from LoRA to full finetuning"; experiments "across language, vision,
+  vision–language, image generation, and reinforcement learning tasks validate
+  our scaling rules" (the RLVR results sit in the paper's Fig. 6, via HTML —
+  flagged).
+- **Applies to us?** **Yes — the rank×LR-sweep gap now has theory plus RL
+  validation.** Any rank ablation we run must first pin (init, α) and re-tune LR
+  per the regime, or a rank change silently confounds LR — the exact false
+  negative this note warned about. Bonus: the LoRA→full-FT LR transfer gives a
+  cheap way to price a full-parameter control run if the LoRA-vs-full question
+  ever needs a same-trainer answer.
+
+### KDA+: Understanding and Mitigating Recurrent State Instability ([arXiv:2611.34051](https://arxiv.org/abs/2611.34051), 2026) (new, morning)
+
+- **Takeaway:** Gated DeltaNet-2 "suffers from training failures during
+  long-context training"; the mechanism: "the asymmetry between reading and
+  modification directions during erasure ... yields non-normal erase operators
+  whose directional gains accumulate across tokens, triggering exponential state
+  growth even without new writes." KDA+ combines Kimi Delta Attention's
+  symmetric delta update with "independent channel-wise erase and write gates
+  while preserving non-expansive state propagation," with an "O(√T) upper bound on
+  recurrent state growth." At 1.6B: +6.80 points 128K average RULER (recurrent
+  setting) and +0.62 average across nine downstream tasks (hybrid setting) over
+  GDN-2.
+- **Applies to us?** **Architecture context, one generation ahead.** Our base
+  ships the scalar-tied GDN that GDN-2 generalized, so this specific
+  erase-asymmetry failure is not ours; but it is the pretraining-side mirror of
+  the alphaXiv study's recurrent-state drift under RLVR — same signature
+  (exponential/accumulating state growth), different trigger — and it firms the
+  cheap health metric both papers point to: log recurrent-state norms at
+  chunk boundaries during long episodes.
+
+### Attention Amnesia in Hybrid LLMs: When CoT Fine-Tuning Breaks Long-Range Recall, and How to Fix It ([arXiv:2606.11052](https://arxiv.org/abs/2606.11052), 2026; EMNLP 2026) (new, morning)
+
+- **Takeaway:** CoT SFT "systematically degrades long-context recall in hybrid
+  linear-attention models" (HypeNet, Jet-Nemotron): "HypeNet-9B on NIAH-S2@256K
+  decreases from 67.2% to 9.4%," worsening with harder retrieval and longer
+  context. Mechanism: "CoT-SFT biasing attention gradients toward short-range
+  patterns, disrupting query-key projections (W_Q, W_K) that are responsible for
+  long-range routing." QK-Restore — training-free, restoring only W_Q/W_K from
+  the pre-SFT checkpoint — recovers it ("HypeNet-5B ... improves S3@256K from
+  65.4% to 76.4%") while preserving reasoning gains.
+- **Applies to us?** **Yes — hybrid long-context fragility is
+  fine-tuning-type-dependent, and the map now has both halves.** CoT-SFT breaks
+  attention-side routing (this paper); unstable RLVR breaks recurrent-state
+  stability (the alphaXiv study). Two consequences: (a) our fully-RL constraint
+  avoids the SFT failure mode by construction — a concrete argument for the
+  constraint on hybrid bases; (b) the damage concentrates in W_Q/W_K, which are
+  LoRA targets in our stack — frozen bases plus low-rank deltas cannot fully
+  overwrite routing projections, so our adapter setup is incidentally the
+  protective geometry, and Q/K-projection drift is the thing to watch in our
+  accumulated deltas.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -371,6 +493,20 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   prerequisite. Architecture context (Gated DeltaNet-2, Kimi Linear) brackets the design
   space. Open for us: whether differential LR across recurrent vs attention LoRA targets
   (their M3 arm) matters under partial-credit rewards — a candidate config ablation.
+- **(Morning pass) The r16 question is now a measurable design space, not a single
+  yes/no.** Four new levers with RL evidence: the first 12-method PEFT-under-RLVR
+  evaluation (2512.23165: LoRA trails full FT by ~2 points at 1.5B-7B math, DoRA-class
+  variants close the gap, extreme low rank bottlenecks); trainable effective rank
+  (2611.17191: Rényi-2 regularizer, rank≥16 regime, forgetting frontier); rank×LR
+  scaling rules validated under RLVR (2602.06204: two regimes by init/α, LoRA→full-FT
+  LR transfer); and spectral preconditioning that beats full FT under RL (2605.22869).
+  The apparent contradiction with rank-1-trajectory evidence (RELEX) dissolves into a
+  distinction: low-rank *deltas* are where RLVR ends up, but the *search* needs rank
+  slack — storage capacity and optimization capacity are different dials. None of the
+  four is tested on multi-turn partial-credit agents; the hybrid-architecture angle adds
+  a fifth lever (frozen W_Q/W_K under LoRA as protective geometry, 2606.11052). The
+  same-trainer r16-vs-DoRA(+regularizer) ablation on our stack is now the cheapest
+  decisive read.
 
 ## Open questions / gaps
 
@@ -387,16 +523,29 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Gated DeltaNet-2 (arXiv:2605.22791) and Kimi Linear (arXiv:2510.26692) supply the
   architecture context. Still missing: rank/LR guidance for recurrent-layer targets
   specifically, and any evidence under partial-credit multi-turn rewards.
+  *(Morning pass 2026-12-25: the bracket gained two more anchors — KDA+
+  (arXiv:2611.34051, full entry above) supplies the pretraining-side state-growth
+  mechanism for GDN-2-class erasure, and Attention Amnesia (arXiv:2606.11052, full
+  entry above) adds the SFT-side attention-routing failure — so hybrid long-context
+  fragility now has published mechanisms for both fine-tuning types, neither tested
+  under multi-turn partial-credit RL.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
 - **Effective vs nominal rank.** Spectral concentration means nominal r16 may behave like
   far less late in training. No paper measures whether raising nominal rank delays
   concentration, or whether the spectrum-flattening regularizer substitutes for it —
-  worth one controlled pass on our stack.
+  worth one controlled pass on our stack. **Partially answered (2026-12-25 morning
+  pass):** arXiv:2611.17191 (full entry above) shows effective rank is trainable via a
+  Rényi-2 regularizer at rank≥16 in SFT/continual settings; arXiv:2512.23165 confirms
+  the diagnostic side under RLVR (effective-rank/collapse behavior separates PEFT
+  variants). Whether either delays GRPO's baseline-induced concentration under
+  multi-turn partial-credit rewards stays ours to measure.
 - **Rank x LR sweeps under RL.** With alpha/r scaling, optimal LR is predicted
   ~rank-independent; no RL study sweeps rank x LR at fixed data volume. A rank ablation
-  without an LR check risks a false negative.
+  without an LR check risks a false negative. **Answered (2026-12-25 morning pass):**
+  arXiv:2602.06204 (full entry above) derives the two regimes and validates the scaling
+  rules on RLVR tasks — the check to run before any rank change is now published.
 - **Merging under verifiable-reward RL.** WARP is RLHF/KL-based; EMA/SLERP/checkpoint
   merging under GRPO with verifiable rewards is untested — including whether it helps
   or hurts never-pass task conversion.
@@ -418,3 +567,15 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   remains the only path); rank x LR sweeps under RL and intruder dimensions under RL
   are still absent; the alphaXiv hybrid study is single-author and needs replication
   before any config change; merging under verifiable-reward GRPO remains untested.
+- **Morning-pass leftovers (2026-12-25):** abstract-verified but left out for fit or
+  slot count — LiteLoRA ([arXiv:2606.28117](https://arxiv.org/abs/2606.28117);
+  continual-LoRA adapters "exhibit significant low-rank redundancy" with overlapping
+  subspaces, gating cuts active adapters 20-70% — supports the read that sequential
+  re-banding stages largely reuse one subspace; SFT/CL evidence); MADA-RL
+  ([arXiv:2607.18006](https://arxiv.org/abs/2607.18006); LoRA-only debate-style RL at
+  1.5B, +2.0 pts with 16× fewer trainable params, "approaches, but does not surpass"
+  full-FT-trained baselines — multi-agent composition conflicts with our single-policy
+  serving). Unverified (search snippet only): EDA, a gated delta-rule variant decoupling
+  erase/write addresses ([arXiv:2606.26560](https://arxiv.org/abs/2606.26560)). Intruder
+  dimensions under RL and merging under verifiable-reward GRPO remain the two open
+  items from yesterday.

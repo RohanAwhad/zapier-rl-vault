@@ -1,6 +1,6 @@
 ---
 topic: Small-model capacity under RL: what 3B-7B models can and cannot learn
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: none — built from scratch in this pass
 ---
 
@@ -13,6 +13,10 @@ First pass (2026-12-24): 15 papers. Every entry verified against the arXiv abstr
 Evening architectures pass (2026-12-24): +4 papers (one promoted from the cut list in the
 gaps below), same verification rule.
 
+Morning architectures pass (2026-12-25): +3 papers (one promoted from the evening-pass
+leftover below), plus ProRL's model-size flag resolved from the paper body; same
+verification rule.
+
 ## Papers
 
 ### Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? (arXiv:2504.13837, 2025)
@@ -23,7 +27,7 @@ gaps below), same verification rule.
 ### ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (arXiv:2505.24864, 2025)
 
 - **Takeaway:** Direct counterpoint to the above: "prolonged RL (ProRL) training can uncover novel reasoning strategies that are inaccessible to base models, even under extensive sampling." Method: "KL divergence control, reference policy resetting, and a diverse suite of tasks." RL-trained models "consistently outperform base models across a wide range of pass@k evaluations, including scenarios where base models fail entirely," and boundary gains "correlate strongly with task competence of base model and training duration."
-- **Applies to us?** Yes — the strongest published case that the base-model ceiling is conditional, not fundamental. The conditions are concrete: long training, KL control, periodic reference resets, diverse tasks, and base competence on the task family. Model sizes are not stated in the abstract (flagged — fetch full text before citing scales). Practically: supports leaning harder on prolonged training with reference resets before adding new mechanisms.
+- **Applies to us?** Yes — the strongest published case that the base-model ceiling is conditional, not fundamental. The conditions are concrete: long training, KL control, periodic reference resets, diverse tasks, and base competence on the task family. Model sizes are not stated in the abstract — resolved 2026-12-25 from the paper body: the trained model is Nemotron-Research-Reasoning-Qwen-1.5B (full-parameter from DeepSeek-R1-Distill-Qwen-1.5B; lr 2e-6; 136K problems; ~16k GPU-hours; the authors flag 1.5B-only as their scalability limitation). The body also sharpens the boundary claim: "we identify many tasks where the base model fails to produce any correct solutions regardless of the amount of sampling, while our RL-trained model achieves 100% pass rates," and gains anti-correlate with base pass@128 ("the weaker the start, the stronger the gain"). Practically: supports leaning harder on prolonged training with reference resets before adding new mechanisms.
 
 ### Scaling Up RL: Unlocking Diverse Reasoning in LMs via Prolonged Training (arXiv:2507.12507, 2025)
 
@@ -165,6 +169,69 @@ gaps below), same verification rule.
   informativeness, not parameter count — consistent with our "information, not
   exploration" diagnosis (arXiv:2612.11854).
 
+### CacheRL: Multi-Turn Tool-Calling Agents via Cached Rollouts and Hybrid Reward (arXiv:2606.14179, 2026) (new, morning)
+
+- **Takeaway:** A system for training "small agent foundation models" that "achieves 92
+  percent process accuracy on multi-step tool-calling tasks, approaching GPT-5's 94
+  percent while requiring 100 times less compute," on Qwen3-4B-Thinking (validation
+  reward 0.43 → 0.78 via iterative SFT then GRPO). Three components: a "hybrid thinking
+  trajectory pipeline" augmenting trajectories with LLM-generated reasoning traces
+  ("teach[ing] models not only what tools to call but also why"), a three-tier fuzzy
+  cache replacing live tool execution, and "cache-tier-aware reward" that "dynamically
+  adjusts answer-quality weights to avoid penalizing models for cache-induced
+  limitations." Headline ablation: "reinforcement learning improves training stability
+  but yields limited gains beyond strong supervised fine-tuning, suggesting that data
+  quality and reward design play a more important role than complex optimization
+  methods in building practical small agent models" (removing knowledge transfer −41%;
+  cache-aware rewards +17%).
+- **Applies to us?** Partially — banned pipeline (SFT-heavy, teacher traces), but three
+  transfers at our exact scale and domain (4B, multi-step tool calling): (a) the
+  sharpest same-scale caution for the fully-RL bet — RL's marginal contribution beyond
+  strong SFT was limited, consistent with the amplification line, though their
+  RL-only arm is never isolated (the SFT-pipeline-vs-RL boundary question routes to
+  distillation-and-warm-start.md); (b) cache-tier-aware reward is
+  environment-fault-tolerant scoring — don't charge the policy for verifier/environment
+  noise, the reward-side mirror of our assertion audits; (c) the "why" traces are what
+  ECHO-style observation supervision would have to produce without a teacher.
+
+### Does RLVR Extend Reasoning Boundaries? Investigating Capability Expansion in Vision-Language Models (Ariadne) (arXiv:2511.00710, 2025; v4 2026) (new, morning — promoted from the evening-pass leftover)
+
+- **Takeaway:** A controlled framework of synthetic maze navigation where "the reasoning
+  difficulty is precisely regulated by path length and the number of turns." Applying
+  RLVR "extends the spatial reasoning boundary, achieving success on problems where the
+  base policy VLM consistently attains 0% accuracy despite increasing pass@k sampling
+  budgets, indicating that the optimized policy successfully navigates search spaces
+  that were effectively unreachable by the base distribution." Trained only on synthetic
+  mazes, the model improves zero-shot on two real-world navigation benchmarks,
+  "suggest[ing] genuine spatial reasoning capability expansion rather than mere sampling
+  efficiency."
+- **Applies to us?** Yes — with ProRL's body claim (above), this is the second
+  published q≈0 → conversion family, and the cleaner of the two: the base scores 0% at
+  *any* pass@k, difficulty is a controlled dial, and no hints or scaffolds are involved
+  — pure RLVR. It directly counters the blanket reading of the pass@k-bound line for
+  our 42 never-pass tasks. Caveats that keep it from settling our question: VLM spatial
+  navigation (exploitable geometric structure finance tool flows lack), parameter count
+  unstated in the abstract (flagged), single-continuation full-parameter post-training
+  details not given.
+
+### In Search of Lost Time: Temporal Competence in Large Language Models (arXiv:2611.10536, 2026) (new, morning)
+
+- **Takeaway:** LLMs "only ever encounter time secondhand — in descriptions rather than
+  experience." Across four evaluations: models "know the rules of time, which can be
+  read, but struggle to predict durations, which must be lived" — 92.0-97.5% on
+  theorem-derived temporal questions, while underestimating their own completion times
+  "by up to 99.5%" and failing to identify which tasks will take longer; duration
+  judgments shift with wording, "magnifying similar human biases by up to 1.3×"; and in
+  action settings "some LLMs disregard time costs completely when answering user
+  queries, ignoring a 1,200-fold increase in wait time entirely."
+- **Applies to us?** Partially — the read-vs-live split matches our DATE-rung ladder
+  (written dates 79-84% vs epoch-timestamp rows 3-8%): knowing time rules and computing
+  over them are different competences, and wording-sensitivity of duration judgments is
+  a surface-binding cousin of our paraphrase fragility. No RL, no small models, no
+  epoch-timestamp decoding — the direct gap stands — but it supplies the diagnostic
+  frame for the audit: separate rule knowledge from temporal computation before calling
+  the 3-8% rows a capacity wall.
+
 ## Synthesis for the project
 
 - **The 42 never-pass carrier tasks sit on the field's live fault line.** One line (arXiv:2504.13837) says verifiable-reward RL cannot install behaviors the base model never samples; the counter-line (arXiv:2505.24864, 2507.12507) says prolonged, KL-controlled, reset-anchored RL can expand boundaries, gated on base competence and training duration. Small-scale tool-use evidence (arXiv:2612.28037, 2612.11854) lands in between: tasks the model cannot already solve need *information* — answer exposure through fine-tuning in their settings, or informative reward/rollout structure in ours. Decisive cheap experiment: run a base-model pass@k probe on the never-pass tasks. Occasional high-k passes → bet on ProRL-style prolonged training with reference resets. Never passes → the deciding rules must enter through the environment (rules-in-context à la arXiv:2611.15268, prefix-replay exposure à la arXiv:2605.05112, or ECHO-style observation supervision à la arXiv:2605.24517).
@@ -175,13 +242,15 @@ gaps below), same verification rule.
 - **Our eval methodology gets independent support.** Pass@(K,T) (2611.06483) and pass^1/pass^4 splits (2611.15268) validate the nine-block paired protocol; both warn that turn-budget changes are confounds, so per-turn caps must be held fixed across any compared runs.
 - **(Evening pass) The boundary debate now has a mechanism on the amplification side and a dial on the sharpening side.** Thinking leakage (ingested in reasoning-models-and-rl.md; arXiv:2610.14270) shows NO-THINK RL gains on Qwen3 can largely be THINK-mode reactivation — a concrete mechanism for "RLVR re-weights, rarely installs." βBPO (arXiv:2612.38168) shows the complementary failure — over-sharpening that erodes pass@k — is a controllable objective property, not a law of GRPO. The base-model pass@k probe stays decisive; its interpretation now has named mechanisms on both sides.
 - **(Evening pass) Small-scale RL nulls may be plumbing before they are capacity.** The 70M-500M study (arXiv:2607.25091) documents silent LoRA parameter freezing, bfloat16 importance-ratio overflow, and reward-model-error collapse as reproducible failure modes of standard pipelines — audit all three before reading any of our null results as capacity limits. Its capacity-headroom hypothesis (fluent prior + informative reward, not parameter count) independently restates the base-competence gate from arXiv:2505.24864.
+- **(Morning pass) The boundary debate now has two clean q≈0 conversion proofs — and one same-scale caution.** ProRL's body (1.5B, full-parameter) reports tasks the base never solves at any sampling reaching 100% pass under prolonged KL-controlled RL, with gains anti-correlated with base competence; Ariadne converts 0%-at-any-pass@k maze tasks under pure RLVR with zero-shot transfer. Both say the never-pass pool is not provably outside RL's reach. Against that, CacheRL at our exact scale and domain reports RL adding stability but little beyond strong SFT — the capability carriage lives in the SFT arm we forbid. Net: q≈0 conversion under pure RL is published twice, but never at 4B/LoRA/multi-turn/partial-credit — the residue probe's optimization-bound vs information-bound split stays the decisive local instrument, and the LoRA arm of the conversion question is untouched by all three papers.
 
 ## Open questions / gaps
 
-- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL.
-- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)*
+- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)*
+- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)*
 - **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404). *(Evening pass: 2607.25091 promoted to a full entry above — it is PPO/preference-training plumbing failures, not RLVR; 2502.08235 is already a full entry in reasoning-models-and-rl.md; the rest remain cut.)*
-- **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales.
+- **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales. *(Morning pass 2026-12-25: ProRL resolved from the paper body — 1.5B full-parameter, see the entry above; SeTPO and EPPO remain unfetched. Ariadne's parameter count (2511.00710) is likewise unstated in its abstract.)*
 - **Harness-rules pattern (2611.15268):** does a validated rules-in-context layer complement or violate our fully-RL constraint? Needs an explicit project decision, not just a citation.
 - **Prefix replay design (2605.05112):** a spec is missing for our setting — which prefix states to snapshot, how reward is credited to continuations only, and interaction with the 25-turn budget.
-- **Evening-pass leftovers (2026-12-24):** RLVR boundary expansion in vision-language models (arXiv:2511.00710) surfaced via search snippet — "extends the spatial reasoning boundary beyond the effective support of the base policy" — abstract not fetched, candidate for the next pass. ProRL (2505.24864), SeTPO (2610.18459), and EPPO (2607.07178) model sizes still unfetched from full texts.
+- **Evening-pass leftovers (2026-12-24):** RLVR boundary expansion in vision-language models (arXiv:2511.00710) surfaced via search snippet — "extends the spatial reasoning boundary beyond the effective support of the base policy" — abstract not fetched, candidate for the next pass. ProRL (2505.24864), SeTPO (2610.18459), and EPPO (2607.07178) model sizes still unfetched from full texts. *(Morning pass 2026-12-25: 2511.00710 fetched and promoted to a full entry above; ProRL sizes resolved; SeTPO/EPPO carry over.)*
+- **Morning-pass leftovers (2026-12-25):** CacheRL's SFT-vs-RL split (2606.14179) — "reinforcement learning improves training stability but yields limited gains beyond strong supervised fine-tuning" at 4B multi-turn tool calling — is the sharpest published same-scale caution for the fully-RL bet's capability claims, but its RL-only arm is never isolated; the SFT-boundary treatment routes to distillation-and-warm-start.md, and a controlled read from our side would need the pass@k probe on an SFT-free arm.

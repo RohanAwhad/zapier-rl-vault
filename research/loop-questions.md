@@ -37,7 +37,15 @@ usernames, or credentials. Sanitize before writing.
   and gated credit chains (MATCH, arXiv:2609.20082) — but all at ≥7B full-parameter with binary or
   rubric rewards; no 4B/LoRA/multi-turn/partial-credit replication, and reward-side gating for q≈0
   unlocking specifically remains unpublished. Prompt-side teacher diagnosis still awaits the hint
-  ruling.
+  ruling. *Morning update (2026-12-25, architectures pass, small-model-capacity.md):* pure-RLVR
+  q≈0 conversion now has two existence proofs with no hints and no scaffolds — ProRL's paper
+  body (arXiv:2505.24864; 1.5B full-parameter: "many tasks where the base model fails to
+  produce any correct solutions regardless of the amount of sampling" reach "100% pass rates,"
+  gains anti-correlating with base pass@128) and Ariadne (arXiv:2511.00710; RLVR solves maze
+  tasks where the base scores "0% accuracy despite increasing pass@k sampling budgets,"
+  transferring zero-shot). Both are full-parameter and far from tool agents (VLM spatial
+  navigation; 1.5B math/logic), so the 4B/LoRA/multi-turn/partial-credit replication gap
+  stands.
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?

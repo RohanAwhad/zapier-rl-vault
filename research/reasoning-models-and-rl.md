@@ -1,6 +1,6 @@
 ---
 topic: Reasoning models under RL: thinking tokens, deliberation budget, truncation effects
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: private loop literature note
 ---
 
@@ -120,6 +120,87 @@ seed: private loop literature note
 - **Takeaway:** AnytimeReasoner "truncate[s] the complete thinking process to fit within sampled token budgets from a prior distribution, compelling the model to summarize the optimal answer for each truncated thinking for verification. This introduces verifiable dense rewards into the reasoning process, facilitating more effective credit assignment in RL optimization." Thinking and summary policies are optimized "in a decoupled manner to maximize the cumulative reward"; BRPO is the variance-reduction technique for the thinking policy. In math, the method "consistently outperforms GRPO across all thinking budgets under various prior distributions, enhancing both training and token efficiency."
 - **Applies to us?** Direct for the per-turn-cap design space: sampling budgets from a distribution during training (instead of a fixed 8192 wall) turns truncation into a dense, verifiable training signal and directly counters budget internalization (2611.26172). Variance-reduced advantages under sampled budgets is also a zero-variance-group-adjacent trick. Math-only, single-turn — transfer to 25-turn tool flows untested.
 
+### RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably ([arXiv:2612.06002](https://arxiv.org/abs/2612.06002), 2026; EACL 2027) (new, morning)
+
+- **Takeaway:** Systematically evaluates reasoning traces from interactive agents
+  throughout RLVR, operationalizing trace reliability by three rubrics:
+  "grounding in the current observation, coherence between reasoning and the
+  selected action, and temporal consistency with interaction history."
+  Findings: "task performance and trace reliability may improve together across
+  training, yet within a fixed checkpoint, traces from higher-performing
+  trajectories are often not materially more reliable"; "reliability also tends
+  to decline toward the later interaction turns, even in trajectories that
+  ultimately succeed"; and audits show agents "often carry stale or unsupported
+  task-state beliefs into later-turn reasoning after failed actions."
+- **Applies to us?** Yes — the first systematic multi-turn trace-reliability
+  measurement under RLVR, and its failure signature is our carrier-task class:
+  stale task-state beliefs carried into later turns after failed actions is a
+  mechanism-level description of "the deciding rule lives in a message the
+  request only alludes to" being dropped. Two uses: (a) their three rubrics are
+  a cheap add to our trace audits — grounding/coherence/temporal-consistency
+  scoring on existing rollouts, no retraining; (b) it warns that passing
+  trajectories' visible reasoning is not evidence of capability — outcome
+  rewards improve while trace quality decays into late turns, so our
+  partial-credit assertions (not trace plausibility) remain the right scoring
+  surface. Interactive-agent setting; model sizes unstated in the abstract
+  (flagged).
+
+### AdaptThink: Reasoning Models Can Learn When to Think ([arXiv:2505.13417](https://arxiv.org/abs/2505.13417), 2025) (new, morning — promoted from the gaps below)
+
+- **Takeaway:** NoThinking is "a better choice for relatively simple tasks in
+  terms of both performance and efficiency"; AdaptThink teaches the mode choice
+  adaptively under RL via (1) "a constrained optimization objective that
+  encourages the model to choose NoThinking while maintaining the overall
+  performance" and (2) "an importance sampling strategy that balances Thinking
+  and NoThinking samples during on-policy training, thereby enabling cold
+  start." On three math datasets it cuts DeepSeek-R1-Distill-Qwen-1.5B average
+  response length by 53% while improving accuracy by 2.4%.
+- **Applies to us?** Yes — pure-RL thinking-mode allocation for hybrid-reasoning
+  bases like ours: the Think/No-Think choice is trainable inside GRPO-family RL
+  with a cold-start trick that needs no SFT. For us, per-turn mode allocation
+  (deliberate on carrier turns, answer fast on routine tool calls) is the
+  multi-turn version this paper does not test — but the mechanism is
+  template-level. Pairs with thinking leakage (2610.14270): measure the base in
+  both modes before crediting RL with anything. Math single-turn caveat.
+
+### Learning When to Think: Shaping Adaptive Reasoning in R1-Style Models via Multi-Stage RL (AutoThink) ([arXiv:2505.10832](https://arxiv.org/abs/2505.10832), 2025; NeurIPS 2025) (new, morning — promoted from the gaps below)
+
+- **Takeaway:** Inserting "a simple ellipsis ('...') into the prompt can
+  stochastically trigger either a thinking or no-thinking mode, revealing a
+  latent controllability in the reasoning behavior." AutoThink builds a
+  multi-stage RL framework with stage-wise reward shaping on this trigger so the
+  model "learn[s] to invoke explicit reasoning only when necessary, while
+  defaulting to succinct responses for simpler tasks"; it "improves relative
+  accuracy by 6.4 percent while reducing token usage by 52 percent" on
+  DeepSeek-R1-Distill-Qwen-1.5B across five math benchmarks, and integrates into
+  any R1-style model.
+- **Applies to us?** Yes — the same slot as AdaptThink with a bootstrapping
+  trick we would need: the mode trigger is an existing prompt-level token (no
+  new SFT, no template surgery), and the multi-stage shaping matches our staged
+  curriculum structure. The cold-start insight generalizes: find the base
+  model's latent mode switch and shape it, rather than installing a new one.
+  Math single-turn caveat.
+
+### Learning When to Think: Adaptive Reasoning for Test-Time Compute Allocation ([arXiv:2608.20256](https://arxiv.org/abs/2608.20256), 2026) (new, morning — promoted from the evening leftovers)
+
+- **Takeaway:** The model "choos[es], as the first token of its response, one of
+  three modes: NOTHINK (answer as quickly as possible), SHORT (brief reasoning),
+  or LONG (extended reasoning)," learned "inside Group Relative Policy
+  Optimization (GRPO) with no separate router, through a shaped reward that makes
+  each mode worthwhile at a different response length, together with hard per-mode
+  token caps." On a 1.5B distilled model (MATH) "the three modes emerge without
+  collapsing to a single choice" and "the router sorts problems by difficulty";
+  held-out MATH500 stays at 0.782 vs 0.796 base while cutting mean length 41%
+  (4,796 → 2,811 tokens), and it transfers zero-shot (76% token reduction on
+  GSM8K at higher accuracy than same-length baselines).
+- **Applies to us?** Yes — the three-way granularity is the right shape for our
+  per-turn cap design: a mode token plus hard per-mode caps is a harness-side,
+  fully-RL-compatible alternative to soft-cap shaping, and the near-base
+  accuracy at large length cuts is the efficiency target. The emergence result
+  (modes don't collapse) answers the obvious objection that GRPO would
+  collapse the mode choice. Caveats: 1.5B distilled, single-turn math — the
+  25-turn allocation version remains untested.
+
 ## Synthesis for the project
 
 - **Thinking length is an RL output, not just a constraint.** R1 shows pure RL elicits thinking tokens; L1/LCPO shows their budget can be a *learned, prompt-controllable* property under the same GRPO family. Our 8192-token per-turn cap should therefore be treated as something to train *toward* (length-aware reward terms, deliberate allocation across 25 turns) rather than a wall that silently truncates mid-thought. s1 adds the corollary: truncation is not neutral — graceful forced stops (double-check then answer) beat abrupt ones, and that behavior can be shaped in training rollouts.
@@ -131,16 +212,18 @@ seed: private loop literature note
 - **(Evening pass) The per-turn cap is now a studied object, and it cuts both ways.** A fixed rollout cap becomes a learned constraint — in-budget accuracy bought with beyond-cap scaling (2611.26172, on our exact base model, via length-censoring rather than any RL-specific term) — while sampled budgets (2505.13438) and turn-adaptive allocation (2604.05164) convert the cap from a wall into a trainable signal. Protocol consequences: hold budgets fixed across compared runs (already our rule), treat any future cap raise as a retraining decision rather than an eval knob, and treat cap-hitting passing rollouts as possibly budget-internalized.
 - **(Evening pass) The entropy intervention decision set is now populated.** A four-factor theory of token-level entropy change unifies the knob-level fixes (2510.10150); its multi-turn-aware operationalization with target-entropy gating exists (STARE, 2606.19236 — tool use in the eval suite); and collapse can also announce itself as an entropy spike rather than decay (2611.36306). The unmet precondition remains diagnostic: decide whether our 0.46 → 0.31 decay is pathological (validity-aware entropy, VEPO in lora-peft-for-rl.md) before paying for any of them.
 - **(Evening pass) Thinking-mode reactivation is a confound our probe must control.** NO-THINK RL gains can be THINK-mode recovery (2610.14270) — the pass@k probe on never-pass tasks should measure the base in both modes before concluding anything about capability boundaries.
+- **(Morning pass) When-to-think is now a trained dial in pure RL — three ways.** AdaptThink (constrained objective + importance-sampled mode balance, cold start without SFT), AutoThink (latent "..." mode trigger + stage-wise shaping), and the three-mode NoThink/Short/Long router inside GRPO (2608.20256) all train thinking-mode allocation under GRPO-family RL at 1.5B, with 41-53% length cuts at equal-or-better accuracy and modes that emerge without collapsing. The missing piece is exactly our axis: per-turn allocation across a 25-turn tool episode under partial credit — now backed by three template-compatible mechanisms to instantiate it with.
+- **(Morning pass) Trace reliability is a measurable, decaying quantity in multi-turn RLVR agents.** 2612.06002 shows outcome gains and trace reliability decouple within a checkpoint, reliability decays toward later turns even in successful trajectories, and stale task-state beliefs persist after failed actions — the carrier-task mechanism measured directly. Practical readouts for us: score grounding/coherence/consistency rubrics on existing traces as a diagnostic, and treat any idea of using reasoning traces for auditing or credit with suspicion — the assertions, not the narrative, are the signal.
 
 ## Open questions / gaps
 
-- **Entropy-collapse intervention lineage:** The Entropy Mechanism of RL for Reasoning Language Models ([arXiv:2505.22617](https://arxiv.org/abs/2505.22617), 2025) — the predecessor to the entropy entry above — establishes the empirical law R = -a·e^H + b (performance is bought with entropy, ceiling predictable at H=0) and proposes Clip-Cov/KL-Cov (clip or KL-penalize high-covariance tokens). Worth ingesting in full before choosing between it and Positive-Advantage Reweighting. *(Evening pass: the intervention decision set is now ingested above — STEER 2510.10150, STARE 2606.19236, and the entropy-spike diagnosis 2611.36306; the Clip-Cov/KL-Cov full text remains unfetched.)*
-- **When-to-think RL:** AdaptThink ([arXiv:2505.13417](https://arxiv.org/abs/2505.13417), 2025) trains reasoning models via RL to pick Thinking vs NoThinking per problem — 53% shorter responses with +2.4% accuracy on DeepSeek-R1-Distill-Qwen-1.5B; AutoThink ([arXiv:2505.10832](https://arxiv.org/abs/2505.10832), 2025, NeurIPS 2025) does it with multi-stage RL (+6.4% relative accuracy, −52% tokens). Both are pure-RL-compatible and directly relevant to thinking-mode allocation in our base model. *(Still unfetched as full entries; the evening pass added TAB and thinking-leakage instead.)*
-- **Budget-aware training:** BudgetThinker ([arXiv:2508.17196](https://arxiv.org/abs/2508.17196), 2025) inserts control tokens that "continuously inform the model of its remaining token budget" plus curriculum RL with a length-aware reward — but its pipeline starts with SFT; check which parts survive FULLY-RL. Budget Relative Policy Optimization ([arXiv:2505.13438](https://arxiv.org/abs/2505.13438), 2025) trains "under sampled thinking budgets" for anytime reasoning (title/abstract verified via search snippet only). **(Evening pass: BRPO's abstract fetched and promoted to a full entry above; BudgetThinker remains unfetched.)**
-- **Truncation effects, directly:** Truncated Reasoning Under a Budget ([arXiv:2610.25768](https://arxiv.org/abs/2610.25768), 2026) — "forcing an answer from an incomplete trace can hurt accuracy"; a System-1 decision model reading truncated traces beats forced answering at 500-16k token budgets (+4.1 pp overall, +8.6 pp on truncated questions at a 1,500-token budget), at 34.5% of full-run cost with −1.13 pp. MCQA setting, but the closest thing to a direct study of our per-turn-cap failure mode. *(Evening pass: complemented by budget internalization, 2611.26172 above, which supplies the training-side mechanism — length-censored post-training makes the cap a learned constraint.)*
+- **Entropy-collapse intervention lineage:** The Entropy Mechanism of RL for Reasoning Language Models ([arXiv:2505.22617](https://arxiv.org/abs/2505.22617), 2025) — the predecessor to the entropy entry above — establishes the empirical law R = -a·e^H + b (performance is bought with entropy, ceiling predictable at H=0) and proposes Clip-Cov/KL-Cov (clip or KL-penalize high-covariance tokens). Worth ingesting in full before choosing between it and Positive-Advantage Reweighting. *(Evening pass: the intervention decision set is now ingested above — STEER 2510.10150, STARE 2606.19236, and the entropy-spike diagnosis 2611.36306; the Clip-Cov/KL-Cov full text remains unfetched.)* *(Morning pass 2026-12-25: the abstract was re-verified this pass; the paper is already a full entry in agentic-rl-methods.md and reward-design.md, so this note keeps the pointer — only the full text remains unread.)*
+- **When-to-think RL:** AdaptThink ([arXiv:2505.13417](https://arxiv.org/abs/2505.13417), 2025) trains reasoning models via RL to pick Thinking vs NoThinking per problem — 53% shorter responses with +2.4% accuracy on DeepSeek-R1-Distill-Qwen-1.5B; AutoThink ([arXiv:2505.10832](https://arxiv.org/abs/2505.10832), 2025, NeurIPS 2025) does it with multi-stage RL (+6.4% relative accuracy, −52% tokens). Both are pure-RL-compatible and directly relevant to thinking-mode allocation in our base model. *(Still unfetched as full entries; the evening pass added TAB and thinking-leakage instead.)* **(Morning pass 2026-12-25: both promoted to full entries above, joined by the three-mode GRPO router 2608.20256 — the when-to-think open is now answered at 1.5B single-turn; the multi-turn per-turn allocation version stays open.)**
+- **Budget-aware training:** BudgetThinker ([arXiv:2508.17196](https://arxiv.org/abs/2508.17196), 2025) inserts control tokens that "continuously inform the model of its remaining token budget" plus curriculum RL with a length-aware reward — but its pipeline starts with SFT; check which parts survive FULLY-RL. Budget Relative Policy Optimization ([arXiv:2505.13438](https://arxiv.org/abs/2505.13438), 2025) trains "under sampled thinking budgets" for anytime reasoning (title/abstract verified via search snippet only). **(Evening pass: BRPO's abstract fetched and promoted to a full entry above; BudgetThinker remains unfetched.)** **(Morning pass 2026-12-25: BudgetThinker's abstract now fetched and verified — its SFT stage exists to "familiarize the model with budget constraints" (the control tokens), so the control-token semantics are the SFT-dependent part; the curriculum-RL + length-aware-reward stage is the constraint-compatible half. Left as a pointer.)**
+- **Truncation effects, directly:** Truncated Reasoning Under a Budget ([arXiv:2610.25768](https://arxiv.org/abs/2610.25768), 2026) — "forcing an answer from an incomplete trace can hurt accuracy"; a System-1 decision model reading truncated traces beats forced answering at 500-16k token budgets (+4.1 pp overall, +8.6 pp on truncated questions at a 1,500-token budget), at 34.5% of full-run cost with −1.13 pp. MCQA setting, but the closest thing to a direct study of our per-turn-cap failure mode. *(Evening pass: complemented by budget internalization, 2611.26172 above, which supplies the training-side mechanism — length-censored post-training makes the cap a learned constraint.)* *(Morning pass 2026-12-25: abstract fetched — all quoted numbers verified against it.)*
 - **Is a bigger budget even worth it?** Increasing the Thinking Budget is Not All You Need ([arXiv:2512.19585](https://arxiv.org/abs/2512.19585), 2025): "simply increasing the thinking budget is not the most effective use of compute" — self-consistency and self-reflection beat it. Directly relevant to whether raising the per-turn cap would help.
-- **Budget compression at inference:** Token-Budget-Aware LLM Reasoning (TALE, [arXiv:2412.18547](https://arxiv.org/abs/2412.18547), 2024) — token-budget instructions cut CoT from 258 to 86 output tokens in their example (abstract not fetched — verified via search snippet only). Field map: Reasoning on a Budget survey ([arXiv:2507.02076](https://arxiv.org/abs/2507.02076), 2025); RL for budget forcing ([arXiv:2510.21398](https://arxiv.org/abs/2510.21398), 2025); Thinker: Learning to Think Fast and Slow ([arXiv:2505.21097](https://arxiv.org/abs/2505.21097), 2025).
+- **Budget compression at inference:** Token-Budget-Aware LLM Reasoning (TALE, [arXiv:2412.18547](https://arxiv.org/abs/2412.18547), 2024) — token-budget instructions cut CoT from 258 to 86 output tokens in their example (abstract not fetched — verified via search snippet only). Field map: Reasoning on a Budget survey ([arXiv:2507.02076](https://arxiv.org/abs/2507.02076), 2025); RL for budget forcing ([arXiv:2510.21398](https://arxiv.org/abs/2510.21398), 2025); Thinker: Learning to Think Fast and Slow ([arXiv:2505.21097](https://arxiv.org/abs/2505.21097), 2025). *(Morning pass 2026-12-25: TALE's abstract fetched and verified — budget-in-prompt compresses reasoning "with only a slight performance reduction," and "the choice of token budget plays a crucial role"; inference-side only, kept as a pointer.)*
 - **Follow-ups carried from the seed's chase list, not yet fetched:** Kimi k1.5 (long2short CoT compression under RL); the primary K2.5 / Composer 2 / Context-1 technical reports (currently known only via the secondary synthesis above); Shao et al. 2024 (DeepSeekMath, GRPO); Lightman et al. 2023 (process supervision); Silver & Sutton, "The Era of Experience."
 - **Not yet retrievable:** the Thinking Machines posts "Building Agents with Reinforcement Learning," "Deep Dive into Thinking Modes," and "Observing Reasoning in Gaussians," plus the body of Anthropic's "On the Biology of a Large Language Model" (page renders empty) were not retrievable as of the seed cycle (2026-12-23) — re-check for republication before citing anything about them.
-- **Structural gap in the literature:** no ingested paper studies thinking-token budgets in *multi-turn tool agents*; all budget/truncation work is math or MCQA. Our setting — deliberation per turn, 25 turns, tool calls that truncate mid-call — appears unstudied; the nearest evidence is Kimi K2's admitted truncation failure mode and the overthinking paper's SWE-agent analysis. **Partially answered (2026-12-24 evening pass):** TAB (2604.05164, full entry above) formulates and trains multi-turn budget allocation and transfers it zero-shot to tool-use workflows; T2PO ([arXiv:2605.02178](https://arxiv.org/abs/2605.02178), ICML 2026 spotlight) couples token-level thinking interventions with turn-level resampling in multi-turn agentic RL, but its exploration-control framing routes it to the agentic-rl-methods pass (registered here as a pointer only). Still unstudied: per-turn caps *inside* RL training of 25-turn tool agents under partial-credit rewards.
-- **Evening-pass leftovers (2026-12-24):** Scaling Reasoning Tokens via RL and Parallel Thinking ([arXiv:2604.01302](https://arxiv.org/abs/2604.01302); abstract fetched) reports an approximately log-linear accuracy-vs-reasoning-tokens law across RL checkpoints, with verification-RL warmup raising the intercept and randomized clipping steepening the trend — 36B competitive programming, scale/domain mismatch, so not ingested as a full entry. Surfaced but not fetched: Learning When to Think ([arXiv:2608.20256](https://arxiv.org/abs/2608.20256)), DUET token-budget allocation for RLVR ([arXiv:2605.08441](https://arxiv.org/abs/2605.08441)), Thinking Fast When You Have No Time ([arXiv:2612.29871](https://arxiv.org/abs/2612.29871)).
+- **Structural gap in the literature:** no ingested paper studies thinking-token budgets in *multi-turn tool agents*; all budget/truncation work is math or MCQA. Our setting — deliberation per turn, 25 turns, tool calls that truncate mid-call — appears unstudied; the nearest evidence is Kimi K2's admitted truncation failure mode and the overthinking paper's SWE-agent analysis. **Partially answered (2026-12-24 evening pass):** TAB (2604.05164, full entry above) formulates and trains multi-turn budget allocation and transfers it zero-shot to tool-use workflows; T2PO ([arXiv:2605.02178](https://arxiv.org/abs/2605.02178), ICML 2026 spotlight) couples token-level thinking interventions with turn-level resampling in multi-turn agentic RL, but its exploration-control framing routes it to the agentic-rl-methods pass (registered here as a pointer only). Still unstudied: per-turn caps *inside* RL training of 25-turn tool agents under partial-credit rewards. *(Morning pass 2026-12-25: the when-to-think trio — AdaptThink, AutoThink, and 2608.20256, full entries above — supplies the mode-choice machinery at 1.5B single-turn math, and 2612.06002 measures trace reliability, not budgets, in multi-turn agents; the per-turn-cap-inside-RL question stays open and stays ours.)*
+- **Evening-pass leftovers (2026-12-24):** Scaling Reasoning Tokens via RL and Parallel Thinking ([arXiv:2604.01302](https://arxiv.org/abs/2604.01302); abstract fetched) reports an approximately log-linear accuracy-vs-reasoning-tokens law across RL checkpoints, with verification-RL warmup raising the intercept and randomized clipping steepening the trend — 36B competitive programming, scale/domain mismatch, so not ingested as a full entry. Surfaced but not fetched: Learning When to Think ([arXiv:2608.20256](https://arxiv.org/abs/2608.20256)), DUET token-budget allocation for RLVR ([arXiv:2605.08441](https://arxiv.org/abs/2605.08441)), Thinking Fast When You Have No Time ([arXiv:2612.29871](https://arxiv.org/abs/2612.29871)). *(Morning pass 2026-12-25: 2608.20256 fetched and promoted to a full entry above; DUET 2605.08441 and 2612.29871 remain unfetched leads.)*
