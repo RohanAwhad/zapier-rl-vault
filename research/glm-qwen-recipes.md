@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: private loop literature note
 ---
 
@@ -293,6 +293,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   post-trained (not a raw 4B); rank 32 vs our 16; tasks are expert-built, not
   model-authored; one adapter per task family (we train one adapter on one domain —
   similar concentration, and their per-family split is an ablation candidate).
+- **Re-verified (2026-12-25 early-morning pass; paper HTML):** Recipe detail firmed:
+  each run trains "a fresh rank-32 LoRA adapter" on "the attention and MLP weights,
+  the experts included," with CISPO on the Tinker RL framework, "with no supervised
+  stage and no KL penalty." That target list (attention + MLP + experts; the base's
+  Mamba layers are not named) is the closest published analogue to our
+  module-coverage choice on the GatedDeltaNet hybrid.
 
 ### Qwen3.5 release: "Towards Native Multimodal Agents" (Qwen blog + HF model cards, Feb 2026; no arXiv ID)
 
@@ -445,6 +451,22 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   single-tool search-agent domain (not multi-tool APIs), binary verifiers, LoRA vs
   full-parameter training not stated in what we read, and nothing AutomationBench-shaped
   (25-turn, per-assertion partial credit).
+- **Re-verified (2026-12-25 early-morning pass; full text):** Training recipe read in
+  full. Initialization is Qwen3.5-4B (citing the Qwen3.5 model-family page) with
+  sequential per-environment training: General Web 400 steps (checkpoint selected every
+  100 steps on a held-out validation split), then Science 200 steps, then Finance 100
+  steps, stopping when training reward "had plateaued around 90%." Algorithm: DPPO (a
+  GRPO variant) with 8 task prompts × 32 rollouts per update and prompt-level
+  token-loss normalization. Reward design (Appendix G): a Qwen3.8-27B judge scores the
+  final response plus two universal penalties — −1 for rollouts that end without a
+  final answer (last turn a tool call, empty final message, or token/context/turn
+  cutoff) and −0.05 per agent-caused failed tool call. Short-form judging is two-stage
+  (extract the final answer, then match the reference) because one-stage prompting was
+  "prone to reward hacking, where the agent's response tends to give multiple answers
+  and hedges between them"; long-form rubric scores use signed weights in [−10, 10]
+  and are not clipped below 0. **Parameterization is stated nowhere in the paper** —
+  no LoRA, full-parameter, or sharding detail appears anywhere in the full text
+  (grep-verified), so the LoRA-vs-full fork stays open for this recipe (gap below).
 
 ### OpenFrogNano: Training 4B Coding Agents via Loop RL (arXiv:2612.14924, 2026)
 
@@ -474,6 +496,105 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   credit, DPPO vs GRPO, full-parameter training (no LoRA mentioned), 794 tasks vs our
   thousands, and their zero-reward-on-truncation discipline contrasts with our 47/171
   cap-hitting rollouts that pass.
+- **Re-verified (2026-12-25 early-morning pass; full text):** The two open questions
+  below are now answered. Starting checkpoint: the released **post-trained**
+  Qwen/Qwen3.5-4B checkpoint, pinned by config.json SHA-256, with "no additional
+  supervised fine-tuning or teacher trajectory distillation... performed throughout
+  the pipeline." Parameterization: **full-parameter** — a PyTorch FSDP2 actor
+  (context parallelism 1) coupled to vLLM rollout engines via NCCL weight refit,
+  training "the text backbone of Qwen/Qwen3.5-4B (vision encoder frozen)"; AdamW at
+  constant lr 1e-6, BF16/FP32; no LoRA anywhere in the stack. Loss: asynchronous
+  partial-rollout Binary-TV DPPO with (δ, C) = (0.2, 3.0), GRPO ε = 1e-6, βKL = 0;
+  32 prompts × 8-rollout groups (256 rollouts/update) at T=1.0/top-p=1.0 with a
+  bounded async queue of 1 and policy-lag correction in the loss; truncated rollouts
+  get strict zero reward; each round resets optimizer state while carrying policy
+  weights forward. TaskPilot's teacher is GLM-5.3-Flash across all synthesis stages —
+  the reference model authors their training tasks too.
+
+### FrogNano: Training a 4B Coding Agent via Online Task Synthesis (arXiv:2609.07925, 2026)
+
+- **Takeaway:** "a 4B coding agent designed to tackle software engineering (SWE) tasks
+  efficiently and effectively, even under resource-constrained environments," which is
+  "post-trained exclusively via RL on around 1,500 SWE environments with synthetic
+  tasks." Its key ingredient is "an online task synthesis pipeline that creates tasks
+  calibrated to the frontier of learnability for the current checkpoint," and the
+  report "provides evidence that competitive small coding agents can be trained with
+  synthetic tasks alone, without traditional distillation from larger models, and that
+  generating tasks at the learnability frontier of the current agent is important."
+- **Full text (read this pass):** Base confirmed: "Starting from the Qwen3.5-4B base
+  checkpoint," with five task-synthesis + RL iterations (200-update climbs; policy
+  weights carry over, optimizer and RNG states reinitialized each iteration). No LoRA
+  anywhere (grep-verified): Adam at constant lr 1e-6 (β=(0.9,0.98), weight decay 0.1,
+  gradient clipping 1.0, BF16) trains the full policy on 2 GPUs (context parallelism
+  2) against 6 rollout GPUs; DPPO with group-standardized advantages and zero-variance
+  groups discarded — "very few" groups are discarded because tasks are calibrated into
+  the learnability zone (calibration kills the zero-variance problem at the source).
+  Agent budget: 65K context / 75 turns for iterations 1-4, then 131K / 150; 8,192
+  generated tokens per assistant turn; a log-length penalty pushes concise generations.
+  Two findings matter beyond the recipe: (a) *harness is first-order exactly at our
+  scale* — under an R2E-Gym-style harness, Qwen3.5-4B hit the turn limit in ~96% of
+  trajectories (8.3% SWE-bench Verified); switching only the harness to their
+  lightweight Leaf lifted identical weights to 37.2%, while a much larger model
+  (MiniMax-M2.5) was unaffected (66.5% on both); (b) *cross-iteration forgetting* —
+  parallel-tool-call use collapsed from 32-41% (iterations 1-2) to 0.5-2% (iterations
+  3-5) and previously solved tasks were forgotten; an SFT-based consolidation
+  (reference-conditioned KL on the top-64 logits when tokens agree, cross-entropy
+  otherwise) recovers the behavior (17.7% parallel calls at 59.6% Verified) —
+  constraint-illegal for us, but the clearest published documentation of our
+  stage-7-style zero-sum inside a fully-RL 4B loop. Appendix B also reports RL raising
+  pass@k over the base at 4B in the coding domain — against Qwen3's Table 21 pattern.
+- **Applies to us?** Highest. The published predecessor of OpenFrogNano and the third
+  fully-RL recipe on our exact base: per OpenFrogNano's same-harness comparison,
+  FrogNano-4B-2609 reaches 61.5% SWE-bench Verified (under its Leaf harness) via five
+  rounds of iterative RL on ~1,500 online-synthesized tasks, no additional SFT or
+  distillation — and identical weights score 57.98% under OpenFrogNano's harness, a
+  2-3.5 pp harness shift on the same benchmark. Its learnability-frontier synthesis is
+  the published form of our staged re-banding (difficulty recalibrated against the
+  current policy each round, not a frozen solver), and its iteration-5 redesign
+  ("harder does not mean larger": stronger task-gen model, lower target band, less
+  scaffolding, higher requirement coverage) is a published template for our
+  stage-boundary refresh debate. Caveats: coding domain, binary rewards, full-parameter
+  training.
+
+### Tmax: A simple recipe for terminal agents (arXiv:2606.23321, 2026)
+
+- **Takeaway:** "an open RL recipe for terminal agents that brings small open models
+  closer to the frontier. While simple, our recipe achieves 33% on Terminal-Bench 2.0
+  with only 9B parameters, outperforming much larger models from prior work." Data
+  generation uses "a novel taxonomy, combining difficulty control, personas, and
+  verifier diversification, which allows us to cheaply generate large amounts of
+  terminal environments for RL and SFT training"; models are then trained "using RL
+  with our data, using a simple, outcome-only recipe, with small adjustments to
+  improve stability," and the recipe "works for models from 2B to 27B and across
+  model families."
+- **Applies to us?** High. The Tulu-lineage recipe DR-Tulu2 explicitly follows for its
+  optimizer configuration ("Following Ivison et al. (2026), we apply DPPO"), and its
+  2B-27B range brackets our 4B with an outcome-only reward — the minimalist
+  counterpoint to our partial-credit design. Difficulty control plus verifier
+  diversification inside the data taxonomy mirrors our task-authoring directives.
+  Caveat: environments are generated "for RL and SFT training," so unlike
+  DR-Tulu2/OpenFrogNano it does not claim fully-RL; whether any reported checkpoint is
+  RL-only needs the full text (gap below).
+
+### Rethinking the Trust Region in LLM Reinforcement Learning — DPPO (arXiv:2602.04879, 2026)
+
+- **Takeaway:** Argues PPO's ratio clipping is "structurally ill-suited for the large
+  vocabularies inherent to LLMs": the per-token probability ratio is "a noisy
+  single-sample Monte Carlo estimate of the true policy divergence," so "updates to
+  low-probability tokens are aggressively over-penalized, while potentially
+  catastrophic shifts in high-probability tokens are under-constrained." DPPO
+  "substitutes heuristic clipping with a more principled constraint based on a direct
+  estimate of policy divergence (e.g., Total Variation or KL)," with Binary and Top-K
+  approximations to keep memory overhead negligible; it reports "superior training
+  stability and efficiency compared to existing methods."
+- **Applies to us?** Medium-high (optimizer mechanics). DPPO is the trust-region engine
+  inside both new fully-RL 4B recipes — DR-Tulu2 (DPPO, a GRPO variant, 8 prompts × 32
+  rollouts, prompt-level normalization) and OpenFrogNano (Binary-TV DPPO (0.2, 3.0),
+  GRPO ε = 1e-6, βKL = 0). Its diagnosis is ENTR's low-entropy warning from the other
+  direction: ratio clipping over-penalizes rare tokens and under-constrains
+  high-probability drift — exactly where our rare-success trajectories and 0.31-entropy
+  regime live. A divergence-constraint config diff now joins clip-vs-filter as the
+  second specifiable optimizer experiment on our GRPO.
 
 ## Synthesis for the project
 
@@ -547,6 +668,27 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (Nemotron LoRA paper, DR-Tulu2, OpenFrogNano) — our calibration claim narrows from
   "nobody does this" to "no lineage does this, and the ones who do don't use LoRA or
   partial credit."
+- **(2026-12-25 early-morning pass) The fully-RL 4B recipes are converging into a
+  family — and none of them uses LoRA.** FrogNano (arXiv:2609.07925, the OpenFrogNano
+  predecessor) makes three same-base recipes: DR-Tulu2 (search), FrogNano and
+  OpenFrogNano (coding), all from the post-trained Qwen3.5-4B, all with
+  difficulty-calibrated synthetic task loops, all with binary or verifier-scored
+  rewards. The shared skeleton is now explicit: online task synthesis calibrated
+  against the current policy → frozen task split → RL round → selected checkpoint
+  becomes the next calibration solver. OpenFrogNano's full text pins the
+  parameterization question: full-parameter FSDP2 training (AdamW 1e-6, vision encoder
+  frozen); FrogNano is likewise LoRA-free full-parameter (Adam 1e-6); DR-Tulu2 states
+  none. The only published fully-RL LoRA recipe remains the Nemotron rank-32 paper at
+  12B-active — our rank-16 4B point is still alone on that curve. The optimizer choice
+  also converged: all three recipes run DPPO variants (arXiv:2602.04879) rather than
+  clipped GRPO, so the cheap local optimizer test is now three-way — clip (ours) vs
+  CISPO/IcePop-style filter vs divergence constraint. Two FrogNano findings deserve
+  cross-note weight: harness choice alone moved its base 8.3% → 37.2% SWE-bench
+  Verified while leaving a large model untouched — harness is a first-order variable
+  exactly at 4B (eval-noise theme) — and it reports RL raising pass@k over the base at
+  4B coding, the first same-scale counter-datapoint to Qwen3's unchanged pass@64
+  (amplifier-debate theme); its cross-iteration forgetting plus SFT-consolidation is
+  published evidence for the staged-RL retention theme.
 
 ## Open questions / gaps
 
@@ -559,6 +701,14 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   sources (now registered above with partial recipe detail — million-agent environment
   RL scale, GDN+MoE hybrid, async RL infra). Optimizer, reward design, and environment
   construction details for the 4B post-training remain unpublished; keep watching.
+  **Still absent as of 2026-12-25 (early-morning pass):** re-checked via arXiv listing
+  search (API query "Qwen3.5", newest-first, 1,050 hits through 2026-12-24) and the
+  Qwen release-history ledger (last verified 2026-12-09): only Qwen3.5-Omni
+  (arXiv:2604.15804) exists; the Feb 16 / Feb 24 / Mar 2, 2026 checkpoint drops carry
+  no report. The same ledger shows the Qwen4 generation has begun (Qwen4-Max hosted
+  Nov 16, 2026; Qwen4-35B-A3B open weights Dec 2026), so a retroactive Qwen3.5
+  text-model TR looks decreasingly likely — the watch continues at reduced expected
+  yield.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -605,9 +755,34 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   pass). DR-Tulu2 and OpenFrogNano do not mention LoRA in what we read; the Nemotron
   LoRA paper is rank-32 on a 12B-active base. No published fully-RL recipe combines
   LoRA (any rank) with a ≤4B base — our rank-16 setting stays the only point on that
-  curve.
+  curve. **Partially answered (2026-12-25 early-morning pass; full texts):**
+  OpenFrogNano is explicit — full-parameter FSDP2 training, no LoRA; FrogNano's full
+  text is likewise LoRA-free (Adam 1e-6, full-policy training on 2 GPUs with context
+  parallelism); DR-Tulu2 states no parameterization at all (grep-verified across its
+  full text). The curve still has exactly one LoRA point, and it is not ours: rank-32
+  on 12B-active.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
   the base already learned" from "what our GRPO adds" except via the base-model pass@k
   probe — one more reason it is the cheapest decisive experiment.
+  **Partially answered (2026-12-25 early-morning pass; full texts):** OpenFrogNano
+  pins the exact post-trained Qwen/Qwen3.5-4B checkpoint by config SHA-256 and trains
+  only its text backbone (vision encoder frozen) — "start from the post-trained
+  checkpoint, train everything but the vision tower" is now a published, copyable
+  choice at our base. DR-Tulu2 initializes from Qwen3.5-4B (citing the model-family
+  page) without saying which snapshot. What the base itself absorbed before us stays
+  unknown while the TR is absent — the pass@k probe keeps its role.
+- FrogNano (arXiv:2609.07925) full-text read **done (2026-12-25 early-morning pass)**:
+  base, parameterization (full-parameter, no LoRA), five-iteration structure, and the
+  harness / forgetting findings are in the entry. Remaining of interest: its
+  reward-hacking audit (an LLM-judge rubric with RH1-RH17 codes and past-vs-future
+  git-archaeology discriminators) is a candidate full entry for the verifier-hardening
+  gap — route to reward-design / synthetic-data passes.
+- Tmax (arXiv:2606.23321) full text pending (added 2026-12-25): which reported
+  checkpoints are RL-only vs SFT+RL, and what the "small adjustments to improve
+  stability" are — DR-Tulu2 inherits them by citation but does not detail them.
+- The DPPO-vs-GRPO config diff is specifiable but unrun (added 2026-12-25): the
+  three-way optimizer test (our clip; CISPO/IcePop-style ratio filtering; OpenFrogNano's
+  Binary-TV (0.2, 3.0) with GRPO ε = 1e-6, βKL = 0) now has published knob values at
+  our exact base on every arm.
