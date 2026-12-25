@@ -27,7 +27,11 @@ loop-questions routed to this topic pair were its search priorities. A third pas
 (2026-12-25 overnight) added the entries marked **(new, overnight)** — same standard; its
 priorities were the two evening partials (conditional turn shaping, dynamic sampling vs
 post-hoc filtering) and the breadth-tied-process-reward gap jointly owned with the
-curriculum note.
+curriculum note. A fourth pass (2026-12-25 midday) added the entries marked
+**(new, midday)** — same standard, abstract pages fetched directly; its priorities were the
+overnight pass's three dated opens (retention-coupled breadth measurement, UGCS-style
+checkpoint selection under partial credit, filter-metric semantics) plus fresh
+credit-assignment and verifier-error postings.
 
 ## Papers
 
@@ -103,6 +107,38 @@ curriculum note.
   trainer-continuity; turn-PPO is the named fallback if turn-level credit rework stalls, and its
   with/without-reasoning comparison protocol is the template for any probe run. Abstract carries no
   headline numbers.
+
+### VETTA — Coordinating Turn- and Token-Level Credit Assignment for Multi-Turn LLM Agents (arXiv:2610.08402, 2026) (new, midday)
+
+- **Takeaway:** Two coupled credit questions — "which responses helped achieve the outcome, and
+  which generation decisions mattered within each response" — handled jointly: separate turn- and
+  token-level value heads on a shared lightweight critic, advantages computed along both temporal
+  sequences, "each turn advantage [combined] with a within-response-centered token residual for PPO
+  updates." The critic "retains only early Transformer blocks from the pretrained checkpoint used to
+  initialize the actor." Qwen2.5-7B-Instruct reaches 95.5% ALFWorld / 76.0% WebShop / 52.2%
+  ScienceWorld; Qwen2.5-VL-3B-Instruct 84.9%/80.7% on Sokoban under sparse/dense rewards.
+- **Applies to us?** Partially — the most complete published split of our credit problem (turn
+  advantages plus within-response token residuals) and the shallow-critic trick answers the usual
+  cost objection to PPO-with-critic. But it is PPO-based with a learned value function (a new
+  trained component — ruling needed on whether a critic on the policy's own rollouts stays inside
+  fully-RL), and the benchmarks are binary-success ALFWorld/WebShop-class, not partial credit.
+  Candidate alongside Turn-PPO if the GRPO-side turn-level rework stalls.
+
+### GTPO — Group Turn Policy Optimization for Multi-Turn Tool-Integrated Reasoning (arXiv:2511.14846, 2025) (new, midday)
+
+- **Takeaway:** GRPO's "coarse-grained, trajectory-level rewards... provide insufficient learning
+  signals for complex multi-turn interactions, leading to training stagnation" on tool-integrated
+  reasoning; GTPO introduces (1) turn-level reward assignment, (2) return-based advantage estimation
+  ("normalized discounted returns are calculated as advantages"), and (3) "self-supervised reward
+  shaping that exploits self-supervision signals from generated code to densify sparse binary
+  outcome-based rewards." Outperforms GRPO by 3.0% on math benchmarks and 3.9% on
+  commonsense/program-synthesis tasks at "negligible overhead."
+- **Applies to us?** Partially — turn-level assignment and return-based advantages are config-level
+  changes to our stack; the code-execution self-supervision fragment maps to our tool returns (they
+  carry the same self-supervision signal). But reward shaping is triple-refuted locally and the
+  densified-signal class is exactly what MT-GRPO's calibration methodology warns about. ⚠️ Acronym
+  collision: this GTPO is unrelated to the "generalized token-level policy optimization" GTPO paired
+  with MT-GRPO in arXiv:2604.02869 — cite by arXiv ID, never by acronym alone.
 
 ### VeilGRPO — Observation-Masked GRPO for Robust Multi-Turn LLM Agents (arXiv:2612.05497, 2026) (new, overnight)
 
@@ -196,6 +232,29 @@ curriculum note.
   Advantage Projection is the minimal repair shape if span-level credit is ever revisited: shift
   the group's tool-token advantage mean to ≥0 rather than sign-flipping. Sub-3B evidence, reasoning
   benchmarks.
+
+### Depth Before Breadth — Reverse-to-Forward Curriculum with Advantage Decomposition for LLM Agent (arXiv:2611.24697, 2026) (new, midday)
+
+- **Takeaway:** Organizes long-horizon RL around a "policy-induced capability region, the set of
+  states from which the current policy can reliably complete a task"; near its boundary "an agent
+  may need only a few actions to reach a more solvable state," splitting learning into two coupled
+  subproblems — reaching that state and completing from there — given "separate signals" via paired
+  advantages, plus a curriculum that "expands the capability region backward along successful
+  reference trajectories and then into off-reference states through on-policy exploration."
+  90.1%/96.1% on ALFWorld and 80.2%/82.6% on WebShop at Qwen2.5-1.5B/7B-Instruct, beating
+  competitive agentic-RL methods at both scales. Body detail (not in the abstract): the forward
+  stage monitors "the mean number of distinct prefix endpoints |E| per rollout group" — a
+  distinct-visited-states breadth readout.
+- **Applies to us?** Strongly — the never-pass pool read through this lens: a one-fail near-miss is
+  "a few actions from a more solvable state," and paired advantages give the reaching-move its own
+  gradient instead of inheriting the episode's negative advantage (the same misattribution TRACE
+  and SCPO attack from the estimator/reward side). The distinct-prefix-endpoints readout is the
+  first published breadth-in-a-conversion-stage metric in our shape (our reads metric's cousin) —
+  though monitored during curriculum expansion, not retained across stages, and never in a
+  multi-turn tool agent. Constraint check needed: where the reference trajectories for the reverse
+  stage come from (self-generated successes are clean; teacher demonstrations are ruling-gated).
+  Binary success rewards; the curriculum half is cross-registered in
+  curriculum-and-staged-rl.md, which had cited this as a lead without an entry.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -478,10 +537,70 @@ curriculum note.
   policy: allocate per-prompt weight and group size by expected split probability (couples
   directly to Aperture's probe prior in the curriculum note) instead of uniform groups.
 
+### Gradient Starvation in Binary-Reward GRPO: Why Group-Mean Centering Fails and Why the Simplest Fix Works (arXiv:2605.07689, 2026) (new, midday)
+
+- **Takeaway:** Names the failure "gradient starvation: when every response in a group is correct
+  or every response is wrong, the centered advantage is exactly zero and the policy receives no
+  learning signal," and proves "the true degeneracy rate always exceeds the i.i.d. Bernoulli
+  prediction by Jensen's inequality" — logging a 0.69 degeneracy rate at group size four in
+  Qwen3.5-9B GSM8K training. Fix: the fixed-reference Sign advantage A=2r−1, which "performs
+  pass@G failure descent by increasing the probability that at least one sample in the group
+  succeeds" — 73.8% vs 28.4% for normalized group-mean Dr. GRPO on the full GSM8K test set
+  (45.4 points, p<0.0001, seven seeds). Pass@k analysis: "the main benefit is search compression
+  rather than large capacity expansion."
+- **Applies to us?** Partially — the Jensen bound prices our filter's workload: our 0.21–0.34
+  zero-advantage share exceeds any binomial estimate because per-task success is heterogeneous, so
+  uniform-group intuition under-counts degenerate groups (confirms the group-std identity's
+  "unanimous group falls silent" with a distributional law). But the Sign fix is binary-semantics
+  only: with composite partial credit, A=2·pc−1 promotes pc spread among all-fail groups to
+  full-size advantages — precisely the phantom-advantage collapse arXiv:2609.13866 measured at
+  LoRA scale. Read as the estimator-side argument for the same rule: key gradient-bearing
+  quantities (advantage and filter predicate) to task-outcome semantics; shaping informs neither.
+  Single-turn math, group size four.
+
+### What Verified RL Cannot See (arXiv:2612.11691, 2026) (new, midday)
+
+- **Takeaway:** Proves the zero-variance gate is stronger than "no gradient": "a group-relative
+  learner takes no gradient from a training prompt's reward until a group of the prompt's rollouts
+  is mixed," and "until then the run is identical in distribution to one with no verifier on that
+  prompt, whether the verifier's key is true or wrong." An answer of probability p that other
+  prompts do not move "takes of order 1/p visits to recover, against log(1/p) for imitation"
+  (importance weights on verified outputs keep that order; per-token ratios shorten it only to
+  1/ε). Selection entrenches only what the base already samples: a wrong answer transfers to
+  held-out variants only when the base produces it within 16 samples (+7.6 vs −0.5 points in one
+  round of rejection sampling) or a rollout gives it (+10.6 vs +0.6 over 450 RL steps), and "four
+  public RL checkpoints take up the wrong keys of their training file only where their base model
+  already gave them."
+- **Applies to us?** Strongly — the formal backbone for the #E079 residue split: never-pass tasks
+  with no mixed groups are not merely unlearned, they are untouched (distribution-equivalent to
+  running no verifier), so the optimization-bound class needs its 1/p visit budget priced and the
+  information-bound class needs support creation (stepping stones, hints), not more visits. It is
+  also the sharpest mechanics-level statement of the amplifier debate: group-relative selection
+  moves only in-support answers, so rare base-correct trajectories need enough visits to ever
+  split a group — the same quantity pass@k inversion says erodes while we wait. The companion
+  finding (RL on true answers leaves a wrongly-distilled student 12.4 points behind a randomized
+  control, three seeds) belongs to the distillation pass.
+
 ### TSC — Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier (arXiv:2611.39369, 2026) (new, overnight)
 
 - **Takeaway:** "GRPO learns from a prompt only when the answers sampled for it receive different rewards"; on standard math datasets "about half of the generated answers (rollouts) fall in groups whose rewards are all equal." Filtering the pool once before training "cannot follow the model as it learns," and discarding zero-variance groups after generation (DAPO) "pays for the rollouts it discards." TSC instead predicts, *before generation*, which prompts will produce varied rewards and updates that prediction during training. It "increases the accuracy gain from training by about 32% while removing 55-96% of the zero-variance groups, without generating extra rollouts"; "DAPO needs about twice as many rollouts as TSC to reach the same accuracy"; one-shot pre-training selection recovers "half to two thirds" of TSC's gain. Beyond math: +28% accuracy gain on all-or-nothing code tests (uniform's best held-out accuracy at 63% of the rollouts), and on a research-agent task with graded rewards, uniform sampling's final score with fewer than half the rollouts.
 - **Applies to us?** Strongly — the first published head-to-head that prices DAPO-style resampling against pre-generation selection at small scale, and its graded-reward agent arm is the nearest published analogue of our partial-credit setting. It maps the frontier: one-shot filtering < online predictive selection, and mid-batch resampling dominated on rollout cost at matched accuracy. Composes with our post-hoc filter rather than replacing it (prediction happens before rollout; our filter runs after). Single-author, math-heavy evidence. This closes the efficiency half of the resampling-vs-filter loop question; the same-trainer config diff stays decisive.
+
+### Learn More with Less — Uncertainty Consistency Guided Query Selection for RLVR (arXiv:2601.22595, 2026) (new, midday)
+
+- **Takeaway:** Brings active learning to RLVR prompt selection and finds "classic AL sampling
+  strategies fail to outperform random selection in this setting, due to ignoring objective
+  uncertainty when only selecting by subjective uncertainty." Proposes an uncertainty-consistency
+  metric — how well subjective uncertainty aligns with objective uncertainty — measured offline by
+  the Point-Biserial Correlation Coefficient and online by a variant "computed from normalized
+  advantage and subjective uncertainty," proven "strictly negatively correlated with offline PBC."
+  Achieves "full-dataset performance while training on only 30% of the data."
+- **Applies to us?** Partially — the third selection-side paper beside TSC and RIDGE, and its rule
+  generalizes both: prompt-selection signals must couple model uncertainty to realized reward
+  variance, never uncertainty alone. For stage-8 banding this says our pass-rate difficulty bands
+  should be validated against within-group reward variance (our rollout logs already carry both),
+  and any pre-generation selection built on model-confidence probes needs the same coupling.
+  Math-only evidence, single-turn.
 
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
@@ -525,6 +644,25 @@ curriculum note.
   fresh re-banded task pools (reference resetting in spirit) keeps expanding rather than
   saturating, and that task-suite diversity is co-equal with the optimizer. The never-pass tasks
   are attackable with duration + diversity, not proof of a ceiling.
+
+### What pass@k Cannot Measure: Evaluating Diversity and Capability Retention after Post-Training (arXiv:2610.07405, 2026) (new, midday)
+
+- **Takeaway:** Post-trains Qwen2.5-1.5B-Instruct with GRPO and rejection-sampling fine-tuning and
+  finds "token entropy, answer entropy and unique-answer counts move in opposite directions under
+  GRPO and RFT across three seeds" — "GRPO's correct-solution lexical diversity is 11-15% lower
+  than RFT's... while pass@8 and pass@32 show no consistent winner." Introduces RD-pass@k ("the
+  probability of observing at least two successful mechanisms") and RE-pass@k ("the expected
+  effective number of successful modes within sampled subsets"); at k=16 RE distinguishes 21 of 245
+  eligible equal-correctness comparisons versus 14 for approach coverage. The authors keep it
+  honest: "aggregate reasoning-aware differences remain descriptive, and practical superiority over
+  coverage is not established."
+- **Applies to us?** Applies — the measurement half of the retention gap: pass@k-equal checkpoints
+  can differ in retained mechanism diversity, which is the R3-gate question (does a conversion
+  stage hold reads-style breadth at equal pass?) in miniature. RD-pass@k/RE-pass@k are computable
+  from our existing per-task rollout logs (16-sample groups) without new runs. Caveats:
+  single-stage post-training rather than across curriculum stages, math responses rather than
+  multi-turn reads, 1.5B, and the authors' own superiority caveat — treat as instrument templates,
+  not as established metrics.
 
 ### Clip-Low / Clip-High entropy shifts (arXiv:2509.26114, 2025) (seed)
 
@@ -683,7 +821,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   VeilGRPO (arXiv:2612.05497) adds the observation-robustness axis — update-stage observation
   masking plus next-response loss exclusion composes with our existing tool-return loss mask and
   targets the carrier-task fragility (decision rules lost when history is trimmed) at zero extra
-  rollout cost.
+  rollout cost. *(Midday pass additions:)* the turn-level line now has its full stack — VETTA
+  (arXiv:2610.08402) coordinates turn advantages with within-response token residuals through a
+  shallow critic, GTPO (arXiv:2511.14846) shows turn-level assignment plus return-based advantages
+  beat trajectory-level GRPO at negligible overhead, and Depth Before Breadth (arXiv:2611.24697)
+  decomposes the advantage itself (reaching a more-solvable-state vs completing from there) around
+  the policy's capability region — the direct formalization of our one-fail near-misses.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -701,6 +844,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   are safety-critical under shaped rewards (shaped-score filtering collapses where binary-outcome
   filtering holds, at 1.5B LoRA), and Prism-GRPO (arXiv:2608.17423) proves quality-spectrum
   splitting of same-outcome groups never raises the discard rate — our pc de-zeroing, with proofs.
+  *(Midday pass additions:)* the gate now has theory — true degeneracy always exceeds the binomial
+  estimate (Jensen; 0.69 at group size four logged, arXiv:2605.07689), so an i.i.d. model would
+  under-count a 21–34% zero-advantage share like ours; and until a group is mixed the run is
+  *distribution-identical to having no verifier at all* (arXiv:2612.11691), with rare in-support
+  answers needing ~1/p visits — never-pass tasks without mixed groups are untouched, not merely
+  unlearned. The same two papers bracket the Sign-advantage fix: it repairs starvation under
+  binary semantics only (and buys search compression, not capacity), which is the estimator-side
+  confirmation that gradient-bearing quantities must key on task-outcome semantics under shaped
+  rewards.
 - **The restraint-vs-completion trade-off now has a mechanism.** arXiv:2608.00301 shows group
   normalization silently replacing designed penalties with an effective penalty of 1, drifting the
   act/abstain threshold while training reward rises — a failure that reads as success in training
@@ -723,7 +875,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   T²PO (arXiv:2605.02178) adds a turn-level control — dynamically resample turns with negligible
   exploration progress — formalizing our echo/repeat-turn signature as "low-information actions";
   the reward-side half of the breadth problem now lives in reward-design.md (DIVER, DPEPO,
-  duplicate-observation penalties).
+  duplicate-observation penalties). *(Midday pass addition:)* the breadth-retention *measurement*
+  layer is arriving — equal-correctness checkpoints can now be separated by retained mechanism
+  diversity (RE-pass@k/RD-pass@k, arXiv:2610.07405), and Depth Before Breadth logs distinct
+  prefix endpoints per rollout group during curriculum expansion (arXiv:2611.24697) — neither yet
+  measures multi-turn reads breadth across our stage transitions, so the R3 gate stays ours, with
+  published instruments to adapt.
 - **Reward shape at small scale is a first-class variable.** Sparse exact-match is worst even on
   exact match (arXiv:2609.28765); fine-grained decomposition wins (ToolRL); dynamic thresholds
   beat fixed ones (Time-R1). Our partial-credit design is directionally supported — but
@@ -777,10 +934,35 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   Our filter keys on the full pc score with un-normalized advantages (the paper's own mitigation),
   but the clean pre-registration is a binary-pass-keyed filter arm with pc kept for the advantage.
   Verify our trainer's actual filter metric against logs before interpreting any pc-shaping result.
+  *(Midday update:)* still no direct A/B beyond arXiv:2609.13866, but the estimator side now
+  converges on the same rule — the Sign advantage repairs starvation only where reward semantics
+  equal task outcome (arXiv:2605.07689), and group-relative updates turn verifier false positives
+  into an early tipping point (arXiv:2612.10167, reward-design.md), so both the filter predicate
+  and any advantage modification should stay binary-pass-keyed under our composite reward. The
+  same-trainer config diff stays decisive.
 - **Turn-PPO / PlanPO / TACA / overnight-pass implementation detail (2026-12-24 evening +
   2026-12-25 overnight passes):** abstracts carry the mechanisms but not the estimator equations;
   read full texts before building, same standing rule as TRACE and RSPO. Overnight-pass papers
   needing full-text reads before any build: TSC's posterior/updates, Prism-GRPO's
   gradient-alignment condition, VeilGRPO's masking schedule, T²PO's uncertainty estimator,
   PSE's state-memory definition (reward-design.md), DPEPO's diversity-reward formulas
-  (reward-design.md).
+  (reward-design.md). Midday-pass papers joining the queue: VETTA's turn/token advantage
+  combination, GTPO's return-based advantage estimator, Depth Before Breadth's paired-advantage
+  decomposition and its distinct-prefix-endpoints readout (body-level detail, abstract is silent).
+- **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
+  ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
+  diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
+  suppression across SFT→RL stages is measured with a repair (arXiv:2605.29190, reward-design.md),
+  and a curriculum-expansion breadth readout exists (distinct prefix endpoints, arXiv:2611.24697).
+  Still unpublished anywhere: distinct-reads breadth *retained across stage transitions* in a
+  multi-turn partial-credit agent — the R3 gate stays locally novel, now with three instrument
+  templates to adapt.
+- **UGCS-style checkpoint selection under partial credit (dated open, 2026-12-25 overnight;
+  re-searched midday).** No paper ranks checkpoints uncertainty-guided (validation-free) under
+  graded/partial-credit rewards: UGCS itself (arXiv:2511.09864) is binary-answer based, and the
+  nearest graded-reward neighbor selects by held-out rubric reward (validation-based;
+  arXiv:2605.08061, abstract verified). Canonical gap line maintained in research/README.md (gap
+  11); our paired nine-blocks stay the decision instrument.
+- **Unverified leads from the midday searches** (fetch and vet next time): exploration-bias
+  mitigation for multi-instruction-following RL (arXiv:2608.23830); outcome-based exploration
+  analysis showing RL reducing effective diversity even on the training set (arXiv:2509.06941).
