@@ -37,7 +37,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
-| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution | 2026-12-24 | 15 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 27 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
@@ -49,11 +49,13 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (259 total).
+Counting rule: "papers" is the number of full template entries per note (271 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass), and
-[prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers. Entries
+carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
+[prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers, and
+[benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) registers 5
+compact (2026-12-24 evening pass). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (6 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
@@ -141,7 +143,14 @@ release posts / repository documentation in
   bar — and partly our contribution target.** Single-run swings are field-wide
   (2.2-6.0 pts even at temperature 0 on larger task sets), partly infrastructure
   (batch-size-dependent numerics), and no published protocol does paired
-  per-assertion-type inference on a benchmark shaped like ours. Carried by
+  per-assertion-type inference on a benchmark shaped like ours.
+  *Update (2026-12-24 evening pass, benchmarks note):* within-checkpoint rollouts are
+  positively correlated (ρ̂≈0.43-0.48 on reasoning benchmarks; effective sample size
+  saturates at 1/ρ), so rollout-level CIs are optimistic and the task is the right
+  resampling unit (arXiv:2611.26592); single-panel checkpoint selection carries
+  winner's-curse bias with an exact McNemar-gate fix (arXiv:2611.41071); and
+  crossed-seed evaluation designs now exist for the between-training-seed variance
+  we have never measured (arXiv:2612.30317, arXiv:2612.38976). Carried by
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [tool-use-training.md](tool-use-training.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
@@ -290,6 +299,15 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    held-out protocol template to measure between-training-seed variance for the first
    time. Flagged in [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
    and [agentic-rl-methods.md](agentic-rl-methods.md).
+   **Partially answered by the 2026-12-24 evening methodology pass**
+   (benchmarks-and-eval-methodology.md): exact finite-sample variances for the
+   pass@k/pass^n estimators and a hierarchical uncertainty framework (arXiv:2611.19614)
+   now cover nine-block sizing inputs; crossed-seed evaluation designs
+   (arXiv:2612.30317, arXiv:2612.38976) supply the seed-variance protocol template;
+   checkpoint-selection statistics exist (winner's-curse audits arXiv:2611.41071,
+   uncertainty-guided selection arXiv:2511.09864); τ³-bench still has no primary
+   paper (repo-only; arXiv:2608.06329 is the arXiv-visible analysis). Local
+   derivation and application of the formulas to our nine-block remains the open work.
 10. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
