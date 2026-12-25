@@ -21,7 +21,10 @@ literature analysis (2026-12-19; its numbers were checked against full texts the
 were ingested on 2026-12-24, in two same-day passes (the last eleven in the evening pass), except the
 last twelve, ingested in the midnight pass on 2026-12-25 (routed from the zero-sum-reallocation loop
 question), and the last seven, ingested in the morning pass on 2026-12-25 (gap-targeted: re-banding
-cadence estimators, retention measurement, fresh agentic postings); every
+cadence estimators, retention measurement, fresh agentic postings), and the last thirteen,
+ingested in the afternoon pass on 2026-12-25 (priority: hints and privileged information in
+training prompts as a curriculum device — the hint arm was granted the same day — then the
+staged-vs-joint, cadence, and curriculum-entropy opens); every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -746,6 +749,258 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   invention. But its taxonomy covers general post-training (SFT-heavy), not staged RL curricula,
   and nothing like multi-turn exploration breadth; instrument templates only.
 
+### From Self-Distillation to Self-Practice: Privileged Information for Multi-Turn Agents (PSP) (arXiv:2609.29051, 2026)
+
+- **Takeaway:** Shows that on-policy self-distillation conditioned on privileged information (PI)
+  "teaches the student to act with confidence but without the information behind it" in multi-turn
+  agents — "its performance falls well short of plain RL, in the worst case below the untrained
+  base model". PSP instead "keeps the PI and moves it from the loss to the sampler": "when the
+  student's rollouts on a task mostly fail, we inject a short per-task instruction written by an
+  analyzer model, sample the task again with the instruction in context, and train on the result
+  with an unchanged GRPO objective. The privileged information stays in the prompt and never
+  enters the loss." Best average score in every AppWorld / SWE-bench Verified setting across three
+  students and "the only method that consistently outperforms plain GRPO, with relative
+  improvements over GRPO of 7% to 58% in average score" (abstract). *Seed full-text (last verified
+  2026-12-19):* AppWorld task completion 13.2 → 21.8 at Qwen3-4B (GRPO n=8); frozen hint pools 19.6
+  and one fixed hint 14.0 (both below refreshed hints); hint-transfer gradient cosine 0.09; 128
+  unguided samples rescued only 12/82 all-fail tasks where 8 hinted samples rescued 21/82.
+- **Applies to us?** **Direct — the granted hint arm's exact published contract.** Analyzer-model
+  short per-task instructions, injected only where measured rollouts mostly fail (our
+  probe-confirmed q≈0 families), PI never in the loss (no teacher tokens as targets), unchanged
+  GRPO, eval prompts untouched. The full-text numbers add two design warnings: refreshed hints
+  beat frozen pools and single fixed hints (variety matters), and hint-conditioned gains do not
+  gradient-transfer (cosine 0.09) — the weights learn from the successes hints make reachable,
+  not from the hint text. Promoted to a full entry here after the 2026-12-25 hint ruling (compact
+  entry retained in the synthetic-data note). AppWorld/SWE-bench, binary scores, full-parameter —
+  not partial credit at LoRA scale.
+
+### AutoScaffold: AI-Guided Scaffolding for Reinforcement Learning of Language Models (arXiv:2611.14515, 2026)
+
+- **Takeaway:** Unifies "training-time scaffolds, such as strategies or hints added to the prompt
+  during training" into an adaptive loop with "minimal domain-specific information and no human
+  intervention during training": "a frozen teacher periodically examines this experience,
+  diagnoses bottlenecks, and designs scaffolds in two forms: (i) strategies shared across a class
+  of tasks and (ii) hints for individual hard tasks, adjusting the content and amount of support
+  as the student learns. The scaffolds are removed at evaluation." Evaluated scaffold-free,
+  students beat their RL baselines in all four domains — ALFWorld +7.2 success, search-QA +4.0
+  exact match, GPU kernels +5.0, and math "surpass[ing] QuestA's reported accuracy using
+  approximately one-third as many student training steps". Central analysis: the teacher "shifts
+  its scaffolds from step-by-step workflows to targeted fixes as the student improves", and "its
+  revised scaffolds help the student learn more than keeping the previous scaffold or using no
+  scaffold" (abstract).
+- **Applies to us?** **Direct — the stage-8 hint-pair design problem, solved end-to-end at agent
+  scale.** Two scaffold granularities (class-level strategies ≈ our construct families; per-task
+  hints ≈ our q≈0 rows), adaptive content *and amount* (against our composed-odds 0.15-0.25),
+  scaffolds stripped at eval (our eval contract), and the decisive design law: hints must be
+  *revised* as the student improves — a frozen hint pool is the documented loser. The frozen
+  teacher is our task-author model, so the granted authoring channel covers it. ALFWorld/QA/math/
+  kernels; reward types and parameterization unstated in the abstract; not partial credit at 4B
+  LoRA.
+
+### Self-Hinting Language Models Enhance Reinforcement Learning (SAGE) (arXiv:2602.03143, 2026)
+
+- **Takeaway:** Under sparse terminal rewards, GRPO "often stalls because rollouts within a group
+  frequently receive identical rewards, causing relative advantages to collapse". SAGE has the
+  policy "sample a compact hint h (e.g., a plan or decomposition)" per prompt and generate the
+  solution conditioned on (x,h); "the task reward R(x,τ) is unchanged; hints only increase
+  within-group outcome diversity under finite sampling, preventing GRPO advantages from
+  collapsing". "At test time, we set h=∅ and deploy the no-hint policy without any privileged
+  information." Central finding: "sampling diverse self-hints serves as an adaptive curriculum
+  that tracks the learner's bottlenecks more effectively than fixed hints from an initial policy
+  or a stronger external model" — +2.0 Llama-3.2-3B-Instruct, +1.2 Qwen2.5-7B-Instruct, +1.3
+  Qwen3-4B-Instruct across six benchmarks (abstract).
+- **Applies to us?** **Direct twice over.** (a) Zero-variance repair: hint-conditioning
+  manufactures within-group diversity in all-fail groups — a conditioning-variance repair beside
+  prompt-population groups (FST/E-SPL) that costs no extra rollouts and touches no reward. (b)
+  Hint-curation law for #E081: *diverse, refreshed* hints track bottlenecks better than fixed
+  hints "from a stronger external model" — a caution against one static author-model hint per
+  q≈0 family; compose hint variety per row. Qwen3-4B datapoint in-family; single-turn
+  verifiable-reward domains; no-hint deployment mirrors our eval contract.
+
+### Learning to Hint for Reinforcement Learning (HiLL) (arXiv:2604.00698, 2026)
+
+- **Takeaway:** Hint-based RL recovers non-zero updates on hard prompts, but "existing hints are
+  usually fixed rather than adapted to the current reasoner, and a hint that creates learning
+  signal under the hinted input does not necessarily improve the no-hint policy used at test
+  time". HiLL jointly trains a hinter and a reasoner: the hinter "generates hints online
+  conditioned on the current reasoner's incorrect rollout, allowing hint generation to adapt to
+  the reasoner's evolving errors". Introduces **hint reliance** — "how strongly correct hinted
+  trajectories depend on the hint" — with a transferability result: "lower hint reliance implies
+  stronger transfer from hinted success to no-hint success", used to define "a transfer-weighted
+  reward for training the hinter" (abstract; no headline numbers in the abstract).
+- **Applies to us?** **Direct — the no-hint-twin requirement gets its measurable quantity.** The
+  ruling requires every hint row to ship a no-hint twin; HiLL says what to *measure* on that pair
+  — hint reliance — and that low-reliance hints are the ones that transfer. Error-conditioned
+  hint authoring (hints keyed to the current policy's actual failures) is A-RSI's refresh logic
+  at hint level. Constraint note: HiLL trains a hinter policy; we substitute the author model
+  writing hints from failed rollouts — the fixed-hint limitation it names is the same static-pool
+  risk AutoScaffold and SAGE flag. Math-reasoning benchmarks; abstract-verified only.
+
+### Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts (HINT / Affinity) (arXiv:2510.09388, 2025)
+
+- **Takeaway:** Names "low training affinity" as the core failure of guidance-injected RL and
+  introduces "Affinity, the first quantitative metric for monitoring the compatibility between
+  external guidance and the model's intrinsic policy". Instead of revealing partial answers,
+  HINT "supplies Meta-Hints, which act as abstract cognitive scaffolding to guide the model in
+  articulating solutions independently", plus Affinity-Aware Policy Optimization (AAPO), "which
+  dynamically modulates the learning objective based on the Affinity". Outperforms strong
+  baselines "while exhibiting superior stability and robust generalization to out-of-distribution
+  tasks" (abstract; Findings of ACL 2026; v3 2026-12-18).
+- **Applies to us?** **Direct — the when-hints-stop-helping monitor.** Affinity is a drop-in
+  dashboard metric for stage 8: guidance that destabilizes the policy should be modulated or
+  retired by measurement, not left in place. The Meta-Hint rule — abstract scaffolding, never
+  partial answers — independently converges with NuRL's "abstract and high-level" finding and
+  EpiC's reflection-contrast precondition (distillation note): three sources now say hint *form*
+  is abstract guidance, not solution content. Single-turn CoT reasoning; AAPO's objective
+  modulation needs a trainer-side check (our GRPO has no reference-model KL).
+
+### KnowRL: Boosting LLM Reasoning via Reinforcement Learning with Minimal-Sufficient Knowledge Guidance (arXiv:2604.12627, 2026)
+
+- **Takeaway:** Hint-based RL "typically scale[s] guidance by adding more tokens, which introduce
+  redundancy, inconsistency, and extra training overhead"; KnowRL "treats hint design as a
+  minimal-sufficient guidance problem", decomposing guidance into "atomic knowledge points (KPs)"
+  and using Constrained Subset Search "to construct compact, interaction-aware subsets".
+  Identifies "a pruning interaction paradox — removing one KP may help while removing multiple
+  such KPs can hurt". KnowRL-Nemotron-1.5B: "Without KP hints at inference ... 70.08 average
+  accuracy, already surpassing Nemotron-1.5B by +9.63 points; with selected KPs, performance
+  improves to 74.16" across eight 1.5B-scale benchmarks (abstract).
+- **Applies to us?** **Partial — hint *content* design at small scale.** The ruling says "short
+  hints"; KnowRL operationalizes short as minimal-sufficient: decompose the hint, search subsets,
+  keep the smallest set that restores learning signal. The pruning paradox warns that hint-set
+  tuning is non-monotone — leave-one-out ablations can mislead; subset-level evaluation is the
+  valid instrument. No-hint inference already beats the base (+9.63), evidence that a
+  hint-conditioned stage leaves eval-clean gains. 1.5B math reasoning; LoRA/multi-turn untested.
+
+### Credit-Guided Scaffolding for Reinforcement Learning of LLM Reasoning (CGS) (arXiv:2612.30147, 2026)
+
+- **Takeaway:** On "the hardest problems — those where the base policy rarely produces a correct
+  rollout — few positive trajectories are sampled, on-policy updates have little successful
+  behavior to amplify, and the student effectively stops improving". CGS: "during training we
+  transiently expose the student to a portion of a stronger teacher's correct reasoning, and
+  gradually withdraw that scaffolding so that the final stage of training is plain RL under the
+  verifiable reward alone. The scaffolding restores a learning signal on problems where the
+  verifiable reward by itself provides little, while the fading schedule ensures the converged
+  policy is still trained against the verifiable objective." On a strict-difficulty MATH subset:
+  15.37% test-hard accuracy — "+12.2 pp over outcome-only GRPO (3.17%), and +1.2 pp over SFT
+  followed by outcome GRPO (14.21%)" (abstract; v1 2026-12-18).
+- **Applies to us?** **Direct — the published fading schedule.** Stage 8's hint share need not be
+  a constant 10-15%: schedule it to decay so late training is hint-free, making the converged
+  policy one that was optimized against the bare verifiable reward — the no-hint eval contract
+  trained-in, not just tested-in. The strict-difficulty subset is our q≈0 analogue. Mechanism
+  caveat: whether "a portion of a stronger teacher's correct reasoning" enters prompt context or
+  the loss is abstract-ambiguous — under the ruling only the prompt-side reading is legal, so
+  verify in the full text before citing the mechanism. Math-only, single-turn, scale unstated.
+
+### SKILL0: In-Context Agentic Reinforcement Learning for Skill Internalization (arXiv:2604.02268, 2026)
+
+- **Takeaway:** A training-time scaffold curriculum for agents that "begins with full skill
+  context and progressively withdraws it. ... A Dynamic Curriculum then evaluates each skill
+  file's on-policy helpfulness, retaining only those from which the current policy still benefits
+  within a linearly decaying budget, until the agent operates in a fully zero-shot setting."
+  Scaffold-free gains over the standard RL baseline: "+9.7% for ALFWorld, +6.6% for Search-QA,
+  and +10.1% for WebShop", at under 0.5k tokens per step (abstract).
+- **Applies to us?** **Direct — per-item withdrawal with an on-policy benefit gate.** The
+  when-hints-stop-helping rule operationalized: keep a hint only while the *current* policy still
+  benefits from it, measured on-policy, under a decaying budget — the per-family version of CGS's
+  global fade and the closest published analogue for retiring hint-pairs as a family's probe pass
+  rate lifts. Skills are structured packages rather than short hints; the zero-shot end state
+  matches our eval contract. ALFWorld/Search-QA/WebShop; scale and reward type unstated in the
+  abstract.
+
+### Guide, Then Let Go: Gap-Adaptive Teacher Scheduling for Sparse-Reward Agentic RL (GATS) (arXiv:2609.37898, 2026)
+
+- **Takeaway:** Adds on-policy-distillation guidance to sparse-reward agent RL and finds "the
+  benefit of this guidance depends on the performance gap between the teacher and the student" —
+  helpful while the teacher "substantially outperforms" the student, but "as the gap narrows and
+  eventually reverses, however, continued distillation becomes less beneficial and may hinder
+  further improvement". GATS weights the OPD term by the teacher-student gap, "gradually
+  reduc[ing] teacher guidance as the student approaches the teacher's reference performance and
+  withdraw[ing] it once that reference is reached" — which "enables GATS to leverage task-trained
+  teachers smaller than the student". +4.37-11.87% over reward-only GRPO across ALFWorld/WebShop/
+  ScienceWorld under matched student rollout budgets, three Qwen2.5 teacher-student pairs
+  (abstract).
+- **Applies to us?** **Partial — the gap law, not the mechanism.** Token-level OPD guidance is
+  excluded under FULLY-RL, but the scheduling law transfers: guidance pays while the
+  guidance-source outperforms the student on the family and *hinders* once the gap closes — so
+  the hint arm needs a pre-registered retirement trigger (family pass rate vs a reference), not
+  only a fade. The smaller-than-student teacher corollary suggests our own earlier checkpoints
+  could author hints once a family lifts (a self-practice direction). Binary success rewards;
+  distillation-based method.
+
+### On-Policy Distillation with Curriculum Turn-level Guidance for Multi-turn Agents (Guided-OPD) (arXiv:2606.15912, 2026)
+
+- **Takeaway:** OPD for multi-turn agents fails because "small student errors compound across
+  turns and push the trajectory out of the teacher's familiar state distribution, so the
+  teacher's supervision becomes least reliable precisely where the student needs it most".
+  Guided-OPD "mixes teacher- and student-generated turns within each rollout and schedules the
+  teacher's intervention probability along a curriculum that decays to zero", so "strong guidance
+  keeps early trajectories close to the teacher distribution and is then gradually withdrawn to
+  recover the purely on-policy regime used at inference". Distilling Qwen3 students from a
+  Qwen3-30B-A3B teacher: "average relative gains of 21.1% in Score and 25.5% in Success Rate over
+  vanilla OPD, with larger gains on smaller students" on ALFWorld/ScienceWorld/WebShop (abstract).
+- **Applies to us?** **Excluded as a whole (teacher tokens as actions), two transferable
+  designs.** (a) Per-turn decaying intervention — the finest-grained withdrawal schedule
+  published, relevant if hint placement ever becomes per-decision. (b) The compounding-drift
+  warning: hint-conditioned early turns can push later turns somewhere the hint-free eval
+  distribution never visits — a reason our hints are short task-level instructions, not
+  step-by-step guidance. Cross-register conceptually with the OPD family in the distillation
+  note.
+
+### ACLArena: Agent Continual Learning in Multi-stage Post-training (arXiv:2609.23989, 2026)
+
+- **Takeaway:** Framework for studying agent continual learning across sequential capability
+  stages: builds "a sequential training pipeline" and conducts "an in-depth analysis that
+  explains the mechanisms of forgetting and generalization from two complementary perspectives,
+  the model level and the token level"; "systematically compare[s] multi-teacher on-policy
+  distillation, self-distilled fine-tuning, and model merging" for recovering prior capabilities
+  while preserving new ones; proposes "a new ACL recipe that combines offline replay over
+  high-quality trajectories with a routed network of multiple LoRA experts each specialized via
+  RL" (abstract; under review; four reasoning and agentic tasks, in- and out-of-domain).
+- **Applies to us?** **Direct for the staged-vs-joint open — the closest agent-scale multi-stage
+  analysis.** First mechanistic (model + token level) account of what sequential agent stages
+  forget and why, at a LoRA-relevant scale class, with a repair menu that includes routed LoRA
+  experts — the stage-8+ design fork if single-adapter continuation keeps hitting the zero-sum.
+  Constraint split: offline trajectory replay waits on the self-trace-replay ruling and the OPD
+  arms are excluded; the forgetting analysis and routed-expert recipe are ingestible now. Not a
+  clean staged-vs-single ablation at ≤8B multi-turn partial credit — the restart-control arm
+  stays ours.
+
+### Manifold Bandits: Bayesian Curriculum Learning over the Latent Geometry of Large Language Models (BMC) (arXiv:2606.19750, 2026)
+
+- **Takeaway:** Reframes problem sampling "as a manifold-structured bandit problem with
+  endogenous non-stationarity: problems are related through the model's latent representation
+  space, and sampling decisions can steer how learning signals evolve across that space". BMC
+  "organizes problems into a hierarchical task tree and applies Bayesian learning to guide
+  sampling". Empirical core: "different sampling strategies induce non-trivial tradeoffs between
+  productivity (learning signal), diversity (coverage of the task manifold), and utility
+  (evaluation relevance)", and "prioritizing difficulty alone is insufficient for strong
+  downstream performance" (abstract; no headline numbers).
+- **Applies to us?** **Partial — the seventh cadence estimator, and the first with diversity
+  inside the selection objective.** The productivity/diversity/utility triangle is the
+  selection-side statement of our breadth-vs-conversion coupling: banding purely on
+  informativeness (difficulty) is the documented loser, and coverage of the task manifold
+  (construct-family coverage) must be a named term in the sampler. The hierarchical task tree
+  maps onto our family × band structure. Single-turn reasoning; the partial-credit multi-turn
+  build stays ours.
+
+### Adaptive Curriculum Learning with Difficulty-Conditioned Entropy Regularization for RL Fine-Tuning of LLMs (arXiv:2612.08005, 2026)
+
+- **Takeaway:** On RLOO with Countdown arithmetic: "adaptively increasing curriculum complexity
+  based on training accuracy" plus "difficulty-conditioned entropy regularization [that]
+  encourages more exploration for difficult examples while avoids unnecessary exploration noise
+  for easier ones" reaches "up to 44.7% and 51.2% pass@1 on medium and hard difficulty questions
+  respectively", beating flat-entropy baselines "while preserving performance at pass@16
+  knowledge ceiling" — flat entropy "can either help with reliability or knowledge ceiling",
+  the combined method does both. Also reports "smoother training dynamics and better
+  generalization ... especially with an extended intermediate difficulty stage" (abstract;
+  single-author).
+- **Applies to us?** **Partial — the per-band entropy dial.** First paper to condition entropy
+  regularization on difficulty band — the config-level knob linking our banding to the
+  entropy-decay pain point (more exploration on the hard band, less noise on the mastered band),
+  with pass@k-ceiling preservation as the breadth-protection readout. The extended-intermediate-
+  stage finding calibrates our ~50%-band emphasis. Single-author, Countdown-only, RLOO, scale
+  unstated — a design hypothesis, not a recipe.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -834,7 +1089,12 @@ their seed verdicts; new finds are marked new.)
    certified hindsight tasks instead of discarding them. MATCH
    ([arXiv:2609.20082](https://arxiv.org/abs/2609.20082)) adds the credit-side complement: gating
    argument-level credit on prerequisite tool correctness plugs additive-reward leakage — one more
-   way deterministic single-check failures stop zeroing whole groups.
+   way deterministic single-check failures stop zeroing whole groups. The afternoon pass adds a
+   fourth conditioning-variance source: SAGE
+   ([arXiv:2602.03143](https://arxiv.org/abs/2602.03143), new) samples a compact self-hint per
+   prompt under an unchanged terminal reward, so hints "only increase within-group outcome
+   diversity under finite sampling" — all-fail groups regain signal at zero extra rollouts, and
+   the no-hint policy is what deploys at test. Untested under partial-credit rewards.
 5. **Never-pass tasks sit at a capacity boundary that re-banding alone will not cross.** RLVR gains
    concentrate within the base model's pass@k support (Yue et al.,
    [arXiv:2504.13837](https://arxiv.org/abs/2504.13837), seed full-text); boundary-aware curriculum RL
@@ -852,7 +1112,12 @@ their seed verdicts; new finds are marked new.)
    inversion ([arXiv:2607.20543](https://arxiv.org/abs/2607.20543)) supplies the erosion mechanism —
    rare base-correct trajectories on boundary prompts vanish before finite rollout groups sample
    them — so the probe is not just a split instrument but a *use-it-before-it's-gone* instrument:
-   run it early, and track pass@k across stages, not only pass@1.
+   run it early, and track pass@k across stages, not only pass@1. The afternoon pass adds the
+   hint arm's published application gate: PSP
+   ([arXiv:2609.29051](https://arxiv.org/abs/2609.29051), now a full entry) injects its
+   per-task instruction "when the student's rollouts on a task mostly fail" — measured rollout
+   failure, not author-model judgment; our probe-confirmed q≈0 gating matches the published
+   selection rule.
 6. **Stage mechanics for our stack.** Constant LR across stages in every published staged recipe
    (ProRL 2e-6, Skywork 1e-6, AceReason 1e-6; LoRA LR ≈10× FullFT per the LoRA-Without-Regret blog).
    KL/reference resets are moot (no reference-model KL in our GRPO). Continuing past a peak collapses
@@ -904,6 +1169,31 @@ their seed verdicts; new finds are marked new.)
    multi-step tool RL where final-answer-only rewards produce "invalid calls and inefficient
    exploration" — constraint-legal and agentic, though components stage globally across training
    rather than being gated per-task on q≈0.
+   **Addendum (2026-12-25 afternoon pass): the premise inverted — the hint arm was granted**
+   (stronger-model-authored short hints in training prompts for probe-confirmed q≈0 families;
+   eval prompts verbatim; every hint row ships a no-hint twin; no teacher tokens as targets),
+   and the prompt-side designs turn out to be published and richer than the task-side ones. PSP
+   ([arXiv:2609.29051](https://arxiv.org/abs/2609.29051)) is the exact contract: analyzer-written
+   per-task instructions injected only where rollouts mostly fail, PI in the sampler never the
+   loss, unchanged GRPO (AppWorld 13.2→21.8 at Qwen3-4B, seed full-text). AutoScaffold
+   ([arXiv:2611.14515](https://arxiv.org/abs/2611.14515)) supplies the adaptive layer —
+   class-level strategies plus per-task hints, *revised* as the student improves, with revised
+   scaffolds beating frozen ones; SAGE ([arXiv:2602.03143](https://arxiv.org/abs/2602.03143))
+   shows diverse self-hints act as an adaptive curriculum that tracks learner bottlenecks better
+   than fixed hints from a stronger external model (+1.3 Qwen3-4B-Instruct); HiLL
+   ([arXiv:2604.00698](https://arxiv.org/abs/2604.00698)) makes the no-hint-twin requirement
+   measurable (hint reliance: lower reliance → stronger hinted-to-no-hint transfer); HINT
+   ([arXiv:2510.09388](https://arxiv.org/abs/2510.09388)) contributes the Affinity monitor and
+   the abstract-meta-hint form rule; KnowRL ([arXiv:2604.12627](https://arxiv.org/abs/2604.12627))
+   the minimal-sufficient content rule; and CGS ([arXiv:2612.30147](https://arxiv.org/abs/2612.30147)),
+   SKILL0 ([arXiv:2604.02268](https://arxiv.org/abs/2604.02268)), and GATS
+   ([arXiv:2609.37898](https://arxiv.org/abs/2609.37898)) the withdrawal schedules (global fade to
+   plain RL; per-item on-policy benefit gates under a decaying budget; gap-adaptive retirement
+   keyed to teacher-student convergence). Design order for stage 8 updates: hint-pairs are now
+   first-class (granted), stepping stones stay the complement for whatever hints do not reach,
+   and the reliance/affinity/lift instrumentation decides when hint-pairs retire. Every datapoint
+   is still single-turn math or binary-reward agents — none at 4B LoRA multi-turn partial credit,
+   so #E081 remains first-of-kind with published instruments to adapt.
 9. **Conversion and breadth loss are decoupled in the literature — the stage-7 zero-sum is a design
    property, not a law (cycle-3 loop question, midnight pass 2026-12-25).** Three mechanisms now
    name what stage 7 did: primacy bias — mixed-data RLVR sharpens easy problems while prolonged
@@ -950,6 +1240,16 @@ their seed verdicts; new finds are marked new.)
    measures distinct-useful-reads-style breadth as the retention target (published targets are
    pass@k/coverage/benchmark accuracy); and #E080's R3 ≥ 0.9x gate stays the decisive local test,
    now designed against a published menu rather than a blank page.
+   **Addendum (2026-12-25 afternoon pass):** stage 8 gains a *schedulable* lever class — the
+   hint share itself. Published withdrawal schedules: a global fade ending in plain RL
+   ([arXiv:2612.30147](https://arxiv.org/abs/2612.30147)), per-item on-policy benefit gates
+   under a decaying budget ([arXiv:2604.02268](https://arxiv.org/abs/2604.02268)), and
+   gap-adaptive retirement keyed to the teacher-student gap closing
+   ([arXiv:2609.37898](https://arxiv.org/abs/2609.37898)); AutoScaffold shows revised
+   scaffolds beat frozen ones ([arXiv:2611.14515](https://arxiv.org/abs/2611.14515)), and
+   SAGE's hint diversity is itself an adaptive curriculum
+   ([arXiv:2602.03143](https://arxiv.org/abs/2602.03143)). None measures reads-style breadth
+   under a composed mix — #E080's R3 gate still decides.
 
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
@@ -959,7 +1259,9 @@ ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
 [arXiv:2610.19349](https://arxiv.org/abs/2610.19349)), turn-level credit assignment (GiGPO
 [arXiv:2505.10978](https://arxiv.org/abs/2505.10978), StaGPO [arXiv:2610.24294](https://arxiv.org/abs/2610.24294),
 SCRL's span credit), and LoRA continuation/precision mechanics (ReLoRA lineage, BF16-merge rounding).
-Where those intersect staging/curriculum, their IDs appear above.
+Where those intersect staging/curriculum, their IDs appear above. (PSP was promoted from this
+sibling list to a full entry in the 2026-12-25 afternoon pass after the hint ruling; its compact
+entry stays in the synthetic-data note.)
 
 ## Open questions / gaps
 
@@ -976,6 +1278,11 @@ Where those intersect staging/curriculum, their IDs appear above.
   *(2026-12-25 morning: still true — GAS, Actor-Curator, ADS, and DFAR are single-pool or
   component-staging designs; the consolidation-schedule search surfaced no staged-vs-single arm
   at our scale.)*
+  *(2026-12-25 afternoon: ACLArena (arXiv:2609.23989) is now the closest agent-scale study — a
+  sequential multi-stage post-training pipeline with forgetting/generalization analyzed at model
+  and token level and a routed-LoRA-expert repair recipe — but it compares integration paradigms
+  (OPD, self-distilled fine-tuning, merging), not stage-vs-no-stage at fixed data, and is under
+  review with scale unstated; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -988,6 +1295,10 @@ Where those intersect staging/curriculum, their IDs appear above.
   *(2026-12-25 morning: still true — Actor-Curator and ADS select on binary-reward reasoning;
   DFAR stages reward components in a demo-free multi-step tool agent (arXiv:2612.31885) but
   bands nothing.)*
+  *(2026-12-25 afternoon: still true — the entire hint/scaffold cluster ingested this pass (PSP,
+  AutoScaffold, SAGE, HiLL, HINT, KnowRL, CGS, SKILL0, GATS) trains under binary or
+  rubric-free verifiable rewards, and none bands or selects by partial-credit statistics.
+  SAGE's hint-diversity mechanism is reward-shape-agnostic in principle but untested under pc.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -1006,6 +1317,12 @@ Where those intersect staging/curriculum, their IDs appear above.
   partial feedback), and ADS (arXiv:2606.22305) splits cadence across two timescales — slow
   family-level shares, fast per-task boundary tracking (+5.5% over GRPO, objective-agnostic).
   All binary-reward; the partial-credit multi-turn cadence build stays ours.)*
+  *(2026-12-25 afternoon: the estimator set grew to seven, and the first puts diversity inside
+  the selection objective — BMC (arXiv:2606.19750) frames sampling as a manifold-structured
+  bandit (problems related through the policy's latent space; hierarchical task tree + Bayesian
+  sampling) and shows difficulty-only prioritization loses to a productivity/diversity/utility
+  tradeoff — the selection-side statement of our breadth-vs-conversion coupling; no headline
+  numbers, single-turn reasoning.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1015,6 +1332,15 @@ Where those intersect staging/curriculum, their IDs appear above.
   queue grew — InScribe's verifier-informed teacher diagnosis in the training context, PBA's
   frozen-base correct evidence in prompts, and SIRI/RESCUE's own-trajectory distill/relabel channels
   all wait on the same ruling.)*
+  *(2026-12-25 afternoon: RESOLVED for the hint arm — the human granted stronger-model-authored
+  short hints in training prompts for probe-confirmed q≈0 families (eval prompts verbatim; every
+  hint row ships a no-hint twin; no teacher tokens as training targets), with stage 8 composed
+  as the breadth re-dose plus hint-pairs at 10-15% of the mix at composed odds 0.15-0.25.
+  PSP-style refreshed hint pools, AutoScaffold-style adaptive revision, and
+  boundary-aware-CRL-style guidance text are all legal under it — with the published caveat
+  that refreshed/revised hints beat frozen pools (PSP full-text; AutoScaffold; SAGE). Still
+  pending separately: SIRI/RESCUE own-trajectory distill/relabel channels, PBA frozen-base
+  correct-evidence injection, and SCRL reference-derived sub-tasks.)*
 - **Stage-boundary refresh of synthetic task pools** (re-author tasks keyed to current-policy pass
   rates) has no clean paired ablation — TraceGym's controls are individually non-significant. Belongs
   to the task-synthesis note, but the stage-boundary trigger is designed here. *(2026-12-24 evening:
@@ -1029,9 +1355,25 @@ Where those intersect staging/curriculum, their IDs appear above.
   evidence relevance before answer correctness makes cold-start demo-free agentic RL trainable;
   but it stages components globally, not per-task on q≈0, so the per-task gating design stays
   ours.)*
+  *(2026-12-25 afternoon: still true — the hint cluster repairs the *distribution* (which
+  successes exist for the group to compare), not the *reward* (what a failed rollout earns);
+  SCPO/DARS-style step credit stays the reward-side flank, routed to the reward-design pass.)*
 - **q≈0 scaffold evidence is all ≥7B full-parameter** (InScribe 9B, RESCUE 7B/14B, SIRI 7B; SOAR's
   seed evidence 3B). None at 4B LoRA multi-turn partial credit, so the stage-8 lever ordering
   (relabel → author → diagnose) is inference from mechanisms, not a replicated recipe. *(2026-12-24.)*
+  *(2026-12-25 afternoon: partially eased — the hint cluster adds small-scale datapoints (SAGE
+  Qwen3-4B-Instruct +1.3; KnowRL 1.5B; PSP AppWorld at Qwen3-4B), but all are single-turn math or
+  binary-reward agents at full parameter; the 4B/LoRA/multi-turn/partial-credit replication still
+  does not exist, and the lever ordering now starts with hint-pairs.)*
+- **Published hint/scaffold curricula never run at our configuration.** Every hint-arm paper
+  ingested this pass is single-turn math (SAGE, HiLL, HINT, KnowRL, CGS), binary-score agents
+  (PSP, SKILL0, GATS), or distillation-based (GATS, Guided-OPD); none composes hint-pairs into a
+  mixed partial-credit stage with no-hint twins, and none measures reads-style breadth or hint
+  retirement dynamics under a composed mix. #E081 (stage-8 hint-pairs at 10-15%, composed odds
+  0.15-0.25, breadth re-dose under the R3 gate) stays first-of-kind — now with published
+  instruments to adapt: hint reliance (arXiv:2604.00698), Affinity (arXiv:2510.09388), on-policy
+  per-item lift (arXiv:2604.02268), gap-adaptive retirement (arXiv:2609.37898), and
+  AutoScaffold's revise-vs-freeze A/B (arXiv:2611.14515). *(Raised 2026-12-25 afternoon pass.)*
 - **Retention is now a named optimization target, but no paper measures search breadth the way we
   do.** Correct-set turnover, primacy-bias forgetting, and entrance narrowing are published
   phenomena with published repairs (2026-12-25 midnight pass), yet every retention metric in that
@@ -1047,6 +1389,10 @@ Where those intersect staging/curriculum, their IDs appear above.
   representations (DiRL, arXiv:2606.10346). An assertion-level transition count plus a usefulness
   axis is assemblable from published parts; the assembled reads-retention readout stays locally
   novel.)*
+  *(2026-12-25 afternoon: ACLArena (arXiv:2609.23989) adds the closest retention *analysis* —
+  forgetting and generalization across sequential agent stages decomposed at model and token
+  level — but it measures capability recovery, not distinct-reads breadth; the R3 readout stays
+  locally novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -1064,5 +1410,13 @@ Where those intersect staging/curriculum, their IDs appear above.
   reasoning; DFAR's numbers are backbone-relative averages (AAAI 2027 accepted, vision-doc QA);
   DiRL's representation direction is untested under LoRA; 2510.17776's chance-adjusted variants
   cover multiple-choice; CapTrack's taxonomy is SFT-heavy post-training, not staged RL.)*
+  *(2026-12-25 afternoon pass: all thirteen new entries are abstract-verified. Full-text caveats —
+  CGS's scaffold channel (prompt context vs loss) is abstract-ambiguous, and only the prompt-side
+  reading is legal under the ruling, so verify before citing its mechanism; HiLL's abstract
+  carries no numbers; AutoScaffold's reward types and parameterization are unstated; BMC reports
+  no headline numbers; 2612.08005 is single-author on Countdown/RLOO with scale unstated;
+  ACLArena is under review with scale unstated; GATS and Guided-OPD are distillation-based
+  (excluded as methods, designs transferred); SKILL0's skills are structured packages, not short
+  hints; PSP's full-text numbers inherit the seed's 2026-12-19 verification.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.

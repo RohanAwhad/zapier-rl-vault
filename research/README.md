@@ -41,15 +41,15 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning and midday architectures passes; tool-use-training in the
 2026-12-25 morning and afternoon tools passes; prompt-optimization in the
 2026-12-25 morning and afternoon passes;
-curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight and
-morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
+curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
+morning, and afternoon passes; synthetic-data-and-environments in the 2026-12-24 evening and
 2026-12-25 overnight and morning passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE, turn+token coordination), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection, gate theory: degeneracy bounds and verifier-gate distribution equivalence), capability-region advantage decomposition, entropy/exploration control, post-training diversity-retention metrics, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 57 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance, contamination-audit power limits, tool-contract audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, AgenticFinBench, Claw-Eval, Cooperation Bench, TwIntent-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference (incl. first measured tool-agent ρ̂), checkpoint-selection statistics (winner's-curse gates, uncertainty-ranked selection, claims-decomposition audits) and seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, two-stage rollout reuse/allocation and cost-based block sizing, variance-optimal (Neyman) rollout allocation, design-effect planning from pilot data, equivalence (TOST) certification and churn reporting for near-zero deltas, mid-band subset pre-screens, micro-benchmark reliability bounds, claim-dependent leaderboard reliability, trajectory-level reliability meta-metrics | 2026-12-25 | 61 |
-| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions), staged reward-component ladders | 2026-12-25 | 45 |
+| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, prompt-side hint curricula for q≈0 families (privileged-sampler hints, adaptive scaffold revision, self-hint adaptive curricula, hint-reliance and affinity instrumentation, minimal-sufficient hint content, fading/withdrawal schedules), capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling, manifold-structured Bayesian sampling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions, multi-stage agent continual learning), staged reward-component ladders, difficulty-conditioned entropy regularization | 2026-12-25 | 58 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime, parameter-update sparsity and identical-convergence mechanics, OOD forgetting-and-recovery); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text; hindsight-credentialed OPD beating RL at Qwen3-4B); constraint-legal middle paths (feedback-conditioned self-distillation incl. agentic feedback modeling, teacher-free on-policy distillation incl. epistemic-contrast variants, replay-as-RL-efficiency vs replay-as-supervision); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints + reflection-contrast precondition, self-trace replay, RLVR merging fragility) | 2026-12-25 | 47 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, the fully-RL Qwen3.5 recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax with 2B-27B brackets), a GLM-base serial-recipe reproduction (Rufus-Air), and expert-vs-generalist recipe shapes | 2026-12-25 | 29 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR (incl. recurrent-state instability mechanisms and SFT-vs-RL fine-tuning-type fragility); PEFT-method evaluations under RLVR, effective-rank maximization, spectral preconditioning, rank×LR scaling; first controlled LoRA-r16 multi-turn partial-credit agent study (coverage-vs-targeting credit geometry) and tool-domain LoRA-vs-full evidence | 2026-12-25 | 26 |
@@ -60,7 +60,7 @@ morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 34 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; the breadth-unrewarded gap | 2026-12-25 | 44 |
 
-Counting rule: "papers" is the number of full template entries per note (465 total).
+Counting rule: "papers" is the number of full template entries per note (478 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~61 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -177,6 +177,20 @@ release posts / repository documentation in
   — both consistent with the Tmax read that the hinge is base strength, and both
   bounding the fully-RL constraint's in-distribution price rather than refuting its
   transfer case.
+  *Update (2026-12-25 afternoon curriculum pass):* the hint ruling landed — the hint
+  arm is granted (short stronger-model hints in training prompts for probe-confirmed
+  q≈0 families; eval prompts verbatim; no-hint twins; no teacher-token targets) — and
+  its published shapes are now ingested (curriculum-and-staged-rl.md): PSP
+  (arXiv:2609.29051) keeps privileged information in the sampler and out of the loss,
+  gated on measured rollout failure (AppWorld 13.2→21.8 at Qwen3-4B, seed full-text);
+  AutoScaffold (arXiv:2611.14515) shows revised scaffolds beat frozen ones and strips
+  them at eval; SAGE (arXiv:2602.03143) finds diverse self-hints act as an adaptive
+  curriculum that tracks learner bottlenecks better than fixed external-model hints
+  (+1.3 Qwen3-4B-Instruct, deployed no-hint); and withdrawal schedules are published
+  (CGS arXiv:2612.30147; SKILL0 arXiv:2604.02268; GATS arXiv:2609.37898). None at
+  4B/LoRA/partial-credit multi-turn — #E081 stays first-of-kind with published
+  instrumentation (hint reliance arXiv:2604.00698, Affinity arXiv:2510.09388,
+  on-policy per-item lift).
   Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
@@ -217,7 +231,13 @@ release posts / repository documentation in
   reward-design.md), and distinct-prefix-endpoint breadth monitored during curriculum
   expansion (arXiv:2611.24697, agentic-rl-methods.md) — none measures multi-turn reads
   retained across stage transitions, so the R3 gate stays locally novel with published
-  instruments to adapt. Carried by
+  instruments to adapt. *Update (2026-12-25 afternoon curriculum pass):* multi-stage
+  agent post-training now has its first mechanistic study — ACLArena
+  (arXiv:2609.23989) explains forgetting and generalization across sequential
+  capability stages at model and token level and proposes offline replay plus routed
+  LoRA experts specialized via RL as the integration recipe — capability-recovery
+  instruments and a stage-fork design, still no breadth-retention metric (R3 stays
+  locally novel). Carried by
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
   [distillation-and-warm-start.md](distillation-and-warm-start.md); couples to the entropy-decay
   theme.
@@ -264,7 +284,12 @@ release posts / repository documentation in
   spreading beats every concentrated per-turn variant, with ternary resolution
   retaining 96% of the gain (arXiv:2609.02417, lora-peft-for-rl.md); its
   matched-concentration shuffled control is now the guard any per-turn credit claim
-  must clear. Carried by
+  must clear. *Update (2026-12-25 afternoon curriculum pass):* hint-conditioning joins
+  the repair menu — SAGE (arXiv:2602.03143) samples a compact self-hint per prompt and
+  trains under the unchanged terminal reward, so hints "only increase within-group
+  outcome diversity under finite sampling", then deploys the no-hint policy at test
+  (+1.3 Qwen3-4B-Instruct) — a zero-extra-rollout variance source for all-fail
+  groups, untested under partial-credit rewards. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
@@ -654,6 +679,15 @@ sync).
    SCPO/DARS step credit anchored to pc, under the R3 guard); the uniform-spreading
    default (arXiv:2609.02417) and Prism-GRPO's ordering invariant (arXiv:2608.17423)
    are the wrappers any densification must clear.
+   *Update (2026-12-25 afternoon curriculum pass, curriculum-and-staged-rl.md):*
+   stage-8's hint composition gained its schedule evidence — withdrawal designs are
+   published (global fade to plain RL, arXiv:2612.30147; per-item on-policy benefit
+   gates under a decaying budget, arXiv:2604.02268; gap-adaptive retirement,
+   arXiv:2609.37898), revised scaffolds beat frozen ones (AutoScaffold,
+   arXiv:2611.14515), and diverse self-hints beat fixed external hints (SAGE,
+   arXiv:2602.03143) — so the hint share (10-15%, composed odds 0.15-0.25) is a
+   schedulable dial, with hint reliance (arXiv:2604.00698) as the no-hint-twin
+   readout. None measures reads-style breadth in a composed mix; R3 still gates.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -780,6 +814,18 @@ sync).
    family's first training result — but its mechanism is
    feedback-inference, not pointer-following, so allusion-reading
    conversion machinery stays unpublished.
+   *Update (2026-12-25 afternoon curriculum pass):* the hint ruling is granted and
+   the prompt-side machinery is now ingested — PSP promoted to a full entry
+   (curriculum-and-staged-rl.md; the granted arm's exact published contract: PI in
+   the sampler never the loss, hints gated on measured rollout failure, AppWorld
+   13.2→21.8 at Qwen3-4B seed full-text) alongside the hint-curriculum cluster:
+   adaptive scaffold revision (AutoScaffold, arXiv:2611.14515), self-hint adaptive
+   curricula (SAGE, arXiv:2602.03143), hint-reliance transfer instrumentation
+   (HiLL, arXiv:2604.00698), Affinity monitoring (arXiv:2510.09388),
+   minimal-sufficient hint content (KnowRL, arXiv:2604.12627), and
+   fading/withdrawal schedules (CGS arXiv:2612.30147; SKILL0 arXiv:2604.02268;
+   GATS arXiv:2609.37898). The 4B/LoRA/partial-credit/multi-turn replication stays
+   ours (#E081).
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -984,6 +1030,12 @@ sync).
     35B/122B where rewriting keeps gaining) — but still not a staged-vs-single
     ablation at ≤8B LoRA multi-turn scale, and binary rewards.
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
+    *Update (2026-12-25 afternoon curriculum pass):* ACLArena (arXiv:2609.23989) is
+    now the nearest agent-scale neighbor — a sequential multi-stage post-training
+    pipeline with forgetting/generalization analyzed at model and token level and a
+    routed-LoRA-expert repair recipe — but it compares integration paradigms (OPD,
+    self-distilled fine-tuning, merging), not stage-vs-no-stage at fixed data; the
+    restart-control arm stays decisive.
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL
