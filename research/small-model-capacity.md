@@ -17,6 +17,10 @@ Morning architectures pass (2026-12-25): +3 papers (one promoted from the evenin
 leftover below), plus ProRL's model-size flag resolved from the paper body; same
 verification rule.
 
+Midday architectures pass (2026-12-25): +3 papers (one fresh same-recipe multi-scale
+sweep, one multi-model temporal-RL grid, one temporal-reward paper), same verification
+rule; one paper verified from full HTML where the abstract lacked the detail (flagged).
+
 ## Papers
 
 ### Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? (arXiv:2504.13837, 2025)
@@ -232,6 +236,72 @@ verification rule.
   frame for the audit: separate rule knowledge from temporal computation before calling
   the 3-8% rows a capacity wall.
 
+### Generalization of RLVR Using Causal Reasoning as a Testbed (arXiv:2512.20760, 2025; v2 2026) (new, midday)
+
+- **Takeaway:** Empirical study of RLVR generalization on probabilistic inference over
+  causal graphical models, with two difficulty axes (query level — "associational,
+  interventional, or counterfactual" — and relevant-subgraph size): "We vary both the
+  model scale (3B-32B) and the query level included in training" on Qwen-2.5-Instruct,
+  RLVR vs SFT. Findings: "RLVR yields stronger within-level and across-level
+  generalization than SFT, but only for specific combinations of model size and training
+  query level," because "RLVR's effectiveness depends on the model's initial reasoning
+  competence" — with sufficient initial competence, RLVR "improves an LLM's
+  marginalization strategy and reduces errors in intermediate probability calculations,
+  producing substantial accuracy gains, particularly on more complex queries."
+- **Applies to us?** Yes — two loads. (a) The cleanest same-recipe scale sweep yet
+  (identical RLVR recipe across 3B-32B): the RLVR-vs-SFT comparison is conditional on
+  model size and initial competence, which replicates the base-competence gate (ProRL,
+  2505.24864) and the capacity-headroom hypothesis (2607.25091) as *scale* results in a
+  third domain. (b) "Reduces errors in intermediate probability calculations" is direct
+  evidence that RLVR can sharpen a *calculation subskill* when base competence suffices
+  — the gate our epoch-timestamp rows (3-8%) must be tested against: is the failure
+  missing competence (RL cannot help) or sloppy execution (RL can, given competence)?
+  Caveats: single-turn causal-graph QA, Qwen2.5 (a pre-Qwen3 base), and the abstract
+  does not state the RL algorithm or parameterization (flagged).
+
+### What Do Verifiable Rewards Teach Video-Language Models About Time? A Controlled Multi-Model Study (arXiv:2610.03792, 2026; WACV 2027) (new, midday)
+
+- **Takeaway:** Controlled GRPO study of temporal structure: "We fine-tune four open
+  models" (Qwen3-VL-8B/4B, Qwen2.5-VL-7B, Gemma-3-12B — model list from the paper's
+  HTML, not the abstract; flagged) "under three data recipes" on causal-temporal video
+  QA. "The 8B ordered gain is 4.8 points (95% video-bootstrap CI [-5.6, 15.1]), while
+  blind accuracy increases 10.5 points ([0.9, 20.6]). The 4B model gains an accuracy
+  advantage for ordered over shuffled frames." Transfer: "the 8B synthetic-only
+  checkpoint loses 26.7 and 25.2 points" on real-video sets. In a scene-disjoint
+  single-gold Qwen3-VL-8B control, "SFT and GRPO each complete 1,200 updates at three
+  fixed seeds. GRPO minus SFT is -3.89 points in ordered accuracy (nominal 97.5%
+  video-bootstrap CI [-7.36, -0.45])."
+- **Applies to us?** Partially, with a domain flag (VLM video time, not date
+  arithmetic). (a) The nearest thing to an identical-GRPO curve across our band
+  (4B/7B/8B/12B, same recipes, fixed seeds, CIs) — and the readout tempers capacity
+  expectations: ordered-temporal gains sit within noise at 8B, and GRPO loses to SFT by
+  ~4 points in the scene-disjoint control, the CacheRL caution recurring at multi-scale.
+  (b) For epoch-timestamp decoding: RLVR does teach *some* temporal structure (4B
+  ordered-over-shuffled advantage; blind +10.5), but synthetic-only training does not
+  transfer (−26.7/−25.2) — a direct warning for our synthetic-task → real-benchmark
+  boundary on any date-reasoning reward we add. The direct gap stands.
+
+### Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents (arXiv:2512.20092, 2025) (new, midday)
+
+- **Takeaway:** Long dialogue histories make long-context models "struggle to accurately
+  identify temporally pertinent information"; Memory-T1 "learns a time-aware memory
+  selection policy using reinforcement learning" — coarse-to-fine pruning into a
+  candidate set, then an RL agent selecting evidence sessions, "guided by a multi-level
+  reward function optimizing (i) answer accuracy, (ii) evidence grounding, and (iii)
+  temporal consistency," where "the temporal consistency reward provides a dense signal
+  by evaluating alignment with the query time scope at both the session-level
+  (chronological proximity) and the utterance-level (chronological fidelity)." On
+  Time-Dialog it "boosts a 7B model to an overall score of 67.0%," beating a 14B
+  baseline by 10.2%; ablations attribute 15.0% to the grounding + temporal-consistency
+  rewards jointly; robust "up to 128k tokens, where baseline models collapse."
+- **Applies to us?** Partially — the nearest new evidence for the temporal gap, but it
+  trains *selection*, not arithmetic. The transferable piece is the reward shape: a
+  dense temporal-consistency term (chronological proximity + fidelity to the query's
+  time scope) is a published, trainable reward component at 7B under RL — the template
+  for a date-grounding term our partial credit could carry (score answers against the
+  query's time scope, not just final state). It does not touch epoch-timestamp
+  decoding; the direct gap stays open. Multi-session dialogue, not tool agents.
+
 ## Synthesis for the project
 
 - **The 42 never-pass carrier tasks sit on the field's live fault line.** One line (arXiv:2504.13837) says verifiable-reward RL cannot install behaviors the base model never samples; the counter-line (arXiv:2505.24864, 2507.12507) says prolonged, KL-controlled, reset-anchored RL can expand boundaries, gated on base competence and training duration. Small-scale tool-use evidence (arXiv:2612.28037, 2612.11854) lands in between: tasks the model cannot already solve need *information* — answer exposure through fine-tuning in their settings, or informative reward/rollout structure in ours. Decisive cheap experiment: run a base-model pass@k probe on the never-pass tasks. Occasional high-k passes → bet on ProRL-style prolonged training with reference resets. Never passes → the deciding rules must enter through the environment (rules-in-context à la arXiv:2611.15268, prefix-replay exposure à la arXiv:2605.05112, or ECHO-style observation supervision à la arXiv:2605.24517).
@@ -243,14 +313,16 @@ verification rule.
 - **(Evening pass) The boundary debate now has a mechanism on the amplification side and a dial on the sharpening side.** Thinking leakage (ingested in reasoning-models-and-rl.md; arXiv:2610.14270) shows NO-THINK RL gains on Qwen3 can largely be THINK-mode reactivation — a concrete mechanism for "RLVR re-weights, rarely installs." βBPO (arXiv:2612.38168) shows the complementary failure — over-sharpening that erodes pass@k — is a controllable objective property, not a law of GRPO. The base-model pass@k probe stays decisive; its interpretation now has named mechanisms on both sides.
 - **(Evening pass) Small-scale RL nulls may be plumbing before they are capacity.** The 70M-500M study (arXiv:2607.25091) documents silent LoRA parameter freezing, bfloat16 importance-ratio overflow, and reward-model-error collapse as reproducible failure modes of standard pipelines — audit all three before reading any of our null results as capacity limits. Its capacity-headroom hypothesis (fluent prior + informative reward, not parameter count) independently restates the base-competence gate from arXiv:2505.24864.
 - **(Morning pass) The boundary debate now has two clean q≈0 conversion proofs — and one same-scale caution.** ProRL's body (1.5B, full-parameter) reports tasks the base never solves at any sampling reaching 100% pass under prolonged KL-controlled RL, with gains anti-correlated with base competence; Ariadne converts 0%-at-any-pass@k maze tasks under pure RLVR with zero-shot transfer. Both say the never-pass pool is not provably outside RL's reach. Against that, CacheRL at our exact scale and domain reports RL adding stability but little beyond strong SFT — the capability carriage lives in the SFT arm we forbid. Net: q≈0 conversion under pure RL is published twice, but never at 4B/LoRA/multi-turn/partial-credit — the residue probe's optimization-bound vs information-bound split stays the decisive local instrument, and the LoRA arm of the conversion question is untouched by all three papers.
+- **(Midday pass) The scale question gained same-recipe sweeps, and they make RLVR's edge conditional, not monotone.** The causal-reasoning testbed (arXiv:2512.20760 above; 3B-32B) makes RLVR-vs-SFT flip with model size and initial competence — the base-competence gate replicated as a scale result; the VLM-time grid (2610.03792; 4B-12B) finds ordered-temporal gains within noise at 8B and GRPO losing to SFT by ~4 points in its scene-disjoint control; Memory-T1 shows the temporal reward side trainable at 7B. Together with CacheRL, the pattern near our band is consistent: RLVR's advantage is conditional, and the conditions (base competence, verifier coverage, reward density, training-distribution match) are all measurable before spending a run.
 
 ## Open questions / gaps
 
-- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)*
-- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)*
+- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)* *(Midday pass 2026-12-25: re-searched; the direct literature is still absent — dated null. Nearest new evidence: Memory-T1 (arXiv:2512.20092, full entry above) trains a dense temporal-consistency reward at 7B, and the VLM-time grid (arXiv:2610.03792, full entry above) shows GRPO teaching temporal-order sensitivity at 4B/8B but failing to transfer from synthetic-only training (−26.7/−25.2). Neither is date arithmetic; 2512.20760's calculation-subskill result (RLVR reduces intermediate probability-calculation errors when base competence suffices) is the new gate for interpreting the 3-8% rows.)*
+- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)* *(Midday pass 2026-12-25: the bracket tightened but the curve stays absent — 2512.20760 runs one RLVR recipe across Qwen2.5 3B-32B (causal reasoning, single-turn), 2610.03792 runs a four-model 4B-12B GRPO grid (video temporal), 2609.17848 (full entry in lora-peft-for-rl.md) runs six Qwen3 models 0.6B-32B in tool calling (SFT-LoRA vs GRPO), and 2609.02417 adds Qwen3 4B/8B/14B arms under identical GRPO + LoRA r16 on τ²-style tasks. An identical-GRPO 3B/4B/7B curve on multi-turn tool agents with capacity as the readout remains unpublished.)*
 - **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404). *(Evening pass: 2607.25091 promoted to a full entry above — it is PPO/preference-training plumbing failures, not RLVR; 2502.08235 is already a full entry in reasoning-models-and-rl.md; the rest remain cut.)*
 - **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales. *(Morning pass 2026-12-25: ProRL resolved from the paper body — 1.5B full-parameter, see the entry above; SeTPO and EPPO remain unfetched. Ariadne's parameter count (2511.00710) is likewise unstated in its abstract.)*
 - **Harness-rules pattern (2611.15268):** does a validated rules-in-context layer complement or violate our fully-RL constraint? Needs an explicit project decision, not just a citation.
 - **Prefix replay design (2605.05112):** a spec is missing for our setting — which prefix states to snapshot, how reward is credited to continuations only, and interaction with the 25-turn budget.
 - **Evening-pass leftovers (2026-12-24):** RLVR boundary expansion in vision-language models (arXiv:2511.00710) surfaced via search snippet — "extends the spatial reasoning boundary beyond the effective support of the base policy" — abstract not fetched, candidate for the next pass. ProRL (2505.24864), SeTPO (2610.18459), and EPPO (2607.07178) model sizes still unfetched from full texts. *(Morning pass 2026-12-25: 2511.00710 fetched and promoted to a full entry above; ProRL sizes resolved; SeTPO/EPPO carry over.)*
 - **Morning-pass leftovers (2026-12-25):** CacheRL's SFT-vs-RL split (2606.14179) — "reinforcement learning improves training stability but yields limited gains beyond strong supervised fine-tuning" at 4B multi-turn tool calling — is the sharpest published same-scale caution for the fully-RL bet's capability claims, but its RL-only arm is never isolated; the SFT-boundary treatment routes to distillation-and-warm-start.md, and a controlled read from our side would need the pass@k probe on an SFT-free arm.
+- **Midday-pass leftovers (2026-12-25):** Terminus-4B (arXiv:2605.03195; abstract fetched) — Qwen3-4B post-trained with SFT + RL and rubric-based LLM-as-judge rewards for subagent terminal execution, matching frontier subagents on SWE-Bench Pro at ~30% main-agent token savings — left out: banned pipeline, non-verifiable reward, and the arXiv comment flags a product-IP withdrawal/re-approval, so it is not a capacity datapoint to lean on. Datum-4B surfaced via a secondary blog only (Qwen3.5-based 4B robot agent; 40 steps of online RL lifting LIBERO to 80.6%) — primary source not located, embodied domain; not ingested.

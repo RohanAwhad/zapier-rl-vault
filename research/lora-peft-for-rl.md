@@ -436,6 +436,68 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   protective geometry, and Q/K-projection drift is the thing to watch in our
   accumulated deltas.
 
+### Coverage, Not Targeting: A Structural Regime in Multi-Turn Agent Credit Assignment ([arXiv:2609.02417](https://arxiv.org/abs/2609.02417), 2026) (new, midday)
+
+- **Takeaway:** Defines verifier information density "V_d = k/C (the fraction of an
+  agent's C-step causal chain whose per-turn correctness the verifier exposes)" and
+  shows terminal-state verifiers "sit deep in a low-V_d regime where targeting is the
+  wrong axis." On τ²-bench retail (base Qwen3-14B, with 8B and 4B reported for the
+  scale analysis; training is GRPO with LoRA rank 16, lr 5e-5 — config from the paper
+  body, not the abstract), "a continuous dense reward spread uniformly beats the sparse
+  binary outcome reward (net-harmful on 4/5 seeds), while concentrating the same
+  advantage on progress turns or on random turns is equally harmful: targeting is
+  second-order." Mechanism: terminal verification collapses observable signal to a
+  single final-write turn (k=1 in 98% of rollouts) while success requires a 5-8 step
+  prerequisite chain (measured V_d ≈ 0.15 on τ², ≈ 0.4 on BFCL V3, synthetic crossover
+  V_d* ~ 0.8). A ternary three-level reward retains 96% of the dense gain; the effect
+  reproduces across families on a tool-specialized Llama-3.1 agent (ToolACE-2-8B,
+  Δ = -0.048 over 32 pre-registered seeds); a reward-to-go arm reaches full-coverage
+  parity; under binary rewards 0.50-0.75 of groups have nonzero advantage variance
+  (mean 0.65) versus 0.75-1.00 (mean 0.90) under dense; on τ² the effect appears only
+  above a capability floor ("the only open family of this scale class that cleared that
+  benchmark's floor in our tests").
+- **Applies to us?** **Yes — the first controlled study of our training-configuration
+  class: GRPO + LoRA r16 on multi-turn tool agents with dense partial-credit rewards**
+  (τ²-style DB-state verification), and it lands on our design's side: uniform dense
+  beats binary (binary degrades the base), resolution is cheap (ternary ≈ uniform), and
+  reward-to-go is the only targeting-adjacent arm that reaches parity. Three transfers:
+  (a) V_d is measurable on our 712-assertion suite — count what fraction of the 25-turn
+  causal chain our assertions expose before buying any per-turn credit machinery;
+  (b) the group-trainability numbers (0.65 → 0.90 informative-group share) are the
+  first published quantification of the zero-variance repair our partial credit claims;
+  (c) the matched-concentration shuffled control is the pre-registered guard any
+  per-turn credit claim must clear — and it predicts uniform spreading is the default
+  those must beat. Caveats: single-first-update isolation ("longer-horizon training
+  dynamics are outside the scope"), C=5-8 chains vs our 25 turns, softmax-attention
+  Qwen3 bases (no GDN hybrid), 14B-primary.
+
+### SFT or RL for Tool-Calling Agents? A Controlled Study Across Data, Method, and Scale ([arXiv:2609.17848](https://arxiv.org/abs/2609.17848), 2026; EMNLP 2026 REALM workshop) (new, midday)
+
+- **Takeaway:** "We evaluate supervised fine-tuning (SFT) with LoRA, reinforcement
+  learning (RL) via Group Relative Policy Optimization (GRPO), and SFT followed by
+  GRPO across six Qwen3 models from 0.6B to 32B parameters, covering both
+  in-distribution performance and cross-dataset transfer. SFT with LoRA is the
+  strongest in-distribution method throughout the 0.6B-32B range and best in 15 out of
+  18 experimental settings. On cross-dataset transfer, the methods are closer: GRPO
+  wins 29 out of 54 settings where training and test datasets differ, but its margin
+  over SFT averages under one point, and SFT->GRPO is rarely strongest in either
+  comparison. Dataset mixing gives consistently strong transfer... Additional analysis
+  further confirms that LoRA outperforms full-parameter fine-tuning, demonstrating that
+  LoRA better preserves pretrained agentic behavior."
+- **Applies to us?** **Yes, twice.** (a) The LoRA-vs-full question gains its first
+  tool-agent-domain datapoint, and it favors the adapter: LoRA beats full FT because
+  it "better preserves pretrained agentic behavior" — the forgetting-protection half of
+  "learns less, forgets less" measured in our domain. Against the ~2-point math-domain
+  LoRA deficit (2512.23165), the verdict is now domain-dependent, and for a staged
+  curriculum on a post-trained base the adapter is the better-supported choice, not a
+  compromise. (b) The SFT-vs-RL boundary is base-dependent: SFT-LoRA wins
+  in-distribution on Qwen3 here while SFT degrades the post-trained Qwen3.5 line (Tmax,
+  glm-qwen-recipes.md) — "already strong performance" remains the hinge — and RL's
+  transfer edge averages under one point, bounding the fully-RL constraint's price at
+  this scale. Caveats: tool-calling datasets, not 25-turn agents; the GRPO arm's
+  parameterization is unstated in the abstract (LoRA-vs-full in the RL arm unverified —
+  flagged); workshop paper.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -507,6 +569,19 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   a fifth lever (frozen W_Q/W_K under LoRA as protective geometry, 2606.11052). The
   same-trainer r16-vs-DoRA(+regularizer) ablation on our stack is now the cheapest
   decisive read.
+- **(Midday pass) Multi-turn agent RL under LoRA is no longer unstudied — and the
+  first controlled read supports the dense-uniform design.** arXiv:2609.02417 runs
+  GRPO + LoRA r16 on multi-turn tool agents with dense partial-credit rewards and
+  finds uniform spreading beats both binary outcomes (net-harmful) and any concentrated
+  per-turn targeting, with ternary resolution capturing 96% of the gain — so our
+  per-assertion partial credit is the right *shape*, and the open local question
+  becomes its *coverage* (V_d of our 712 assertions), not its resolution or targeting.
+  Its zero-variance quantification (informative-group share 0.65 → 0.90) and its
+  shuffled-control guard are adoptable on our traces for free. Meanwhile arXiv:2609.17848
+  makes the LoRA-vs-full verdict domain-dependent — LoRA trails full FT by ~2 points in
+  math RLVR but beats it in tool-calling post-training by preserving pretrained
+  agentic behavior — so for our staged curriculum on a post-trained base, the adapter
+  is now the evidence-backed choice, not the storage compromise.
 
 ## Open questions / gaps
 
@@ -514,6 +589,14 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   rewards and softmax-attention transformers. Multi-turn (25-turn) tool-agent RL with
   partial-credit per-assertion rewards — higher bits-per-episode, group-relative
   advantages over heterogeneous trajectories — is unstudied.
+  **Partially answered (2026-12-25 midday pass):** arXiv:2609.02417 (full entry above)
+  is the first controlled GRPO + LoRA-r16 multi-turn tool-agent study with dense
+  partial-credit rewards (τ²-bench retail, Qwen3-14B primary + 8B/4B scale arms, BFCL
+  V3, ToolACE-2-8B), including group-relative advantages over heterogeneous multi-turn
+  trajectories — and its headline lands on our side (uniform dense > binary; binary
+  net-harmful; per-turn concentration harmful). Residues that stay ours: 25-turn
+  horizons with 712-assertion partial credit, GatedDeltaNet-hybrid bases, and long-run
+  dynamics — their isolation covers only the first policy update.
 - **GatedDeltaNet / linear-attention hybrids as LoRA targets: zero literature found.**
   Our module mix is untested territory; published module-coverage conclusions are
   hypotheses here, not guarantees. **Partially answered (2026-12-24 evening pass):** a
@@ -529,6 +612,10 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   entry above) adds the SFT-side attention-routing failure — so hybrid long-context
   fragility now has published mechanisms for both fine-tuning types, neither tested
   under multi-turn partial-credit RL.)*
+  *(Midday pass 2026-12-25: re-searched hybrid linear-attention under RLVR — dated
+  null; no new postings beyond the alphaXiv study and the architecture-context papers
+  already ingested. Recurrent-layer-target rank/LR guidance and partial-credit
+  multi-turn evidence on hybrid bases both remain missing.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -579,3 +666,10 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   erase/write addresses ([arXiv:2606.26560](https://arxiv.org/abs/2606.26560)). Intruder
   dimensions under RL and merging under verifiable-reward GRPO remain the two open
   items from yesterday.
+- **Midday-pass leftovers (2026-12-25):** arXiv:2609.17848's GRPO arm does not state
+  its parameterization in the abstract (LoRA-vs-full in the RL arm unverified) — fetch
+  the full text before citing it as LoRA-RL evidence; its SFT arm is LoRA, so the
+  LoRA-beats-full finding may be SFT-only. arXiv:2609.02417's LoRA-r16/lr-5e-5 details
+  come from the paper body (Appendix D), not the abstract — verified against the HTML
+  this pass. Same-run LoRA-checkpoint averaging under verifiable rewards and intruder
+  dimensions under RL remain open from prior passes.
