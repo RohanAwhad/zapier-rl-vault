@@ -143,4 +143,23 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Depreciation is 1-2 checks from passing; its blocker is a table-format total row.
 - **Gates:** Stage-8 data design (surface-profile coverage).
 - **Raised by:** cycle 3 / #E076 E-bar.
-- **Status:** open
+- **Status:** partially answered in synthetic-data-and-environments.md (2026-12-25) — surface-form binding in
+  RL-trained agents is now literature-documented, but for instruction surfaces, not content surfaces.
+  RL-trained agents degrade on prompt formulations different from those used during RL training, with the
+  sensitivity localized via internal representations and salient tokens and mitigated by a contrastive loss
+  (arXiv:2410.19920); RL-finetuned small agents lose 21-52% success under controlled instruction paraphrases
+  (ALFWorld-Para), "predominantly driven by object synonyms," despite retaining referent knowledge — a
+  binding gap, not a knowledge gap — with a training-free binder recovering 17.5-49.1 pp and lifting
+  GiGPO-7B 61.8% → 77.4% (arXiv:2611.07599); and perturbation audits on two agent suites find agents
+  "rarely recognize altered inputs and often propagate corrupted information without verification"
+  (arXiv:2610.21624). The repair principle is published at the instruction-tuning level: generalization to
+  unseen instructions "only emerges" past an instruction-diversity threshold, and diversity-at-fixed-size
+  beats adding similar data (Only-IF, arXiv:2410.04717; predecessor arXiv:2402.10891). Still unpublished:
+  binding to content-surface formats (pipe-table vs prose evidence) in tool-agent RL, and surface-profile
+  coverage as a repair in any agent-RL setting — so the depreciation 0/9 readout stays the decisive local
+  experiment, now designed against published mechanisms: (a) run the knowledge-vs-binding diagnostic first
+  (can the policy read a pipe-table total when asked directly? — if yes, it needs coverage, not
+  capability); (b) instantiate surface profiles as a balanced-coverage axis (table encodings, prose, cue
+  phrasing, label/ID visibility); (c) TraceGym-style failure-contract re-instantiation — minimal task
+  change, verifier intact, pool disjoint — is the cheapest multiplier for surface variants of a bound
+  family (arXiv:2612.23755).

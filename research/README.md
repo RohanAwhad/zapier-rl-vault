@@ -46,13 +46,14 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, information-theoretic view of zero-variance groups | 2026-12-24 | 22 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, RL plumbing failure modes | 2026-12-24 | 19 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (331 total).
+Counting rule: "papers" is the number of full template entries per note (337 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
+carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
+2026-12-25 overnight pass),
 [prompt-optimization.md](prompt-optimization.md) carries 4 compact pointers (2 seed +
 2 evening pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 6 compact (2026-12-24 evening and landscape passes). Entries
@@ -225,8 +226,16 @@ release posts / repository documentation in
   multi-turn templates beat context-concatenation by ~6-8%, thinking-history
   retention adds ~2-5% on multi-turn tool calling, and a small manual
   system-prompt strengthening moved BFCL multi-turn 22.9→37.5, rivaling RL
-  training gains (arXiv:2606.00135, tool-use-training.md). Carried by
-  [tool-use-training.md](tool-use-training.md).
+  training gains (arXiv:2606.00135, tool-use-training.md). *Update (2026-12-25
+  synthetic-data pass):* the interface now includes the content surface under RL —
+  trained policies bind to training-time surface forms (21-52% success declines
+  under controlled paraphrases with a binding-not-knowledge mechanism,
+  arXiv:2611.07599; degraded performance on unseen prompt formulations with
+  salient-token localization, arXiv:2410.19920), and instruction-surface diversity
+  past a threshold is the published repair at the instruction-tuning level
+  (arXiv:2410.04717). Content-surface formats (table encodings) in tool-agent RL
+  remain unmeasured. Carried by [tool-use-training.md](tool-use-training.md) and
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 - **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
   and transfer to a held-out real benchmark fails unless the protocol meets named
   conditions.** The failure mode is now literature-backed (prompt distributional
@@ -320,6 +329,22 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    analog is schema-variant coverage ("training repairs a variant only when it
    appears in the training data", tool-use-training.md); a format-generalization
    analysis for content surfaces is absent. Raised by cycle 4 / #E076 E-bar.
+   **Partially answered by the 2026-12-25 synthetic-data pass**
+   (synthetic-data-and-environments.md): binding is documented for instruction
+   surfaces — unseen prompt formulations degrade RL-trained agents with
+   salient-token localization and a contrastive-loss mitigation (arXiv:2410.19920);
+   controlled paraphrases cost RL-finetuned small agents 21-52% success via a
+   binding-not-knowledge mechanism, with a training-free binder recovering
+   17.5-49.1 pp (arXiv:2611.07599); perturbation audits find agents "rarely
+   recognize altered inputs" (arXiv:2610.21624); and diversity-at-fixed-size past
+   a threshold is the published repair at the instruction-tuning level
+   (arXiv:2410.04717, arXiv:2402.10891). Content-surface (table-format) binding in
+   tool-agent RL and surface-profile coverage as an agent-RL repair remain
+   unpublished — the depreciation 0/9 readout stays decisive, with the
+   knowledge-vs-binding diagnostic as the cheap pre-check and TraceGym
+   failure-contract re-instantiation (arXiv:2612.23755) as the cheapest
+   surface-variant multiplier. The format-coverage robustness angle routed to
+   tool-use-training.md stays open there.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -458,6 +483,12 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     Frontier (arXiv:2612.39101; whole-task rewrite refresh at Qwen3-8B under
     rubric-pass-rate rewards) — still neither a clean staged-vs-single ablation at our
     scale.
+    *Update (2026-12-25 synthetic-data pass):* TraceGym is now sourced and verified
+    (arXiv:2612.23755, full entry in synthetic-data-and-environments.md) —
+    failure-contract synthesis from a 27B's errors beats same-pool RL 56.2% vs 50.3%
+    on Terminal-Bench 2.1, transfers OOD (44.5% → 50.0%), and lifts a non-source
+    Qwen3.5-4B; a refresh mechanism, though still not a staged-vs-single ablation
+    (its controls are individually non-significant per the curriculum note).
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
