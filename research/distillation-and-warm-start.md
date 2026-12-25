@@ -36,6 +36,15 @@ this literature's terms; the constraint rulings pending with the human (hint aut
 self-trace replay, adapter averaging); the OPSA breadth risk; and published analogs of the
 exp048 erasure null.*
 
+*Midday pass 2026-12-25 (fourth pass on this note): eleven further entries appended below the
+overnight set, each marked (midday) — same verification standard, abstract pages fetched this
+pass. Search priorities: the overnight pass's four dated opens (Jump-Start alignment analog;
+self-trace replay; OPSA-in-agents; exp048 erasure analogs), then fresh December 2026
+distillation postings. All four opens moved: DAS supplies the nearest alignment-score
+instrument [2607.20465], Experience Replay splits the replay ruling [2604.08706], AEM partially
+answers OPSA-in-agents [2605.00425], and the subnetwork and OOD-recovery papers bracket the
+erasure null [2505.11711, 2509.12235].*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -753,6 +762,215 @@ exp048 erasure null.*
   full-parameter experts; LoRA adapters, partial-credit agents, and same-run checkpoint
   averaging are all untested.
 
+### Efficient RL Training for LLMs with Experience Replay (arXiv:2604.08706, 2026) (midday)
+
+- **Takeaway:** "Experience Replay - the practice of storing rollouts and reusing them
+  multiple times during training - ... remains largely unexplored in LLM post-training due to
+  the prevailing belief that fresh, on-policy data is essential." Challenges that assumption:
+  "strict on-policy sampling is suboptimal when generation is expensive," and "a well-designed
+  replay buffer can drastically reduce inference compute without degrading - and in some cases
+  even improving - final model performance, while preserving policy entropy." Formalizes the
+  design as "a trade-off between staleness-induced variance, sample diversity and the high
+  computational cost of generation."
+- **Applies to us?** Yes — the third, constraint-clean form of the pending replay ruling.
+  Reusing the policy's own rollouts inside the RL objective is off-policy RL, not supervised
+  learning: successes and failures are stored alike, the RL loss is unchanged, and entropy is
+  preserved — unlike SPEAR's self-imitation buffer [2509.22601], which is mechanically
+  supervised updates on own successes. The ruling can now be split: replay-as-RL-efficiency
+  (constraint-clean; generation is our cost driver too) vs replay-as-supervision (still needs
+  the human). Caveats: abstract reports no agentic or partial-credit evidence; staleness
+  tuning is a new failure axis our trainer has never carried.
+
+### RL Fine-Tuning Heals OOD Forgetting in SFT (arXiv:2509.12235, 2025; v3 2026) (midday)
+
+- **Takeaway:** Checkpoint-wise SFT→RL analysis: "OOD performance often peaks early during
+  SFT and then declines despite continued improvement in ID reasoning. RL typically does not
+  surpass this early SFT peak; rather, it restores OOD capability lost during later SFT, and
+  only from a bounded range of SFT checkpoints." Mechanism: "this forgetting-and-recovery
+  pattern correlates with rotations of singular vectors, while singular values remain largely
+  stable."
+- **Applies to us?** Yes — the recovery-side vocabulary for exp048's erasure null: RL behaves
+  as an operator that returns the policy to a capability state rather than one that builds on
+  its initialization. The "bounded range of SFT checkpoints" from which recovery works is a
+  concrete pre-registration (a dose window) for any future constraint relaxation, and the
+  singular-vector-rotation mechanism couples directly to the Sparsity Curse's parameter-space
+  view [2606.18521]. Caveats: reasoning-domain SFT→RL pipelines; no agentic or LoRA evidence.
+
+### Reinforcement Learning Finetunes Small Subnetworks in Large Language Models (arXiv:2505.11711, 2025; NeurIPS 2025) (midday)
+
+- **Takeaway:** RL's gains "result from updating only a small subnetwork comprising just 5
+  percent to 30 percent of the parameters, with the rest effectively unchanged" — "parameter
+  update sparsity induced by RL," observed "across all 7 widely used RL algorithms (e.g., PPO,
+  GRPO, DPO) and all 10 LLMs from different families." "Finetuning the subnetwork alone
+  recovers the test accuracy, and, remarkably, produces a model nearly identical to the one
+  obtained via full finetuning," and subnetworks "from different random seeds, training data,
+  and even RL algorithms show substantially greater overlap than expected by chance." Updates
+  are sparse yet "nearly full-rank," attributed "primarily ... to training on data that is
+  near the policy distribution," with KL regularization and gradient clipping having "limited
+  impact."
+- **Applies to us?** Yes — mechanism-grade support for exp048's identical re-convergence: RL
+  writes into a small, seed-stable, algorithm-stable parameter subspace determined by the
+  policy's own distribution, so initialization mass outside that subspace is expected to wash
+  out — identical convergence is a property of the RL update, not a quirk of our run. It is a
+  published identical-convergence datapoint, but across parameterizations (subnetwork vs full),
+  not initializations (warm vs cold), so exp048's exact null stays novel. Also couples to LoRA
+  r16: if RL intrinsically moves 5-30% of parameters, rank-16 storage is not obviously the
+  binding constraint — reinforcing the lora note's storage-vs-optimization split. Caveats:
+  single-turn RLHF/reasoning settings; LoRA untested.
+
+### Tailor: Tailored Primitive Initialization is the Secret Key to Reinforcement Learning (arXiv:2511.12429, 2025) (midday)
+
+- **Takeaway:** RL performance has "a strong dependence on model initialization: some models
+  achieve rapid improvements with minimal RL steps, while others require significant training
+  data to make progress." Argued "through the lens of reasoning token coverage": initializing
+  with "diverse, high-quality reasoning primitives is essential for achieving stable and
+  sample-efficient RL training." Tailor "automatically discovers and curates novel reasoning
+  primitives, thereby expanding the coverage of reasoning-state distributions before RL,"
+  yielding "more diverse and higher-quality warm-start data, resulting in higher downstream RL
+  performance."
+- **Applies to us?** Partially — the warm-start design axis gets its mechanism name: what a
+  warm start would contribute is coverage of reasoning-state distributions, not answers. That
+  is the same quantity the base-model pass@k probe measures, and it predicts exp048-style
+  erasure when the covered states are never visited by the RL policy (PEAR's state-alignment
+  condition [2602.01058]) — Tailor is the construction procedure PEAR implies. Recipe is
+  constraint-illegal (SFT init); math/logical reasoning only, no agentic evidence.
+
+### AutoTool: Automatic Scaling of Tool-Use Capabilities in RL via Decoupled Entropy Constraints (arXiv:2603.13348, 2026; ICLR 2026) (midday)
+
+- **Takeaway:** Tool-use RL faces "(a) direct RL training often struggles to scale up thinking
+  length sufficiently to solve complex problems, and (b) scaled-up models tend to overthink
+  simpler problems, resulting in substantial token inefficiency." AutoTool "first employs
+  warm-up supervised fine-tuning to help models distinguish between simple and complex
+  problems, followed by RL that enable models to automatically determine appropriate
+  reasoning trajectories," with "an entropy-based long-short reasoning fusion RL strategy."
+  Result: "significant 9.8% accuracy improvements while reducing computational overhead by
+  ~81%."
+- **Applies to us?** Partially — a new warm-start function for the taxonomy: the SFT warm-up
+  buys difficulty perception (when to think long), not capability or format; RL then
+  auto-scales trajectory length. That is the RL-side of our turn-cap tension (22% cap-share)
+  without the SFT stage: difficulty-conditioned compute is what #E077's budget shaping and the
+  reasoning-models budget-internalization line chase. The entropy-based long-short fusion is a
+  config-level candidate for #E080's breadth re-dose. Constraint-illegal as recipe; the
+  abstract does not ablate warm-up vs no-warm-up.
+
+### AEM: Adaptive Entropy Modulation for Multi-Turn Agentic Reinforcement Learning (arXiv:2605.00425, 2026) (midday)
+
+- **Takeaway:** Supervision-free credit assignment for agentic RL: "lifts entropy dynamics
+  from the token level to the response level, aligning uncertainty estimation with the
+  effective action granularity of LLM agents," showing "entropy drift under natural-gradient
+  updates is governed by the interaction between the sampled-response advantage and its
+  relative surprisal." AEM "derives a practical response-level uncertainty proxy and uses it
+  to rescale advantages, leveraging the evolving balance between positive and negative samples
+  to naturally transition from exploration to exploitation." Improves strong RL baselines on
+  "ALFWorld, WebShop, and SWE-bench-Verified with models ranging from 1.5B to 32B," including
+  "a +1.4% gain when integrated into a state-of-the-art software-engineering RL training
+  framework."
+- **Applies to us?** Yes — the first partial answer to the OPSA-in-agents gap: an
+  entropy-adaptive, supervision-free modulation published for multi-turn agentic RL at our
+  scale class, including a coding-agent benchmark. It differs from OPSA [2608.31046] in
+  direction (advantage rescaling for exploration-exploitation, not tail suppression for
+  denoising) and in granularity — so OPSA-style suppression in agents remains untested, but
+  the granularity rule is direct: token-level entropy in agents is sampling noise, response
+  level is the action granularity. A phase-free companion to EPO's phase gating [2509.22576]
+  for #E080. Caveats: sparse outcome rewards, not partial credit; LoRA unstated.
+
+### SELF: Environmental Feedback Modeling Matters in Agentic Hindsight Self-Distillation (arXiv:2610.11384, 2026) (midday)
+
+- **Takeaway:** For hindsight self-distillation, "simply conditioning the teacher on feedback
+  is insufficient." SELF "jointly optimizes environmental feedback modeling and hindsight
+  self-distillation": the model "learns to predict environmental responses while distilling
+  guidance from a feedback-conditioned self-teacher into the policy," with "a mutually
+  reinforcing mechanism: environmental feedback modeling strengthens hindsight supervision and
+  policy learning, while self-distillation enhances the model's ability to model environmental
+  feedback." With Qwen3-8B, "SELF outperforms SDPO and GRPO by 6.4 and 4.1 percentage points
+  in τ-bench success rate, and by 10.71 and 3.57 percentage points in AppWorld task goal
+  completion."
+- **Applies to us?** Yes — the strongest constraint-legal middle-path entry yet: no external
+  teacher, no SFT stage, no preference tuning; the privileged context is environment feedback
+  (our per-assertion failure text is exactly that), and the added feedback-modeling objective
+  is a world-model-style auxiliary our pipeline could carry. It upgrades SDPO's evidence
+  [2601.20802] from short-horizon tasks to agent benchmarks adjacent to our domain (τ-bench)
+  and beats GRPO there — the first feedback-conditioned result to do so on our model family.
+  Caveats: 8B full-parameter; binary success metrics, not partial credit; the feedback-modeling
+  head adds architecture our trainer lacks.
+
+### HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent (arXiv:2612.37194, 2026) (midday)
+
+- **Takeaway:** OPD for long-horizon agents faces "(i) unconditional alignment with the
+  teacher restricts exploration and copies redundant habits; and (ii) forward teacher
+  distributions from the student's partial context can be inaccurate and propagate errors
+  during on-policy training." HI-OPD "pairs standard OPD supervision as an imitation term with
+  calibrated turn-level hindsight credit from the teacher based on the complete trajectory and
+  outcome as a progress term," balanced by "a dynamic imitation weight" that reduces imitation
+  as the student strengthens. "Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and
+  ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and
+  surpasses the 30B teacher across all three benchmarks at 4B."
+- **Applies to us?** Yes, as the strongest honest counter-datapoint to the constraint at our
+  exact student scale: at Qwen3-4B in agentic settings, teacher-token supervision with
+  hindsight credit beat RL baselines — the fully-RL bar has a published, quantified cost. It
+  also refines why PASS@(k,T)'s SFT arm regressed [2604.14877]: imitation must be
+  complete-trajectory-informed and annealed, never unconditional. Recipe is constraint-illegal
+  (30B teacher, token-level supervision); the transferable halves are the hindsight-credit
+  shape and the dynamic imitation weight, both SDAR/SELF-compatible. Caveats: short-horizon
+  benchmarks vs our 25 turns; binary outcomes; the teacher is larger than our author model.
+
+### CD-OPD: Causally De-duplicated On-Policy Distillation (arXiv:2612.08461, 2026; AAAI 2027) (midday)
+
+- **Takeaway:** Standard OPD "supervises every downstream disagreement, repeatedly charging
+  one upstream error and wasting teacher computation." CD-OPD "measures how teacher repairs at
+  individual steps change final verifier success and learns a minimum-norm linear predictor
+  over student representations to locate the highest-impact step," then "applies the standard
+  reverse-KL loss only at the predicted positive-effect step in the original student
+  trajectory; repaired branches provide causal credit but never serve as training targets."
+  With a Qwen3-1.7B student: Avg@16 "from 27.7% to 34.4% across eight mathematical reasoning
+  benchmarks," code pass@1 "from 52.9% to 58.2%," at "0.49 times the teacher-processed tokens
+  and 0.73 times the training FLOPs of full OPD."
+- **Applies to us?** Partially — teacher-based (illegal as recipe), but the causal-step
+  locator is the distillation-side answer to our turn-level credit gap: find the single step
+  whose repair flips verifier success, spend all supervision there. The design splits cleanly
+  under the constraint: the credit-locating half is computable from our own rollout data
+  (which step decides the outcome) without teacher targets, and it would densify exactly the
+  carrier-task credit GRPO lacks. Caveats: single-turn math/code; teacher repairs assumed
+  available.
+
+### What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast (EpiC) (arXiv:2612.40749, 2026) (midday)
+
+- **Takeaway:** OPSD's privileged context ("reference solutions or environment feedback")
+  "does not reliably improve reasoning and can even degrade performance." Uncovers "the
+  Epistemic Contrast Law: the difference in the level of reflection between teacher and
+  student, measured before training, strongly predicts the student's performance after
+  training" — "reflection contrast, rather than solution content, governs the effectiveness of
+  OPSD, while single-context distillation remains capped by the teacher." EpiC "contrasts a
+  frozen model under deliberative and direct contexts to form a static target without
+  reference solutions or verifiers," improving over standard OPSD "across 14 configurations
+  spanning six models, three families, and four regimes."
+- **Applies to us?** Yes, twice. (a) The mechanism-side caution for the pending hint-authoring
+  ruling: NuRL-style hints [2509.25666] are privileged context, and this law says the benefit
+  channel is reflection contrast, not solution content — a granted hint arm should
+  pre-register a reflection-contrast readout, and hints that fail to induce reflection are
+  predicted to do nothing. (b) EpiC is the most constraint-legal distillation shape yet
+  published (frozen self under two contexts; no references, no verifiers, no teacher) — though
+  single-turn competition math only, and it sharpens rather than answers whether
+  deliberative-context conditioning counts as self-supervision under the constraint.
+
+### DataPrep-Bench and the Distributional Alignment Score (arXiv:2607.20465, 2026) (midday)
+
+- **Takeaway:** Benchmarks LLM-driven training-data preparation, where "quality refers to
+  downstream training utility rather than surface-level textual properties"; for data-quality
+  evaluation, "scoring functions are scored by Pearson correlation with downstream performance
+  on a shared candidate pool." Releases "the Distributional Alignment Score (DAS), a
+  distribution-based evaluator that uses MMD between a candidate dataset and a domain proxy,"
+  attaining "the strongest cross-model correlation in four of six domains" and standing as
+  "the only metric clearing r > 0.70 simultaneously in Math, Science, and Medical."
+- **Applies to us?** By analogy — the nearest published instrument for the Jump Start
+  alignment gap [2604.02527]: a distribution-alignment score between candidate training data
+  and a target-domain proxy, validated against actual downstream training utility. Our import:
+  score each synthetic band against the real benchmark's task distribution and test whether
+  alignment predicts never-pass composition — Jump Start's threshold logic with a published
+  scorer to adapt. Caveats: dataset-level, not task-level; fine-tuning data selection, not RL
+  task distributions; and their "quality = downstream utility" framing is exactly what our
+  re-banding band statistics violate (DAPO's decorrelation warning [2503.14476]).
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -904,6 +1122,37 @@ exp048 erasure null.*
   (sparse, near-orthogonal update directions) and that sensitivity- / policy-shift-aware
   merging is the working form — a granted ruling should specify the aware form, not the plain
   mean. In all three, the LoRA-adapter and same-run-checkpoint cases remain untested.
+- **(2026-12-25 midday pass) The middle path now has an agentic flagship — and the constraint's
+  price is quoted at our scale.** SELF [2610.11384] is the first feedback-conditioned
+  self-distillation result to beat GRPO on an agent benchmark adjacent to our domain (τ-bench,
+  Qwen3-8B, +4.1 pts; AppWorld +3.57), by jointly learning to predict environmental responses
+  — a world-model-style auxiliary our per-assertion feedback could feed without touching the
+  constraint. HI-OPD [2612.37194] simultaneously shows what a teacher would add: at Qwen3-4B
+  on agentic benchmarks, hindsight-credentialed teacher supervision beat RL and the 4B student
+  surpassed its 30B teacher. Its transferable design law — imitation must be
+  complete-trajectory-informed and annealed — is why PASS@(k,T)'s unconditional-SFT arm
+  regressed [2604.14877], and it defines the conditions any future relaxation would have to
+  meet. CD-OPD [2612.08461] adds the efficiency axis: causal-step-selective supervision at
+  0.49× teacher tokens.
+- **(2026-12-25 midday pass) The erasure null is now the predicted behavior of a published
+  mechanism.** RL's parameter-update sparsity — 5-30% of parameters, stable across seeds,
+  data, and algorithms, yet near-full-rank [2505.11711] — plus RL-as-recovery-operator
+  (restores OOD capability lost during SFT, from a bounded checkpoint range [2509.12235])
+  jointly explain exp048: an off-policy warm start writes mass outside the subspace that
+  near-policy-distribution RL training occupies, so it is overwritten and both runs land on
+  the same attractor. Identical convergence is published across parameterizations (subnetwork
+  vs full), not initializations (warm vs cold) — exp048's exact null stays ours. Design
+  consequence for any revisitation: a warm start must shift the states the policy visits
+  (PEAR [2602.01058]; Tailor's reasoning-state coverage [2511.12429]), not add answer
+  knowledge, and its dose sits inside 2509.12235's bounded checkpoint window.
+- **(2026-12-25 midday pass) The hint ruling acquired a mechanism-side precondition.** EpiC's
+  Epistemic Contrast Law [2612.40749] — reflection contrast between teacher and student
+  contexts, measurable before training, predicts post-training gain; solution content does not
+  — means a NuRL-style hint arm [2509.25666] should be validated as reflection inducers, not
+  knowledge carriers: pre-register a reflection-contrast readout, or the hint arm could pass
+  or fail for the wrong reason. EpiC also adds the most constraint-legal distillation shape
+  yet (frozen self under deliberative vs direct contexts; no references, no verifiers, no
+  teacher), single-turn math only.
 
 ## Open questions / gaps
 
@@ -918,7 +1167,10 @@ exp048 erasure null.*
   remains unpublished — our exp048/exp030 pair stays the closest evidence. *One-line update
   (2026-12-25 overnight pass): 2606.09059 adds a matched warm-start-to-endpoint study at 7B
   VLM — single-domain math, not agentic — so the 25-turn partial-credit ablation stays
-  unpublished and exp048/exp030 remains the closest evidence.*
+  unpublished and exp048/exp030 remains the closest evidence.* *One-line update (2026-12-25
+  midday pass): HI-OPD [2612.37194] adds an RL-vs-OPD comparison at Qwen3-4B on agentic
+  benchmarks (the OPD hybrid ahead; short-horizon, binary outcomes, 30B teacher) — the
+  25-turn partial-credit SFT-vs-RL ablation remains unpublished.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -963,7 +1215,12 @@ exp048 erasure null.*
   composition correlates with them. *No progress (2026-12-25 overnight pass): targeted
   searches found no published analog of task-level alignment estimation between a synthetic
   training distribution and a real benchmark; Jump Start's threshold logic remains the only
-  formal treatment, and the alignment-score import stays ours to construct.*
+  formal treatment, and the alignment-score import stays ours to construct.* *One-line update
+  (2026-12-25 midday pass): the nearest published instrument now exists — DataPrep-Bench's
+  DAS [2607.20465] scores candidate training sets by MMD against a domain proxy with r > 0.70
+  downstream-utility correlation in three domains — but it is dataset-level data selection,
+  not task-level synthetic↔real alignment for agent RL; the import stays ours, now with a
+  scorer to adapt.*
 - Distilled RL's cross-family case study (a 1.5B student from a different-family teacher,
   per its HTML surfaced in search snippets) is the closest published analog to a GLM-5.3 →
   Qwen3.5-4B teacher-student pairing; full-text read pending. *Advanced (2026-12-24 evening
@@ -985,7 +1242,13 @@ exp048 erasure null.*
   (ALFWorld/WebShop, +16-21% over GRPO; classic-RL precedent [2603.27515]) — but at unstated
   model scales and short horizons; the ruling itself remains with the human, now with a named
   design to rule on, and the in-order-vs-shuffled confound stays unregistered in any agentic
-  setting.
+  setting. *Update (2026-12-25 midday pass):* the ruling now has three separable forms —
+  Experience Replay [2604.08706] reuses own rollouts inside the RL objective (off-policy
+  correction, entropy-preserving, no supervised loss: constraint-clean efficiency machinery)
+  vs SPEAR's SIL buffer (supervised updates on own successes) vs endogenous-forgetting's
+  shuffled replay [2611.35529]; the human can rule on replay-as-RL-efficiency separately from
+  replay-as-supervision. Agentic/partial-credit evidence for the RL-objective form remains
+  untested.
 - *(2026-12-24 evening pass, unresolved)* OPSA's entropy-adaptive suppression is single-turn
   math; its effect on multi-turn breadth (our 3.19 → 1.56 channels) is untested and could be
   negative — any trial needs a breadth readout. *Update (2026-12-25 overnight pass):* the
@@ -994,14 +1257,24 @@ exp048 erasure null.*
   counterproductive), and RAGEN-2 [2604.06268] shows within-input entropy/read readouts can
   miss input-agnostic template collapse — so an OPSA trial must be phase-gated and carry a
   cross-input (MI-style) distinguishability readout. Direct OPSA-in-agents evidence remains
-  absent.
+  absent. *One-line update (2026-12-25 midday pass): AEM [2605.00425] publishes
+  supervision-free, response-level entropy modulation for multi-turn agentic RL
+  (ALFWorld/WebShop/SWE-bench-Verified, 1.5B-32B) — advantage rescaling for
+  exploration-exploitation, not OPSA-style tail suppression, so the suppression-in-agents
+  question stays open, now with a granularity rule: agent entropy interventions should read
+  and act at response level, not token level.*
 - *(2026-12-24 evening pass, unresolved)* The survey's rubric-based black-box corner (ROPD)
   and privileged-context family (OPSD / SDAR / PAINT) put two constraint rulings on the
   table: teacher-authored rubric scoring during training (task validation vs trajectory
   supervision), and privileged context = ground-truth hints vs environment feedback (the
   already-pending hint-authoring ruling). *No movement (2026-12-25 overnight pass): no new
   evidence on either ruling; both stay pending.* (The hint ruling's published shape,
-  however, now exists — NuRL's gating design [2509.25666].)
+  however, now exists — NuRL's gating design [2509.25666].) *One-line update (2026-12-25
+  midday pass): EpiC [2612.40749] supplies the hint ruling's mechanism-side input —
+  privileged context (reference solutions or environment feedback) "does not reliably improve
+  reasoning," and reflection contrast, not solution content, predicts benefit; a granted hint
+  arm should pre-register a reflection-contrast readout alongside NuRL's gating hygiene. The
+  rubric-scoring ruling stays pending with no new evidence.*
 - *(2026-12-24 evening pass, unresolved)* No published analog of exp048's
   erasure-with-identical-re-convergence; the closest bracket is 2606.09932 (plasticity loss)
   + 2610.02781 (OPD init built upon, not erased). State locality [2605.22731] is the
@@ -1009,7 +1282,14 @@ exp048 erasure null.*
   overnight pass):* bracketed further, not matched — 2606.09059 (endpoint insensitivity to
   Stage-1 at 7B VLM; entropy regime persists; pass@16 init advantage erased by RL) and
   2602.01058 (stronger SFT can underperform weaker after identical RL) surround our null;
-  erasure-with-identical-re-convergence remains unreported anywhere.
+  erasure-with-identical-re-convergence remains unreported anywhere. *Update (2026-12-25
+  midday pass): bracketed further and given a mechanism — 2505.11711 shows subnetwork-only RL
+  fine-tunes produce "nearly identical" models to full fine-tuning (5-30% parameter update
+  sparsity, stable across seeds, data, and algorithms, near-full-rank), and 2509.12235 shows
+  RL restoring OOD capability lost during SFT from a bounded checkpoint range
+  (singular-vector-rotation mechanism); identical convergence is now a published property of
+  RL updates across parameterizations, but warm-start-vs-cold-start identical re-convergence
+  remains unreported.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -1027,6 +1307,20 @@ exp048 erasure null.*
   ask) is untested — the curriculum note's checkpoint interpolation datapoint [2608.29188]
   stays the nearest evidence, and the paired nine-block regression gate is the local
   safeguard either way.
+- *(2026-12-25 midday pass, new)* The teacher-free reduction of hindsight credit is untested:
+  HI-OPD's turn-level hindsight credit [2612.37194] and CD-OPD's causal-step locator
+  [2612.08461] both derive credit from complete-trajectory/outcome information, but both pay
+  with teacher tokens; combining hindsight-style credit with feedback-only conditioning
+  (SELF's axis [2610.11384]) is unpublished — the sharpest open design point for a
+  constraint-legal carrier-task mechanism.
+- *(2026-12-25 midday pass, new)* Transfer unknowns on this pass's entries: SELF is 8B
+  full-parameter with binary success metrics; HI-OPD's teacher is a 30B; AEM, AutoTool, and
+  Tailor leave LoRA compatibility unstated; CD-OPD and EpiC are single-turn math/code;
+  Experience Replay reports no agentic evidence; none of the eleven touches
+  4B/LoRA/partial-credit scale.
+- *(2026-12-25 midday pass, new)* AutoTool's warm-up-vs-no-warm-up ablation is absent from
+  its abstract — whether its difficulty-perception warm-up genuinely aids the RL stage or is
+  removable scaffolding is unverified; flagged before any #E077/#E080 design cites it.
 
 ## Verification notes
 
@@ -1080,3 +1374,17 @@ exp048 erasure null.*
   weighting — off-topic for the alignment gap); arXiv:2603.12875 (test-time RL alignment —
   off-topic); arXiv:2411.04832 (plasticity-loss survey, classic RL — background only);
   arXiv:2609.24380 (information-time PPO — adjacent, not fetched).
+- Midday pass 2026-12-25: all eleven new entries verified against arXiv abstract pages
+  fetched this pass (2604.08706, 2610.11384, 2612.37194, 2612.40749, 2612.08461, 2509.12235
+  v3, 2605.00425 v4, 2603.13348, 2511.12429, 2505.11711 v2, 2607.20465); quotes are taken
+  directly from those pages. The Limit-of-RLVR project page (companion site of the
+  already-registered 2504.13837) was fetched for its Q&A claim that a follow-up re-tested
+  proRL v1/v2 and AceReason-Nemotron with "the same observations that base surpasses RL" —
+  the follow-up paper itself was not located or fetched, so it is not cited in any entry.
+  Surfaced but not verified, therefore not cited: arXiv:2612.13552 (LOrE — multi-agent
+  exploration orchestration at 9B/27B; off-architecture for this note, candidate for
+  agentic-rl-methods); arXiv:2412.07762 (WSRL — offline-to-online warm-start RL, classic-RL
+  domain); arXiv:2505.10861 (LORO — LLM warm-started bandits; Jump Start [2604.02527]
+  already covers the analogy); arXiv:2602.13942 (NTK early-stopping theory for non-random
+  initializations — not fetched). Venue claims for 2505.11711 (NeurIPS 2025) and 2612.08461
+  (AAAI 2027) are taken from the fetched pages' comments fields, not from proceedings.
