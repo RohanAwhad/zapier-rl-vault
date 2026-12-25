@@ -193,3 +193,10 @@ usernames, or credentials. Sanitize before writing.
   phrasing, label/ID visibility); (c) TraceGym-style failure-contract re-instantiation — minimal task
   change, verifier intact, pool disjoint — is the cheapest multiplier for surface variants of a bound
   family (arXiv:2612.23755).
+
+## 2026-12-25 — SCPO/DARS-style step credit at 4B under pc-GRPO with LoRA: any implementation evidence?
+- **Question:** Has anyone implemented sibling-referenced new-progress credit (SCPO) or dependency-discounted step rewards (DARS) with rule-based (non-LLM) predicate marking, at small scale, under GRPO with a partial-credit outcome anchor? Specifically: how are per-step rewards computed from executable assertions, what anchors them against the inaction trap, and what were the failure modes?
+- **Why it matters:** Stage 7 proved our zero-sum problem (never-pass conversion +1.78/blk while distinct reads fell -6.2*): failing rollouts' useful reads score zero under episode-level pc. SCPO/DARS are the reward-side decoupling; #E080 is the data side. We need implementation detail before pre-registering a stage-9 (or stage-8 flank) arm.
+- **Gates:** Stage-8/9 reward-design decision; the R3 anti-regression adoption condition.
+- **Raised by:** cycle 4 / the human's reward-avenue question.
+- **Status:** open
