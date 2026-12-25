@@ -34,12 +34,13 @@ verdict is argued against these constraints and pain points, nothing else.
 All notes were ingested or re-verified on 2026-12-24 (first full pass; several notes
 carry forward a 2026-12-19/23 seed pass, marked per entry). Agentic-rl-methods,
 reward-design, and distillation-and-warm-start were re-ingested in the 2026-12-25
-overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning pass.
+overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning and
+landscape passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 50 |
-| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, equivalence (TOST) certification and churn reporting for near-zero deltas, micro-benchmark reliability bounds, claim-dependent leaderboard reliability | 2026-12-25 | 47 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval, Cooperation Bench, TwIntent-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, equivalence (TOST) certification and churn reporting for near-zero deltas, micro-benchmark reliability bounds, claim-dependent leaderboard reliability | 2026-12-25 | 52 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing) | 2026-12-25 | 38 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text); constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints, self-trace replay, RLVR merging fragility) | 2026-12-25 | 36 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
@@ -51,15 +52,15 @@ overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning pass
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (368 total).
+Counting rule: "papers" is the number of full template entries per note (373 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight pass),
 [prompt-optimization.md](prompt-optimization.md) carries 4 compact pointers (2 seed +
 2 evening pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
-registers 8 compact (2026-12-24 evening and landscape passes; 2026-12-25 morning
-pass). Entries
+registers 12 compact (2026-12-24 evening and landscape passes; 2026-12-25
+morning and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (13 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
@@ -201,7 +202,11 @@ release posts / repository documentation in
   penalty on paired authorization twins kept expanded-authority use (45/48 vs 48/48
   task-only) while cutting restricted-context violations 36/48 → 4/48 (2611.12865),
   and a sufficient-authority-envelope penalty cut excess-authority errors to 0.17×
-  with capability retention (2608.18351). Carried by
+  with capability retention (2608.18351). *Update (2026-12-25 landscape pass,
+  benchmarks note):* longitudinal frontier evidence says restraint can track
+  capability rather than trade against it — unintended harmful actions on
+  WorkBench fell 26%→1.9% while completion rose 43%→98% (arXiv:2606.13715) —
+  so our observed tension is not yet a field-level law at 4B. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -219,7 +224,15 @@ release posts / repository documentation in
   ~1% of tasks unsolvable as specified and graders that under-assessed specified
   negative conditions, Claw-Eval measured trajectory-opaque grading missing 44% of
   safety violations, and lab-reported public-set leaderboard scores carry unverified
-  contamination provenance (Benchleaking, HAL). Carried by [reward-design.md](reward-design.md),
+  contamination provenance (Benchleaking, HAL). *Update (2026-12-25 landscape
+  pass, benchmarks note):* the axis is now quantified — official verifiers
+  across 20 agent benchmarks reject 31% of valid solutions and accept 20%
+  invalid ones (Goodhart mirage, arXiv:2612.39507), inverting leaderboards and
+  inflating Best-of-n selection gains, while uniform contamination inflates
+  levels without reordering rankings (arXiv:2609.02899); AutomationBench's own
+  1.5 grader audit and its now benchmark-run leaderboard show the fixes
+  arriving vendor-side. Grader precision/recall against sampled human labels
+  becomes a prerequisite number for every stage-gate claim we make. Carried by [reward-design.md](reward-design.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [glm-qwen-recipes.md](glm-qwen-recipes.md), and
@@ -528,7 +541,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    (VerifierBench is now a full entry in
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md): generated
    verifiers reject invalid solutions more reliably than they accept valid ones, and
-   gold-only self-testing shares the verifier's assumptions). Leads in
+   gold-only self-testing shares the verifier's assumptions). *Update
+   (2026-12-25 landscape pass):* the verifier-error quantifier now exists —
+   Goodhart mirage (arXiv:2612.39507) measures official-grader error across 20
+   agent benchmarks (69% Recall / 80% Precision; manual test patching leaves
+   half to two-thirds of errors unresolved) and shows both rankings and
+   Best-of-n selection gains distorting under model-correlated grader error —
+   so the ABC-style audit of our 712 assertions should now also estimate
+   grader precision/recall against sampled human labels (full entry in
+   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)).
+   Leads in
    [reward-design.md](reward-design.md) and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
