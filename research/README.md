@@ -37,7 +37,8 @@ reward-design, and distillation-and-warm-start were re-ingested in the 2026-12-2
 overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning and
 landscape passes; glm-qwen-recipes in the 2026-12-25 early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
-2026-12-25 morning architectures pass.
+2026-12-25 morning architectures pass; tool-use-training in the 2026-12-25
+morning tools pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -52,9 +53,9 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards, conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 27 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes | 2026-12-25 | 22 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
 
-Counting rule: "papers" is the number of full template entries per note (389 total).
+Counting rule: "papers" is the number of full template entries per note (396 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -211,12 +212,22 @@ release posts / repository documentation in
   its multi-turn-tool-use-aware operationalization with target-entropy gating (STARE,
   arXiv:2606.19236), and the counter-intuitive entropy-spike collapse signature
   (arXiv:2611.36306). The validity-aware diagnosis before paying for a fix remains the
-  open local step. Carried by
+  open local step. *Update (2026-12-25 morning tools pass, tools note):* the breadth
+  side now has a policy-structure arm — SGE (arXiv:2603.02045) explores in strategy
+  space (concise natural-language strategy sampled first at mixed temperatures,
+  actions conditioned on it, reflection on prior outcomes), consistently beating
+  exploration-focused RL baselines across tool-calling among other environments and
+  solving tasks "too difficult for the base model"; it joins the reward-side menu
+  (DIVER/DPEPO/PSE) as a constraint-legal #E080 candidate. Counterpoint: in
+  repository navigation, depth of execution-aware exploration beat breadth of tool
+  diversity (RepoNavigator, arXiv:2512.20957) — breadth's value is domain-dependent,
+  so the local validity-aware diagnosis still gates any intervention. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
-  [lora-peft-for-rl.md](lora-peft-for-rl.md), and
-  [small-model-capacity.md](small-model-capacity.md).
+  [lora-peft-for-rl.md](lora-peft-for-rl.md),
+  [small-model-capacity.md](small-model-capacity.md), and
+  [tool-use-training.md](tool-use-training.md).
 - **Restraint-vs-completion is a credit and interference problem, not a posture
   problem.** Group normalization silently rewrites designed act/abstain penalties;
   published fixes score the decision rather than the posture — paired blocked/authorized
@@ -231,7 +242,13 @@ release posts / repository documentation in
   benchmarks note):* longitudinal frontier evidence says restraint can track
   capability rather than trade against it — unintended harmful actions on
   WorkBench fell 26%→1.9% while completion rose 43%→98% (arXiv:2606.13715) —
-  so our observed tension is not yet a field-level law at 4B. Carried by
+  so our observed tension is not yet a field-level law at 4B. *Update (2026-12-25
+  morning tools pass, tools note):* restraint-as-task-authoring gained two patterns —
+  hard-negative refusals (look-alike tools that must not be called; TIO,
+  arXiv:2612.35696, SFT-based, 62.6%→75.0% single-turn BFCL) and the
+  abstain-when-no-viable-path arm of scenario-controlled recovery (Bench2Robust,
+  arXiv:2608.11977) — both are generator-side patterns our synthetic task authoring
+  can adopt; neither is trained under verifiable partial-credit rewards yet. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -311,7 +328,15 @@ release posts / repository documentation in
   salient-token localization, arXiv:2410.19920), and instruction-surface diversity
   past a threshold is the published repair at the instruction-tuning level
   (arXiv:2410.04717). Content-surface formats (table encodings) in tool-agent RL
-  remain unmeasured. Carried by [tool-use-training.md](tool-use-training.md) and
+  remain unmeasured. *Update (2026-12-25 morning tools pass, tools note):* the
+  interface now includes failure semantics and abstraction limits — controlled
+  tool-response interruptions are trainable in RL with clean-trajectory retention
+  (TRIAL, arXiv:2612.23508), scenario-controlled solvability separates recovery
+  skill from failure randomness (Bench2Robust, arXiv:2608.11977: 69/70 model-slice
+  pairs degrade under tool failures, up to 46.7pp; RL + runtime recovery memory
+  +20.7pp at preserved clean performance), and a single execution-grounded tool
+  that cuts the branching factor beat multi-tool pipelines under pure GRPO
+  (RepoNavigator, arXiv:2512.20957). Carried by [tool-use-training.md](tool-use-training.md) and
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 - **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
   and transfer to a held-out real benchmark fails unless the protocol meets named
@@ -409,6 +434,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    reward-side mirror of the misattribution problem. Still unpublished: tying any of them to
    retention across stage transitions, and reads-style breadth measurement in a conversion
    stage — #E080's R3 gate stays decisive, now with a reward-side menu to draw from.
+   *Update (2026-12-25 morning tools pass, tool-use-training.md):* the policy-side
+   complement now exists — SGE (arXiv:2603.02045) shifts exploration to strategy
+   space (mixed-temperature strategy sampling, reflection on outcomes) and beats
+   exploration-focused RL baselines with tool-calling in its suite; untested at
+   4B/LoRA/partial-credit and untied to retention across stages, so #E080's R3 gate
+   stays decisive with a third lever class (rollout policy) beside data-mix and
+   reward-side options.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -503,7 +535,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    pass@1024 where GRPO cannot learn — self-generated hints gated on measured zero pass
    rate, abstract/high-level, applied after GRPO converges: the published shape for
    #E081 behind the hint ruling. The base-model pass@k probe remains unrun and stays
-   decisive for the amplification question.
+   decisive for the amplification question. *Update (2026-12-25 morning tools pass,
+   tool-use-training.md):* the carrier shape now has a published benchmark — Implicit
+   Intelligence (arXiv:2602.20424) scores agents on constraints discoverable only
+   through environmental exploration (best of 16 models 48.3% across 205 scenarios;
+   YAML worlds simulated by LLMs), an external calibration point for the never-pass
+   carrier pool and a copyable authoring pattern; training-side conversion machinery
+   for allusion-reading remains unpublished.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the

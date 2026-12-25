@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -28,6 +28,14 @@ verified details; provisional flags removed where satisfied. Tool-R1 promoted
 from the gaps list to a full entry; +3 further new entries (APIGen/xLAM lineage,
 user dynamics, anchored comparative feedback), all verified against their arXiv
 abstract pages on 2026-12-24.
+
+Ingestion pass 4 (2026-12-25, morning): +7 entries marked **(new)** — LoopTool (the
+pass-3 named neighbor), strategy-space exploration (SGE), an implicit-constraint
+carrier benchmark (Implicit Intelligence), scenario-controlled recovery (Bench2Robust),
+tool-response interruption training (TRIAL), a single-tool action-abstraction RL recipe
+(RepoNavigator), and hard-negative refusal training (Tools Inside-Out). All verified
+against their arXiv abstract pages on 2026-12-25; RepoNavigator's v6 full text was also
+read. One compact registration (ToolSearcher) added in the gaps.
 
 ## Papers
 
@@ -267,6 +275,56 @@ abstract pages on 2026-12-24.
   natural-language descriptions around a structured call beat bare JSON (see TSCG
   below, which does this deterministically).
 
+### LoopTool: Closing the Data-Training Loop for Robust LLM Tool Calls (arXiv:2511.09148, 2025) (new)
+
+- **Takeaway:** Tool learning is "hampered by the static synthetic data pipelines where
+  data generation and model training are executed as two separate, non-interactive
+  processes," which "fails to adaptively focus on a model's specific weaknesses and
+  allows noisy labels to persist, degrading training efficiency." LoopTool closes the
+  loop through three modules: Greedy Capability Probing ("diagnoses the model's mastered
+  and failed capabilities"), Judgement-Guided Label Verification (an open-source judge
+  "find[s] and correct annotation errors, progressively purifying the dataset"), and
+  Error-Driven Data Expansion ("generates new, challenging samples based on identified
+  failures"). An 8B model trained with LoopTool "significantly surpasses its 32B data
+  generator" and takes SOTA on BFCL-v3 and ACEBench at its scale.
+- **Applies to us?** Partially — the pipeline trains via SFT on the evolved data (no
+  recipe transfer under FULLY-RL), but the loop architecture is the published form of
+  what our staged re-banding does manually between stages: probe what the current model
+  fails (our solver-band / residue analysis), purify labels (JGLV ≈ our structure-
+  validate gate plus the assertion audit), expand data toward errors (EDDE ≈ stepping-
+  stone authoring). The 8B-beats-32B-generator result repeats the effectiveness/
+  efficiency paper's multi-turn-quality lesson from the data side: loop discipline, not
+  generator scale, decides. Caveat: the pass-3 pointer claimed LoopTool is the curated
+  multi-turn source behind that paper's training set; that linkage is not verifiable
+  from the abstract page — treat as unconfirmed.
+
+### One Tool Is Enough: Reinforcement Learning for Repository-Level LLM Agents (RepoNavigator) (arXiv:2512.20957, 2025; rev. through v6, 2026) (new)
+
+- **Takeaway:** Existing repo-localization agents "rely on multiple auxiliary tools,
+  which often overlook code execution logic and complicate model control." RepoNavigator
+  uses "a single execution-aware tool: jumping to the definition of an invoked symbol,"
+  trained "end-to-end via Reinforcement Learning (RL) directly from a base pretrained
+  model, without relying on closed-source distillation" (GRPO on Qwen2.5-Instruct
+  7B/14B/32B, tool-call JSON grammar enforced by constrained decoding). The 7B model
+  "outperform[s] 14B baselines," the 14B "surpass[es] 32B competitors," and the 32B
+  "exceed[s] closed-source models such as GPT-5 on most metrics."
+- **Applies to us?** Partially, on four axes. (a) Tool-surface design: replacing a
+  heterogeneous tool set with one deterministic, execution-semantic primitive is
+  action-space factoring taken to its limit — the v6 full text formalizes jump as a
+  many-to-one action abstraction that preserves reachability while cutting the
+  effective branching factor, which is what makes teacher-free RL tractable. (b) A
+  pure-RL existence proof at our scale class: GRPO from the open post-trained model,
+  no distillation warmup, in a long-horizon reason-act-observe loop. (c) Reward shape:
+  R = λ·DICE(outcome) + (1−λ)·tool-call success with λ=0.5, reported insensitive to λ
+  because tool success and outcome correlate r=0.8886 — a published hybrid
+  outcome+tool-success reward in our partial credit's family. (d) A breadth
+  counterpoint: "in repository-level reasoning, depth of execution-aware exploration is
+  more critical than breadth of tool diversity" — the first published domain where
+  losing breadth is the right trade, sharpening the validity question for our own
+  3.19 → 1.56 channel collapse. Their constrained decoder never had to protect
+  abstention (a final answer is always required), so it neither tests nor contradicts
+  the abstention-deletion finding.
+
 ### Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction (ToolMaster) (arXiv:2601.12762, 2026)
 
 - **Takeaway:** Argues trajectory-imitation paradigms "memoriz[e] static solution
@@ -329,6 +387,27 @@ abstract pages on 2026-12-24.
   LLM-simulated tool environment (5,000 tools, hybrid replay + LLM simulation)
   parallels our mock world.
 
+### Implicit Intelligence — Evaluating Agents on What Users Don't Say (arXiv:2602.20424, 2026) (new)
+
+- **Takeaway:** "Real-world requests to AI agents are fundamentally underspecified";
+  existing benchmarks test explicit instruction-following but not "implicit requirements
+  spanning accessibility needs, privacy boundaries, catastrophic risks, and contextual
+  constraints." Implicit Intelligence tests "whether AI agents can move beyond
+  prompt-following to become genuine goal-fulfillers," with Agent-as-a-World (AaW), "a
+  harness where interactive worlds are defined in human-readable YAML files and
+  simulated by language models." Scenarios feature "apparent simplicity in user
+  requests, hidden complexity in correct solutions, and discoverability of constraints
+  through environmental exploration"; across 16 models and 205 scenarios, "even the
+  best-performing model achieves only 48.3% scenario pass rate."
+- **Applies to us?** Directly — the first published benchmark for our carrier shape:
+  requests that look simple while the deciding constraint lives elsewhere in the
+  environment and must be found by exploration. The 48.3% frontier ceiling calibrates
+  how hard the shape is; AaW's YAML-defined worlds with discoverable constraints are a
+  cheap authoring pattern for synthetic carrier tasks in our generator. Caveats:
+  eval-only (no training), two-author paper, LLM-simulated worlds inherit judge noise,
+  and the implicit axes span safety/privacy as well as information pointers — the
+  training question (can RL teach environment-side allusion-reading?) stays open.
+
 ### ToolRLA: Multiplicative Reward Decomposition for Tool-Integrated Agents (arXiv:2603.01620, 2026) (new)
 
 - **Takeaway:** A "three-stage post-training pipeline (SFT -> GRPO -> DPO) for
@@ -368,6 +447,31 @@ abstract pages on 2026-12-24.
   Domain-Specific Agents"); deployment and FA-Bench numbers unverifiable, but
   the ablation design and the ToolBench/API-Bank results (51.3% / 71.8%) are
   internally consistent.
+
+### Expanding LLM Agent Boundaries with Strategy-Guided Exploration (SGE) (arXiv:2603.02045, 2026) (new)
+
+- **Takeaway:** "Exploration remains a central challenge in RL for LLM agents" in
+  "language-action spaces with complex observations and sparse outcome rewards." SGE
+  "shift[s] exploration from low-level actions to higher-level language strategies":
+  it "first generates a concise natural-language strategy that describes what to do to
+  make progress toward the goal, and then generates environment actions conditioned on
+  that strategy," so exploration diversity "targets different environment outcomes"
+  rather than surface tokens. Mixed-temperature sampling explores strategies in
+  parallel; a strategy-reflection process grounds strategy generation on the outcomes
+  of previous strategies. "Across UI interaction, tool-calling, coding, and embodied
+  agent environments, SGE consistently outperforms exploration-focused RL baselines,
+  improving both learning efficiency and final performance," and "enables the agent to
+  learn to solve tasks too difficult for the base model."
+- **Applies to us?** Directly — the breadth gap's first off-the-shelf mechanism with
+  tool-calling in its eval suite, and a *policy-structure* lever, orthogonal to the
+  reward-side menu (DIVER/DPEPO/PSE, [reward-design.md](reward-design.md)) and to
+  entropy-side token weighting: strategy-then-action generation aims diversity at
+  distinct environment outcomes — the distinct-reads behavior our R3 gate measures.
+  Mixed-temperature strategy sampling is a rollout-side, constraint-legal candidate for
+  #E080's breadth re-dose and stage-8 design. Caveats: the abstract states neither
+  model scale nor RL algorithm, and the full text is unread — the "tasks too difficult
+  for the base model" claim (a q≈0 conversion datapoint) and the interplay with GRPO
+  group normalization and partial-credit rewards are unverified.
 
 ### In-Context Reinforcement Learning (ICRL) for Tool Use in Large Language Models (arXiv:2603.08068, 2026) (new)
 
@@ -501,6 +605,34 @@ abstract pages on 2026-12-24.
   just overall solvability). PGR is compatible with FULLY-RL (inference-time,
   no policy change); PBT is not (it is SFT on self-generated data).
 
+### Bench2Robust: Scenario-Controlled Recovery for Tool-Using Agents (arXiv:2608.11977, 2026) (new)
+
+- **Takeaway:** Agents are "typically developed and post-trained in controlled
+  environments with reliable tools, but deployment exposes them to tool failures, API
+  and schema drift, and third-party services outside the developer's control"; v1 names
+  the failure classes — tools "can fail transiently, persistently, or silently."
+  Bench2Robust converts failure-free benchmarks into "controlled stochastic
+  environments with scenario-controlled solvability," where episodes explicitly require
+  "retrying the original path, switching to a fallback-equivalent tool, or recognizing
+  that no viable path remains," separating recovery-policy quality "from randomness in
+  whether failures persist or resolve." Across 7 models and 10 task/domain slices,
+  "69 of 70 model-subset pairs degrade under tool failures, by up to 46.7 percentage
+  points." Two interventions: Bayesian Tool Memory (structured runtime recovery
+  context, +16.8pp on held-out Retail without retraining) and RL (+6.3pp without
+  inference-time BTM); combined, "a 20.7-point improvement over the base model while
+  preserving clean performance." Retitled across versions (v1: "Retry, Switch, or
+  Abstain? Learning Strategy-Aware Tool-Use Policies via Controlled Error Injection").
+- **Applies to us?** Directly, three ways. (a) "Fail silently" names our empty-success
+  misread as a first-class failure class, and scenario-controlled solvability is the
+  environment primitive to copy: mock tools that fail with *known recoverability* make
+  recovery a measurable, verifiable skill rather than eval noise. (b) The switch arm —
+  moving to a fallback-equivalent tool when the primary path fails — is
+  channel-switching breadth in recovery clothing; controlled error injection trains it
+  without any breadth reward. (c) The abstain arm (no viable path remains → stop) is
+  the restraint axis inside recovery. Caveats: the RL arm is "curriculum-controlled"
+  with details unread; gains quantified on held-out Retail tasks; two multi-turn
+  benchmark families, no partial-credit rewards.
+
 ### Repair, Not Improvement: Decomposing Constrained Decoding in Tool-Call Abstention (arXiv:2608.13959, 2026) (new)
 
 - **Takeaway:** A tool-calling router "has to pick the right tool when one
@@ -604,6 +736,53 @@ abstract pages on 2026-12-24.
   alone, echoing TSCG/PA-Tool). Inference-time and prompt-side, so
   constraint-legal if ever adopted.
 
+### Training LLM Agents to Recover from Tool-Response Interruptions (TRIAL) (arXiv:2612.23508, 2026; AAAI 2027) (new)
+
+- **Takeaway:** "Even an otherwise valid tool-use trajectory can be interrupted by a
+  timeout, malformed response, or inconsistent content," and existing training
+  "primarily improve[s] general tool-use capabilities under reliable responses, leaving
+  recovery from such interruptions underexplored." Proposes "an operational taxonomy of
+  tool-response interruptions comprising runtime execution, response integrity, and
+  content consistency," and TRIAL, "an interruption-aware reinforcement learning (RL)
+  framework that jointly learns recovery from controlled tool-response interruptions
+  and tool use from clean trajectories." Across three model scales and five
+  benchmarks, TRIAL "achieves higher average performance than the corresponding base
+  and GRPO baselines," "recovers more often from perturbations and incurs lower
+  additional interaction costs," and retains general-task performance "across seven
+  out-of-domain benchmarks."
+- **Applies to us?** Directly — the empty-success misread is a response-integrity/
+  content-consistency interruption: the trajectory is valid until the tool returns
+  nothing (or something inconsistent) and the policy misreads it as success. TRIAL's
+  design is the training-side repair our mock world lacks: inject controlled
+  interruptions during rollouts so verification-after-failure becomes the rewarded
+  behavior, while joint training on clean trajectories guards clean-path performance
+  (their seven-OOD-benchmark retention check is the gate we would pre-register).
+  GRPO-based, so the recipe composes with our optimizer. Caveat: full text unread —
+  interruption rates, reward handling of interrupted rollouts, and model scales are
+  abstract-level only.
+
+### Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling (TIO) (arXiv:2612.35696, 2026) (new)
+
+- **Takeaway:** "A key challenge is deciding whether any available tool can fulfill the
+  user request, especially when a tool looks relevant but cannot fulfill it." A
+  post-training study finds "supervised fine-tuning (SFT) substantially improves
+  accuracy, with limited further gains from DPO or GRPO." TIO is a two-stage framework:
+  Reason-Filtered Replay ("prompt[s] the model to reason through training requests, and
+  we replay only the call outputs from correct responses") and Hard-Negative Refusals
+  ("replace usable tools with look-alikes that cannot fulfill the same requests and
+  train the model to make no call"). On Llama-3.2-3B-Instruct, two-stage training
+  "improves accuracy from 62.6% on the original model to 75.0%" on BFCL, "the highest
+  score among the methods compared," under both LoRA and full-parameter fine-tuning.
+- **Applies to us?** Partially, two axes. (a) Hard-negative refusals are the restraint
+  axis as task authoring: emit look-alike-but-unusable tool variants that must be
+  refused — a generator-side pattern our synthetic tasks can adopt without touching the
+  recipe, merging Hammer's irrelevance-detection data with restraint training. (b) The
+  headline is counter-evidence for the FULLY-RL bet in single-turn function calling:
+  SFT carried the gains, "limited further gains from DPO or GRPO" — the same shape as
+  CacheRL's caution, so the bet keeps resting on the multi-turn/agentic side of the
+  split (where RL genuinely enlarges, arXiv:2604.14877). Caveats: single-author;
+  single-turn BFCL only; no multi-turn or partial-credit setting.
+
 ### Human-Grounded User Dynamics for Evaluating and Training Tool-Calling Agents (arXiv:2612.36176, 2026) (new)
 
 - **Takeaway:** Tool-calling benchmarks "evaluate agents with LLM simulators
@@ -667,6 +846,12 @@ abstract pages on 2026-12-24.
   Our no-SFT constraint is not exotic — it is a supported operating point, and
   format validity + functional correctness (Tool-N1's binary reward) is a
   published, working reward shape that ours refines.
+  *Update (pass 4, 2026-12-25):* the ledger grew in both directions — RepoNavigator
+  (arXiv:2512.20957) adds a same-family existence proof (GRPO from the open
+  post-trained model, no distillation warmup, long-horizon navigation, 7B outperforming
+  14B baselines), while TIO (arXiv:2612.35696) finds SFT carries single-turn
+  function-calling gains with "limited further gains from DPO or GRPO" (single-author,
+  BFCL) — the fully-RL bet keeps resting on the multi-turn/agentic side of the split.
 - **Reward granularity is the main design dial, and ours is on the right side of
   it.** ToolRL's central result is that fine-grained rewards beat coarse
   answer-matching for tool use; the SLM-GRPO paper decomposes reward into format,
@@ -690,6 +875,13 @@ abstract pages on 2026-12-24.
   it would have to be rebuilt as pure reward shaping. Nothing here addresses
   entropy decay either — that needs the RL-mechanics literature, not the
   tool-use literature.
+  *Update (pass 4, 2026-12-25):* the breadth side now has off-the-shelf arms —
+  SGE (strategy-space exploration, tool-calling in its eval suite),
+  Bench2Robust's controlled error injection (trains retry/switch without a breadth
+  reward), and the reward-side menu in [reward-design.md](reward-design.md) —
+  plus a domain counterpoint (RepoNavigator: depth beat breadth in repository
+  navigation), so breadth's value for our carrier tasks must be argued, not
+  assumed; see the breadth gap below.
 - **Eval noise is a documented field-wide property.** The ICML 2026
   effectiveness/efficiency paper independently reaches our protocol conclusions:
   single runs are unreliable, and the sensitivity sources are enumerable (seed,
@@ -784,6 +976,18 @@ abstract pages on 2026-12-24.
   is whether any component of our partial credit implicitly punishes trying
   another channel, and no paper here yet trains breadth as an explicit
   objective.
+- **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
+  TRIAL taxonomizes interruptions (runtime execution, response integrity, content
+  consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
+  retaining general-task performance across seven OOD benchmarks; Bench2Robust makes
+  recoverability a controlled environment property (69/70 model-slice pairs degrade
+  under tool failures, up to 46.7pp; RL + runtime recovery memory +20.7pp while
+  preserving clean performance). For our empty-success misreads this converts an eval
+  nuisance into an environment-design decision: inject controlled failures with known
+  recoverability into the mock world, and verification-after-failure becomes
+  rewardable under partial credit — with the switch and abstain arms doubling as
+  breadth and restraint training. Unpublished at our scale: interruptions inside a
+  25-turn partial-credit agent at 4B/LoRA.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -806,6 +1010,21 @@ abstract pages on 2026-12-24.
   exploration bonuses / entropy-targeted RL in agentic settings, and
   RL-mechanics papers (entropy collapse, dynamic sampling of zero-variance
   groups); the fix's likely home is [agentic-rl-methods.md](agentic-rl-methods.md).
+  **Update (2026-12-25, pass 4): partially answered.** The fix space now has three
+  published arms plus a counterpoint. Policy-side: SGE (arXiv:2603.02045, full entry
+  above) explores in strategy space via mixed-temperature sampling with reflection,
+  beating exploration-focused RL baselines with tool-calling in its suite — a
+  rollout-side candidate for #E080 that changes no reward. Recovery-side: Bench2Robust
+  (arXiv:2608.11977) trains retry/switch/abstain under controlled error injection,
+  i.e. channel-switching without a breadth reward. Reward-side: the breadth menu
+  lives in [reward-design.md](reward-design.md) (DIVER, DPEPO, PSE, plus SCPO's
+  new-progress credit). Counterpoint: RepoNavigator (arXiv:2512.20957) reports
+  "depth of execution-aware exploration is more critical than breadth of tool
+  diversity" in repository navigation — breadth's value is domain-dependent, so the
+  validity-aware diagnosis stays the gating local step. Still unpublished:
+  channel-breadth as an explicit training objective in a multi-tool partial-credit
+  agent at small scale, and any breadth mechanism tied to retention across stage
+  transitions.
 - **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
   UserRL fills the user-interaction RL slot this gap named (the τ²-bench
   benchmark itself, arXiv:2506.07982, is already a full entry in
@@ -822,6 +1041,16 @@ abstract pages on 2026-12-24.
   adjacent state-tracking slice; the constraint ruling on ICRL-style
   in-context examples is now the gating question for a legal cold-start
   substitute.
+  **Update (2026-12-25, pass 4):** the environment-side eval slice now exists —
+  Implicit Intelligence (arXiv:2602.20424, full entry above) benchmarks "apparent
+  simplicity in user requests, hidden complexity in correct solutions, and
+  discoverability of constraints through environmental exploration" (best of 16
+  models: 48.3% across 205 scenarios, in YAML-defined LLM-simulated worlds), and its
+  AaW harness is a copyable carrier-task authoring pattern for our generator.
+  Training-side remains open: no paper trains environment-side allusion-reading.
+  The hidden-rule-inference family surfaced by search (Game of Hidden Rules,
+  arXiv:2509.06213) is a different shape — rules inferred from environment
+  feedback, not pointers read from alluded-to messages — and was left unregistered.
 - **Tool-R1 (arXiv:2509.12867) elevated to a full entry (2026-12-24, pass 3)** —
   full text read: the dynamic sample queue (FIFO reuse, 0.2-0.8 pass-rate
   banding, 41.5h → 22.3h) and the difficulty-filtering ablation (vanilla GRPO
@@ -835,7 +1064,12 @@ abstract pages on 2026-12-24.
   rewards; either alone can underperform). Open remainder: neither tests a
   25-turn agentic setting or the interplay with GRPO format rewards — whether
   format errors can ever generate GRPO signal under a constrained decoder is
-  still a local question.
+  still a local question. **Update (2026-12-25, pass 4):** RepoNavigator
+  (arXiv:2512.20957) runs GRPO with a JSON-grammar-constrained decoder across a
+  long-horizon reason-act-observe loop — but its task always requires a final
+  answer, so there is no decline-to-act axis to delete. It neither tests nor
+  contradicts the abstention-deletion finding, and it is consistent with our
+  decision rule: abstention stays outside any decoder constraint.
 - **Schema-rendering ablation still needed — now with a design template.**
   TSCG's numbers are single-author and catalog-size-driven; Notation Matters
   shows format swaps can backfire in multi-turn loops. Pass 2 strengthened the
@@ -854,12 +1088,13 @@ abstract pages on 2026-12-24.
   ToolRLA's deployment and FA-Bench numbers (single-author), CM2's
   judge-stability claims (model-judged).
 - **Neighbor lineages: Hammer elevated (pass 2), xLAM/APIGen ingested (pass 3,
-  2026-12-24)** — APIGen now has a full entry, so the ToolRL/Tool-N1 data
-  lineage is mapped end-to-end. Next neighbor worth a compact entry: LoopTool
-  (arXiv:2511.09148) — "closing the data-training loop for robust LLM tool
-  calls"; it is the curated multi-turn source behind the effectiveness/
-  efficiency paper's multi-turn training set, and that paper's
-  multi-turn-quality finding makes its loop design relevant to our generator.
+  2026-12-24); LoopTool registered (pass 4, 2026-12-25)** — APIGen now has a full
+  entry, so the ToolRL/Tool-N1 data lineage is mapped end-to-end. LoopTool
+  (arXiv:2511.09148), the neighbor this bullet previously named, now has a full entry
+  above; its loop (capability probing → label verification → error-driven expansion)
+  is the published form of our re-banding cycle. The pass-3 claim that it is the
+  curated multi-turn source behind the effectiveness/efficiency paper's training set
+  could not be verified from its abstract page — treat the linkage as unconfirmed.
 - **Credit-assignment neighbor registered (2026-12-24), routed to the
   agentic-RL pass:** CrEST (arXiv:2608.13179, 2026) "anchors each sampled
   token's scalar advantage sign to verified rewards while incorporating dense
@@ -869,3 +1104,16 @@ abstract pages on 2026-12-24.
   RL and distillation baselines." The privileged self-teacher needs a
   constraint ruling; the paper belongs with the credit-assignment cluster in
   [agentic-rl-methods.md](agentic-rl-methods.md), not this note.
+- **ToolSearcher registered compact (2026-12-25, pass 4):** RL for large-scale tool
+  selection (arXiv:2609.30906, NeurIPS 2026) — "category-constrained tool
+  discrimination," "event-level search modeling," and "trajectory-aligned credit
+  allocation to provide fine-grained reward signals for different stages of the
+  search-selection process." Marginal for our per-task named tools (catalog-scale
+  search, ToolDerive's setting); the credit-allocation fragment routes to the
+  credit-assignment cluster in [agentic-rl-methods.md](agentic-rl-methods.md).
+- **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
+  environment-side allusion-reading; any breadth/exploration reward specific to
+  tool-channel diversity in agentic RL (the reward-design menu is step/state-level
+  and domain-generic); any interruption-recovery study inside a partial-credit
+  multi-turn agent at small scale; fresh December 2026 tool-calling training
+  postings beyond TRIAL (2612.23508) and TIO (2612.35696).
