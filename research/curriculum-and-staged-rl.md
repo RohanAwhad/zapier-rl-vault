@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: private loop literature note
 ---
 
@@ -18,7 +18,9 @@ on single runs (paired nine-blocks for decisions).
 
 **Provenance and verification status.** Entries marked **(seed)** carry over from the private loop's
 literature analysis (2026-12-19; its numbers were checked against full texts there). Unmarked entries
-were ingested on 2026-12-24, in two same-day passes (the last eleven in the evening pass); every
+were ingested on 2026-12-24, in two same-day passes (the last eleven in the evening pass), except the
+last twelve, ingested in the midnight pass on 2026-12-25 (routed from the zero-sum-reallocation loop
+question); every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -389,6 +391,222 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   interaction warns that partial-credit densification verdicts are trainer-specific, not universal.
   Its SFT:RL budget-split findings are out of scope under FULLY-RL.
 
+### On the Primacy Bias in RLVR Training (arXiv:2611.04061, 2026)
+
+- **Takeaway:** Names primacy bias in RLVR — "the tendency of models to over-rely on already-learned
+  representations, disproportionately improving performance on problems they already handle well
+  while underexploring harder ones that require departing from those representations". Mixed-data
+  RLVR "tends to further sharpen performance on easier problems while yielding only marginal gains
+  on harder ones"; hard problems "are actually the ones that help most in expanding the model's
+  reasoning capabilities", yet "prolonged training on these hard problems may also hurt and lead to
+  forgetting on easy problems". This reconciles conflicting RLVR observations: on OOD domains where
+  the base model is weak, hard-problem gains expand reasoning, while on well-trained domains
+  "forgetting can reduce performance and mask genuine gains obtained from hard problems" (abstract).
+- **Applies to us?** **Direct diagnosis of the stage-7 zero-sum.** A residue-only diet is exactly
+  "prolonged training on hard problems": never-pass conversion was real, and the reads −6.2* is the
+  predicted forgetting masking it. Predicts the residue share should be bounded and mixed with
+  mastered data, not run alone to saturation. Reasoning-domain evidence; the mechanism transfers as
+  hypothesis until our paired re-run.
+
+### Locked at the Entrance, Open Inside: Where RLVR Narrows the Solution Space (arXiv:2608.29188, 2026)
+
+- **Takeaway:** Disentangles access vs execution in RLVR breadth loss on Countdown (solution space
+  exhaustively enumerable into "entrance families"): "solution coverage falls by up to 67%, halving
+  even on problems solved across all checkpoints"; "per-token likelihood shifts are 11x–16x larger
+  prior to the first arithmetic operation than during downstream reasoning"; supplying "only an
+  unselected entrance prefix restores completion rates in low-access families by over an order of
+  magnitude (0.018 → 0.212 under PPO)" — alternative solutions remain executable but stop being
+  initiated. "Surface prompting fails to recover diversity", but entrance-targeted interventions
+  succeed: "late-layer parameter interpolation with early checkpoints increases solution coverage by
+  37% at no loss in pass@1". Early-step entropy collapse recurs across six math benchmarks at 7B/14B
+  and is "not an inevitable byproduct of reasoning optimization": an SFT baseline preserves "more
+  than double the coverage", and "staged SFT–DPO–RLVR pipelines retain early-step entropy" (abstract;
+  two-author preprint).
+- **Applies to us?** **Direct mechanism for the reads collapse — plus a constraint-legal repair.**
+  Breadth dies at the *first action* (which channel to open), not during execution — so stage 7's
+  −6.2* reads is entrance narrowing, an entrance-level readout (first-tool-call distribution) is the
+  cheap diagnostic, and late-layer interpolation with the stage-6 checkpoint is a merge-time knob
+  LoRA makes trivial. The SFT/SFT–DPO retention routes are excluded under FULLY-RL; the interpolation
+  route is not. Countdown plus math benchmarks only; treat as mechanism hypothesis.
+
+### Learning to Solve Hard Problems in RL for LLMs by Never Giving Up (arXiv:2609.13443, 2026)
+
+- **Takeaway:** The "Matthew Effect in RL for LLMs": RL shows "large improvements on easy problems
+  that an LLM is already good at solving, but small improvements on hard problems" — not only because
+  hard problems need more compute, but because "modern RL methods are exacerbating the issue by
+  wasting too much compute on easy problems and instead should dynamically reallocate how they use
+  compute". NGU "keeps generating samples for a problem until one is correct"; asynchronous RL then
+  "naturally uses fewer samples to filter out easy problems and allocates more compute to solving
+  harder problems". "On the math benchmark Deepscaler, NGU improves performance per compute,
+  especially on harder problems"; on the coding task Manufactoria, "standard GRPO with a per-test
+  reward fails to fully solve problems that have a range of easy and difficult tests" while "NGU
+  iteratively improves, solving harder and harder tests" (abstract).
+- **Applies to us?** **Direct — the in-pool alternative to residue-stage isolation.** Converting
+  never-pass tasks via per-problem adaptive sampling inside a *mixed* pool keeps mastered tasks in
+  the data (their gradients maintain the easy band) while spending extra rollouts where q≈0 — the
+  compute-reallocation half of decoupling conversion from breadth loss. Two cautions: per-test
+  (partial-credit) rewards under uniform sampling failed on mixed-difficulty problems at standard
+  GRPO — our per-assertion credit shares that exposure; and NGU's asynchronous machinery is not in
+  our synchronous trainer, so the transferable form is adaptive per-task group sizes. Math/coding
+  evidence.
+
+### Depth-Breadth Synergy in RLVR: Unlocking LLM Reasoning Gains with Adaptive Exploration (DARS) (arXiv:2508.13755, 2025)
+
+- **Takeaway:** Analysis of GRPO "reveals a bias that down-weights difficult, low-accuracy problems".
+  DARS (Difficulty Adaptive Rollout Sampling) "re-weights difficult problems by using targeted,
+  multi-stage rollouts", yielding "consistent gains in Pass@K"; meanwhile "increasing rollout size
+  alone does not improve performance and may actually impair it", while "scaling the batch size to
+  increase breadth via full-batch updates significantly boosted Pass@1 metrics", stemming from
+  "higher token-level entropy". DARS-Breadth, combining both, "demonstrates simultaneous gains in
+  both Pass@K and Pass@1", confirming "depth (adaptive exploration) and breadth (scaling iteration
+  instances) are orthogonal and complementary dimensions" (abstract).
+- **Applies to us?** **Direct counter-evidence that the zero-sum is a law.** Depth (hard-task
+  compute) and breadth (instance count) gains are simultaneously reachable when allocation is
+  adaptive — the coupling we measured is a property of our stage design, not of RL at small scale.
+  Two calibration points: uniformly larger rollout groups can hurt (consistent with our G=8 choice),
+  and batch/breadth scaling raises token entropy — the stage-6 breadth-fix mechanism. Math/code
+  reasoning; group-size schedules need re-derivation under partial credit.
+
+### Learning to Solve, Forgetting to Retain: Correct-Set Turnover in RLVR (ReMind) (arXiv:2606.03087, 2026)
+
+- **Takeaway:** "Previously solved problems quietly become unsolvable as training proceeds" — framed
+  as *correct-set turnover*, "the coupled dynamics of solution acquisition and regression over the
+  mastered set", so that "retention becomes an explicit optimization target alongside acquisition".
+  Establishes the "repair-window principle: the cost of restoring a regressed prompt grows sharply
+  with review delay, defining a low-cost window that standard RLVR pipelines fail to exploit".
+  ReMind "tracks mastered prompts and periodically reintroduces them to remind the model of previous
+  solutions", using "pre-rollout batch replacement" that "incurs zero additional rollout overhead";
+  it "consistently improves performance over GRPO, DAPO, and replay baselines" across 20 benchmarks
+  with Qwen3-VL and Qwen2.5-Math (abstract; method name verified from the paper HTML).
+- **Applies to us?** **Direct for replay-share tuning — the cheapest stage-8 addition.** A fixed
+  mastered-prompt share in every batch *is* pre-rollout batch replacement (no rollout bill), and the
+  repair-window principle says a between-stage-only review cadence is the *expensive* setting —
+  regressed reads wait a whole stage for a repair gradient. Directly shapes #E080: pair the breadth
+  re-dose with a mastered-set review share. Binary/verifier rewards, cross-modal reasoning tasks;
+  the partial-credit analogue is untested.
+
+### Beyond Forgetting: Diagnosing and Harnessing Shared Reasoning in Continual RLVR (arXiv:2608.18574, 2026)
+
+- **Takeaway:** Studies continual RLVR (updating the model as each task arrives) against rerunning
+  multitask RLVR (MTRL), via Continual Reasoning Gym ("a continual-RLVR environment that organizes
+  text and visual reasoning tasks into five task sequences"). "Sequential RLVR exhibits modest
+  forgetting, yet its final performance remains below that of MTRL" — and decomposition shows
+  "forgetting accounts for only part of the gap"; the rest is lost *shared reasoning*
+  ("transferable reasoning structure allows training on one task to support others on average").
+  Continual Prompt Replay (CPR) "replays previous-task prompts and regenerat[es] their responses
+  with the current policy"; "on average, only CPR reaches MTRL-level performance" (abstract).
+- **Applies to us?** **Direct — the closest published staged-vs-joint ablation and its repair.** A
+  sequential stage can underperform a mixed stage by more than its visible forgetting (shared
+  reasoning decays silently), and CPR is the fix: *prompt* replay with on-policy regeneration — no
+  stored trajectories, so it dodges the self-trace-replay constraint ruling entirely. Local form:
+  keep a previous-stage prompt share in stage 8's pool. Full-parameter reasoning tasks, scale
+  unstated in the abstract; LoRA/multi-turn untested.
+
+### RL Forgets! Towards Continual Policy Optimization (arXiv:2607.04364, 2026)
+
+- **Takeaway:** Against the "RL is inherently resistant to forgetting" view, MRCL (a "Multimodal
+  Reasoning Continual Learning benchmark built from recent and diverse multimodal reasoning tasks")
+  shows "standard reinforcement learning still suffers from catastrophic forgetting during continual
+  post-training". Root cause is an objective mismatch: "The KL regularization used in common policy
+  optimization methods is evaluated on current-task data, whereas forgetting is caused by behavioral
+  drift on prior-task distributions". CPO is "a replay-free method grounded in a prior-task
+  behavioral KL objective" that "derives a local Fisher surrogate from the historical KL objective
+  and uses parameter movement as a gradient-free proxy for Fisher sensitivity, enabling sparse
+  regularization with negligible additional overhead"; it "consistently reduces forgetting while
+  maintaining effective adaptation and preserving broader pretrained capabilities" at three model
+  scales (abstract).
+- **Applies to us?** **Partial — the retention-term design if stage 8 adds one.** Our GRPO carries
+  no reference-model KL at all, and this paper explains why bolting on a standard one would not
+  protect stage-6 capabilities anyway (current-task KL misses prior-task drift). CPO's replay-free
+  prior-task behavioral KL is the published shape: reference = previous-stage checkpoint. Costs: a
+  second model in memory plus Fisher-surrogate machinery; multimodal reasoning domain; LoRA-scale
+  behavior unknown. (Previously flagged unverified in the distillation note; abstract now verified.)
+
+### Toward Plasticity-Preserving KL Regularization for Capability Retention in LLM RL (CoKL) (arXiv:2608.01743, 2026)
+
+- **Takeaway:** Standard "full-policy KL regularization constrains the entire response distribution
+  and may unnecessarily restrict exploration and target-task learning". CoKL "narrows the
+  preservation constraint from the full output distribution to correctness-conditioned response
+  distributions", regularizing "the relative probability allocation among reference-supported
+  correct responses without directly anchoring incorrect outputs or total correctness mass" — while
+  "full-policy forward and reverse KL regularization induce a strict optimal correctness gap when
+  the reference policy is imperfect", which CoKL avoids. Instantiated with forward KL and "a
+  practical finite-group training objective"; validated "in controlled multi-solution environments
+  and continual post-training settings across multiple model scales" with a more favorable
+  target-vs-retention balance than existing regularizers (abstract).
+- **Applies to us?** **Direct for the constraint shape — anchor breadth, not mass.** If a retention
+  term enters stage 8, CoKL says preserve the *distribution among correct solutions* (which distinct
+  reads lead to passes) rather than total correctness or the full distribution — protecting exactly
+  what our reads metric counts while leaving never-pass learning unblocked by construction. The
+  finite-group objective is GRPO-compatible. Math reasoning evidence; LoRA untested; reference =
+  base vs previous checkpoint is our design call.
+
+### ARMOR: Stabilizing On-Policy LLM RL with Off-Policy Anchor Samples (arXiv:2607.10481, 2026)
+
+- **Takeaway:** Locates a training fragility in "over-optimization, where models exploit training
+  heuristics at the expense of generalizable reasoning"; reverse-KL regularization is "often
+  insufficient in this regime, as it fails to ensure comprehensive coverage of the reference
+  distribution". ARMOR shifts "from passive penalty to active sample stabilization": (1) "Anchor
+  Rollout, which leverages off-policy data from the reference policy to preserve established
+  solution patterns", and (2) "Mixed Optimization, which reformulates the policy objective to enable
+  controlled exploration without relying on auxiliary losses". It "mitigates validation collapse,
+  enabling sustained performance improvements over extended training horizons" on reasoning
+  benchmarks (abstract).
+- **Applies to us?** **Partial — the anchor-share mechanism.** Mixing a share of
+  previous-checkpoint rollouts into the batch is a data-side preservation knob that survives
+  extended training — complementary to ReMind/CPR, which replay *prompts* with the current policy
+  while ARMOR anchors with the *reference* policy's responses. Off-policy data in our GRPO would
+  need importance-weight care (their mixed objective is the enabler). Reasoning benchmarks only.
+
+### Prosperity before Collapse: How Far Can Off-Policy RL Reach with Stale Data on LLMs? (M2PO) (arXiv:2510.01161, 2025)
+
+- **Takeaway:** Asynchronous RL with stale rollouts exhibits a "prosperity-before-collapse
+  phenomenon: stale data can be as informative as on-policy data if exploited properly". M2PO
+  (Second-Moment Trust Policy Optimization) "constrains the second moment of importance weights to
+  suppress only extreme outliers while preserving informative updates", sharply reducing "the
+  fraction of clipped tokens under high staleness (from 1.22% to 0.06% over training)". Across six
+  models (1.7B–32B) and eight benchmarks it delivers "stable off-policy training even with data
+  stale by at least 256 model updates" and "matches on-policy performance" (abstract).
+- **Applies to us?** **Partial — the staleness tolerance behind re-banding cadence.** Rollout
+  statistics stay informative far longer than a stage boundary, so slightly stale banding/review
+  data is not the hazard; the trainer's response to off-policy outliers is. Licenses cheap per-epoch
+  mastered-set review (ReMind) without fresh evals, and M2PO's clipping is the trainer-side enabler
+  if anchor/replay shares ever go off-policy. Math reasoning evidence.
+
+### ComplexConstraints and Beyond: Expert Rubrics for RLVR (arXiv:2606.09118, 2026)
+
+- **Takeaway:** Studies "expert-curated rubric-based evaluation as a unified mechanism for
+  measurement and reinforcement-learning rewards" across complex instruction following and
+  "enterprise agentic tasks"; identifies rubric-design choices "including maximum viable atomicity,
+  intent-aware criterion design, and LLM-judge calibration". ComplexConstraints: a 75-prompt
+  benchmark with 1,559 rubric criteria plus a disjoint 1,000-prompt training set, "10-40 atomic
+  criteria per prompt". "Training a 4B model on ComplexConstraints improves mean criterion pass
+  rate by +15.5 pp on a held-out split, bringing it within 0.5 pp of the untrained baseline of a
+  roughly 60x larger Qwen3 model", transferring "+8.4 pp on AdvancedIF and +10.1 pp on
+  MultiChallenge"; in the stateful CoreCraft environment, "rubric-reward RL likewise transfers to
+  out-of-distribution benchmarks (+4.5 pp BFCL, +7.4 pp tau^2-Bench, +6.8 pp Toolathlon)"
+  (abstract; GEM workshop at ACL 2026).
+- **Applies to us?** **Partial — the closest published neighbor of our reward at our scale.**
+  Per-prompt multi-criterion rubrics (10-40 criteria) mirror our per-task assertion families, at 4B,
+  with agentic OOD transfer — evidence that fine-grained partial credit at this scale trains and
+  generalizes. But the rewards are LLM-judge rubrics, not programmatic assertions: a different (and
+  less auditable) hacking surface — our extensional verifier stays preferable, and the
+  verifier-soundness gates still apply. Not about banding/selection.
+
+### MoDoMoDo: Multi-Domain Data Mixtures for Multimodal LLM Reinforcement Learning (arXiv:2505.24871, 2025)
+
+- **Takeaway:** Multi-dataset RLVR creates "conflicting objectives from interaction among diverse
+  datasets, highlighting the need for optimal dataset mixture strategies". MoDoMoDo formalizes the
+  mixture problem and "proposes a data mixture strategy that learns to predict the RL fine-tuning
+  outcome from the data mixture distribution, and consequently optimizes the best mixture". The best
+  mixture "improves the post-trained model's accuracy on out-of-distribution benchmarks by an
+  average of 5.24% compared to the same model post-trained with uniform data mixture" (abstract).
+- **Applies to us?** **Partial — stage-mix tuning machinery.** Predicting stage outcome from mixture
+  composition is the formal version of choosing stage-8 shares (residue vs mastered-review vs
+  fresh). But fitting the predictor needs many training runs (we run ~2 per stage) and the evidence
+  is multimodal multi-dataset RLVR, not staged agents — design inspiration for pre-registering
+  mixture→outcome readouts, not a recipe.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -534,6 +752,43 @@ their seed verdicts; new finds are marked new.)
    binary or rubric rewards, coding/webshop/deep-research domains — none at 4B LoRA multi-turn
    partial credit. Design order for stage 8 follows constraint legality: relabel → author neighbors
    → (only if ruled legal) context diagnosis.
+9. **Conversion and breadth loss are decoupled in the literature — the stage-7 zero-sum is a design
+   property, not a law (cycle-3 loop question, midnight pass 2026-12-25).** Three mechanisms now
+   name what stage 7 did: primacy bias — mixed-data RLVR sharpens easy problems while prolonged
+   hard-problem training expands capability *and* forgets easy-problem performance
+   ([arXiv:2611.04061](https://arxiv.org/abs/2611.04061)); entrance narrowing — solution breadth is
+   lost at the first action (likelihood shifts 11-16× larger before the first operation; alternative
+   solutions stay executable but stop being initiated), matching our reads metric, which is a
+   first-action-heavy quantity ([arXiv:2608.29188](https://arxiv.org/abs/2608.29188)); and
+   compute misallocation — uniform sampling wastes rollouts on easy problems while group-relative
+   normalization down-weights the hard ones (the Matthew Effect,
+   [arXiv:2609.13443](https://arxiv.org/abs/2609.13443);
+   [arXiv:2508.13755](https://arxiv.org/abs/2508.13755)). The published repair menu, cheapest
+   first: (a) *mix, don't isolate* — keep mastered/previous-stage prompts in every stage's pool:
+   ReMind's mastered-prompt review via pre-rollout batch replacement costs zero extra rollouts, and
+   its repair-window principle says review must be more frequent than stage boundaries (restoration
+   cost grows with delay) ([arXiv:2606.03087](https://arxiv.org/abs/2606.03087)); CPR's
+   previous-prompt replay with current-policy regeneration is the only tested method reaching
+   joint-multitask-training performance, and its decomposition warns the sequential-stage deficit
+   exceeds visible forgetting (shared-reasoning decay)
+   ([arXiv:2608.18574](https://arxiv.org/abs/2608.18574)). (b) *reallocate compute inside the
+   mixed pool* — NGU's sample-until-first-success and DARS's targeted multi-stage rollouts for hard
+   problems; DARS-Breadth shows Pass@K and Pass@1 gains *simultaneously*, so the coupling is not
+   inherent ([arXiv:2609.13443](https://arxiv.org/abs/2609.13443),
+   [arXiv:2508.13755](https://arxiv.org/abs/2508.13755)). (c) *retention terms* — prior-task
+   behavioral KL ([arXiv:2607.04364](https://arxiv.org/abs/2607.04364)), correctness-conditioned KL
+   that anchors the distribution among correct solutions without blocking new-task learning or
+   anchoring incorrect mass ([arXiv:2608.01743](https://arxiv.org/abs/2608.01743)), and anchor
+   rollouts from a reference checkpoint ([arXiv:2607.10481](https://arxiv.org/abs/2607.10481)); our
+   trainer currently has *no* retention term at any level. (d) *weight-space repair* —
+   late-layer interpolation with earlier checkpoints (+37% solution coverage at no pass@1 loss), a
+   merge-time knob under LoRA ([arXiv:2608.29188](https://arxiv.org/abs/2608.29188)). Staleness
+   evidence ([arXiv:2510.01161](https://arxiv.org/abs/2510.01161)) licenses per-epoch review from
+   slightly stale stats. What remains ours: every datapoint is single-turn reasoning or multimodal
+   tasks at full parameter — none in a multi-turn partial-credit tool agent at 4B LoRA; no paper
+   measures distinct-useful-reads-style breadth as the retention target (published targets are
+   pass@k/coverage/benchmark accuracy); and #E080's R3 ≥ 0.9x gate stays the decisive local test,
+   now designed against a published menu rather than a blank page.
 
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
@@ -553,18 +808,29 @@ Where those intersect staging/curriculum, their IDs appear above.
   the data refresh. *(2026-12-24 evening: two partial datapoints added — A-RSI's refreshing-vs-static
   arms in multimodal QA and Learning at the Frontier's task-rewrite-vs-rubric-rewrite at 8B
   deep-research agents; neither is our scale/domain, so the restart-control arm remains ours to run.)*
+  *(2026-12-25 midnight: the closest published staged-vs-joint ablation now exists — continual RLVR
+  vs rerun multitask RLVR on Continual Reasoning Gym, where sequential training underperforms joint
+  even with modest forgetting and only prompt replay closes the gap (arXiv:2608.18574) — but it is
+  full-parameter text/visual reasoning, not agents at our scale.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
   evening: still true — Aperture and AVSPO are binary-reward too; MATCH's gated chain is the only
   partial-credit-aware credit design found, and it gates tool-call levels, not band selection.)*
+  *(2026-12-25 midnight: still true for banding. Two adjacent datapoints — ComplexConstraints
+  validates 10-40-criterion rubric rewards at 4B with agentic OOD transfer (arXiv:2606.09118), and
+  NGU shows per-test rewards fail under uniform sampling on mixed-difficulty problems at standard
+  GRPO (arXiv:2609.13443) — neither selects/bands by partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
   candidate estimators; both are untested on multi-turn agent tasks. *(2026-12-24 evening: Aperture
   is now a third candidate — probe-checkpoint split probability, validated at 1.7B/4B — and MATCH
   co-evolves band selection with the policy inside training; both binary-reward, so the
-  partial-credit extension is still ours to build.)*
+  partial-credit extension is still ours to build.)* *(2026-12-25 midnight: staleness evidence —
+  rollouts stale by ≥256 updates stay informative under second-moment clipping (arXiv:2510.01161) —
+  licenses whole-epoch-stat re-banding, and ReMind's repair-window principle (arXiv:2606.03087)
+  pushes mastered-set *review* to per-epoch cadence, faster than our stage boundaries.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -587,11 +853,24 @@ Where those intersect staging/curriculum, their IDs appear above.
 - **q≈0 scaffold evidence is all ≥7B full-parameter** (InScribe 9B, RESCUE 7B/14B, SIRI 7B; SOAR's
   seed evidence 3B). None at 4B LoRA multi-turn partial credit, so the stage-8 lever ordering
   (relabel → author → diagnose) is inference from mechanisms, not a replicated recipe. *(2026-12-24.)*
+- **Retention is now a named optimization target, but no paper measures search breadth the way we
+  do.** Correct-set turnover, primacy-bias forgetting, and entrance narrowing are published
+  phenomena with published repairs (2026-12-25 midnight pass), yet every retention metric in that
+  literature is pass@k, solution coverage, or benchmark accuracy — none tracks distinct-useful-reads
+  breadth inside a multi-turn episode, and none of the repairs is validated in a multi-turn
+  partial-credit agent. Our R3 readout (reads retention ≥ 0.9x) remains locally novel; the entrance
+  study's first-action localization (arXiv:2608.29188) suggests instrumenting first-tool-call
+  entropy alongside it. *(2026-12-25.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
   additions, all abstract-verified only: AVSPO's virtual-sample mechanism; A-RSI's refresh-arm
   numbers (search-snippet); Learning at the Frontier's effect sizes (preprint, 2026-12-23); pass@k
   inversion (single-author preprint — treat as hypothesis); TSR (toy domains, workshop).
+  *(2026-12-25 midnight pass: all twelve new entries are abstract-verified; full-text caveats —
+  ReMind's method name came from the paper HTML (arXiv:2606.03087); the entrance study is a
+  two-author preprint (arXiv:2608.29188); CPR's model scale is unstated in the abstract
+  (arXiv:2608.18574); NGU needs the full text for its off-policy robustness details
+  (arXiv:2609.13443).)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.

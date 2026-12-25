@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-24
+last_edited: 2026-12-25
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -117,7 +117,26 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Stage 6 gained +6.2 by fixing breadth; stage 7 lost -0.8 by spending it. If the two are coupled at 4B, the path to 59% needs a decoupling mechanism, not more residue data.
 - **Gates:** Stage-8 design; the blocking-ask decision.
 - **Raised by:** cycle 3 / #E076 result.
-- **Status:** open
+- **Status:** partially answered in curriculum-and-staged-rl.md (2026-12-25, midnight pass) — no
+  published agent-RL stage converts never-pass tasks while measuring search breadth (our reads
+  metric stays locally novel), but the zero-sum is now literature-named and the coupling is shown
+  to be a design property, not a law. Mechanisms: primacy bias — prolonged hard-problem training
+  expands capability yet forgets easy-problem performance (arXiv:2611.04061); entrance narrowing —
+  breadth is lost at the first action while alternative solutions stay executable (arXiv:2608.29188);
+  compute misallocation / the Matthew Effect (arXiv:2609.13443, arXiv:2508.13755). Constraint-legal
+  repair menu, cheapest first: mastered-prompt review via pre-rollout batch replacement at zero
+  rollout cost, with the repair-window principle (restoration cost grows with review delay — review
+  per-epoch, not per-stage) (ReMind, arXiv:2606.03087); previous-stage prompt replay regenerated
+  with the current policy — the only tested method reaching joint-multitask-training performance
+  (arXiv:2608.18574); in-pool adaptive compute reallocation instead of residue isolation, with
+  simultaneous Pass@K and Pass@1 gains (NGU arXiv:2609.13443; DARS-Breadth arXiv:2508.13755);
+  retention terms (prior-task behavioral KL arXiv:2607.04364; correctness-conditioned KL that
+  anchors breadth of correct solutions without blocking new-task learning arXiv:2608.01743;
+  anchor rollouts arXiv:2607.10481); and weight-space interpolation with earlier checkpoints
+  (+37% solution coverage at no pass@1 loss — trivial under LoRA) (arXiv:2608.29188). Caveats:
+  all evidence is single-turn reasoning or multimodal at full parameter; breadth-tied process
+  rewards and step-level credit for retention remain unpublished. #E080's R3 ≥ 0.9x gate stays
+  decisive, now designed against a published menu.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?

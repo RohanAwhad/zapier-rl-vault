@@ -38,7 +38,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 38 |
-| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
+| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing) | 2026-12-25 | 38 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR | 2026-12-24 | 18 |
@@ -49,7 +49,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (319 total).
+Counting rule: "papers" is the number of full template entries per note (331 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
@@ -102,6 +102,22 @@ release posts / repository documentation in
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
   [reward-design.md](reward-design.md), and
   [glm-qwen-recipes.md](glm-qwen-recipes.md).
+- **Staged RL re-allocates capability unless retention is made an explicit optimization target.**
+  Three published mechanisms now name the stage-7 zero-sum: correct-set turnover (solved problems
+  quietly become unsolvable; the cost of restoring a regressed prompt grows with review delay),
+  primacy bias (prolonged hard-problem training expands capability *and* forgets easy-problem
+  performance), and entrance narrowing (breadth is lost at the first action while alternative
+  solutions stay executable). The repair menu is published and constraint-legal: mastered-prompt
+  review at zero rollout cost, previous-prompt replay with current-policy regeneration (the only
+  method matching joint multitask training), in-pool adaptive compute reallocation,
+  correctness-conditioned / prior-task KL retention terms, anchor samples, and checkpoint
+  interpolation. No repair is validated in a multi-turn partial-credit agent, and none measures
+  distinct-reads breadth — the R3 gate stays locally novel. *Update (2026-12-25 midnight curriculum
+  pass; arXiv:2606.03087, 2611.04061, 2608.29188, 2609.13443, 2508.13755, 2608.18574, 2607.04364,
+  2608.01743, 2607.10481.)* Carried by
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
+  [distillation-and-warm-start.md](distillation-and-warm-start.md); couples to the entropy-decay
+  theme.
 - **Zero-GRPO-variance groups have off-the-shelf, constraint-legal repairs.** Dynamic
   sampling, advantage debiasing, trajectory filtering, tie-free graded reward
   components, ~50%-pass-rate banding, prefix replay, rollout-free virtual-sample
@@ -280,6 +296,17 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    breadth re-dose is the registered local test (adoption requires R3 ≥ 0.9x in
    both runs); if the coupling holds, the path to 59% needs a decoupling
    mechanism, not more residue data. Raised by cycle 4 / #E076 result.
+   **Partially answered by the 2026-12-25 midnight curriculum pass**
+   (curriculum-and-staged-rl.md): no agent-RL replication exists, but the coupling is a
+   named, repairable design property — mechanisms (primacy bias arXiv:2611.04061; entrance
+   narrowing arXiv:2608.29188; Matthew-effect compute misallocation arXiv:2609.13443) and a
+   constraint-legal repair menu (ReMind mastered-prompt review arXiv:2606.03087; CPR
+   previous-prompt replay arXiv:2608.18574 — the only method matching joint multitask training;
+   NGU/DARS adaptive in-pool allocation arXiv:2609.13443 / arXiv:2508.13755 with simultaneous
+   Pass@K and Pass@1 gains; retention terms arXiv:2607.04364, arXiv:2608.01743,
+   arXiv:2607.10481; checkpoint interpolation arXiv:2608.29188). Breadth-tied process rewards
+   and step-level credit for retention remain unpublished; #E080's R3 gate stays decisive,
+   now designed against a published menu.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
