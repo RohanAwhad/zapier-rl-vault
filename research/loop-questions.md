@@ -204,7 +204,24 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Stage 7 proved our zero-sum problem (never-pass conversion +1.78/blk while distinct reads fell -6.2*): failing rollouts' useful reads score zero under episode-level pc. SCPO/DARS are the reward-side decoupling; #E080 is the data side. We need implementation detail before pre-registering a stage-9 (or stage-8 flank) arm.
 - **Gates:** Stage-8/9 reward-design decision; the R3 anti-regression adoption condition.
 - **Raised by:** cycle 4 / the human's reward-avenue question.
-- **Status:** open — routed to the RL training & reward pass by the 2026-12-25
-  afternoon sync (ranked-gap item 2 in [README.md](README.md)); its anchors — SCPO
-  (arXiv:2606.25852) and DARS (arXiv:2610.01207) — are full entries in
-  [reward-design.md](reward-design.md)
+- **Status:** partially answered in reward-design.md (2026-12-25, evening pass — see its
+  "Loop question (2026-12-25)" section; estimator-side cluster in agentic-rl-methods.md). Both
+  anchors were read in full text. The mechanics are now fully specified: SCPO (arXiv:2606.25852)
+  pays failed-sibling steps for *new* semantic progress along a successful sibling via a frozen
+  cross-encoder matrix, monotonic single-use crediting (θ=0.6, λ=0.4, α=0.5/1.0), credit added
+  only to failed step returns so it "cannot promote a failure to a success"; DARS
+  (arXiv:2610.01207) computes signed clipped deltas of a dependency-weighted predicate potential
+  (V/B/P events, w=e^(−λd), κ=0.3 deployed) on a step channel while the episode channel keeps
+  the original outcome reward, with an anchor-free token interface for plain GRPO. The inaction
+  trap is anchored by a commitment term on the same graph ("+0.3 on the first step at which
+  answer enters V_t and −0.5 on the final step if it never does") — DARS's own ablation shows
+  the unanchored form collapses (Search-R1 to 0% success, 96% never answering; WebShop −42
+  points). Failure modes to pre-register: hard masking < soft attenuation (84.2% vs 94.3% in
+  their λ sweep), chain serialization −14.2 on fan-out graphs, attenuation touches only 2-12% of
+  trajectories, allocation-order waste in SCPO. Small-scale evidence is favorable (shaping pays
+  most at small scale: SCPO's largest gains at 1.5B; Planner-R1's 8B-vs-32B sweep). Still
+  unpublished — the residual: rule-based (non-LLM) predicate marking (nearest: VPR, PROVE,
+  RLVMR), LoRA, a partial-credit outcome anchor, composition without anchor states, and any
+  step-credit × retention (R3) measurement. The stage-8/9 reward-design fork can now be
+  pre-registered against published components; the stage-9 flank would be first-of-kind on
+  exactly the composition.

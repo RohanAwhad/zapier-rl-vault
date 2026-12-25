@@ -31,7 +31,13 @@ curriculum note. A fourth pass (2026-12-25 midday) added the entries marked
 **(new, midday)** — same standard, abstract pages fetched directly; its priorities were the
 overnight pass's three dated opens (retention-coupled breadth measurement, UGCS-style
 checkpoint selection under partial credit, filter-metric semantics) plus fresh
-credit-assignment and verifier-error postings.
+credit-assignment and verifier-error postings. A fifth pass (2026-12-25 evening, this one) added
+the entries marked **(new, evening)** — same standard; its priority was the routed loop question
+on SCPO/DARS-style step credit (answered in reward-design.md), and its entries are the
+credit-assignment cluster that question surfaced: hindsight credit (HCAPO — the survey lead,
+now fetched), context-consistent step grouping (HGPO), early-turn credit repair (FOLIA,
+FocalRL), counterfactual credit-assignment validation (CreditBench), and the learned-estimator
+redistribution baseline (SPA-RL).
 
 ## Papers
 
@@ -255,6 +261,119 @@ credit-assignment and verifier-error postings.
   stage come from (self-generated successes are clean; teacher demonstrations are ruling-gated).
   Binary success rewards; the curriculum half is cross-registered in
   curriculum-and-staged-rl.md, which had cited this as a lead without an entry.
+
+### HCAPO — Hindsight Credit Assignment for Long-Horizon LLM Agents ([arXiv:2603.08754](https://arxiv.org/abs/2603.08754), 2026) (new, evening)
+
+- **Takeaway:** Names GRPO's two long-horizon bottlenecks as "inaccurate step-level Q-value
+  estimation and misaligned value baselines for intermediate states," and introduces "the first
+  framework to integrate hindsight credit assignment into LLM agents": the LLM itself acts "as a
+  post-hoc critic to refine step-level Q-values through hindsight reasoning," plus "a
+  multi-scale advantage mechanism [that] effectively supplements the inaccurate value baselines
+  at critical decision states." On WebShop and ALFWorld it "achieves a 7.7% improvement in
+  success rate on WebShop and a 13.8% on ALFWorld over GRPO using the Qwen2.5-7B-Instruct model,"
+  with "enhance[d] exploration efficiency" and "concise decision-making."
+- **Applies to us?** Partially — this is the CA-survey lead flagged two passes ago, now fetched:
+  value-free, composable, and directly about our episode-level-advantage starvation. But the
+  credit signal is LLM-as-judge on the policy's own trajectories (the same constraint-ruling
+  family as AgentOPSD's self-teacher), and it is 7B binary-success evidence. The hindsight frame —
+  score a step by what the outcome reveals about it — is the same move our deterministic world
+  can make executable (branch-and-replay), which is the constraint-clean version of this idea.
+
+### HGPO — Hierarchy-of-Groups Policy Optimization for Long-Horizon Agentic Tasks ([arXiv:2602.22817](https://arxiv.org/abs/2602.22817), 2026; ICLR 2026) (new, evening)
+
+- **Takeaway:** Identifies "context inconsistency" as a bias source in stepwise group-based
+  advantage estimation: steps grouped by repeated state "may differ in their historical
+  contexts," which "can lead to severely biased advantage estimation, thereby degrading policy
+  optimization significantly." HGPO "assigns each step to multiple hierarchical groups according
+  to the consistency of historical contexts," computes distinct advantages within each group,
+  and "aggregates them with an adaptive weighting scheme" — a bias-variance trade-off "without
+  extra models or rollouts." Beats existing agentic-RL methods on ALFWorld and WebShop with
+  Qwen2.5-1.5B/7B-Instruct "under the same computational constraints."
+- **Applies to us?** Strongly — the named failure mode of any GiGPO-style anchor adoption: even
+  where anchor states exist, keying the micro-group on current state alone mixes different
+  histories into one baseline. Our #E078 pre-check already found shared anchors fail outright
+  (high entropy from turn 1); HGPO says that even if they existed, the baseline would carry this
+  bias — so the anchor-state route needs both repairs, and reward-side step credit
+  (reward-design.md loop answer) avoids the issue entirely. 1.5B/7B, binary rewards.
+
+### FOLIA — Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution ([arXiv:2612.28717](https://arxiv.org/abs/2612.28717), 2026; ICLR 2027) (new, evening)
+
+- **Takeaway:** Shows "theoretically and empirically that current critic-free methods suffer
+  from early-turn credit failure": at early turns "Monte Carlo estimates are dominated by
+  sampling noise, while final-outcome surrogate methods suffer from the weak connection between
+  early actions and the outcome," so "crucial early actions that shape the subsequent trajectory
+  receive weak learning signals." FOLIA is "a rollout-free plug-in" that "measures each action's
+  local influence by counterfactually ablating the observed environment response, anchors this
+  influence to the final outcome through a terminal hindsight score, and fuses the two signals
+  with a confidence gate to reattribute credit across turns" — improving existing RL algorithms
+  "with negligible computational overhead" across long-horizon agentic tasks.
+- **Applies to us?** Strongly — the theory paper for carrier tasks: their deciding reads are
+  early-turn actions whose episode-level advantage is noise-dominated, exactly FOLIA's failure
+  case. The counterfactual ablation (withhold the observation, re-estimate) is executable in our
+  deterministic mock world, and its anchor is terminal hindsight rather than a learned value —
+  constraint-clean in shape. Full text needed before building (what stands in for the re-roll
+  under a "rollout-free" claim, and how the hindsight score is computed); multi-turn agentic
+  benchmarks, ICLR 2027.
+
+### FocalRL — Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning ([arXiv:2612.37570](https://arxiv.org/abs/2612.37570), 2026; ICLR 2027) (new, evening)
+
+- **Takeaway:** Policy-gradient analysis of the gap between GRPO's trajectory-level advantage
+  and ideal action-specific credit: "value shifts inherited from preceding history and
+  stochasticity in subsequent interactions," with "sharp value changes ... concentrated at a
+  small fraction of actions." FocalRL repairs failed trajectories locally: "an LLM-based locator
+  first identifies consequential errors in failed trajectories and generates rubrics specifying
+  the desired corrections," then "restore[s] the interaction state before each identified error
+  and sample[s] bounded local continuations, which are evaluated against the repair rubrics,"
+  combining "rubric-scored local groups with outcome-scored full-trajectory groups" — beating
+  GRPO and most related methods at the same rollout budget on BrowseComp, GAIA, and SWE-bench
+  Verified; a deep-research agent on Qwen3.5-9B "achieves 57.9% accuracy on BrowseComp, setting
+  a new state-of-the-art among sub-10B models."
+- **Applies to us?** Strongly — the group-relative form of AgentPRM's MC-from-state applied to
+  *repair*: our one-fail near-misses are precisely "consequential error + otherwise-sound
+  trajectory," and state-restore before the failing turn is free in our deterministic world. The
+  local-group mechanism manufactures within-group variance around the deciding turn without
+  touching the task pool. Caveats: the locator and rubric scoring are LLM-judge components in
+  the credit path (constraint ruling needed), 9B base, binary outcome rewards.
+
+### CreditBench — Counterfactual Ground Truth for Credit Assignment in Agent Trajectories ([arXiv:2612.35807](https://arxiv.org/abs/2612.35807), 2026) (new, evening)
+
+- **Takeaway:** Builds the missing evaluation layer for step-credit methods: "a recorded
+  trajectory is replayed at the boundary between the agent harness and the language model,
+  branched after a chosen step, and continued live by the same policy, so the empirical success
+  rate of the continuations estimates the value of the state after that step and the difference
+  between consecutive steps estimates the advantage of the action taken." CreditBench releases
+  980 trajectories over data-analysis, data-lake QA, and spreadsheet-manipulation benchmarks
+  with value/advantage/cost labels on 2,589 steps and confidence intervals. Evaluating twelve
+  credit assigners (nine LLM judges): "the best judges recover the sign of a decisive step's
+  advantage on 77-79% of the steps they commit to and locate the step that decided the run in
+  39% of trajectories, but no judge recovers the size of an advantage," and "without the outcome
+  sign accuracy falls to chance for most judges." Human step-correctness labels "rank the judges
+  like our attribution metrics (Kendall 0.6) and unlike our sign-accuracy metric (0.06)" — "a
+  fair proxy for choosing a culprit finder and a poor one for choosing a training signal."
+- **Applies to us?** Strongly, twice. (a) Pre-build validation: our deterministic mock world
+  computes this counterfactual ground truth exactly, at branch cost only — a local CreditBench
+  on existing traces prices any step-credit arm's fidelity before a training run. (b) The
+  magnitude result is the quantitative case for executable marking over judge marking: LLM
+  annotators (DARS's API/distilled annotators, FocalRL's locator) cannot recover advantage
+  sizes, so the constraint-clean path (assertion-driven events) is also the empirically sound
+  one. Spreadsheet-manipulation domain is the nearest benchmark family to ours.
+
+### SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution ([arXiv:2505.20732](https://arxiv.org/abs/2505.20732), 2025) (new, evening)
+
+- **Takeaway:** Reward-redistribution framing: "the ultimate completion of a task emerges from
+  the cumulative progress an agent makes across individual steps," so SPA "decomposes the final
+  reward into stepwise contributions, each reflecting its incremental progress toward overall
+  task completion." It trains "a progress estimator that accumulates stepwise contributions over
+  a trajectory to match the task completion," and during optimization "combine[s] the estimated
+  per-step contribution with a grounding signal for actions executed in the environment."
+  Consistent gains on Webshop, ALFWorld, and VirtualHome (+2.5% average success, +1.9% grounding
+  accuracy) over the state-of-the-art method.
+- **Applies to us?** Partially — the learned-estimator pole of the step-credit design space that
+  SCPO positions itself against (SCPO is value-free; SPA trains a scorer, putting it in the
+  Math-Shepherd ruling family). The transferable fragment is the grounding signal: step rewards
+  should be conditioned on executable action validity, which our mock world already emits.
+  Useful as the baseline arm in any step-credit A/B and for its VirtualHome datapoint; 2025
+  evidence, models unstated in the abstract.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -827,6 +946,16 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   beat trajectory-level GRPO at negligible overhead, and Depth Before Breadth (arXiv:2611.24697)
   decomposes the advantage itself (reaching a more-solvable-state vs completing from there) around
   the policy's capability region — the direct formalization of our one-fail near-misses.
+  *(Evening pass additions, 2026-12-25:)* the step-credit implementation question is now answered
+  at the mechanics level in reward-design.md's loop-question section (SCPO/DARS full texts); this
+  note adds the surrounding cluster — HCAPO (hindsight credit at 7B, LLM-as-critic), HGPO
+  (context-inconsistency bias in anchor-state grouping — a second, independent strike against the
+  GiGPO route our #E078 pre-check already failed), FOLIA (early-turn credit failure — the
+  carrier-task theory; counterfactual observation ablation), FocalRL (state-restore local repair
+  groups at the deciding turn, Qwen3.5-9B), CreditBench (counterfactual ground-truth validation —
+  judges recover signs at 77-79% but no magnitudes; executable marking is the sound path), and
+  SPA-RL (the learned-estimator redistribution baseline). The reward-side answer and this
+  estimator-side menu compose into a concrete stage-9 design.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -900,7 +1029,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
 ## Open questions / gaps
 
 - **HCAPO** (hindsight credit assignment for policy optimization, referenced inside the CA survey,
-  arXiv:2604.09459) — not yet fetched; first candidate for the next pass.
+  arXiv:2604.09459) — fetched and entered this pass (arXiv:2603.08754, full entry above); the
+  survey's remaining leads stay open.
+- **Step-credit composition without anchor states (2026-12-25 evening pass).** SCPO's mechanics
+  are built on GiGPO's anchor states, which our traces fail to provide (#E078); the plain-GRPO
+  transplant routes through DARS's anchor-free token interface or RLPgR-style bounded rescaling —
+  the full derivation and the residual (rule-based marking, LoRA, pc anchor) live in
+  reward-design.md's loop-question section. FOLIA and FocalRL are the full-text reads to do
+  before any estimator-side build; CreditBench's replay protocol is the local validation to run
+  first (free in our deterministic world).
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
 - **Constraint rulings needed before building:** whether a frozen reference model used only as a
@@ -966,3 +1103,8 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
 - **Unverified leads from the midday searches** (fetch and vet next time): exploration-bias
   mitigation for multi-instruction-following RL (arXiv:2608.23830); outcome-based exploration
   analysis showing RL reducing effective diversity even on the training set (arXiv:2509.06941).
+  *(Evening pass additions:)* RTMC — step-level credit assignment via rollout trees
+  (arXiv:2604.11037, cited in SCPO's bibliography; tree-rollout credit, adjacent to ARPO's
+  branching); SPEAR — self-imitation with progressive exploration for agentic RL (cited by SCPO
+  as replaying whole successful trajectories from a buffer; re-source the arXiv ID before citing
+  onward).
