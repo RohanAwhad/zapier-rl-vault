@@ -73,7 +73,13 @@ usernames, or credentials. Sanitize before writing.
   (efficiency credit among passing trajectories only); BudgetMix (arXiv:2611.06483,
   small-model-capacity.md) — vary interaction budgets during training instead of shaping.
   Adopt RLVP's design rules as #E077 pre-registered checks; use 2610.28409's sigmoid finding for
-  the ramp shape.
+  the ramp shape. *Overnight update (2026-12-25, reward-design.md):* the outcome-conditioned
+  mirror now exists — penalize-length-only-on-correct works (26% shorter, accuracy held) while
+  penalize-every-answer collapses to 3-token outputs with reward still rising, because in all-fail
+  groups the penalty is the only within-group variance (arXiv:2612.23441) — the sharpest published
+  risk analysis for #E077's failing-only form; and ALP (arXiv:2506.05256) supplies the safeguard:
+  gate β by per-prompt solve rate so never-pass tasks explore unhindered. Pre-registered checks
+  now include the collapse signature (reward rising while lenient accuracy falls).
 
 ## 2026-12-24 — Success-conditional resampling: does replacing zero-advantage groups mid-batch beat post-hoc filtering?
 - **Question:** DAPO's dynamic sampling resamples until the batch holds enough informative groups. Has anyone measured this at small scale with GRPO where zero-advantage share is 20-35%? What's the gain over our current post-hoc filter?
@@ -92,7 +98,15 @@ usernames, or credentials. Sanitize before writing.
   DA3PO (dynamic-sampling filtering amplifies incorrect responses on hard prompts), AVSPO
   (zero-rollout virtual samples), Aperture (split-probability probe prior at 1.7B/4B), and RESCUE
   (hindsight relabeling of zero-gradient groups): the literature favors cheaper-than-resampling
-  repairs at every turn.
+  repairs at every turn. *Overnight update (2026-12-25, agentic-rl-methods.md):* the efficiency
+  question is now answered from the selection side — TSC (arXiv:2611.39369) reaches DAPO's
+  accuracy at ~half the rollouts by predicting split prompts before generation (one-shot
+  filtering recovers half to two thirds of its gain; a graded-reward research-agent arm included),
+  so mid-batch resampling is rollout-dominated at small scale in published evidence; and the
+  filter-metric audit (arXiv:2609.13866) shows filter *semantics* are safety-critical under shaped
+  rewards — binary-outcome filtering holds (EM 0.754) where shaped-score filtering collapses
+  (0.040) at Qwen2.5-1.5B LoRA — a pre-registered config candidate: key the filter on binary pass,
+  keep pc for the advantage. The same-trainer config diff stays decisive.
 
 ## 2026-12-24 — Environment-composition scaling at fixed row count: DB profiles vs new specs?
 - **Question:** SynthAPI + How-Data-Scales say environment diversity beats task count (α_env 0.41 > α_task 0.26) — but both train by distillation. Any pure-RL evidence that multiplying DB profiles per spec (S=2-4) at fixed spec count beats new specs?
@@ -136,7 +150,15 @@ usernames, or credentials. Sanitize before writing.
   (+37% solution coverage at no pass@1 loss — trivial under LoRA) (arXiv:2608.29188). Caveats:
   all evidence is single-turn reasoning or multimodal at full parameter; breadth-tied process
   rewards and step-level credit for retention remain unpublished. #E080's R3 ≥ 0.9x gate stays
-  decisive, now designed against a published menu.
+  decisive, now designed against a published menu. *Overnight update (2026-12-25, RL pass,
+  reward-design.md):* breadth-tied process rewards are now published — potential-based diversity
+  incentives with anti-hacking heuristics (DIVER, arXiv:2509.26209), step-level
+  diverse-action/state-transition rewards (DPEPO, arXiv:2604.24320), duplicate-observation
+  penalties (PSE, arXiv:2610.25957) — and SCPO (arXiv:2606.25852) supplies step-level credit for
+  the useful progress inside *failed* rollouts via successful-sibling comparison, the reward-side
+  mirror of the misattribution half of this question. Still unpublished: tying them to retention
+  across stage transitions and reads-style breadth measurement in a conversion stage — the R3
+  gate stays decisive, now with a reward-side menu to draw from.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?

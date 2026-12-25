@@ -32,11 +32,12 @@ verdict is argued against these constraints and pain points, nothing else.
 ## Index
 
 All notes were ingested or re-verified on 2026-12-24 (first full pass; several notes
-carry forward a 2026-12-19/23 seed pass, marked per entry).
+carry forward a 2026-12-19/23 seed pass, marked per entry). Agentic-rl-methods and
+reward-design were re-ingested in the 2026-12-25 overnight pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
-| [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
+| [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 50 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 38 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing) | 2026-12-25 | 38 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
@@ -44,12 +45,12 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR | 2026-12-24 | 18 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 26 |
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, information-theoretic view of zero-variance groups | 2026-12-24 | 22 |
-| [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
+| [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards, conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 27 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, RL plumbing failure modes | 2026-12-24 | 19 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (337 total).
+Counting rule: "papers" is the number of full template entries per note (350 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -115,7 +116,12 @@ release posts / repository documentation in
   interpolation. No repair is validated in a multi-turn partial-credit agent, and none measures
   distinct-reads breadth — the R3 gate stays locally novel. *Update (2026-12-25 midnight curriculum
   pass; arXiv:2606.03087, 2611.04061, 2608.29188, 2609.13443, 2508.13755, 2608.18574, 2607.04364,
-  2608.01743, 2607.10481.)* Carried by
+  2608.01743, 2607.10481.)* *Update (2026-12-25 overnight RL pass):* the reward-side complement
+  now exists — breadth-tied process rewards (DIVER arXiv:2509.26209; DPEPO arXiv:2604.24320; PSE
+  arXiv:2610.25957) and new-progress-only step credit (SCPO arXiv:2606.25852) can pay for distinct
+  useful reads inside failing rollouts — but no paper ties them to retention across stage
+  transitions or measures reads-style breadth in a conversion stage; step-level retention credit
+  stays unpublished (reward-design.md). Carried by
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
   [distillation-and-warm-start.md](distillation-and-warm-start.md); couples to the entropy-decay
   theme.
@@ -140,7 +146,14 @@ release posts / repository documentation in
   prompts per problem and mix prompt-induced with sampling-induced variation inside
   one GRPO group, so every group carries conditioning variance even when the reward
   is deterministic (arXiv:2605.12484, arXiv:2602.14697, prompt-optimization.md).
-  Carried by
+  *Update (2026-12-25 overnight RL pass):* the frontier is now priced — pre-generation
+  predictive selection (TSC, arXiv:2611.39369) reaches DAPO's accuracy at ~half its
+  rollouts with one-shot filtering recovering only half to two thirds of the gain, the
+  filter *metric* is safety-critical under shaped rewards (binary-outcome filtering holds
+  where shaped-score filtering collapses, at 1.5B LoRA; arXiv:2609.13866), Prism-GRPO
+  (arXiv:2608.17423) proves quality-spectrum splitting never raises the discard rate,
+  and RC-GRPO (arXiv:2602.03025) manufactures within-group diversity via conditioning
+  instead of resampling. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
@@ -288,7 +301,15 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    RIDGE (arXiv:2610.25330) beats dynamic sampling with 29.6% fewer rollouts and
    32.7% fewer tool calls via posterior banding, and the group-std identity
    (arXiv:2607.00152) unifies the operations — the local same-trainer config diff
-   remains the decisive experiment.
+   remains the decisive experiment. *Update (2026-12-25 overnight pass):* the
+   efficiency question is now answered from the selection side — TSC
+   (arXiv:2611.39369) reaches DAPO's accuracy at ~half the rollouts by predicting
+   split prompts before generation (one-shot filtering recovers half to two thirds of
+   its gain; a graded-reward research-agent arm included), so published evidence says
+   mid-batch resampling is rollout-dominated at small scale — and the filter-metric
+   audit (arXiv:2609.13866) adds a pre-registered config candidate: key the
+   zero-advantage filter on binary pass, not the pc score (phantom-advantage
+   collapse at 1.5B LoRA otherwise). The same-trainer config diff stays decisive.
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -315,7 +336,15 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    Pass@K and Pass@1 gains; retention terms arXiv:2607.04364, arXiv:2608.01743,
    arXiv:2607.10481; checkpoint interpolation arXiv:2608.29188). Breadth-tied process rewards
    and step-level credit for retention remain unpublished; #E080's R3 gate stays decisive,
-   now designed against a published menu.
+   now designed against a published menu. *Update (2026-12-25 overnight RL pass,
+   reward-design.md):* breadth-tied process rewards are now published — potential-based
+   diversity incentives with anti-hacking heuristics (DIVER, arXiv:2509.26209), step-level
+   diverse-action/state-transition rewards (DPEPO, arXiv:2604.24320), duplicate-observation
+   penalties (PSE, arXiv:2610.25957) — and SCPO (arXiv:2606.25852) supplies step-level credit
+   for the useful progress inside *failed* rollouts via successful-sibling comparison, the
+   reward-side mirror of the misattribution problem. Still unpublished: tying any of them to
+   retention across stage transitions, and reads-style breadth measurement in a conversion
+   stage — #E080's R3 gate stays decisive, now with a reward-side menu to draw from.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -370,7 +399,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    4.56% → 0.79% with capability retention). The "no ingested paper" sentence above
    is superseded; what remains open is LoRA × per-assertion partial credit — our
    #E076 twin readout is now a replication-with-novelty. The CI-RL/PrivacyAlign
-   cluster elevation and the abstention full texts stay open.
+   cluster elevation and the abstention full texts stay open. *Update (2026-12-25
+   overnight pass, reward-design.md):* the checking side now has theory — outcome
+   rewards underpay checking by construction, the violation floor on denied requests
+   is bounded below by the unchecked-success rate, and upweighting denied requests
+   inside the GRPO group partially reverses violation growth (arXiv:2612.40924) — a
+   mixture-weighting lever for the twin design, with the 0.05-denial datapoint
+   pricing the floor for restraint-data mixtures.
 6. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
    core requirement). Ingest PSP (privileged hints — pending the hint-authoring ruling),
    Depth Before Breadth, Where-to-Start, and the prefix-replay spec (SOAR is now covered:
@@ -506,7 +541,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     component. *The architectures pass adds the training-side mechanism
     (arXiv:2611.26172, reasoning-models-and-rl.md): fixed rollout caps become learned
     constraints — budget variation during training (BRPO, arXiv:2505.13438), not just
-    eval-time penalties, shapes what the cap costs.*
+    eval-time penalties, shapes what the cap costs.* *Update (2026-12-25 overnight
+    pass, reward-design.md):* the published outcome-conditioned mirror now exists —
+    penalize-length-only-on-correct works (26% shorter at held accuracy) while
+    penalize-every-answer collapses to 3-token outputs with reward still rising,
+    because in all-fail groups the penalty is the only within-group variance
+    (arXiv:2612.23441) — a direct risk analysis for #E077's failing-only form — and
+    ALP (arXiv:2506.05256) supplies the missing safeguard: gate β by per-prompt
+    solve rate so never-pass tasks explore unhindered. The failing-only condition
+    stays novel; its pre-registered checks now include the collapse signature
+    (reward rising while lenient accuracy falls) and the solve-rate gate.
 14. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).

@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: private loop literature note
 ---
 
@@ -23,7 +23,11 @@ Dr. GRPO were re-verified against their arXiv abstracts in this pass. Items mark
 searched, fetched and quoted from arXiv abstract pages on 2026-12-24. Anything not verifiable is
 flagged inline. A second pass the same day (2026-12-24 evening) added the entries marked
 **(new, evening)** — same verification standard, abstract pages fetched directly; the three
-loop-questions routed to this topic pair were its search priorities.
+loop-questions routed to this topic pair were its search priorities. A third pass
+(2026-12-25 overnight) added the entries marked **(new, overnight)** — same standard; its
+priorities were the two evening partials (conditional turn shaping, dynamic sampling vs
+post-hoc filtering) and the breadth-tied-process-reward gap jointly owned with the
+curriculum note.
 
 ## Papers
 
@@ -99,6 +103,11 @@ loop-questions routed to this topic pair were its search priorities.
   trainer-continuity; turn-PPO is the named fallback if turn-level credit rework stalls, and its
   with/without-reasoning comparison protocol is the template for any probe run. Abstract carries no
   headline numbers.
+
+### VeilGRPO — Observation-Masked GRPO for Robust Multi-Turn LLM Agents (arXiv:2612.05497, 2026) (new, overnight)
+
+- **Takeaway:** Omission, truncation, and compression of historical tool results "alter the decision basis of LLM agents in multi-turn interaction tasks, whereas GRPO training under full observation does not optimize for these conditions." VeilGRPO samples full-context trajectories and, only at the update stage, randomly masks input tool observations and "excludes the immediately following response from the loss, without extra environment interaction." Masking alone is unreliable across environments; the combination beats standard GRPO in 14 of 16 three-seed ablation conditions. Robustness gains are large: WebShop 2.20% → 44.40% when only the latest tool observation is retained; ALFWorld 16.42% → 63.43% with only the latest interaction step; "in all 40 conditions where the baseline drops ≥10 percentage points, VeilGRPO drops less," including perturbations unseen in training (summary compression, missing newly-arrived feedback).
+- **Applies to us?** Strongly — the carrier-task failure mode (the deciding rule lives in a message the request only alludes to) is a decision-basis fragility: a policy optimized only under full history loses the rule exactly when history gets long or trimmed near the 25-turn cap. Our trainer already loss-masks tool returns; VeilGRPO composes with that (mask observations *and* exclude the next response) and is update-side only — no rollout bill. Local confound to check: interaction between masking and the 8192-token per-turn cap.
 
 ### TRACE — Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents (arXiv:2607.13988, 2026) (new)
 
@@ -469,6 +478,31 @@ loop-questions routed to this topic pair were its search priorities.
   policy: allocate per-prompt weight and group size by expected split probability (couples
   directly to Aperture's probe prior in the curriculum note) instead of uniform groups.
 
+### TSC — Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier (arXiv:2611.39369, 2026) (new, overnight)
+
+- **Takeaway:** "GRPO learns from a prompt only when the answers sampled for it receive different rewards"; on standard math datasets "about half of the generated answers (rollouts) fall in groups whose rewards are all equal." Filtering the pool once before training "cannot follow the model as it learns," and discarding zero-variance groups after generation (DAPO) "pays for the rollouts it discards." TSC instead predicts, *before generation*, which prompts will produce varied rewards and updates that prediction during training. It "increases the accuracy gain from training by about 32% while removing 55-96% of the zero-variance groups, without generating extra rollouts"; "DAPO needs about twice as many rollouts as TSC to reach the same accuracy"; one-shot pre-training selection recovers "half to two thirds" of TSC's gain. Beyond math: +28% accuracy gain on all-or-nothing code tests (uniform's best held-out accuracy at 63% of the rollouts), and on a research-agent task with graded rewards, uniform sampling's final score with fewer than half the rollouts.
+- **Applies to us?** Strongly — the first published head-to-head that prices DAPO-style resampling against pre-generation selection at small scale, and its graded-reward agent arm is the nearest published analogue of our partial-credit setting. It maps the frontier: one-shot filtering < online predictive selection, and mid-batch resampling dominated on rollout cost at matched accuracy. Composes with our post-hoc filter rather than replacing it (prediction happens before rollout; our filter runs after). Single-author, math-heavy evidence. This closes the efficiency half of the resampling-vs-filter loop question; the same-trainer config diff stays decisive.
+
+### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
+
+- **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
+- **Applies to us?** Strongly — our partial-credit reward *is* the quality spectrum, and this paper supplies the proofs we lacked: quality-split groups never raise the discard rate, and the success-outranks-failure ordering is the invariant to preserve as penalty components (e.g. #E077's turn ramp) are layered onto pc. The hacking-suppression datapoint (a quality score made a shortcut unprofitable) is replicable against our assertion suite. Domain is robotics/VLA; the theory is domain-free.
+
+### The Filter Metric is Safety-Critical: Phantom Advantages in Group-Relative RL under Shaped Rewards (arXiv:2609.13866, 2026) (new, overnight)
+
+- **Takeaway:** Under composite shaped rewards, "filtering... the shaped training score rather than the task outcome" lets all-fail groups with shaping spread pass the filter predicate; "standard-deviation normalization then promotes shaping differences among failures to full-size phantom advantages." Controlled GSM8K comparison at Qwen2.5-1.5B **with LoRA**: no filtering ends EM 0.080 ± 0.112, shaped-score filtering 0.040 ± 0.008, binary-outcome filtering 0.754 ± 0.005. On the verl DAPO trainer with model, data, reward and trainer fixed and only the metric changed, the score arm "requires no batch refill in any of 40 observed steps and ends at EM 0.160"; the accuracy arm refills 29/40 steps and ends at 0.763. "Disabling standard-deviation normalization avoids the observed collapse"; failure reproduces at 1.5B/7B on MATH and under GSPO. Prescription: "filtering under a composite reward should use a task-outcome signal whose semantics are independent of shaping."
+- **Applies to us?** Strongly — a live config check, in our exact regime (LoRA, shaped partial credit, zero-advantage filtering): our filter keys on the full pc score, so all-fail groups with pc spread pass and their shaping differences become the group's only gradient — the phantom-advantage pattern. Our un-normalized advantages (Dr. GRPO setting) are the paper's own mitigation, but the clean pre-registration is a filter arm keyed on binary pass with pc kept for the advantage. Single-author, small arm count (four runs/arm); verify the mechanics against our own trainer logs before acting.
+
+### RC-GRPO — Reward-Conditioned Group Relative Policy Optimization for Multi-Turn Tool Calling Agents (arXiv:2602.03025, 2026) (new, overnight)
+
+- **Takeaway:** SFT-then-GRPO "can stall when within-group reward variation is low (e.g., more rollouts in a group receive the all 0 or all 1 reward), making the group-normalized advantage uninformative." RC-GRPO treats "exploration as a controllable steering problem via discrete reward tokens": first fine-tunes a Reward-Conditioned Trajectory Policy on mixed-quality trajectories with reward-goal special tokens injected into prompts, so the model can "generate distinct quality trajectories on demand"; then, during RL, samples diverse reward tokens within each GRPO group and conditions rollouts on them. On BFCL v4 multi-turn, Qwen-2.5-7B-Instruct "surpasses all closed-source API models."
+- **Applies to us?** Partially — the RCTP stage is an SFT (non-compliant as published) and reward-conditioning tokens change the eval surface (ruling-gated). The transferable fragment is the variance-repair principle: within-group diversity can be *manufactured* by conditioning rather than paid for in resampling — the same trick as the prompt-population rollout groups in the prompt-optimization note. A prompt- or curriculum-side conditioning analogue stays inside the constraint.
+
+### T²PO — Uncertainty-Guided Exploration Control for Stable Multi-Turn Agentic RL (arXiv:2605.02178, 2026; ICML 2026 Spotlight) (new, overnight)
+
+- **Takeaway:** Instability in multi-turn RL "stems from inefficient exploration... policies continue to generate low-information actions that neither reduce uncertainty nor advance task progress," despite fine-grained credit and trajectory filtering. T²PO controls exploration at two granularities: token-level — monitor uncertainty dynamics and trigger a thinking intervention "once the marginal uncertainty change falls below a threshold"; turn-level — "identifies interactions with negligible exploration progress and dynamically resamples such turns to avoid wasted rollouts." Substantial gains in training stability, performance, and exploration efficiency on WebShop, ALFWorld, and Search QA.
+- **Applies to us?** Applies — the turn-level piece is dynamic sampling moved one level down: resample *turns* that made no exploration progress instead of whole groups, which matches our rollout economics (a 25-turn episode is expensive; a wasted turn is cheap to redo before it compounds). "Low-information action" is our echo/repeat-turn signature formalized. The token-level thinking intervention needs reasoning-mode machinery we do not control; take the turn-level rule.
+
 ### Does RL Really Incentivize Reasoning Capacity Beyond the Base Model? (arXiv:2504.13837, 2025) (seed)
 
 - **Takeaway:** Systematic pass@k study across model families, RLVR algorithms, and math/code/
@@ -645,7 +679,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   decisions live. TRACE turns a frozen reference into state values and credits each tool call by
   TD — our executable checkers can play the reference role. arXiv:2505.11821 supplies the
   turn-level GRPO formalization, and RSPO keeps outcome rewards as the objective while dense
-  rewards guide. These compose; they are not competing religions.
+  rewards guide. These compose; they are not competing religions. *(Overnight pass addition:)*
+  VeilGRPO (arXiv:2612.05497) adds the observation-robustness axis — update-stage observation
+  masking plus next-response loss exclusion composes with our existing tool-return loss mask and
+  targets the carrier-task fragility (decision rules lost when history is trimmed) at zero extra
+  rollout cost.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -656,7 +694,13 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   debias-plus-filter stack is a single coherent dial setting with a sampling-policy corollary
   (weight prompts and group sizes by expected split); and RIDGE (arXiv:2610.25330) shows the
   resampling bill is avoidable — posterior banding moved only by mixed groups beats dynamic
-  sampling at 29.6% fewer rollouts and 32.7% fewer tool calls.
+  sampling at 29.6% fewer rollouts and 32.7% fewer tool calls. *(Overnight pass additions:)* TSC
+  (arXiv:2611.39369) makes the frontier quantitative — pre-generation predictive selection reaches
+  DAPO's accuracy at half its rollouts, and one-shot filtering recovers only half to two thirds of
+  the gain — while the filter-metric audit (arXiv:2609.13866) shows the *semantics* of the filter
+  are safety-critical under shaped rewards (shaped-score filtering collapses where binary-outcome
+  filtering holds, at 1.5B LoRA), and Prism-GRPO (arXiv:2608.17423) proves quality-spectrum
+  splitting of same-outcome groups never raises the discard rate — our pc de-zeroing, with proofs.
 - **The restraint-vs-completion trade-off now has a mechanism.** arXiv:2608.00301 shows group
   normalization silently replacing designed penalties with an effective penalty of 1, drifting the
   act/abstain threshold while training reward rises — a failure that reads as success in training
@@ -675,7 +719,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   stackable: Clip-Higher, positive-advantage reweighting, forking-token masking, AEPO's
   entropy-aware advantages. Yue et al. vs ProRL frames the strategic question — RLVR mostly
   re-weights the base distribution unless KL control, reference resetting, task diversity, and
-  duration are all present, which our staged re-banding approximates.
+  duration are all present, which our staged re-banding approximates. *(Overnight pass addition:)*
+  T²PO (arXiv:2605.02178) adds a turn-level control — dynamically resample turns with negligible
+  exploration progress — formalizing our echo/repeat-turn signature as "low-information actions";
+  the reward-side half of the breadth problem now lives in reward-design.md (DIVER, DPEPO,
+  duplicate-observation penalties).
 - **Reward shape at small scale is a first-class variable.** Sparse exact-match is worst even on
   exact match (arXiv:2609.28765); fine-grained decomposition wins (ToolRL); dynamic thresholds
   beat fixed ones (Time-R1). Our partial-credit design is directionally supported — but
@@ -711,14 +759,28 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
 - **Between-training-seed variance** is unmeasured locally; arXiv:2609.28765's 3-seed protocol is
   the cheapest template.
 - **TraceGym / Envs-FORGE** circulate without IDs in the seed pass — re-source or drop.
-- **Filter-vs-resample at small scale (loop question, 2026-12-24 evening pass): partially
-  answered.** No published A/B of DAPO-style mid-batch resampling against post-hoc
-  zero-advantage filtering at our scale exists. What the pass added: the group-std identity
-  (arXiv:2607.00152) makes the config diff well-posed (both are operations on the group std, which
-  is the update size); RIDGE (arXiv:2610.25330) shows the resampling bill is real and avoidable
-  (29.6% fewer rollouts, 32.7% fewer tool calls than dynamic sampling); and the curriculum note
-  already carries DA3PO's dynamic-sampling defect on hard prompts and AVSPO's zero-rollout virtual
-  samples. The same-trainer config-diff experiment stays decisive locally.
-- **Turn-PPO / PlanPO / TACA implementation detail (2026-12-24 evening pass):** abstracts carry
-  the mechanisms but not the estimator equations; read full texts before building, same standing
-  rule as TRACE and RSPO.
+- **Filter-vs-resample at small scale (loop question, 2026-12-24 evening pass; further answered by
+  the 2026-12-25 overnight pass).** No published same-trainer A/B of DAPO-style mid-batch
+  resampling against post-hoc zero-advantage filtering in a multi-turn tool agent exists — but the
+  frontier is now mapped from the selection side: TSC (arXiv:2611.39369) reaches DAPO's accuracy
+  with ~half the rollouts by predicting split prompts *before* generation, and one-shot
+  pre-training selection already recovers half to two thirds of its gain, including on a
+  graded-reward research-agent task — published evidence that mid-batch resampling is
+  rollout-dominated at small scale. The group-std identity (arXiv:2607.00152) keeps the config
+  diff well-posed; RIDGE (arXiv:2610.25330) prices the resampling bill (29.6% fewer rollouts,
+  32.7% fewer tool calls); the curriculum note carries DA3PO's hard-prompt defect and AVSPO's
+  zero-rollout virtual samples. The same-trainer config-diff experiment stays decisive locally.
+- **Filter-metric semantics under partial credit (new, 2026-12-25 overnight pass).** The
+  phantom-advantage audit (arXiv:2609.13866) is the first LoRA-scale evidence that *what* the
+  zero-advantage filter keys on matters more than whether it filters: shaped-score filtering
+  collapsed where binary-outcome filtering held (EM 0.040 vs 0.754 at Qwen2.5-1.5B, LoRA, GSM8K).
+  Our filter keys on the full pc score with un-normalized advantages (the paper's own mitigation),
+  but the clean pre-registration is a binary-pass-keyed filter arm with pc kept for the advantage.
+  Verify our trainer's actual filter metric against logs before interpreting any pc-shaping result.
+- **Turn-PPO / PlanPO / TACA / overnight-pass implementation detail (2026-12-24 evening +
+  2026-12-25 overnight passes):** abstracts carry the mechanisms but not the estimator equations;
+  read full texts before building, same standing rule as TRACE and RSPO. Overnight-pass papers
+  needing full-text reads before any build: TSC's posterior/updates, Prism-GRPO's
+  gradient-alignment condition, VeilGRPO's masking schedule, T²PO's uncertainty estimator,
+  PSE's state-memory definition (reward-design.md), DPEPO's diversity-reward formulas
+  (reward-design.md).
