@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-25
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (midnight sync)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (morning sync; no milestones since midnight)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -113,3 +113,7 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   fired (< 46%): stage 8 awaits the human; the cycle-4 probe split the residue into
   optimization-bound vs information-bound (#E079), pricing the continue vs
   continue+hints branches.
+- **2026-12-25 (morning):** no milestones — the blocking ask remains unanswered;
+  stage 8 (#E080) stays blocked and only 0-token prep runs (the #E080
+  candidate-pool routing measurement; the #E077 read watcher). exp083 s650
+  holds; #E077's bounded hold runs toward ~03:00 UTC Dec 26 under silence.

@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-25
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (midnight sync)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (morning sync; verified unchanged since midnight)
 ---
 
 # finance-rl — experiment register
@@ -233,3 +233,10 @@ E required content, F required record. Eval protocol and decision rules:
   verbatim (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control); #E080's
   candidate-pool routing measurement runs as 0-token prep (measurement class, not
   funding). Stage 8 stays blocked either way.
+- **2026-12-25 (morning):** verified — no status changes since midnight: the blocking
+  ask is still unanswered (#E080 blocked, #E081 dormant), and #E077 holds under its
+  bounded courtesy toward ~03:00 UTC Dec 26. Folded from the 2026-12-25
+  eval-methodology pass: a −0.8 two-run pass null is an unresolved equivalence
+  question — TOST at a pre-declared margin certifies, churn-beside-net-delta is the
+  cheap diagnostic — so #E076's refutation rests on its failed-count and breadth
+  bars (failed +13.4*/+8.4*, distinct reads −6.2*), not the pass delta alone.
