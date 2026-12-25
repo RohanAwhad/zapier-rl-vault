@@ -252,6 +252,68 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   anti-collapse interventions. Any VEPO-style objective change must stay within the
   verifiable-reward constraint.
 
+### Recurrent-State Dynamics and Trust-Region Anchoring in Hybrid Linear-Attention LLMs Under RLVR ([alphaXiv](https://www.alphaxiv.org/abs/2612.recurrent-state-dynamics-trust-region-anchoring-hybrid-rlvr), 2026) (new, evening)
+
+- **Takeaway:** Mechanistic study of exactly our architecture class: hybrid models
+  "such as Qwen3.5-4B... interleave 24 Gated DeltaNet recurrent layers with 8
+  full-attention layers, yet post-training with reinforcement learning with verifiable
+  rewards (RLVR) still constrains only short-horizon output-token probabilities." Under
+  high-LR unnormalized output-KL GRPO (lr 5e-5, single seed), hybrid Qwen3.5-4B "loses
+  20.83 percentage points on 16K RULER and 41.67 points on 16K Variable Tracking while
+  keeping exact-copy NIAH-MK at 100.0%," whereas pure-Transformer Qwen3-4B "loses 0.00
+  points at 16K" (difference-in-differences -16.67/-33.33 pts, p = 0.0036/0.0025);
+  freezing all 24 recurrent layers "still leaks 0.1413 peak drift through upstream
+  representation shifts." The decisive control: "moving to a stabilized low-learning-rate
+  trainer (sequence-mean normalization, zero-variance prompt masking, lr = 2 × 10⁻⁵)
+  eliminates 16K and 28K RULER forgetting across every tested arm." RSA-GRPO-Neg —
+  penalizing chunk-boundary Frobenius recurrent-state drift on negative-advantage
+  rollouts only, with βKL = 0 — cuts final late-layer drift 13.7× below a differential
+  two-LR LoRA arm and wins zero-shot procedural arithmetic by +14.93 points (3 seeds)
+  while remaining "statistically indistinguishable" on held-out math and RULER; state
+  anchoring "does not prevent output-head entropy explosion under unnormalized GRPO."
+- **Applies to us?** **Yes — the first study found of GatedDeltaNet hybrids under GRPO
+  with a LoRA arm, closing this note's zero-literature gap.** Three transfers:
+  (a) the long-context forgetting risk of our architecture class is
+  trainer-regime-dependent, and their stabilizers (sequence-mean normalization,
+  zero-variance prompt masking, lower LR) are checkable config items before we blame
+  the adapter; (b) chunk-boundary Frobenius state drift is a cheap stage-health metric
+  we do not log; (c) output-KL does not constrain the recurrent state — a mechanism
+  class for silent long-horizon degradation that our 25-turn episodes would surface as
+  task failures. Caveats: single-author, alphaXiv-native (not peer-reviewed), key
+  comparisons single-seed or n=3 — weight accordingly.
+
+### Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention ([arXiv:2605.22791](https://arxiv.org/abs/2605.22791), 2026; NeurIPS 2026) (new, evening)
+
+- **Takeaway:** Delta-rule linear attention's edit "still uses a single scalar gate to
+  control two different things: how much old content to erase on the key side and how
+  much new content to commit on the value side." Gated DeltaNet-2 separates them with
+  "a channel-wise erase gate b_t and a channel-wise write gate w_t," "reducing to KDA
+  when both gates collapse to the same scalar and to Gated DeltaNet when the decay also
+  collapses." At 1.3B parameters on 100B FineWeb-Edu tokens it achieves "the strongest
+  overall results among Mamba-2, Gated DeltaNet, KDA, and Mamba-3 variants," with the
+  advantage "most pronounced on long-context RULER needle-in-a-haystack benchmarks."
+- **Applies to us?** Architecture context, not recipe — our base ships the scalar-tied
+  Gated DeltaNet this paper generalizes. Two uses: it names the design limitation
+  (erase/write coupling) of the memory our LoRA adapters write into, and it implies
+  that any long-context degradation we measure is architectural (fixable only by a
+  next-gen base), not adapter-side. No RL or fine-tuning content.
+
+### Kimi Linear: An Expressive, Efficient Attention Architecture ([arXiv:2510.26692](https://arxiv.org/abs/2510.26692), 2025) (new, evening)
+
+- **Takeaway:** "A hybrid linear attention architecture that, for the first time,
+  outperforms full attention under fair comparisons across various scenarios --
+  including short-context, long-context, and reinforcement learning (RL) scaling
+  regimes." Kimi Delta Attention "extends Gated DeltaNet with a finer-grained gating
+  mechanism"; a 3B-activated/48B-total layerwise hybrid of KDA and Multi-Head Latent
+  Attention "outperforms full MLA with a sizeable margin across all evaluated tasks,
+  while reducing KV cache usage by up to 75%."
+- **Applies to us?** **Partially — the healthy-end anchor for our architecture class:**
+  GatedDeltaNet-family hybrids hold up under RL scaling regimes at frontier scale,
+  countering the worry that hybrid memory is inherently RL-fragile. Scale and recipe
+  mismatch flagged: 48B-total MoE with a full post-training stack, not 4B LoRA GRPO.
+  Pairs with the alphaXiv study above, which shows the fragile end under unstable
+  trainers.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -300,6 +362,15 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   answer to eval-noise-driven decision costs. Deterministic single-check failures (zero
   GRPO variance) should make our trajectories *more* predictable than math RLVR, not
   less.
+- **(Evening pass) GatedDeltaNet-under-RL is no longer zero literature — and the first
+  evidence points at the trainer regime, not the adapter.** The controlled
+  hybrid-vs-Transformer comparison (alphaXiv study above) localizes long-context
+  forgetting to the hybrid's recurrent state under unstable GRPO, but stabilization
+  (sequence-mean normalization, zero-variance prompt masking, lower LR) eliminated it in
+  every tested arm; recurrent-state anchoring (RSA-GRPO-Neg) was a targeted extra, not a
+  prerequisite. Architecture context (Gated DeltaNet-2, Kimi Linear) brackets the design
+  space. Open for us: whether differential LR across recurrent vs attention LoRA targets
+  (their M3 arm) matters under partial-credit rewards — a candidate config ablation.
 
 ## Open questions / gaps
 
@@ -309,7 +380,13 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   advantages over heterogeneous trajectories — is unstudied.
 - **GatedDeltaNet / linear-attention hybrids as LoRA targets: zero literature found.**
   Our module mix is untested territory; published module-coverage conclusions are
-  hypotheses here, not guarantees.
+  hypotheses here, not guarantees. **Partially answered (2026-12-24 evening pass):** a
+  controlled hybrid-vs-Transformer study of exactly our stack (Qwen3.5-4B, 24 GDN + 8
+  attention layers, GRPO with a LoRA arm) now exists on alphaXiv (full entry above) —
+  trainer-regime stabilization, not adapter geometry, was the decisive factor there;
+  Gated DeltaNet-2 (arXiv:2605.22791) and Kimi Linear (arXiv:2510.26692) supply the
+  architecture context. Still missing: rank/LR guidance for recurrent-layer targets
+  specifically, and any evidence under partial-credit multi-turn rewards.
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -333,4 +410,11 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   entropy-dynamics diagnosis of RLVR instability ([arXiv:2611.36306](https://arxiv.org/abs/2611.36306));
   Exploration Hacking ([arXiv:2604.28182](https://arxiv.org/abs/2604.28182)); and the
   Shi et al. (2024) SFT layer-concentration claim (top 30% of layers carry >80% of
-  gradient signal) cited second-hand by arXiv:2605.07366.
+  gradient signal) cited second-hand by arXiv:2605.07366. *(Evening pass: 2611.36306's
+  abstract was fetched this pass and the paper ingested as a full entry in
+  reasoning-models-and-rl.md — entropy is that note's topic; the rest remain leads.)*
+- **Evening-pass leftovers (2026-12-24):** no paper yet measures effective-vs-nominal
+  LoRA rank under GRPO spectral concentration as training proceeds (our own SVD logging
+  remains the only path); rank x LR sweeps under RL and intruder dimensions under RL
+  are still absent; the alphaXiv hybrid study is single-author and needs replication
+  before any config change; merging under verifiable-reward GRPO remains untested.

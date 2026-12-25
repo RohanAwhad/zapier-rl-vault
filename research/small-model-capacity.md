@@ -10,6 +10,9 @@ seed: none — built from scratch in this pass
 
 First pass (2026-12-24): 15 papers. Every entry verified against the arXiv abstract page or the official arXiv API the same day; all numbers below are quoted from those abstracts, not memory. Unverified details are flagged inline.
 
+Evening architectures pass (2026-12-24): +4 papers (one promoted from the cut list in the
+gaps below), same verification rule.
+
 ## Papers
 
 ### Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? (arXiv:2504.13837, 2025)
@@ -87,6 +90,81 @@ First pass (2026-12-24): 15 papers. Every entry verified against the arXiv abstr
 - **Takeaway:** Under a common cold-start GRPO protocol, "LoRA exhibits rank collapse: performance remains broadly stable at low rank, then fails abruptly as rank increases. On DeepMath-Hard... accuracy drops from 73.1% at r=64 to 4.7% at r=128." DoRA and QuanTA "remain stable over a wider tested optimization region and are competitive with [full fine-tuning] while updating less than 0.6% of the model parameters." Spectral analysis: "collapsed LoRA concentrates its update energy into relatively few effective directions." Proposes a "Model Maturity Hypothesis" tying best adaptation geometry to pre-training. TMLR 10/2026.
 - **Applies to us?** Yes — our LoRA r16 sits in the stable regime, so outright rank failure is unlikely, but the spectral finding (update energy concentrating into few directions) is a mechanistic echo of our search-breadth collapse: the adapter geometry itself may be too low-rank to express diverse tool strategies. A cheap r16-vs-DoRA ablation tests whether breadth loss lives in the adapter. Evidence is at 8B bases (flagged).
 
+### Diversity-Preserving RLVR via Information Projection (arXiv:2612.38168, 2026; ICLR 2027) (new, evening)
+
+- **Takeaway:** GRPO "can also over-sharpen model output distributions, suppressing
+  alternative correct responses and reducing solution diversity"; βBPO seeks "the policy
+  that best preserves the response diversity of the base model at a target expected
+  reward" via information projection under β-Bregman divergences, with divergence from
+  the base policy as "a proxy for diversity loss." In tabular settings the projection
+  flow provably "minimizes the corresponding divergence from the base policy at every
+  attained reward level"; on math reasoning βBPO "maintains competitive Pass@1 while
+  improving Pass@k at large sampling budgets, and achieves the KL-divergence-accuracy
+  Pareto frontier." (On Qwen3-4B the paper reports a Pass@1024 of 61.1% vs 57.3% for the
+  runner-up — read from the paper body via PDF text, not the abstract.)
+- **Applies to us?** Yes — the breadth-collapse mechanism made principled and
+  controllable. Our channels-tried collapse (3.19 → 1.56) is the behavioral shadow of
+  exactly the over-sharpening they name, and the fix is an objective-level change
+  (constraint-legal: no SFT, no distillation) with our model class (Qwen3-4B) in the
+  evidence base. Caveats: math domains; and preserving diversity among *correct*
+  responses does not install behavior the base never samples — it protects the pass@k
+  tail, which matters for interpreting the never-pass probe, not for conversion itself.
+
+### Nanbeige4.2-3B: Unlocking Agentic Capabilities in a Compact Model (arXiv:2607.22083, 2026) (new, evening)
+
+- **Takeaway:** A "compact general agentic model with 3B non-embedding parameters,"
+  pretrained "from scratch on 28T tokens with a Looped Transformer that reuses the layer
+  stack to increase capacity without adding parameters." Post-training applies
+  "mixed-mode RLHF over Think and Non-Think responses," "length-controlled reasoning RL
+  to balance accuracy and reasoning efficiency, and agentic RL with outcome and process
+  rewards to stabilize long-horizon training"; it "outperforms larger models, including
+  Qwen3.5-9B and Gemma4-12B, across diverse agentic benchmarks."
+- **Applies to us?** Yes, as calibration for the capacity question: a 3B model beating
+  our base's larger sibling on agentic benchmarks says sub-4B agentic competence is not
+  parameter-limited — the gap to 59% is recipe and signal, not size. Two
+  constraint-legal knobs to consider: length-controlled reasoning RL and Think/Non-Think
+  mixed-mode treatment. The SFT/RLHF components of their stack are banned for us, and
+  LoRA is unmentioned (full-parameter post-training).
+
+### Training Small Language Models for Transferable Tool Selection (arXiv:2610.31483, 2026) (new, evening)
+
+- **Takeaway:** Tool selection over >10K-tool corpora: "Tool descriptions cannot all fit
+  in context, and relevance-based retrievers only rank tools without knowing which are
+  actually needed." A small open model trained via RL does the selection job
+  proprietary-LLM-driven retrievers did: "On ToolBench, a Qwen3-8B model post-trained
+  with our recipe outperforms Llama-4-Maverick (402B)," and "the trained model transfers
+  directly to different retrievers and generalizes to new tool corpora in different
+  domains."
+- **Applies to us?** Partially. Evidence that RL installs a focused tool-selection
+  competence at the top of our band (8B) that beats a 402B generalist — supports the
+  bet that selection behavior is trainable at small scale. Their setting is single-shot
+  selection over a retrieval corpus, not multi-turn execution; our per-task named tools
+  make selection trivial by construction, so the transferable piece is the
+  robustness/transfer finding (selection survives retriever and corpus changes),
+  adjacent to our schema-rendering pain point.
+
+### Towards Robust Reinforcement Learning for Small-Scale Language Model Agents (arXiv:2607.25091, 2026) (new, evening — promoted from this note's cut list)
+
+- **Takeaway:** PPO on 70M-410M models (Pythia-70M/160M/410M, SmolLM2-135M/360M on
+  TinyStories, CNN/DailyMail, Wikitext-103) surfaces "three reproducible failure modes":
+  "silent LoRA parameter freezing in standard PEFT/TRL pipelines, numerical overflow in
+  importance ratios when using bfloat16, and catastrophic policy collapse due to
+  reward-model error." Fixes: "a merge-and-reinitialize adapter technique, float32
+  precision during PPO updates, and a three-layer safety mechanism comprising reward
+  whitening, importance-ratio guarding, and weight rollback." Proposes a
+  capacity-headroom hypothesis: PPO performance at the SLM scale "depends on both a
+  fluent supervised model (PPL<20) and a discriminative reward signal, rather than on
+  the number of model parameters" (IEEE SMC 2026).
+- **Applies to us?** Yes, despite the tiny scale and preference-reward setting.
+  (a) *Silent LoRA parameter freezing in standard PEFT/TRL pipelines* is a plumbing
+  failure that masquerades as a capacity null — worth a one-off audit that every target
+  module (GatedDeltaNet + attention + MLP) actually receives gradients. (b) bfloat16
+  importance-ratio overflow is a direct hazard for async GRPO — cheap to check in our
+  trainer. (c) The capacity-headroom hypothesis is the small-scale restatement of the
+  base-competence gate (ProRL): capacity is set by prior fluency + reward
+  informativeness, not parameter count — consistent with our "information, not
+  exploration" diagnosis (arXiv:2612.11854).
+
 ## Synthesis for the project
 
 - **The 42 never-pass carrier tasks sit on the field's live fault line.** One line (arXiv:2504.13837) says verifiable-reward RL cannot install behaviors the base model never samples; the counter-line (arXiv:2505.24864, 2507.12507) says prolonged, KL-controlled, reset-anchored RL can expand boundaries, gated on base competence and training duration. Small-scale tool-use evidence (arXiv:2612.28037, 2612.11854) lands in between: tasks the model cannot already solve need *information* — answer exposure through fine-tuning in their settings, or informative reward/rollout structure in ours. Decisive cheap experiment: run a base-model pass@k probe on the never-pass tasks. Occasional high-k passes → bet on ProRL-style prolonged training with reference resets. Never passes → the deciding rules must enter through the environment (rules-in-context à la arXiv:2611.15268, prefix-replay exposure à la arXiv:2605.05112, or ECHO-style observation supervision à la arXiv:2605.24517).
@@ -95,12 +173,15 @@ First pass (2026-12-24): 15 papers. Every entry verified against the arXiv abstr
 - **Restraint is trained, not default.** Expert-answer training teaches over-calling (2612.28037) and positives, not negatives, carry learning (2610.35981). Concrete implications: score correct restraint/refusal as first-class positive trajectories in our partial-credit reward, and audit the synthetic corpus for authoring artifacts (the refusal-template pitfall moved BFCL non-live accuracy 88.0 → 31.4 → 84.8) before attributing restraint failures to RL.
 - **The fully-RL constraint is viable but its role is narrow.** What RL demonstrably does at this scale: sharpen sampling efficiency within the base distribution (2504.13837), make already-solvable tasks reliable (2611.15268's pass^4 gains), and improve error recovery and long-horizon resilience rather than first-turn decisions (2611.06483). Where SFT would inject new knowledge, our constraint-compatible substitutes are observation-prediction auxiliary losses (2605.24517), environment/harness-carried rules (2611.15268), and rollout-structure manipulation (2605.05112).
 - **Our eval methodology gets independent support.** Pass@(K,T) (2611.06483) and pass^1/pass^4 splits (2611.15268) validate the nine-block paired protocol; both warn that turn-budget changes are confounds, so per-turn caps must be held fixed across any compared runs.
+- **(Evening pass) The boundary debate now has a mechanism on the amplification side and a dial on the sharpening side.** Thinking leakage (ingested in reasoning-models-and-rl.md; arXiv:2610.14270) shows NO-THINK RL gains on Qwen3 can largely be THINK-mode reactivation — a concrete mechanism for "RLVR re-weights, rarely installs." βBPO (arXiv:2612.38168) shows the complementary failure — over-sharpening that erodes pass@k — is a controllable objective property, not a law of GRPO. The base-model pass@k probe stays decisive; its interpretation now has named mechanisms on both sides.
+- **(Evening pass) Small-scale RL nulls may be plumbing before they are capacity.** The 70M-500M study (arXiv:2607.25091) documents silent LoRA parameter freezing, bfloat16 importance-ratio overflow, and reward-model-error collapse as reproducible failure modes of standard pipelines — audit all three before reading any of our null results as capacity limits. Its capacity-headroom hypothesis (fluent prior + informative reward, not parameter count) independently restates the base-competence gate from arXiv:2505.24864.
 
 ## Open questions / gaps
 
 - **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL.
-- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup.
-- **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404).
+- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)*
+- **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404). *(Evening pass: 2607.25091 promoted to a full entry above — it is PPO/preference-training plumbing failures, not RLVR; 2502.08235 is already a full entry in reasoning-models-and-rl.md; the rest remain cut.)*
 - **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales.
 - **Harness-rules pattern (2611.15268):** does a validated rules-in-context layer complement or violate our fully-RL constraint? Needs an explicit project decision, not just a citation.
 - **Prefix replay design (2605.05112):** a spec is missing for our setting — which prefix states to snapshot, how reward is credited to continuations only, and interaction with the 25-turn budget.
+- **Evening-pass leftovers (2026-12-24):** RLVR boundary expansion in vision-language models (arXiv:2511.00710) surfaced via search snippet — "extends the spatial reasoning boundary beyond the effective support of the base policy" — abstract not fetched, candidate for the next pass. ProRL (2505.24864), SeTPO (2610.18459), and EPPO (2607.07178) model sizes still unfetched from full texts.

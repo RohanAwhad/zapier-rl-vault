@@ -41,15 +41,15 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
-| [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits | 2026-12-24 | 15 |
+| [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR | 2026-12-24 | 18 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL, and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 16 |
-| [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation effects, overthinking dilemma, entropy-collapse interventions, information-theoretic view of zero-variance groups | 2026-12-24 | 15 |
+| [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, information-theoretic view of zero-variance groups | 2026-12-24 | 22 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
-| [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split | 2026-12-24 | 15 |
+| [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, RL plumbing failure modes | 2026-12-24 | 19 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (291 total).
+Counting rule: "papers" is the number of full template entries per note (305 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
@@ -58,7 +58,8 @@ carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
 compact (2026-12-24 evening and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
-(6 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
+(13 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
+(16 arXiv + 1 alphaXiv paper + 1 industry blog), and
 release posts / repository documentation in
 [glm-qwen-recipes.md](glm-qwen-recipes.md) (20 + 4).
 
@@ -88,6 +89,12 @@ release posts / repository documentation in
   cost) versus DR-Tulu2 (pure RL from the post-trained Qwen3.5-4B beats SFT-first
   same-base pipelines by ~14 points on deep-research benchmarks) — the boundary
   question is domain-dependent, which sharpens what our pass@k probe must decide.
+  *Update (2026-12-24 evening architectures pass):* two mechanism-level additions —
+  thinking leakage (arXiv:2610.14270, reasoning-models-and-rl.md) shows NO-THINK GRPO
+  gains on Qwen3-1.7B/4B/8B largely *reactivate* THINK-mode abilities
+  (activation-subspace swaps move the gain), a concrete amplifier-side mechanism; and
+  βBPO (arXiv:2612.38168, small-model-capacity.md) shows the pass@k-eroding
+  over-sharpening is a controllable objective property (Pass@1024 gains at Qwen3-4B).
   Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
@@ -113,7 +120,13 @@ release posts / repository documentation in
   control surface — but validate before intervening.** Clip-Higher,
   positive-advantage reweighting, and forking-token masking are config-level;
   validity-aware entropy says part of the 0.46 → 0.31 decay may be healthy denoising;
-  GRPO's own baseline concentrates the adapter spectrum. Carried by
+  GRPO's own baseline concentrates the adapter spectrum.
+  *Update (2026-12-24 evening architectures pass):* the intervention decision set is now
+  published — a four-factor theory of token-level entropy change (arXiv:2510.10150),
+  its multi-turn-tool-use-aware operationalization with target-entropy gating (STARE,
+  arXiv:2606.19236), and the counter-intuitive entropy-spike collapse signature
+  (arXiv:2611.36306). The validity-aware diagnosis before paying for a fix remains the
+  open local step. Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -283,6 +296,14 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    pathological before paying for any fix. Flagged in
    [reasoning-models-and-rl.md](reasoning-models-and-rl.md) and
    [lora-peft-for-rl.md](lora-peft-for-rl.md).
+   **Partially answered by the 2026-12-24 evening architectures pass**
+   (reasoning-models-and-rl.md): the decision set now exists — STEER's four-factor
+   unification of token-level entropy change (arXiv:2510.10150), STARE's
+   surprisal-guided token reweighting with multi-turn tool-use in its eval suite
+   (arXiv:2606.19236), and the entropy-spike collapse signature (arXiv:2611.36306);
+   VEPO's validity-aware entropy is already a full entry in lora-peft-for-rl.md.
+   Still open: the Clip-Cov/KL-Cov full text, the primary K2.5 / Composer 2 /
+   Context-1 reports, and the local validity-aware diagnosis before any intervention.
 6. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
    calibrates the reference gap). Watch for a Qwen3.5 text-model technical report —
    named the highest-value single ingestion in
@@ -305,6 +326,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    GatedDeltaNet-hybrid LoRA targets (zero literature found), intruder dimensions under
    RL, and merging under verifiable rewards. Collected in
    [lora-peft-for-rl.md](lora-peft-for-rl.md).
+   **Partially answered by the 2026-12-24 evening architectures pass**
+   (lora-peft-for-rl.md): GatedDeltaNet hybrids under RLVR now have first evidence —
+   in a controlled hybrid-vs-Transformer study on Qwen3.5-4B (alphaXiv, single-author,
+   needs replication), trainer-regime stabilization (sequence-mean normalization,
+   zero-variance prompt masking, lower LR) eliminated long-context forgetting in every
+   tested arm, with recurrent-state anchoring (RSA-GRPO-Neg) as a targeted extra;
+   Gated DeltaNet-2 (arXiv:2605.22791) and Kimi Linear (arXiv:2510.26692) supply the
+   architecture context. Still missing: effective-vs-nominal rank under spectral
+   concentration, rank × LR sweeps, intruder dimensions under RL, and merging under
+   verifiable rewards.
 8. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -358,7 +389,10 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     success-conditioned efficiency credit (arXiv:2608.17289, agentic-rl-methods.md),
     and BudgetMix budget variation during training (arXiv:2611.06483,
     small-model-capacity.md). #E077 keeps its failing-only condition as the novel
-    component.
+    component. *The architectures pass adds the training-side mechanism
+    (arXiv:2611.26172, reasoning-models-and-rl.md): fixed rollout caps become learned
+    constraints — budget variation during training (BRPO, arXiv:2505.13438), not just
+    eval-time penalties, shapes what the cap costs.*
 12. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).
