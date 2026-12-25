@@ -1,7 +1,3 @@
----
-last_edited: 2026-12-24
----
-
 # zapier_vault
 
 Public memory vault for a single private research project: **training Qwen3.5-4B (LoRA,
