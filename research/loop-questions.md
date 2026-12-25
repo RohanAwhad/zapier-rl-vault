@@ -111,3 +111,17 @@ usernames, or credentials. Sanitize before writing.
   (EnvFactory, arXiv:2605.18703). Diversity plateaus exist in continual RL (Banyan,
   arXiv:2606.00880) — pre-register a saturation readout. A direct S-axis pure-RL
   ablation remains open; the #E076 sub-readout stays decisive.
+
+## 2026-12-25 — Zero-sum reallocation: does any published agent-RL stage avoid trading breadth for never-pass conversion?
+- **Question:** When an RL stage converts never-pass tasks, is there published evidence of maintaining search breadth (distinct useful reads) simultaneously — e.g. via step-level credit, breadth-tied process rewards, or data mixing — at small scale? We measured conversion +1.78 task-eq/blk alongside reads -6.2* and cap +14pts.
+- **Why it matters:** Stage 6 gained +6.2 by fixing breadth; stage 7 lost -0.8 by spending it. If the two are coupled at 4B, the path to 59% needs a decoupling mechanism, not more residue data.
+- **Gates:** Stage-8 design; the blocking-ask decision.
+- **Raised by:** cycle 3 / #E076 result.
+- **Status:** open
+
+## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
+- **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
+- **Why it matters:** Depreciation is 1-2 checks from passing; its blocker is a table-format total row.
+- **Gates:** Stage-8 data design (surface-profile coverage).
+- **Raised by:** cycle 3 / #E076 E-bar.
+- **Status:** open
