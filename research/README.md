@@ -42,8 +42,8 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning and afternoon tools passes; prompt-optimization in the
 2026-12-25 morning and afternoon passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
-morning, and afternoon passes; synthetic-data-and-environments in the 2026-12-24 evening and
-2026-12-25 overnight and morning passes.
+morning, and afternoon passes; synthetic-data-and-environments in the
+2026-12-24 evening and 2026-12-25 overnight, morning, and afternoon passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -57,14 +57,14 @@ morning, and afternoon passes; synthetic-data-and-environments in the 2026-12-24
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL, multi-turn trace reliability, per-turn interleaved deliberation in tool loops, information-theoretic view of zero-variance groups | 2026-12-25 | 27 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 33 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 25 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 34 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 37 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; the breadth-unrewarded gap | 2026-12-25 | 44 |
 
-Counting rule: "papers" is the number of full template entries per note (478 total).
+Counting rule: "papers" is the number of full template entries per note (481 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~61 further papers as compact entries (seed + 2026-12-24 evening pass +
-2026-12-25 overnight and morning passes),
+carries ~66 further papers as compact entries (seed + 2026-12-24 evening pass +
+2026-12-25 overnight, morning, and afternoon passes),
 [prompt-optimization.md](prompt-optimization.md) carries 8 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 17 compact (2026-12-24 evening and landscape passes; 2026-12-25
@@ -191,11 +191,25 @@ release posts / repository documentation in
   4B/LoRA/partial-credit multi-turn — #E081 stays first-of-kind with published
   instrumentation (hint reliance arXiv:2604.00698, Affinity arXiv:2510.09388,
   on-policy per-item lift).
+  *Update (2026-12-25 afternoon synthetic-data pass):* the hint machinery gained
+  its multi-turn placement dimension and an authoring-time quality gate —
+  PATH-GRPO (arXiv:2612.32529, ICLR 2027) writes a teacher insight at a
+  teacher-chosen restart turn on all-fail groups, strips it before the update,
+  and beats prompt-placed hints at 4B/9B (AppWorld Test-Challenge +13.2/+9.2),
+  with reference-solution conditioning of the hint author helping; HintTrees
+  (arXiv:2612.21469) gates hints by counterfactual lift over an unguided
+  continuation from the same state; EvoHint (arXiv:2612.15347) refreshes the
+  hint pool from outcome feedback with an effective-hint memory; and Search-RSI
+  (arXiv:2611.27780) routes beyond-frontier candidates to hint-guided demos.
+  Still none at 4B/LoRA/partial-credit — #E081 stays first-of-kind, now with a
+  placement ablation to replicate inside the granted arm
+  (synthetic-data-and-environments.md).
   Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [reward-design.md](reward-design.md), and
   [glm-qwen-recipes.md](glm-qwen-recipes.md).
 - **Staged RL re-allocates capability unless retention is made an explicit optimization target.**
@@ -723,7 +737,10 @@ sync).
    (BFCL v3 56.5 → 59.9 RL-only at Qwen2.5-14B) — so surface diversity as an RL
    data axis is published; the binding-vs-knowledge diagnosis and
    binding-repair measurement remain unpublished, and depreciation 0/9 stays
-   decisive.
+   decisive. *Update (2026-12-25 afternoon synthetic-data pass):* re-searched —
+   dated null: no content-surface binding diagnosis or surface-coverage repair
+   measurement in tool-agent RL; COVERT (arXiv:2604.09813) stays the only
+   training-side repair; depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -825,7 +842,14 @@ sync).
    minimal-sufficient hint content (KnowRL, arXiv:2604.12627), and
    fading/withdrawal schedules (CGS arXiv:2612.30147; SKILL0 arXiv:2604.02268;
    GATS arXiv:2609.37898). The 4B/LoRA/partial-credit/multi-turn replication stays
-   ours (#E081).
+   ours (#E081). *Update (2026-12-25 afternoon synthetic-data pass):* the granted
+   arm's multi-turn placement extension is now published — PATH-GRPO
+   (arXiv:2612.32529) restarts all-fail groups from a teacher-chosen turn with a
+   stripped insight (AppWorld Test-Challenge +13.2 at 4B; reference-solution
+   conditioning of the hint author helps), and HintTrees (arXiv:2612.21469)
+   supplies the authoring-time gate (counterfactual lift over an unguided
+   continuation); placement, conditioning, and gating are design splits #E081
+   can adopt without new machinery classes (synthetic-data-and-environments.md).
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -1088,4 +1112,12 @@ sync).
     within-environment difficulty generalization transfers while cross-environment
     transfer weakens with interface shifts, and gated augmentation is priced at
     1.4-11.6× human tasks per unit cost at retained generalization; #E076 stays
+    decisive. *Update (2026-12-25 afternoon synthetic-data pass):* still no
+    direct S-axis pure-RL ablation — MetaEnv (arXiv:2612.17495) scales
+    within-world complexity as a new adjacent axis (rule density 3.6×,
+    cross-record rules 8.2× vs prior synthesis; ≥+11.4 across four stateful
+    tool-use benchmarks), Terrarium (arXiv:2610.14860) scales app worlds to 275
+    at Qwen3 4B-14B without a saturation curve, and Arctic-SWE (arXiv:2610.24914)
+    prices curation-vs-synthesis where a pre-existing pool exists (Qwen3.5-4B
+    62.0% vs FrogNano 61.5% SWE-bench Verified at ~1/6 rollouts); #E076 stays
     decisive.
