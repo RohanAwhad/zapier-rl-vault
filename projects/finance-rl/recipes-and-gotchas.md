@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-24
+last_edited: 2026-12-25
 ---
 
 # Recipes and gotchas
@@ -85,8 +85,9 @@ single n=100 one-rollout numbers swing ±5-10 pts — they are context, not clai
   silently changes the effective learning rate.
 
 - **Read the trainer's source before pre-registering a debiasing "fix".** The stage-8
-  "Dr. GRPO-style debiasing" candidate (still listed in the project README) turned out to
-  be already implemented in prime-rl: token-level global loss normalization, full
+  "Dr. GRPO-style debiasing" candidate (removed from the project README when stage 8
+  was re-scoped) turned out to be already implemented in prime-rl: token-level global
+  loss normalization, full
   loss-masking of tool-return tokens, a DPPO probability-diff trust region (not PPO clip),
   and filtering — not resampling — zero-advantage groups, on top of the un-normalized
   advantages above — why: the stage was cancelled before any spend and the earlier

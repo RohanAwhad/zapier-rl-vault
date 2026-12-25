@@ -1,8 +1,8 @@
 ---
-last_edited: 2026-12-24
+last_edited: 2026-12-25
 title: Established findings
 project: finance-rl
-source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24
+source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24; stage-7 lines corrected 2026-12-25
 ---
 
 # Established findings — finance RL
@@ -16,7 +16,8 @@ prime-rl on synthetic data, fully RL from the base model.
 eras 09+ use the paired nine-block protocol (9 rollouts/task, 900 per arm). Absolute
 numbers across that boundary are not directly comparable. At last edit the active goal —
 beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650), gap
-≥ 16.3 pts, with stage 7 in flight.
+≥ 16.3 pts; stage 7 was read and refuted on the primary (two-run 41.9% vs 42.7), so
+exp083 s650 still holds and stage 8 is gated on the human's decision.
 
 ## Strong evidence
 
@@ -157,7 +158,9 @@ beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650
   (find_invoice re-queried 13/18), and verification churn that still passes (47/171
   cap rollouts). — Implication: a realistic stage-7 package is worth ~+8-14 on
   all-100 (~51-56%), so beating the 59.0% bar on a primary + confirmation pair (point
-  estimate ~61-62%) likely needs one more stage.
+  estimate ~61-62%) likely needs one more stage. *(Stage-7 check, 2026-12-25: not
+  borne out — the package delivered −0.8 two-run; its conversions were zero-sum
+  against breadth and completion, #E076.)*
 
 - **Benchmark DATE failures decompose into decode + source priority, with a harness clock
   leak.** — The benchmark's QuickBooks/Xero created_time/txn_date default to the eval

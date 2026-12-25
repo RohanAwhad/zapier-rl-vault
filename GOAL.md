@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-24
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-24 (evening sync)
+last_edited: 2026-12-25
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (midnight sync)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -12,7 +12,7 @@ rate** on the real AutomationBench Finance-100 benchmark under the locked eval p
 a checkpoint whose all-100 nine-block pass is **> 59.0% on a primary AND a fresh
 confirmation nine-block** (independent eval runs of the same checkpoint).
 
-## Baseline (as of 2026-12-24)
+## Baseline (as of 2026-12-25)
 
 - Current best: **exp083 s650** (stage 6, "K-v2" construct mix, from exp081 s520):
   two-run **42.7% / 0.787** (dev-50 44.2%, held-out-50 41.2%). SUPPORTED: +5.9 pass vs
@@ -25,12 +25,32 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
   the 4B's never-pass dev tasks — that sub-pool is the learnable target.
-- In flight: stage 7 (#E076, exp084) training from s650, steps 651-780. The registered
-  cap-share trigger fired ~s677, forcing a halfway eval of s672: 40.6% / 0.772 (single
-  nine-block; eval turn-cap share 8.6%) — no stop condition met. Checkpoints are
-  s672/s704/s736/s768/s780 (interval 32 — there is no s715); the s736 exploratory read
-  is armed, then s780 primary + confirmation early Dec 25 (UTC). Pre-registered
-  prediction: +7 [+3, +11] two-run.
+- **Stage 7 (#E076, exp084 from exp083 s650) read and REFUTED on the primary
+  (2026-12-25):** s736 exploratory 42.6% / 0.776 (flat at ~86% of the stage); s780
+  primary 42.4% / 0.762 / 128.4 failed, confirmation 41.4% / 0.769 / 125.0 → two-run
+  **41.9% vs the base's 42.7 (−0.8**; pre-registered +7 [+3, +11]). The never-pass
+  frontier moved (+1.78*/blk: wave_product 0/9→8/9, qb_void 3→9/9, vendor_1099
+  0/9→2/9) and DATE decode held (90.4%), but breadth receded (distinct useful reads
+  −6.2*), completion slipped (held-out −2.9), and the 25-turn-cap share doubled to
+  22% — a **zero-sum reallocation**, not a transfer failure (2 of 3 mechanism bars
+  met). The forced s672 halfway read was 40.6% / 0.772 (no stop condition met).
+  exp083 s650 stays the best confirmed.
+- **The registered blocking gate fired** (best two-run 42.7 < 46%): stage 8 is NOT
+  funded pending the human's decision (continue / grant hints / grant adapter
+  averaging / stop). The ask went out early Dec 25 (UTC), re-pinged with the cycle-4
+  probe cells; branch pricing: continue ~0.02-0.05, continue+hints ~0.15-0.25.
+- **Cycle-4 residue probe (#E079**, 7 tasks × 16 fresh rollouts pooled with the
+  nine-blocks → pass@34): the residue splits into **optimization-bound**
+  (payroll_variance 33/34 — solved at k=16; contract_billing 22/34 — recoverable by
+  a breadth re-dose) and **information-bound** (vendor_1099 1/34, wave_client 3/34,
+  xero_quote 0/34, financial_ratio 0/34, weekly_expense 0/34 — hint/stepping-stone
+  candidates).
+- **Registered next:** #E080 — stage-8 breadth re-dose from exp083 s650 (prediction
+  +3.0 [+1, +6]; adoption requires breadth R3 ≥ 0.9x in both runs), blocked behind
+  the human's "continue"; #E081 — hint arm, dormant behind the hint ruling (default
+  NO); #E077 — soft-cap arm held as a bounded courtesy (launches on a non-stop human
+  answer or ~03:00 UTC Dec 26 under silence). #E078 (GiGPO-style credit) stays dead
+  per its free pre-check.
 
 ## Constraints
 
@@ -87,3 +107,9 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 - **2026-12-24 (evening):** stage-7 halfway check — the registered trigger forced an
   s672 eval: 40.6% / 0.772 single nine-block, no stop condition met; training
   continues toward s780. No new best; the bar and current best are unchanged.
+- **2026-12-25 (midnight):** stage 7 (#E076) decided — REFUTED on the primary
+  (two-run 41.9% vs 42.7): never-pass gains (+1.78*/blk) fully offset by breadth
+  recession and completion slips. No new best; exp083 s650 holds. The blocking gate
+  fired (< 46%): stage 8 awaits the human; the cycle-4 probe split the residue into
+  optimization-bound vs information-bound (#E079), pricing the continue vs
+  continue+hints branches.

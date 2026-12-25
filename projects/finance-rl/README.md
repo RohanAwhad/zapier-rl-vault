@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-24
-synced_from: private autoresearch/STATE.md + README.md + EXPERIMENTS.log + devlogs.md, 2026-12-24 (evening sync)
+last_edited: 2026-12-25
+synced_from: private autoresearch/STATE.md + README.md + EXPERIMENTS.log + devlogs.md, 2026-12-25 (midnight sync)
 ---
 
 # finance-rl — current status
@@ -19,7 +19,7 @@ distillation, no preference warm starts; stronger models may only author, valida
 difficulty-filter training tasks. Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-24)
+## Status (2026-12-25)
 
 - **Current best — exp083 s650** (stage 6, "K-v2" construct mix; 130 steps from
   exp081 s520; LoRA r16, lr 4e-5, pc reward; fully RL): **two-run 42.7% pass / 0.787
@@ -34,23 +34,41 @@ difficulty-filter training tasks. Full contract, constraints, open questions:
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. Honest
   internal odds of clearing the bar within the ~4-day horizon set 2026-12-22: ~5%.
-- **Running now:** stage 7 (#E076, exp084) training from exp083 s650, steps 651-780,
-  on a dedicated 8xH100 cloud workspace — restraint constructs paired with completion
-  pressure (twin rows), search-rewarding enumeration rows, never-pass forms, on a
-  replay-heavy anchor pool. Pre-registered prediction: +7 [+3, +11] two-run vs exp083
-  s650's own two nine-blocks.
-- **Stage-7 halfway read (forced, 2026-12-24 evening):** the registered cap-share
-  trigger fired ~s677 (training cap share 18-21% vs the 6.8% early-stage baseline),
-  forcing an eval of s672: **40.6% / 0.772 / 121.7 failed** (single nine-block) —
-  eval turn-cap share 8.6% and pass −2.3 [−5.0, +0.3] vs stage start; neither stop
-  bar met (cap > 10%, or pass ≤ −3 with CI excluding 0) → **no stop**. The
-  training-side cap rise is data length, not looping collapse (eval cap 8.6% vs the
-  s650 base's 16.3%). Read-plan correction: checkpoint interval 32 means there is no
-  s715 — s672 was the halfway read; the s736 exploratory read is armed, then s780
-  primary + confirmation early Dec 25 (UTC). A platform-wide restart briefly stopped
-  all workspaces; training survived (~step 732) and the evals were re-armed on the
-  primary cluster. Queued: #E077 soft-cap arm (exp085); #E078 (GiGPO-style
-  anchor-state credit) not funded this cycle.
+- **Stage 7 decided — REFUTED on the primary (2026-12-25):** #E076 (exp084 from
+  exp083 s650, steps 651-780, 9-source construct mix): s736 exploratory read
+  **42.6% / 0.776** — flat at ~86% of the stage; s780 primary **42.4% / 0.762 /
+  128.4 failed**, confirmation **41.4% / 0.769 / 125.0** → two-run **41.9% vs the
+  base's 42.7 (−0.8**; pre-registered +7 [+3, +11]; the forced s672 halfway read was
+  40.6% / 0.772, no stop condition met). Mechanism: never-pass conversions
+  +1.78*/blk (wave_product 0/9→8/9 — the date-coupling family worked; qb_void
+  3/9→9/9; vendor_1099 0/9→2/9) fully offset by breadth recession (distinct useful
+  reads 21.3 → 15.1, −6.2*), completion slips (failed +13.4*/+8.4*; held-out −2.9),
+  and a doubled 25-turn-cap share (22%) — a **zero-sum reallocation**: converting
+  hard tasks spends the search/turn budget that carried easy ones. Corrected record:
+  2 of 3 mechanism bars met (N, T) — a reallocation, not a transfer failure.
+- **Blocking gate fired:** best two-run 42.7 < the registered 46% gate → **stage 8 is
+  NOT funded pending the human's decision** (continue / grant hints / grant adapter
+  averaging / stop). The blocking ask went out early Dec 25 (UTC), re-pinged with the
+  cycle-4 probe cells; under silence only 0-token prep runs.
+- **Cycle-4 residue probe (#E079**, pass@16 fresh × 7 tasks pooled with the
+  nine-blocks → pass@34): **optimization-bound** — payroll_variance 33/34 (solved at
+  k=16; a stage-7 faller, not a capability gap), contract_billing 22/34 —
+  recoverable by #E080's breadth re-dose; **information-bound** — vendor_1099 1/34
+  (the unstated exemption rule), wave_client 3/34 (search-strategy gap), xero_quote
+  0/34 (bump-rule gap), weekly_expense 0/34 (surface-bound pipe-table totals),
+  financial_ratio 0/34 (embargo form) — the #E081 hint candidates. Branch pricing:
+  continue alone recovers the optimization-bound class (~+1.5-2 dev task-eq); hints
+  target the information-bound class (~4 tasks).
+- **Registered next:** #E080 — stage-8 breadth re-dose from exp083 s650 (discovery
+  rows 15-20%, the only measured breadth-payer; anchor share below 50%; profiles
+  dropped per their falsifier; prediction +3.0 [+1, +6]; **adoption requires breadth
+  R3 ≥ 0.9x in both runs**) — blocked behind the human's gate; #E081 — hint-bearing
+  variants for the information-bound residue, dormant behind the hint ruling
+  (default NO; SOAR stepping stones are the compliant fallback); #E077 — soft-cap
+  arm (exp085) patched and ready under a bounded-courtesy ruling: launches on a
+  non-stop human answer or ~03:00 UTC Dec 26 under silence, with pre-registered
+  guards (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control). #E078
+  (GiGPO-style anchor-state credit) stays dead per its free pre-check.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -165,24 +183,20 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 
 ## Next steps
 
-- **Read stage 7** (#E076, exp084): s736 exploratory read armed (on the primary
-  cluster, post-restart); s780 primary + confirmation nine-blocks vs exp083 s650's
-  own two nine-blocks, expected early Dec 25 (UTC). Pre-registered prediction:
-  +7 [+3, +11] two-run. The forced s672 halfway read (40.6%, no stop) is recorded
-  in the Status section above.
-- **#E077 soft-cap arm** (exp085) queued for the first free training lane once exp084
-  is stable.
-- **Stage-8 candidates from the cycle-3 literature review (~110 papers):** coarse→fine
-  epoch-timestamp DATE ladder; completion pressure paired with every restraint
-  construct; environment composition over count; multiplicative negative-check gating
-  + authorized completion twins; clip-higher + dynamic sampling; SOAR-style stepping
-  stones for never-pass tasks. Dr. GRPO-style debiasing is no longer a candidate —
-  verified in prime-rl source as already implemented (un-normalized advantages,
-  token-level loss normalization, tool-return loss masking, a DPPO trust region, and
-  zero-advantage group filtering).
-- **Pending human rulings:** the bar — 59.0% flat vs GLM-5.3's nine-block mean
-  (56.9%); GLM-authored hints inside RL task prompts; averaging two RL-trained
-  adapters (default until ruled: no).
+- **The human's blocking-gate decision** (continue / grant hints / grant adapter
+  averaging / stop) gates everything: stage 8 (#E080, the breadth re-dose from
+  exp083 s650) is pre-registered and blocked; under silence only 0-token prep runs
+  (the candidate-pool routing measurement; the #E077 read watcher).
+- **#E077 soft-cap arm** (exp085) is patched and ready under the bounded-hold
+  ruling: launches at the earlier of a non-stop human answer or ~03:00 UTC Dec 26
+  under silence, with pre-registered guards (reads/R1 ≥ 0.9x, cap ≤ 12% both runs,
+  random-reward control).
+- **Pending human rulings** (unchanged): the bar — 59.0% flat vs GLM-5.3's nine-block
+  mean (56.9%); GLM-authored hints inside RL task prompts (#E081 waits on this);
+  averaging two RL-trained adapters (default until ruled: no).
+- **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 (mean +1.95); at
+  that rate the ~61-62% double-clear point is unreachable by Dec 28 except in the
+  hints/decoupling tails — the honest odds stay ~5% absent a ruling change.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
   pre-registered trigger — r16 stays unless stage gains stall);
   between-training-seed variance (never measured; largest unquantified uncertainty).

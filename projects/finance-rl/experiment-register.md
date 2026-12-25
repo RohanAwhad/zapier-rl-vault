@@ -1,14 +1,14 @@
 ---
-last_edited: 2026-12-24
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-24 (evening sync)
+last_edited: 2026-12-25
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (midnight sync)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E078 span 2026-10-03 → 2026-12-24
+from the private append-only register. Ids #E001–#E081 span 2026-10-03 → 2026-12-25
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 76 recorded entries. Run ids (exp002–exp086) are the training/eval arms;
+there are 79 recorded entries. Run ids (exp002–exp087) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -120,6 +120,9 @@ E required content, F required record. Eval protocol and decision rules:
 | #E076 | exp084 | RUNNING | Stage 7 from exp083 s650 (9-source mix, 130 steps; pre-registered +7 [+3, +11] two-run): HARM-C cap-share trigger fired ~s677 → forced s672 eval in flight; decision reads at s780 | — (pending) |
 | #E077 | exp085 | PLANNED | Soft-cap shaping (pc − β·ramp(turns) on failing rollouts only; eval untouched), paired vs #E076 — patches ready, awaiting a free training lane | — |
 | #E078 | exp086 | KILLED (not funded) | GiGPO anchor-state credit: a free pre-check on existing traces failed the shared-anchor bar (the policy is high-entropy from turn 1) — not funded, recorded dead | — (killed by pre-check) |
+| #E079 | s650 probe | DONE | pass@k residue probe (7 tasks × 16 fresh rollouts, pooled with the nine-blocks → pass@34): optimization-bound — payroll_variance 33/34 (solved at k=16), contract_billing 22/34; information-bound — vendor_1099 1/34, wave_client 3/34, xero_quote 0/34, weekly_expense 0/34, financial_ratio 0/34 | EXPLORATORY (measurement; the pre-registered mapping is the verdict) |
+| #E080 | exp087 | PLANNED (blocked) | Stage-8 breadth re-dose from exp083 s650: discovery rows 15-20% (the only measured breadth-payer), anchor share below 50%, stage-7 twin winners kept, pipe-table computed-aggregate totals dose, fragment-ladder sweeps, profiles dropped per their falsifier; prediction +3.0 [+1, +6]; adoption requires breadth R3 ≥ 0.9x in BOTH runs | — (launch gate: the human's "continue") |
+| #E081 | — | PLANNED (dormant) | Hint-bearing training-prompt variants for the probe-confirmed information-bound residue (vendor_1099, wave_client, xero_quote); every variant ships a no-hint twin; leak gates; default NO until the ruling — SOAR stepping stones are the compliant fallback | — (dormant behind the ruling) |
 
 ## Experiment families
 
@@ -179,8 +182,10 @@ E required content, F required record. Eval protocol and decision rules:
   precedence, omission twins, discovery/search-must-pay) became the standing
   lever: stage 4 +3.0 pass, stage 6 +5.9/+5.6 (two-run 42.7% — current best);
   the active goal is beating GLM-5.3's 59.0% single-run pass (its nine-block
-  mean is 56.9%), with stage 7 (#E076) running, soft-cap shaping (#E077) queued,
-  and GiGPO credit (#E078) killed by a free pre-check.
+  mean is 56.9%), with stage 7 (#E076) refuted on the primary (a zero-sum
+  reallocation: never-pass gains offset by breadth/completion costs), stage 8
+  (#E080) blocked behind the human's gate, soft-cap shaping (#E077) held under a
+  bounded-courtesy ruling, and GiGPO credit (#E078) killed by a free pre-check.
 
 ## Notes
 
@@ -213,3 +218,18 @@ E required content, F required record. Eval protocol and decision rules:
   s672/s704/s736/s768/s780, so s672 was the halfway read; the s736 exploratory read
   is armed, then s780 r9f + r9c. A platform-wide restart briefly stopped all
   workspaces; training survived (~step 732), evals re-armed on the primary cluster.
+- **2026-12-25 (midnight):** #E076's s736 exploratory read landed — 42.6% / 0.776 /
+  121.8 failed (single nine-block) vs the stage start's 42.9 — flat at ~86% of the
+  stage; eval turn-cap share 13.7% and rising. The s780 decision reads followed.
+- **2026-12-25 (midnight):** #E076 decided — **REFUTED on the primary**: s780 r9f
+  42.4% / 0.762 / 128.4 failed (+13.4*), r9c 41.4% / 0.769 / 125.0 (+8.4*), two-run
+  **41.9% vs the base's 42.7 (−0.8**; predicted +7 [+3, +11]). Verdict correction per
+  the registered np3 arithmetic: the N and T bars WERE met (never-pass +1.78*/blk;
+  decode 90.4%) — a zero-sum reallocation (distinct reads −6.2*, held-out −2.9, cap
+  share 22%), not a transfer failure. The registered **blocking gate fired** (best
+  two-run 42.7 < 46%): stage 8 awaits the human's decision.
+- **2026-12-25 (midnight):** #E077 held under a bounded-courtesy ruling — launches at
+  the earlier of a non-stop human answer or ~03:00 UTC Dec 26 under silence, guards
+  verbatim (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control); #E080's
+  candidate-pool routing measurement runs as 0-token prep (measurement class, not
+  funding). Stage 8 stays blocked either way.

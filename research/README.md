@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-24
+last_edited: 2026-12-25
 ---
 
 # Research — literature index
@@ -241,7 +241,7 @@ and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (ba
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
 marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
-2026-12-24 (evening sync).
+2026-12-24 (evening sync) and 2026-12-25 (midnight sync).
 
 1. **Turn-localised credit assignment for deterministic single-check failures**
    (serves Q6; the only mechanism GOAL names as a candidate for the never-pass pool).
@@ -264,13 +264,42 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    32.7% fewer tool calls via posterior banding, and the group-std identity
    (arXiv:2607.00152) unifies the operations — the local same-trainer config diff
    remains the decisive experiment.
-2. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
+2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
+   blocking-ask decision; routed to the
+   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
+   design owns the only measured breadth-payer axis; the breadth-tied
+   process-reward and step-level-credit angles to
+   [reward-design.md](reward-design.md) and
+   [agentic-rl-methods.md](agentic-rl-methods.md)). *Loop inbox (2026-12-25,
+   zero-sum reallocation):* does any published agent-RL stage convert never-pass
+   tasks while maintaining search breadth (distinct useful reads) — via data
+   mixing, breadth-tied process rewards, or step-level credit — at small scale?
+   Locally the two look coupled at 4B: stage 6 gained +6.2 pass by fixing breadth;
+   stage 7 converted +1.78 task-eq/blk (wave_product 0→8/9, qb_void 3→9/9) while
+   reads fell −6.2* and the turn-cap share doubled to 22% → net −0.8. #E080's
+   breadth re-dose is the registered local test (adoption requires R3 ≥ 0.9x in
+   both runs); if the coupling holds, the path to 59% needs a decoupling
+   mechanism, not more residue data. Raised by cycle 4 / #E076 result.
+3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
+   surface-profile coverage; routed to the
+   [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
+   with the format-coverage robustness angle to
+   [tool-use-training.md](tool-use-training.md)). *Loop inbox (2026-12-25,
+   construct-table transfer):* our table-totals family transferred to prose summary
+   surfaces (3 tasks) but never to pipe-table surfaces (depreciation 0/9; the
+   residue probe's weekly_expense is surface-bound at 0/34) — any published
+   analysis of RL-trained behaviors locking to the surface format they were
+   trained on, and of surface-profile coverage as the repair? The nearest ingested
+   analog is schema-variant coverage ("training repairs a variant only when it
+   appears in the training data", tool-use-training.md); a format-generalization
+   analysis for content surfaces is absent. Raised by cycle 4 / #E076 E-bar.
+4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
    PRIMETIME, the temporal-benchmark diagnosis paper, IFEval-FC lineage. The DATE-rung
    ladder (written dates 79-84% vs epoch-timestamp rows 3-8%) currently has no direct
    literature — the nearest evidence is one paper away in each direction.
-3. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
+5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
    Abstention; pre-register paired blocked/authorized task variants and prohibition-gate
@@ -290,7 +319,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    is superseded; what remains open is LoRA × per-assertion partial credit — our
    #E076 twin readout is now a replication-with-novelty. The CI-RL/PrivacyAlign
    cluster elevation and the abstention full texts stay open.
-4. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
+6. **Rare-success conversion machinery for the 42 never-pass tasks** (serves the goal's
    core requirement). Ingest PSP (privileged hints — pending the hint-authoring ruling),
    Depth Before Breadth, Where-to-Start, and the prefix-replay spec (SOAR is now covered:
    full entry in [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
@@ -315,7 +344,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    evidence is ≥7B full-parameter with binary/rubric rewards — no 4B/LoRA/partial-credit
    replication. See synthesis item 8 in
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
-5. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
+7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
    primary K2.5 / Composer 2 / Context-1 reports (currently known only via a secondary
@@ -331,7 +360,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    VEPO's validity-aware entropy is already a full entry in lora-peft-for-rl.md.
    Still open: the Clip-Cov/KL-Cov full text, the primary K2.5 / Composer 2 /
    Context-1 reports, and the local validity-aware diagnosis before any intervention.
-6. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
+8. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
    calibrates the reference gap). Watch for a Qwen3.5 text-model technical report —
    named the highest-value single ingestion in
    [glm-qwen-recipes.md](glm-qwen-recipes.md); read the Qwen3 strong-to-weak
@@ -347,7 +376,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    arXiv:2612.02821 — pure RL beats SFT-first same-base pipelines; OpenFrogNano,
    arXiv:2612.14924 — +20 pp SWE-bench Verified, LoRA unmentioned). The Qwen3.5
    text-model technical report remains absent as of 2026-12-24 — the watch continues.
-7. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
+9. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
    (rank-1 trajectory evidence at Qwen3-4B); what is missing is effective-vs-nominal
    rank under GRPO spectral concentration, rank × LR sweeps under RL,
    GatedDeltaNet-hybrid LoRA targets (zero literature found), intruder dimensions under
@@ -363,7 +392,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    architecture context. Still missing: effective-vs-nominal rank under spectral
    concentration, rank × LR sweeps, intruder dimensions under RL, and merging under
    verifiable rewards.
-8. **Verifier hardening and assertion audits** (protects the reward signal as partial
+10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
    adopt IPT-style isomorphic task variants, adversarial must-fail probes, and
@@ -374,7 +403,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    gold-only self-testing shares the verifier's assumptions). Leads in
    [reward-design.md](reward-design.md) and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
-9. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
+11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
    held-out protocol template to measure between-training-seed variance for the first
@@ -392,7 +421,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    (τ-Knowledge, arXiv:2603.04370, ingested in the benchmarks note); the standalone
    τ³-bench paper remains absent. Local
    derivation and application of the formulas to our nine-block remains the open work.
-10. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
+12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
     Tuning's confound, and TraceGym (re-source before citing) are the leads, and the
@@ -403,8 +432,8 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     rubric-pass-rate rewards) — still neither a clean staged-vs-single ablation at our
     scale.
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
-11. **Conditional turn-budget shaping** (gates #E077, the queued soft-cap arm; routed
-    to the reward-design pass, thinking-token-budget angle to
+13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
+    bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL
     reward that penalizes turn count only on failing rollouts — DAPO's overlong
     penalty is unconditional, and 47/171 of our cap-hitting rollouts pass, so a
@@ -420,7 +449,7 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     (arXiv:2611.26172, reasoning-models-and-rl.md): fixed rollout caps become learned
     constraints — budget variation during training (BRPO, arXiv:2505.13438), not just
     eval-time penalties, shapes what the cap costs.*
-12. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
+14. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).
     Environment diversity beats task count in the distillation-trained scaling

@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-24
+last_edited: 2026-12-25
 ---
 
 # TODO — open loops
@@ -13,12 +13,16 @@ last_edited: 2026-12-24
       curriculum saturation dynamics, restraint-vs-completion coupling
 - [ ] Maintain the ranked gap list in `research/README.md`
 
-## Project open questions (synced from the loop, 2026-12-24)
+## Project open questions (synced from the loop, 2026-12-25)
 
+- [ ] Blocking-gate decision (continue / grant hints / grant adapter averaging /
+      stop) — stage 8 (#E080) and the #E081 hint arm wait on it
 - [ ] Bar ruling: 59.0% flat vs GLM-5.3's nine-block mean (56.9%) — human decision
 - [ ] Pending rulings: GLM-authored hints inside RL task prompts? averaging two
       RL-trained adapters? (default until ruled: no)
-- [ ] Stage-7 saturation check after #E076 / #E077 readouts
+- [ ] #E077 soft-cap readout under the bounded hold (launches on the human's answer
+      or ~03:00 UTC Dec 26 under silence); #E076 readout done — REFUTED on the
+      primary (blocking gate fired)
 - [ ] LoRA capacity probe (#E064) untested — slow run, still queued
 - [ ] Between-training-seed variance: never measured, largest unquantified uncertainty
 
