@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-24
+last_ingested: 2026-12-25
 seed: none
 ---
 
@@ -26,6 +26,15 @@ this pass; the OPD survey entry quotes its arXiv HTML (v3) directly and closes t
 Search priorities: when RL erases vs preserves warm starts, teacher-free / feedback-conditioned
 distillation variants for agents, and agentic evidence on the pass@k amplification-vs-learning
 debate.*
+
+*Overnight pass 2026-12-25 (third pass on this note): nine further entries appended below the
+evening set, each marked (overnight) — same verification standard, abstract pages fetched this
+pass; PASS@(k,T) [2604.14877] additionally re-profiled from its full arXiv HTML, closing the
+full-text gap its entry flagged. Search priorities: what the cycle-4 residue probe (#E079 —
+the never-pass pool split into optimization-bound vs information-bound at pass@34) means in
+this literature's terms; the constraint rulings pending with the human (hint authoring,
+self-trace replay, adapter averaging); the OPSA breadth risk; and published analogs of the
+exp048 erasure null.*
 
 ## Papers
 
@@ -293,6 +302,27 @@ debate.*
   (vary rollouts and turn depth jointly) is a cheap upgrade to our eval protocol. Caveats:
   abstract states neither model scale nor reward shape, and the SFT arm's data provenance is
   unstated — fetch full text before the SFT-regression claim becomes load-bearing.
+- **Full-text update (2026-12-25 overnight pass; arXiv HTML v1):** the flagged unknowns are
+  resolved and the SFT-regression claim stands, with new boundary conditions. Setup: base
+  Qwen2.5-7B-Instruct, a single search(query) tool (deterministic BM25 over HotPotQA
+  distractors), ReAct loop; both arms LoRA — πSFT on 200 expert trajectories built from gold
+  supporting-fact annotations (observation tokens masked), πRL GRPO on the same 200 problems
+  with binary exact-match reward, G=8, k3 KL vs the LoRA-disabled reference, T_train=5,
+  1000 steps (LoRA rank 16, matching ours). Eval: n=64 rollouts per (q,T) cell over
+  k∈{1..64}, T∈{0,1,2,3,5}. Category C (bridge questions): |B_RL|=81 vs |B_base|=77 (RL
+  +5/−1) while SFT contracts to 73 (−7/+3); the RL-vs-SFT asymmetry is 9:1 and significant
+  under problem-level bootstrap (|B_base∖B_SFT| lower bound 7). Mechanism: RL's search
+  queries stay in-distribution for the base (PPL_search 2.07 vs SFT's 2.73) — the gain
+  concentrates in extracting the bridge entity between hops ("integrates retrieved
+  information"), i.e. the carrier-task structure. Boundary conditions for transfer: 7B
+  Qwen2.5 (not our 4B Qwen3.5), a 2-hop closed corpus (T≤5 vs our 25 turns), binary EM
+  reward (not partial credit), and the SFT arm imitates gold-annotation-constructed
+  trajectories — a weak "teacher," so the regression is about imitation under matched data,
+  not strong-teacher distillation. The authors flag that their custom 200-problem recipe
+  needs external validation against production RL pipelines (revised version pending).
+  Directly importable: the budget-allocation corollary — on bridge-style tasks "deepen to
+  T=2, then grow k," and at small sampling budgets base and RL are "essentially tied" (the
+  expansion signature only appears at large k, the opposite of pass@1 thinking).
 
 ### When Pass@k Crossovers Are Real — and Why: Paired Inference and the Markov Kernel of RLVR (arXiv:2609.22547, 2026) (evening)
 
@@ -537,6 +567,192 @@ debate.*
   training counts as task validation (legal) or trajectory supervision (illegal) is now the
   sharpest constraint ruling on the table.
 
+### Pass@k Metric for RLVR: A Diagnostic Tool of Exploration, But Not an Objective (arXiv:2511.16231, 2025) (overnight)
+
+- **Takeaway:** Derives the pass@k objective's gradient and shows it "is fundamentally a
+  per-example positive reweighting of the simpler pass@1 objective," providing "a vanishing
+  learning signal in regimes where exploration is most critical." Under "exploration
+  collapse," "as the policy concentrates probability mass, the gap between pass@k and pass@1
+  diminishes" — so "pass@k is a useful diagnostic tool" but "may be an unsuitable direct
+  objective."
+- **Applies to us?** Yes — the theory that licenses our residue probe and disciplines its
+  use: #E079's pass@34 cells are the diagnostic reading (measure support; never train
+  against it), and any temptation to optimize pass@k directly would reduce to reweighted
+  pass@1 exactly where the information-bound cells need new exploration mechanics instead.
+  It also explains why late-stage breadth erosion is invisible to pass@1: as mass
+  concentrates, the two metrics converge. Caveats: single-author theory note; single-turn
+  framing with no turn-depth axis.
+
+### Nudging the Boundaries of LLM Reasoning (NuRL) (arXiv:2509.25666, 2025; v2 2026; ICLR 2026) (overnight)
+
+- **Takeaway:** GRPO-family RL "cannot learn from problems that are 'unsolvable' to the
+  model... no rollouts yield rewards and thus no gradients are produced," so "the model's
+  'upper limit' remains unchanged after RL training." NuRL injects self-generated hints —
+  given a question and its gold answer, the model produces "a hint containing the core
+  knowledge needed to solve the problem" — only for hard samples with a 0% pass rate, then
+  regenerates; the hint "boosts pass rates (from 0% to non-zero)," and hints "are
+  self-generated, avoiding distributional shift and do not rely on external models." Result:
+  "NuRL can raise the model's upper limit, whereas GRPO leaves pass@1024 unchanged from the
+  base model"; the best hints "are abstract and high-level, and are most beneficial when
+  applied necessarily and after GRPO has converged."
+- **Applies to us?** Yes — the published form of the #E081 hint arm, answering the q≈0
+  scaffold loop question (loop-questions.md, 2026-12-24) from the boundary side: gate hints
+  on measured zero pass rate (our information-bound cells), keep them abstract/high-level,
+  apply late and only where necessary. Constraint status: hints are student-generated from
+  gold answers (no teacher tokens), but they enter the training prompt — squarely inside the
+  pending hint-authoring ruling, and the loop question's "without prompt leakage" phrasing is
+  exactly what the ruling decides. Reframes the probe too: a 0/34 cell is a trigger
+  condition, not a life sentence. Caveats: single-turn reasoning (6 benchmarks, 3 models),
+  not 25-turn partial-credit tool use; gold answers exist for our synthetic tasks as well,
+  so the recipe is mechanically available if ruled in.
+
+### Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning (PEAR) (arXiv:2602.01058, 2026) (overnight)
+
+- **Takeaway:** "After identical RL training, models initialized from stronger SFT
+  checkpoints can significantly underperform those initialized from weaker ones"; the cause
+  is that "the distribution that generates the offline SFT data can differ substantially
+  from the policy optimized during online RL, which learns from its own rollouts." PEAR
+  reweights the SFT loss by importance sampling ("token, block, and sequence levels") toward
+  data the RL-time policy will actually visit; on Qwen2.5/3 and DeepSeek-distilled models it
+  "consistently improves post-RL performance over canonical SFT, with pass@8 gains up to
+  14.6% on AIME2025."
+- **Applies to us?** Yes — the state-locality axis [2605.22731] made operational: warm-start
+  survival depends on SFT-data alignment with the RL policy's visited states, not on SFT
+  quality, and PEAR's importance reweighting is the published knob. For exp048: our refuted
+  warm start was canonical off-policy SFT, which this paper predicts should misallocate
+  mass — though it predicts underperformance after RL, not our benign identical
+  re-convergence. Moot as a recipe under the constraint; load-bearing as the design rule any
+  future relaxation must satisfy, and as evidence that SFT-stage metrics do not predict
+  post-RL value.
+
+### Stage-1 Controls the Entropy Regime, Not the Outcome (arXiv:2606.09059, 2026) (overnight)
+
+- **Takeaway:** Matched two-stage study (Qwen2.5-VL-7B; 72B same-modality teacher for OPD):
+  three warm-starts "reach a narrow 53–54% band on Geometry3K internal validation... this
+  setup provides little evidence that Stage-1 changes the in-domain endpoint." OPD "enters
+  RL with substantially higher policy entropy than either SFT initialization," and at
+  initialization shows "higher answer diversity and pass@16 (+2.0 to +5.2 points over SFT)"
+  — but "the advantage is absent after RL (endpoint pass@16 values within 1.1 points)."
+  Bounded conclusion: "Stage-1 is strongly associated with the entropy regime in this setup,
+  but the downstream payoff is small, localized."
+- **Applies to us?** Yes — the closest published analog to exp048's null: warm-start
+  differences, including a measurable pass@16 support advantage, wash out at the RL endpoint
+  while the entropy regime persists. This narrows exp048's novelty to the *identical*
+  re-convergence (theirs is a narrow band, not identity) and adds a measurement discipline:
+  initialization-time pass@k advantages do not survive RL in their data, so any warm-start
+  hypothesis must pre-register an endpoint claim, not an init claim. The entropy-regime
+  persistence also couples to our entropy decay: a different init changes the entropy
+  trajectory our GRPO starts from. Caveats: single-author, VLM math, deliberately small-data
+  regime.
+
+### Learn the Ropes, Then Trust the Wins: Self-Imitation with Progressive Exploration for Agentic RL (SPEAR) (arXiv:2509.22601, 2025; v4 2026) (overnight)
+
+- **Takeaway:** Self-imitation learning (SIL) for agentic LLMs: "a replay buffer stores good
+  experience for off-policy update," with curriculum scheduling that "harmonizes intrinsic
+  reward shaping and self-imitation" — exploration via frequent tool interactions early,
+  exploitation of successful tactics late — while "gradually steering the policy entropy
+  across stages" to avoid "either entropy collapsing or runaway divergence" (mechanical
+  entropy maximization is "prone to RL instability due to the multi-turn distribution
+  shifting"). On ALFWorld/WebShop SPEAR lifts GRPO/GiGPO/Dr.BoT "by up to 16.1%/5.1%/8.6%
+  and 20.7%/11.8%/13.9%," at "10%-25% extra theoretical complexity."
+- **Applies to us?** Yes — the agentic-LLM instantiation the endogenous-forgetting gap wanted
+  for the self-trace-replay ruling: replay of the agent's own successful trajectories is
+  published, effective machinery inside the RL loop (not a warm start), with entropy
+  scheduling as the stabilizer. Classic-RL precedent agrees — Match-or-Replay (arXiv:2603.27515)
+  uniformly replays "successful self-encountered trajectories" in sparse-reward environments —
+  so SIL is an RL-family exploration mechanism; but mechanically it is still supervised
+  learning on own trajectories, so the ruling question stands unchanged, now with a named
+  design to rule on. Caution for us: exploitation-of-successes is the opposite pole from
+  OPSA-style tail suppression, and stage-7's zero-sum suggests our stages already over-exploit
+  — a SPEAR-style buffer would need the breadth readout the OPSA entry demands. Caveats:
+  model scales unstated in the abstract; ALFWorld/WebShop are short-horizon vs our 25 turns;
+  adds off-policy replay machinery our trainer lacks.
+
+### EPO: Entropy-regularized Policy Optimization for LLM Agents (arXiv:2509.22576, 2025; v2 2026) (overnight)
+
+- **Takeaway:** In sparse-reward multi-turn settings ("a single task requires 30+ turns of
+  interaction within an episode"), an "exploration-exploitation cascade failure": "early-stage
+  policy premature convergence, where sparse feedback causes agents to commit to flawed,
+  low-entropy strategies," then "late-stage policy collapse, where conventional entropy
+  regularization becomes counterproductive, promoting chaotic exploration that destabilizes
+  training." EPO combines multi-turn entropy regularization, "an entropy smoothing regularizer
+  that bounds policy entropy within historical averages," and "adaptive phase-based weighting";
+  "up to 152% performance improvement on ScienceWorld and up to 19.8% on ALFWorld."
+- **Applies to us?** Yes — the phase-structure answer to the OPSA breadth-risk gap: entropy
+  control in long-horizon agents is time-dependent, and a uniform intervention applied late
+  (our entropy is already 0.31) can be actively destabilizing — so an OPSA-style suppression
+  and a breadth-restoring bonus both need phase-aware gating, and the
+  bounded-by-historical-averages smoother is a config-level guardrail candidate for #E080's
+  breadth re-dose. Its episode length (30+ turns) is the closest match to our 25-turn
+  rollouts in this note. Caveats: model scales unstated in the abstract; sparse outcome
+  rewards, not partial credit; adjacent to the entropy menu in agentic-rl-methods (AEPO,
+  STARE) but distinct in the cascade diagnosis.
+
+### RAGEN-2: Reasoning Collapse in Agentic RL (arXiv:2604.06268, 2026) (overnight)
+
+- **Takeaway:** "Entropy only measures diversity within the same input, and cannot tell
+  whether reasoning actually responds to different inputs"; with stable entropy, "models can
+  rely on fixed templates that look diverse but are input-agnostic" — "template collapse, a
+  failure mode invisible to entropy and all existing metrics." Decomposes reasoning quality
+  into within-input diversity (entropy) and cross-input distinguishability (mutual
+  information proxies), which "correlates with final performance much more strongly than
+  entropy." Mechanism: "low reward variance weakens task gradients, letting regularization
+  terms dominate and erase cross-input reasoning differences"; SNR-Aware Filtering selects
+  high-signal prompts per iteration using reward variance.
+- **Applies to us?** Yes, twice. (a) The breadth-readout upgrade the OPSA entry demanded:
+  any tail-suppression or entropy intervention trial must pre-register a cross-input metric
+  (MI proxies), because suppression could pass every within-input check (entropy, distinct
+  reads per task) while flattening input-dependence across tasks. (b) The SNR mechanism ties
+  our zero-variance groups to collapse directly: deterministic single-check all-fail groups
+  are the "low reward variance" regime where regularization dominates the (zero) task
+  gradient — the diagnosis-side mirror of the filter-metric audit in reward-design. The
+  filtering method itself extends the zero-variance menu in agentic-rl-methods; this note
+  keeps the diagnostic half. Caveats: parameterization and scales unstated in the abstract;
+  no LoRA or partial-credit evidence.
+
+### Sparsity Curse: Understanding RLVR Model Parameter Space from Model Merging (arXiv:2606.18521, 2026; KDD 2026) (overnight)
+
+- **Takeaway:** RLVR induces "highly sparse and off-principal parameter updates compared to
+  SFT" — and this makes merging worse, not better: "the sparse RLVR updates are spread
+  farther apart in parameter space, forming near-orthogonal shortcuts that make aggregation
+  inherently fragile." "Unlike SFT models that converge to shared, flat basins and merge
+  naturally, RLVR models suffer severe degradation under standard merging methods."
+  SAR-Merging repairs this via "Fisher Information-based sensitivity arbitration, followed by
+  magnitude-aware sparsification and rescaling to preserve fragile reasoning pathways."
+- **Applies to us?** Yes — direct evidence for the pending adapter-averaging ruling, and it
+  cuts against the naive version: uniform averaging of RLVR-trained weights is published to
+  degrade (near-orthogonal update directions), so a granted ruling should specify the
+  sensitivity-aware form, and any local trial needs a paired nine-block regression gate
+  against merged-model degradation. It also adds a parameter-space mechanism to this note's
+  core question: RL writes sparse, scattered updates where SFT writes shared-basin ones — one
+  more reason warm-start (SFT-basin) mass and RL-learned mass need not compose, and one more
+  mechanism for why exp048's init was overwritten rather than built upon. Caveats: math and
+  coding RLVR models; full-parameter merging of independently trained experts (and
+  single-task enhancement); LoRA rank-16 adapters untested; same-run checkpoint averaging
+  (our actual ask) is a different operation from cross-expert merging. Adjacent LoRA-side
+  baseline: metrics-weighted checkpoint averaging beats uniform merging in PEFT but is
+  SFT-domain (arXiv:2504.18580).
+
+### Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment (PSA) (arXiv:2612.03299, 2026; NeurIPS 2026) (overnight)
+
+- **Takeaway:** "Existing merging methods fail to preserve RLVR-acquired behaviors by
+  attenuating expert-base log-probability shifts at token positions where an expert diverges
+  from the base model." PSA preserves those shifts: it "constructs a policy-shift-weighted
+  Gram matrix using token-level log-probability differences" to guide "the low-rank
+  truncation of each expert update," "polar-orthogonalizes the truncated bases across experts
+  to reduce cross-expert conflict," and "rescales each retained update to the Frobenius norm
+  of its original task vector before aggregation." Across "five Qwen2.5-7B and three
+  Qwen3-1.7B RLVR experts, PSA outperforms existing merging techniques in macro-averaged
+  performance across benchmarks, while retaining expert-induced token-level policy shifts."
+- **Applies to us?** Yes — the constructive half of the adapter-averaging evidence: if
+  averaging is granted, policy-shift-preserving alignment is the published recipe, and its
+  diagnostic (log-prob shift attenuation at reasoning-pivotal tokens) doubles as a cheap
+  check for *any* averaged adapter here — measure whether averaging attenuates the token
+  positions where our adapter diverges from base, which is exactly where the rare
+  information-bound successes would live. On our own model family (Qwen) at 1.7B/7B, though
+  full-parameter experts; LoRA adapters, partial-credit agents, and same-run checkpoint
+  averaging are all untested.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -631,6 +847,63 @@ debate.*
   per rollout) and a trace monitor (watch for internal-reasoning-with-trivial-tool-use
   degeneration) — neither touches the constraint. This is the distillation topic's most
   direct contribution to stage-8 task authoring.
+- **(2026-12-25 overnight pass) The residue probe is this literature's capability-vs-efficiency
+  decomposition, run on our own policy.** #E079 (7 never-pass tasks × 16 fresh rollouts pooled
+  with the nine-blocks → pass@34, on the current best policy) split the residue into
+  optimization-bound — payroll_variance 33/34 (a stage-7 faller: solved at k=16),
+  contract_billing 22/34 — and information-bound — vendor_1099 1/34, wave_client 3/34,
+  xero_quote 0/34, financial_ratio 0/34, weekly_expense 0/34. In PASS@(k,T)'s terms
+  [2604.14877], the optimization-bound cells sit inside the current policy's capability
+  boundary: the behavior is still sampled, so pass@1 sharpening (the #E080 breadth re-dose)
+  can select it — payroll_variance is literally a "lost a verified success" task [2507.14843]
+  recovered by re-sampling, the leash re-loosening rather than a capability gap. The
+  information-bound cells sit at or beyond the boundary, where GRPO has nothing to select
+  [2504.13837] and "no rollouts yield rewards and thus no gradients are produced" [2509.25666].
+  Four disciplines before the split becomes decision-grade: (a) paired-inference caution
+  [2609.22547] — 0/34 is not "never," it bounds the per-rollout rate below ≈9% at 95% (rule
+  of three, 3/34 — our arithmetic), and the 1/34-vs-3/34 ordering is inside sampling noise,
+  so the hint-target list needs simultaneous bands, not point cells; (b) pass@k is a
+  diagnostic, not an objective [2511.16231] — the probe steers exploration design, it is
+  never trained against; (c) the T axis is unmeasured — our probe varied k at fixed T=25,
+  while 2604.14877's ΔT/Δk analysis says compositional tasks should be probed by deepening T
+  first: a turn-depth sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five would
+  split turn-budget-limited (raise T; couples to the 22% cap-share and #E077) from
+  information-absent (hints / stepping stones / feedback conditioning) before the ruling
+  spends anything; (d) the amplification-vs-learning reading differs by class:
+  optimization-bound confirms the amplification account (re-weighting suffices), while
+  information-bound is where the agentic expansion claim [2604.14877, firmed this pass at
+  7B/LoRA-16] and the fully-RL 4B recipes (DR Tulu 2's pure-RL win in a finance-filing
+  information-gathering domain; OpenFrogNano's information-barrier task synthesis —
+  glm-qwen-recipes.md) say RL can still move the boundary, provided the deciding information
+  is reachable in the environment. Reachability is checkable now: the reference model solves
+  ~half of the 4B's never-pass dev tasks, so any information-bound task outside that solved
+  half is a verifier-soundness suspect (unsolvable-as-specified, à la AutomationBench 1.5's
+  ~1% audit and OpenFrogNano's prototype edge cases) before it is a capability gap.
+- **(2026-12-25 overnight pass) The warm-start erasure null is now half-anticipated.** Two
+  new datapoints bracket exp048: 2606.09059 finds Stage-1 (SFT vs OPD warm-start) controls
+  the entropy regime but not the in-domain endpoint — warm-start differences including a
+  pass@16 advantage wash out after RL — and 2602.01058 finds stronger SFT checkpoints can
+  underperform weaker ones after identical RL, with PEAR's state-alignment reweighting as the
+  repair knob. Neither reports our pole — initialization erased *and* re-converged to the
+  identical from-scratch optimum — so the exact null stays locally novel, but its reading
+  shifts: the state-locality / design-alignment axis [2605.22731, 2602.01058] now has
+  published measurements, making "RL erased our warm start because it was canonical off-policy
+  SFT on states the policy never visits" the literature-supported reading rather than a
+  guess — and PEAR-style reweighting, not stronger SFT data, is what any future relaxation
+  would need.
+- **(2026-12-25 overnight pass) The three constraint rulings pending with the human now have
+  published shapes to rule on.** Hint authoring: NuRL [2509.25666] supplies the gating
+  design — hint only measured-0%-pass cells, abstract/high-level, after GRPO has converged —
+  so a granted ruling inherits its hygiene rules for free (and #E081's no-hint twins stay the
+  honest control). Self-trace replay: SPEAR [2509.22601] is the agentic instantiation
+  (own-success replay buffer + entropy scheduling, +16-21% over GRPO on ALFWorld/WebShop;
+  classic-RL precedent [2603.27515]) — replay is published as exploration machinery inside
+  the RL loop, but mechanically remains supervised learning on own trajectories; the ruling
+  question is unchanged and now concrete. Adapter averaging: the Sparsity Curse [2606.18521]
+  and PSA [2612.03299] jointly say naive averaging of RLVR updates is published to degrade
+  (sparse, near-orthogonal update directions) and that sensitivity- / policy-shift-aware
+  merging is the working form — a granted ruling should specify the aware form, not the plain
+  mean. In all three, the LoRA-adapter and same-run-checkpoint cases remain untested.
 
 ## Open questions / gaps
 
@@ -642,7 +915,10 @@ debate.*
   (math-TIR, not partial-credit agents), SDAR [2605.15155] runs GRPO vs gated
   self-distillation on multi-turn agent benchmarks, and 2604.14877 ablates SFT-vs-RL under
   matched data on compositional tool-use tasks. The exact 25-turn partial-credit ablation
-  remains unpublished — our exp048/exp030 pair stays the closest evidence.
+  remains unpublished — our exp048/exp030 pair stays the closest evidence. *One-line update
+  (2026-12-25 overnight pass): 2606.09059 adds a matched warm-start-to-endpoint study at 7B
+  VLM — single-domain math, not agentic — so the 25-turn partial-credit ablation stays
+  unpublished and exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -684,7 +960,10 @@ debate.*
 - Jump Start's corruption thresholds [2604.02527] are bandit-specific; we have no analogous
   alignment estimate between our synthetic bands and the real benchmark. Methodological
   import candidate: compute task-level alignment scores and check whether never-pass task
-  composition correlates with them.
+  composition correlates with them. *No progress (2026-12-25 overnight pass): targeted
+  searches found no published analog of task-level alignment estimation between a synthetic
+  training distribution and a real benchmark; Jump Start's threshold logic remains the only
+  formal treatment, and the alignment-score import stays ours to construct.*
 - Distilled RL's cross-family case study (a 1.5B student from a different-family teacher,
   per its HTML surfaced in search snippets) is the closest published analog to a GLM-5.3 →
   Qwen3.5-4B teacher-student pairing; full-text read pending. *Advanced (2026-12-24 evening
@@ -693,23 +972,61 @@ debate.*
   cross-family transfer — the full-text read of 2607.17247's case study stays pending.
 - *(2026-12-24 evening pass, unresolved)* 2604.14877's abstract states neither model scale
   nor reward shape, and its SFT arm's data provenance is unstated — full text needed before
-  its SFT-regression claim is load-bearing for us.
+  its SFT-regression claim is load-bearing for us. **Answered by the 2026-12-25 overnight
+  pass:** profiled from full arXiv HTML — see the full-text update in its entry. The
+  SFT-regression claim stands (9:1 RL-vs-SFT asymmetry, bootstrap-significant) with boundary
+  conditions now explicit: 7B Qwen2.5, 2-hop BM25 retrieval, binary EM reward,
+  gold-annotation "teacher" for the SFT arm, LoRA rank 16 in both arms.
 - *(2026-12-24 evening pass, unresolved)* Successful-trajectory replay [2611.35529] needs a
   constraint ruling (self-trace replay inside the RL loop: SFT or not?) plus an agentic
   replication at 4B/LoRA before any trial; the in-order-vs-shuffled confound must be
-  pre-registered.
+  pre-registered. *Update (2026-12-25 overnight pass):* the agentic replication now exists —
+  SPEAR [2509.22601] runs own-success replay + entropy scheduling inside agentic RL
+  (ALFWorld/WebShop, +16-21% over GRPO; classic-RL precedent [2603.27515]) — but at unstated
+  model scales and short horizons; the ruling itself remains with the human, now with a named
+  design to rule on, and the in-order-vs-shuffled confound stays unregistered in any agentic
+  setting.
 - *(2026-12-24 evening pass, unresolved)* OPSA's entropy-adaptive suppression is single-turn
   math; its effect on multi-turn breadth (our 3.19 → 1.56 channels) is untested and could be
-  negative — any trial needs a breadth readout.
+  negative — any trial needs a breadth readout. *Update (2026-12-25 overnight pass):* the
+  trial pre-registration now has a published template — EPO [2509.22576] shows entropy
+  interventions in 30+-turn agents are phase-dependent (late-stage regularization is
+  counterproductive), and RAGEN-2 [2604.06268] shows within-input entropy/read readouts can
+  miss input-agnostic template collapse — so an OPSA trial must be phase-gated and carry a
+  cross-input (MI-style) distinguishability readout. Direct OPSA-in-agents evidence remains
+  absent.
 - *(2026-12-24 evening pass, unresolved)* The survey's rubric-based black-box corner (ROPD)
   and privileged-context family (OPSD / SDAR / PAINT) put two constraint rulings on the
   table: teacher-authored rubric scoring during training (task validation vs trajectory
   supervision), and privileged context = ground-truth hints vs environment feedback (the
-  already-pending hint-authoring ruling).
+  already-pending hint-authoring ruling). *No movement (2026-12-25 overnight pass): no new
+  evidence on either ruling; both stay pending.* (The hint ruling's published shape,
+  however, now exists — NuRL's gating design [2509.25666].)
 - *(2026-12-24 evening pass, unresolved)* No published analog of exp048's
   erasure-with-identical-re-convergence; the closest bracket is 2606.09932 (plasticity loss)
   + 2610.02781 (OPD init built upon, not erased). State locality [2605.22731] is the
-  discriminator to pre-register if the constraint is ever revisited.
+  discriminator to pre-register if the constraint is ever revisited. *Update (2026-12-25
+  overnight pass):* bracketed further, not matched — 2606.09059 (endpoint insensitivity to
+  Stage-1 at 7B VLM; entropy regime persists; pass@16 init advantage erased by RL) and
+  2602.01058 (stronger SFT can underperform weaker after identical RL) surround our null;
+  erasure-with-identical-re-convergence remains unreported anywhere.
+- *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
+  turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
+  (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
+  discriminator between turn-budget-limited and information-absent before the hint ruling
+  spends anything — directly importable from 2604.14877's ΔT/Δk budget-allocation analysis,
+  and coupled to the 22% cap-share reading.
+- *(2026-12-25 overnight pass, new)* Transfer unknowns on this pass's entries: NuRL's hint
+  hygiene is untested in agentic settings (25-turn, partial credit, environment-embedded
+  rules); SPEAR's and EPO's model scales and LoRA compatibility are unstated in their
+  abstracts; 2511.16231 and 2606.09059 are single-author and need replication; none of the
+  four agent-RL papers (SPEAR, EPO, RAGEN-2, NuRL) touches 4B/LoRA/partial-credit scale.
+- *(2026-12-25 overnight pass, new)* Adapter averaging's granted form needs a local
+  decision: the published merging evidence [2606.18521, 2612.03299] covers cross-expert
+  full-parameter merging of RLVR models; same-run LoRA-checkpoint averaging (our actual
+  ask) is untested — the curriculum note's checkpoint interpolation datapoint [2608.29188]
+  stays the nearest evidence, and the paired nine-block regression gate is the local
+  safeguard either way.
 
 ## Verification notes
 
@@ -742,3 +1059,24 @@ debate.*
   — abstract not fetched); arXiv:2511.18261 (recommender cold-start, off-topic) and
   arXiv:2505.22334 (multimodal cold-start RL; the note's ReVisual-R1 entry already covers
   that space) checked and excluded.
+- Overnight pass 2026-12-25: all nine new entries verified against arXiv abstract pages
+  fetched this pass (2511.16231, 2509.25666, 2602.01058, 2606.09059, 2509.22601, 2509.22576,
+  2604.06268, 2606.18521, 2612.03299); quotes are taken directly from those pages.
+  PASS@(k,T) [2604.14877] re-profiled from its full arXiv HTML (v1) fetched this pass; the
+  full-text update quotes that text directly. Match-or-Replay [2603.27515] (classic-RL SIL
+  precedent) and Metrics-Weighted Averaging [2504.18580] (LoRA checkpoint merging, SFT
+  domain) were abstract-verified but are cited inside entries/synthesis rather than as full
+  entries.
+- The #E079 residue-probe numbers (pass@34 cells, task names, branch pricing) are quoted
+  from the vault's synced project state (GOAL.md / projects/finance-rl, synced 2026-12-25
+  midnight), not from literature; the rule-of-three bound (0/34 → below ≈9% at 95%) is our
+  arithmetic.
+- Cross-references, not entries: DR Tulu 2 [2612.02821] and OpenFrogNano [2612.14924] live
+  in [glm-qwen-recipes.md](glm-qwen-recipes.md) (verified 2026-12-24 evening pass); the
+  residue interpretation cites their findings without re-registering them.
+- Surfaced but not verified this pass, therefore not cited: arXiv:2606.00674 (causal
+  information-theoretic bound on reasoning shortcuts — search snippets only; a candidate for
+  the information-bound class next pass); arXiv:2602.02898 (benchmark pairwise-preference
+  weighting — off-topic for the alignment gap); arXiv:2603.12875 (test-time RL alignment —
+  off-topic); arXiv:2411.04832 (plasticity-loss survey, classic RL — background only);
+  arXiv:2609.24380 (information-time PPO — adjacent, not fetched).

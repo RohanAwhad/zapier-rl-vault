@@ -32,15 +32,16 @@ verdict is argued against these constraints and pain points, nothing else.
 ## Index
 
 All notes were ingested or re-verified on 2026-12-24 (first full pass; several notes
-carry forward a 2026-12-19/23 seed pass, marked per entry). Agentic-rl-methods and
-reward-design were re-ingested in the 2026-12-25 overnight pass.
+carry forward a 2026-12-19/23 seed pass, marked per entry). Agentic-rl-methods,
+reward-design, and distillation-and-warm-start were re-ingested in the 2026-12-25
+overnight passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 50 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 38 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing) | 2026-12-25 | 38 |
-| [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
+| [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text); constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints, self-trace replay, RLVR merging fragility) | 2026-12-25 | 36 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the new fully-RL 4B recipes (DR-Tulu2, OpenFrogNano) | 2026-12-24 | 24 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR | 2026-12-24 | 18 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), and the conditions under which optimized prompts transfer vs overfit | 2026-12-24 | 26 |
@@ -50,7 +51,7 @@ reward-design were re-ingested in the 2026-12-25 overnight pass.
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (350 total).
+Counting rule: "papers" is the number of full template entries per note (359 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -97,6 +98,19 @@ release posts / repository documentation in
   (activation-subspace swaps move the gain), a concrete amplifier-side mechanism; and
   βBPO (arXiv:2612.38168, small-model-capacity.md) shows the pass@k-eroding
   over-sharpening is a controllable objective property (Pass@1024 gains at Qwen3-4B).
+  *Update (2026-12-25 overnight distillation pass):* the debate now has a local
+  measurement — the cycle-4 residue probe (#E079) ran pass@34 on the trained policy and
+  split the never-pass residue into optimization-bound (inside the policy's support;
+  re-weighting suffices — payroll_variance 33/34, contract_billing 22/34) vs
+  information-bound (0-3/34; nothing for GRPO to select) — PASS@(k,T)'s
+  capability-vs-efficiency decomposition applied to our own residue, with the turn-depth
+  (T-axis) sweep as the unmeasured discriminator; PASS@(k,T)'s full text firmed its
+  SFT-regression claim at 7B/LoRA-16 (matched-data imitation regresses the compositional
+  boundary 9:1), and NuRL (arXiv:2509.25666) shows self-generated hints raise pass@1024
+  where GRPO leaves it unchanged — the published form of the #E081 hint arm behind the
+  pending ruling. Two amplifier-side additions: pass@k is a diagnostic, never an objective
+  (arXiv:2511.16231), and Stage-1 warm-starts control the entropy regime but not the RL
+  endpoint (arXiv:2606.09059 — the closest published analog of the exp048 erasure null).
   Carried by
   [distillation-and-warm-start.md](distillation-and-warm-start.md),
   [small-model-capacity.md](small-model-capacity.md),
@@ -430,7 +444,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    reward-side gating exists only as MATCH's argument-level credit chain, and all
    evidence is ≥7B full-parameter with binary/rubric rewards — no 4B/LoRA/partial-credit
    replication. See synthesis item 8 in
-   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
+   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md). *Update (2026-12-25
+   overnight distillation pass):* the current-policy version of the probe has now run
+   locally (#E079: pass@34 on 7 residue tasks — 2 optimization-bound, 5 information-bound;
+   interpretation + pending T-axis sweep in
+   [distillation-and-warm-start.md](distillation-and-warm-start.md)), and NuRL
+   (arXiv:2509.25666) supplies the first published 0%-pass-rate scaffold that raises
+   pass@1024 where GRPO cannot learn — self-generated hints gated on measured zero pass
+   rate, abstract/high-level, applied after GRPO converges: the published shape for
+   #E081 behind the hint ruling. The base-model pass@k probe remains unrun and stays
+   decisive for the amplification question.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -478,7 +501,13 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    Gated DeltaNet-2 (arXiv:2605.22791) and Kimi Linear (arXiv:2510.26692) supply the
    architecture context. Still missing: effective-vs-nominal rank under spectral
    concentration, rank × LR sweeps, intruder dimensions under RL, and merging under
-   verifiable rewards.
+   verifiable rewards. *Update (2026-12-25 overnight distillation pass):* merging under
+   verifiable rewards now has direct evidence — RLVR updates are sparse and near-orthogonal,
+   so standard merging degrades where SFT merges naturally (Sparsity Curse, arXiv:2606.18521),
+   and policy-shift-guided spectral alignment preserves RLVR behaviors across experts
+   (arXiv:2612.03299) — both full entries in
+   [distillation-and-warm-start.md](distillation-and-warm-start.md) (adapter-averaging
+   ruling); same-run LoRA-checkpoint averaging remains untested.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
