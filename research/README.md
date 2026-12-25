@@ -40,7 +40,8 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning architectures pass; tool-use-training in the 2026-12-25
 morning tools pass; prompt-optimization in the 2026-12-25 morning pass;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight and
-morning passes.
+morning passes; synthetic-data-and-environments in the 2026-12-24 evening and
+2026-12-25 overnight and morning passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -54,14 +55,14 @@ morning passes.
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL, multi-turn trace reliability, information-theoretic view of zero-variance groups | 2026-12-25 | 26 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards, conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 27 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes | 2026-12-25 | 22 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 34 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
 
-Counting rule: "papers" is the number of full template entries per note (413 total).
+Counting rule: "papers" is the number of full template entries per note (417 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
-2026-12-25 overnight pass),
+carries ~61 further papers as compact entries (seed + 2026-12-24 evening pass +
+2026-12-25 overnight and morning passes),
 [prompt-optimization.md](prompt-optimization.md) carries 7 compact pointers (2 seed +
 2 evening pass + 3 morning pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 12 compact (2026-12-24 evening and landscape passes; 2026-12-25
@@ -284,7 +285,14 @@ release posts / repository documentation in
   levels without reordering rankings (arXiv:2609.02899); AutomationBench's own
   1.5 grader audit and its now benchmark-run leaderboard show the fixes
   arriving vendor-side. Grader precision/recall against sampled human labels
-  becomes a prerequisite number for every stage-gate claim we make. Carried by [reward-design.md](reward-design.md),
+  becomes a prerequisite number for every stage-gate claim we make.
+  *Update (2026-12-25 morning synthetic-data pass):* the repair side is now
+  operational — ArtRL (arXiv:2612.21970) has a second agent write each
+  rewritten task's verifier "blind to the reference solution, so it checks
+  what is asked, not how," and Design Taste (arXiv:2611.20612) admits reward
+  signals only past a protocol testing expert agreement, causal sensitivity,
+  hack-trap resistance, and stability (7 of 16 render signals admitted).
+  Carried by [reward-design.md](reward-design.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [glm-qwen-recipes.md](glm-qwen-recipes.md), and
@@ -338,7 +346,12 @@ release posts / repository documentation in
   salient-token localization, arXiv:2410.19920), and instruction-surface diversity
   past a threshold is the published repair at the instruction-tuning level
   (arXiv:2410.04717). Content-surface formats (table encodings) in tool-agent RL
-  remain unmeasured. *Update (2026-12-25 morning tools pass, tools note):* the
+  remain unmeasured. *Update (2026-12-25 morning synthetic-data pass):* multi-format
+  tool outputs are now a published RL data axis — COVERT (arXiv:2604.09813)
+  augments with "noisy, multi-format, or erroneous tool outputs" while "strictly
+  preserving oracle tool calls and final answers," improving BFCL v3 56.5 → 59.9
+  RL-only at Qwen2.5-14B — coverage-as-data is measured; the binding-vs-knowledge
+  diagnosis for content surfaces stays open. *Update (2026-12-25 morning tools pass, tools note):* the
   interface now includes failure semantics and abstraction limits — controlled
   tool-response interruptions are trainable in RL with clean-trajectory retention
   (TRIAL, arXiv:2612.23508), scenario-controlled solvability separates recovery
@@ -502,7 +515,14 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    knowledge-vs-binding diagnostic as the cheap pre-check and TraceGym
    failure-contract re-instantiation (arXiv:2612.23755) as the cheapest
    surface-variant multiplier. The format-coverage robustness angle routed to
-   tool-use-training.md stays open there.
+   tool-use-training.md stays open there. *Update (2026-12-25 morning
+   synthetic-data pass):* the repair side now has a published tool-agent
+   instantiation — COVERT (arXiv:2604.09813) trains RL on oracle-preserving
+   augmentations including "noisy, multi-format, or erroneous tool outputs"
+   (BFCL v3 56.5 → 59.9 RL-only at Qwen2.5-14B) — so surface diversity as an RL
+   data axis is published; the binding-vs-knowledge diagnosis and
+   binding-repair measurement remain unpublished, and depreciation 0/9 stays
+   decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -727,6 +747,12 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     on Terminal-Bench 2.1, transfers OOD (44.5% → 50.0%), and lifts a non-source
     Qwen3.5-4B; a refresh mechanism, though still not a staged-vs-single ablation
     (its controls are individually non-significant per the curriculum note).
+    *Update (2026-12-25 morning synthetic-data pass):* ArtRL (arXiv:2612.21970) is
+    now the strongest refresh evidence — asynchronous online rewriting of
+    instruction+environment+verifier against the current policy under pure RL
+    (Qwen3.5-9B 22.2 → 40.2 vs 31.0 for fixed-task RL; fixed-task RL "stalls" at
+    35B/122B where rewriting keeps gaining) — but still not a staged-vs-single
+    ablation at ≤8B LoRA multi-turn scale, and binary rewards.
     Flagged in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md).
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
@@ -769,4 +795,15 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
     task+environment, environment-count scaling with vanilla PPO, state-richness
     randomization — and diversity beats quantity at matched budget (DIVE, SFT-heavy);
     a direct S-axis pure-RL ablation is still missing, so the #E076 sub-readout
-    remains the decisive local experiment.
+    remains the decisive local experiment. *Update (2026-12-25 morning
+    synthetic-data pass;* full entries ArtRL 2612.21970, augmentation-economics
+    2606.03800, 3-axis generalization study 2603.12011, COVERT 2604.09813;
+    compact RUA-R1 2612.41437, Design Taste 2611.20612, Paper2ALE 2612.31191,
+    Mixed-CUTS 2604.18493, GEF survey 2511.09586*):* still no direct S-axis
+    ablation — ArtRL rewrites whole tasks online under pure RL rather than
+    multiplying profiles per spec, RUA-R1 (embodied) measures fixed-domain
+    plateau vs diversity-sustained gains, the 3-axis study shows
+    within-environment difficulty generalization transfers while cross-environment
+    transfer weakens with interface shifts, and gated augmentation is priced at
+    1.4-11.6× human tasks per unit cost at retained generalization; #E076 stays
+    decisive.
