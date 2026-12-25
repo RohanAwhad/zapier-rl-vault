@@ -45,6 +45,18 @@ instrument [2607.20465], Experience Replay splits the replay ruling [2604.08706]
 answers OPSA-in-agents [2605.00425], and the subnetwork and OOD-recovery papers bracket the
 erasure null [2505.11711, 2509.12235].*
 
+*Evening pass 2026-12-25 (fifth pass on this note): seven further entries appended below the
+midday set, each marked (evening) — same verification standard, abstract pages fetched this
+pass. Search priorities: the midday pass's four dated opens (teacher-free hindsight credit;
+transfer unknowns; the exp048 erasure bracket; the 25-turn ablation), then fresh December
+2026 distillation postings. All four opens moved: TriGRPO publishes the teacher-free
+hindsight-credit pole [2611.02706] with HSL as its supervision-side cousin [2607.04235],
+When Do Tools Help supplies the first replicated 4B/LoRA multi-turn SFT-vs-RL tool-benefit
+ablation [2612.19153], and the linear-dynamics paper adds the erasure mechanism
+[2601.04537, registered in lora-peft-for-rl.md]; fresh postings add WorldOPD's
+teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher targets
+[2612.21617], SFT/RL regime routing [2609.22194], and the OPSD primary [2601.18734].*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -971,6 +983,193 @@ erasure null [2505.11711, 2509.12235].*
   task distributions; and their "quality = downstream utility" framing is exactly what our
   re-banding band statistics violate (DAPO's decorrelation warning [2503.14476]).
 
+### TriGRPO: Hindsight Credit Assignment over Trees for Agentic RL (arXiv:2611.02706, 2026) (evening)
+
+- **Takeaway:** Long-horizon LLM-agent RL faces the dilemma that "successful experiences are
+  essential for policy improvement, yet limited policy capabilities make such experiences
+  difficult to discover," with sparse outcome rewards leaving "sampled trajectories with
+  little relative feedback for learning." TriGRPO "turns scarce successes into exploration
+  and learning signals through hindsight credit assignment within and across rollout trees":
+  hindsight-guided branching starts a sibling branch "when an ongoing trajectory reaches a
+  matched decision state" and "a successful action discovered during rollout... continues
+  autonomously, enabling further exploration and parent-sibling comparisons." Three group
+  types organize optimization: "root groups capture within-prompt relative returns, node
+  groups assign credit from parent-sibling outcome differences, and cross groups supplement
+  sparse feedback with historical performance on related tasks" — "consistent gains in task
+  performance and rollout efficiency across model scales."
+- **Applies to us?** Yes — the dated open this pass prioritized (teacher-free hindsight
+  credit) now has its published pole: credit is derived from the policy's own scarce
+  successes via tree structure — no teacher tokens, no SFT stage, constraint-clean. It is a
+  rollout-policy complement to the granted hint arm for the information-bound pool:
+  hindsight-guided branching manufactures within-group variance where the base rate is ~0
+  (a successful action seeds a comparison), and cross groups import historical
+  related-task performance — our re-banding bands carry exactly that structure. The
+  feedback-conditioned combination (SELF's axis [2610.11384]) remains unpublished — the
+  sharpest open design point now has published ingredients to combine. Caveats: model
+  scales, benchmarks, turn depth, and LoRA compatibility all unstated in the abstract; tree
+  rollouts are trainer machinery our loop lacks; adjacent to the credit-assignment cluster
+  in agentic-rl-methods.md but registered here because it answers this note's open.
+
+### Spinning Straw into Gold: Relabeling LLM Agent Trajectories in Hindsight for Successful Demonstrations (arXiv:2607.04235, 2026; ICLR 2026) (evening)
+
+- **Takeaway:** Uses "a source of supervision overlooked in existing post-training methods:
+  unintended yet successful goals embedded in agent rollouts." Hindsight Supervised Learning
+  (HSL) has "an auxiliary LLM review[] each completed trajectory and relabel[] it with all
+  of the natural-language goals the agent actually achieved," then pairs trajectory with
+  relabeled goals for additional fine-tuning, with "irrelevant-action masking and sample
+  reweighting" against suboptimality. "HSL improves both SFT and DPO, with larger gains on
+  long-horizon tasks with more diverse goal spaces," and "on ALFWorld, it surpasses
+  baselines trained on the full dataset while using only one quarter of the ground-truth
+  demonstrations."
+- **Applies to us?** Partially — the supervision-side pole of the same open: hindsight
+  supervision derivable without a teacher in the target domain, but it pays in SFT/DPO
+  token targets on the agent's own traces — mechanically the self-trace-replay ruling's SFT
+  form, constraint-illegal as a recipe until ruled. The constraint-relevant split: the
+  relabeling half (a stronger model tags which goals a rollout actually achieved) is
+  author/validate/filter-adjacent and could legally steer *task selection*; using the
+  (trajectory, goal) pairs as token targets is the illegal half. Also the closest published
+  kin of the residue probe's logic — the pass@34 cells are "unintended yet successful
+  goals" waiting to be mined from our own rollouts. Caveats: short-horizon ALFWorld-style
+  tasks; the auxiliary relabeler is a stronger model in the loop (our task-authoring
+  pipeline already uses one); no RL integration reported.
+
+### WorldOPD: On-Policy Distillation for Agents in Teacher-Simulated Worlds (arXiv:2612.33946, 2026) (evening)
+
+- **Takeaway:** In OPD "a student agent learns from a teacher's token-level feedback on its
+  own actions," but "the student's next decision... depends on how the environment
+  responds" — a recorded trajectory cannot supply that response, and "building an
+  environment for every domain is costly." WorldOPD asks "can the same teacher generate the
+  world in which the agent learns?": "the teacher generates worlds and tasks and simulates
+  the consequences of student actions," and "as the world's designer, the teacher draws on
+  privileged information to guide the student's decisions." Training in these worlds
+  "outperforms replay on public datasets with fewer supervised tokens per epoch and yields
+  better cross-environment generalization than OPD in a single real environment"; as "a
+  mid-distillation paradigm, WorldOPD provides a shared initialization for rapid adaptation
+  to different environments" and "mitigates cross-domain interference in mixed
+  reinforcement learning, enabling a single generalist agent to achieve specialist-level
+  performance across domains."
+- **Applies to us?** Yes — the sharpest fresh constraint-ruling axis this pass: teacher
+  knowledge enters through the *environment response channel* rather than trajectory
+  targets, which lands exactly on our "stronger models only author/validate/filter tasks"
+  line. Two findings bear directly: cross-environment generalization from simulated worlds
+  beats OPD in a single real environment (the synthetic-worlds bet, published), and a
+  world-shaped "shared initialization" is a warm-start form made of environment structure
+  rather than teacher tokens — the first published middle-path variant that is
+  initialization-shaped but not SFT-shaped. The privileged-guidance half ("guide the
+  student's decisions") is still supervision and stays illegal as a recipe; the ruling
+  question WorldOPD puts on the table is where world-authoring ends and trajectory
+  supervision begins — our pipeline (teacher authors tasks; an executable environment
+  responds) is the already-legal half of the same axis. Caveats: model scales, domains,
+  turn depth unstated in the abstract; "fewer supervised tokens per epoch" confirms a
+  supervised signal remains; no partial-credit evidence.
+
+### Beyond Teacher Preference: Adapting On-Policy Distillation to Student Capability (SCOUT-OPD) (arXiv:2612.21617, 2026) (evening)
+
+- **Takeaway:** "The teacher's next-token preferences are not always reliable learning
+  targets, as top-ranked teacher tokens sometimes lead toward incorrect final answers" —
+  empirically, "lower-ranked teacher tokens sometimes yield higher performance,
+  particularly at prefixes with high student entropy and low KL divergence between student
+  and teacher." SCOUT-OPD corrects this "using student continuation outcomes for
+  uncertainty-aware target correction": at selected prefixes it "tilt[s] the teacher's
+  target distribution toward tokens with higher estimated continuation success rates."
+  With a Qwen3-8B teacher: "absolute gains of 2.95%, 4.20%, and 4.66% in macro Pass@8 over
+  vanilla OPD across the 0.6B, 1.7B, and 4B Qwen3 students," correcting "only ~0.004% of
+  tokens" and "reducing training cost by 2.0-7.6x compared with three outcome-corrected
+  OPD baselines."
+- **Applies to us?** Partially — teacher-based (illegal as recipe), but the diagnosis and
+  the locator transfer. Diagnosis: teacher-token unreliability concentrates at
+  high-student-entropy/low-KL prefixes — a third mechanism datapoint against casual
+  cross-family warm starts (with EpiC's contrast law [2612.40749] and the noisy-teacher
+  result [2608.31046]), and it prices teacher-token supervision at our student's exact
+  family and scale (4B). Locator: selecting *where* dense signal pays by student
+  continuation outcomes is computable from our own rollouts without a teacher — the same
+  shape as CD-OPD's causal-step locator [2612.08461], now with an uncertainty criterion
+  beside the causal one. Caveats: single-turn math; 8B teacher; no agentic or
+  partial-credit evidence.
+
+### When Do Tools Help? Post-Training a 4B Vision-Language Agent for Brain MRI Lesion Localisation (arXiv:2612.19153, 2026) (evening)
+
+- **Takeaway:** "A gain measured with tools available need not come from the tools." A 4B
+  VLM reads one MRI slice, "may run Python on its pixels for up to seven turns," then
+  answers with boxes and confidences. "The tool benefit (AP@0.3 with minus without tools)
+  rises from 2.5 points after supervised fine-tuning to 11.0 after RL in the principal
+  run," and replacing tool outputs with "a fixed placeholder or digit-resampled shams
+  costs the RL checkpoint 3.2 and 4.2 points more than the supervised one." But "two
+  replicate RL runs raise the tool benefit less (by 0.9 and 3.2 points)... and show no
+  added dependence on returned outputs; averaged over the three runs, that added
+  dependence is indistinguishable from zero." Also: "answer-turn privileged
+  self-distillation curtailed search and reversed the tool benefit, and crediting search
+  turns by their support for the agent's own answer raised false positives and lowered AP."
+- **Applies to us?** Yes, three ways — the nearest published neighbor yet to the missing
+  25-turn ablation, and a caution set at our scale class (4B, LoRA per its HTML, a
+  multi-turn tool loop, RL-vs-SFT with replicates). (a) Replication discipline: the
+  headline RL-over-SFT gap collapsed across replicate runs, with averaged tool-output
+  dependence "indistinguishable from zero" — single-run RL-vs-baseline gaps at 4B
+  multi-turn are not decision-grade; the published twin of our paired nine-blocks rule.
+  (b) Privileged self-distillation harm: answer-turn privileged self-distillation
+  "curtailed search and reversed the tool benefit" — the first published negative
+  datapoint for the OPSD/SDAR/EpiC family inside a tool-agent loop, and a direct design
+  warning for the granted hint arm (hint-induced reflection must not curtail search —
+  pre-register the breadth readout). (c) Own-answer credit harm: crediting search turns by
+  support for the agent's own answer "raised false positives and lowered AP" — a caution
+  for SDPO-family own-answer dense credit [2601.20802]. Caveats: VLM medical domain; seven
+  turns; AP metrics, not partial credit; single-author; the SFT-vs-RL comparison is
+  tool-benefit-focused, not capability-focused.
+
+### A Pinch of SFT, A Dash of RL: When Reinforcement Learning Helps Long-Horizon Advertising Agents (arXiv:2609.22194, 2026; EMNLP 2026 Industry Track) (evening)
+
+- **Takeaway:** "SFT calibrates tool syntax and teacher-supported behavior, whereas
+  reinforcement learning (RL) can explore reward-supported behaviors beyond demonstrations;
+  applied uniformly, however, RL can perturb already-calibrated skills." Retrospectively,
+  checkpoint trajectories "separated into three regimes: Imitation, where SFT captured
+  reliable teacher behavior; Lift, where both stages helped; and Discovery, where useful
+  reward-observable behavior lay outside reliable teacher support." They route features
+  prospectively "using teacher support and reward-observable headroom to route features to
+  SFT only, SFT then RL, increased RL allocation, or further environment development," and
+  "across 18 subsequent feature-specific experiments, the diagnostic predicted 15/18
+  observed trajectories." On GPT-OSS-120B, targeted SFT-then-RL beat a frontier control on
+  7/8 advertiser skills (largest +11.27 points; 95% CI [+9.72, +12.82]); targeted RL
+  "reduces standard leakage from 11.8% to 2.9% and adversarial leakage from 22.9% to 6.8%
+  relative to SFT while preserving actionability (86.2% to 85.7%)"; in a matched
+  uniform-versus-targeted comparison, "targeted RL improved the seven-skill mean delta
+  from +1.62 to +3.57 while using 43% less incremental RL compute."
+- **Applies to us?** Partially — the SFT-vs-RL question gains a regime taxonomy at
+  long-horizon enterprise tool-use scale: Imitation / Lift / Discovery, with a two-axis
+  router (teacher support × reward-observable headroom). For us the taxonomy is
+  diagnostic, not a recipe: the never-pass pool is predicted Discovery territory ("useful
+  reward-observable behavior lay outside reliable teacher support") — where their router
+  sends "increased RL allocation, or further environment development," i.e. it routes our
+  residue to exactly the fully-RL + environment-side program we are running, and it gives
+  a pre-registration template (classify tasks into regimes before crediting or blaming
+  either stage). Caveats: 120B, not 4B; advertising domain on production-mirroring beta
+  APIs; teacher-supported SFT is their baseline arm (illegal as recipe); the "pure RL
+  collapses when nearly every rollout fails" claim appears in the full text, not the
+  abstract — snippet-seen, flagged, not asserted here.
+
+### Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models (OPSD) (arXiv:2601.18734, 2026; ICML 2026; v4 2026-11) (evening)
+
+- **Takeaway:** The primary of the survey-nested OPSD [2604.00626]: "a single LLM acts as
+  both teacher and student with different contexts. The teacher policy conditions on
+  privileged information (e.g., verified reasoning traces) while the student policy sees
+  only the question; training minimizes the per-token divergence between these
+  distributions over the student's own rollouts." Motivation: OPD "typically requires a
+  separate, often larger, teacher LLM and does not explicitly leverage ground-truth
+  solutions available in reasoning datasets." Result: "superior token efficiency compared
+  to reinforcement learning methods and better performance over off-policy distillation
+  methods" on multiple mathematical reasoning benchmarks.
+- **Applies to us?** Yes — upgrades the survey-reported teacher-free cluster to a
+  primary-verified anchor, and sharpens the two rulings it touches. (a) The
+  privileged-context axis is explicitly ground-truth-derived ("verified reasoning
+  traces"), so OPSD is the exact territory of the granted hint ruling: privileged
+  information lives in the teacher context and never becomes a student-side target — the
+  granted arm's contract is OPSD minus the token-level loss. (b) "Superior token
+  efficiency compared to reinforcement learning" quotes the constraint's cost at
+  single-model scale — the cheapest a legal relaxation could plausibly be priced, from the
+  primary rather than the survey. Caveats: single-turn math; the constraint question
+  (does privileged-context self-teaching count as self-supervision or trajectory
+  supervision?) stays with the human; SDAR [2605.15155] remains the published gated-agentic
+  form.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1158,6 +1357,40 @@ erasure null [2505.11711, 2509.12235].*
   or fail for the wrong reason. EpiC also adds the most constraint-legal distillation shape
   yet (frozen self under deliberative vs direct contexts; no references, no verifiers, no
   teacher), single-turn math only.
+- **(2026-12-25 evening pass) The four dated opens all moved — none closed.** Teacher-free
+  hindsight credit is now published on both poles: TriGRPO [2611.02706] derives credit from
+  the policy's own scarce successes over rollout trees (constraint-clean, a rollout-policy
+  lever for the information-bound pool), and HSL [2607.04235] derives supervision from
+  hindsight-relabeled self-traces (SFT-form — the self-trace-replay ruling's territory) —
+  but the combination that made the open sharp (hindsight credit + feedback-only
+  conditioning, SELF's axis [2610.11384]) remains unpublished, now with both ingredients
+  published separately. Transfer unknowns gained their first 4B/LoRA multi-turn tool-agent
+  datapoint [2612.19153] — with a replication caution (principal +11.0 tool benefit →
+  replicates +0.9/+3.2, averaged dependence "indistinguishable from zero") that lands
+  exactly on our single-run-vs-paired-blocks discipline, plus the first published in-agent
+  harm datapoints for answer-turn privileged self-distillation (curtailed search) and
+  own-answer support credit (false positives). The erasure bracket gained its dynamics-level
+  mechanism [2601.04537, full entry in lora-peft-for-rl.md]: RLVR evolves along a stable
+  low-dimensional linear drift (R² > 0.7, weights and teacher-forced log-probs) because
+  high-variance training signals act as a low-pass filter — an init-insensitivity mechanism
+  that predicts exp048's washout without explaining it away. And the 25-turn partial-credit
+  SFT-vs-RL ablation stays unpublished: the nearest neighbors are now 2612.19153 (4B, seven
+  turns, tool-benefit focus) and 2609.22194 (regime taxonomy at 120B) — exp048/exp030
+  remains the closest evidence on the exact configuration.
+- **(2026-12-25 evening pass) Teacher knowledge now has a third entry channel: the simulated
+  world.** WorldOPD [2612.33946] shows the teacher can author the environment response
+  instead of the trajectory — "the teacher generates worlds and tasks and simulates the
+  consequences of student actions" — with cross-environment generalization beating
+  single-real-environment OPD and a world-shaped shared initialization that is a warm-start
+  form without teacher-token targets. For the constraint this is a new ruling axis (where
+  world-authoring ends and trajectory supervision begins — our teacher-authors-tasks +
+  executable-environment pipeline is the already-legal half), and for exp048 it names a
+  hypothetical warm-start shape that writes *environment structure* rather than answer mass
+  — the state-coverage axis PEAR [2602.01058] and Tailor [2511.12429] demand, which the
+  refuted off-policy SFT start did not have. SCOUT-OPD [2612.21617] prices the hybrid pole
+  at Qwen3-4B (+4.66 macro Pass@8 over vanilla OPD) while quantifying teacher-target
+  unreliability at high-student-entropy prefixes — a further mechanism reason casual
+  cross-family warm starts fail, beside EpiC's contrast law [2612.40749].
 
 ## Open questions / gaps
 
@@ -1175,7 +1408,12 @@ erasure null [2505.11711, 2509.12235].*
   unpublished and exp048/exp030 remains the closest evidence.* *One-line update (2026-12-25
   midday pass): HI-OPD [2612.37194] adds an RL-vs-OPD comparison at Qwen3-4B on agentic
   benchmarks (the OPD hybrid ahead; short-horizon, binary outcomes, 30B teacher) — the
-  25-turn partial-credit SFT-vs-RL ablation remains unpublished.*
+  25-turn partial-credit SFT-vs-RL ablation remains unpublished.* *One-line update
+  (2026-12-25 evening pass): two nearest-yet neighbors published — a replicated 4B/LoRA
+  seven-turn tool-agent SFT-vs-RL tool-benefit ablation [2612.19153] (VLM medical domain;
+  the RL-over-SFT gap shrank to noise across replicate runs) and the
+  imitation/lift/discovery regime router at 120B [2609.22194] — the exact 25-turn
+  partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -1294,7 +1532,12 @@ erasure null [2505.11711, 2509.12235].*
   RL restoring OOD capability lost during SFT from a bounded checkpoint range
   (singular-vector-rotation mechanism); identical convergence is now a published property of
   RL updates across parameterizations, but warm-start-vs-cold-start identical re-convergence
-  remains unreported.*
+  remains unreported.* *One-line update (2026-12-25 evening pass): the mechanism now has a
+  dynamics-level account — RLVR training evolves along a stable low-dimensional linear drift
+  (R² > 0.7, weights and teacher-forced log-probs) because high-variance training signals
+  act as a low-pass filter [2601.04537, full entry in lora-peft-for-rl.md], predicting
+  init-insensitivity of the RL endpoint; the warm-start-vs-cold-start identical
+  re-convergence itself stays unreported.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -1317,15 +1560,38 @@ erasure null [2505.11711, 2509.12235].*
   [2612.08461] both derive credit from complete-trajectory/outcome information, but both pay
   with teacher tokens; combining hindsight-style credit with feedback-only conditioning
   (SELF's axis [2610.11384]) is unpublished — the sharpest open design point for a
-  constraint-legal carrier-task mechanism.
+  constraint-legal carrier-task mechanism. *One-line update (2026-12-25 evening pass): both
+  halves are now published separately — TriGRPO [2611.02706] does teacher-free hindsight
+  credit over rollout trees in agentic RL, and HSL [2607.04235] does hindsight supervision
+  from self-traces (SFT-form, via an auxiliary relabeler) — but the feedback-conditioned
+  combination stays unpublished; the sharpest open design point now has published
+  ingredients.*
 - *(2026-12-25 midday pass, new)* Transfer unknowns on this pass's entries: SELF is 8B
   full-parameter with binary success metrics; HI-OPD's teacher is a 30B; AEM, AutoTool, and
   Tailor leave LoRA compatibility unstated; CD-OPD and EpiC are single-turn math/code;
   Experience Replay reports no agentic evidence; none of the eleven touches
-  4B/LoRA/partial-credit scale.
+  4B/LoRA/partial-credit scale. *One-line update (2026-12-25 evening pass): the first
+  4B/LoRA multi-turn tool-agent datapoint now exists [2612.19153] — VLM medical domain,
+  seven turns, AP metrics, single-author, with the RL-vs-SFT tool-benefit gap unstable
+  across replicate runs; SCOUT-OPD [2612.21617] adds a Qwen3-4B student datapoint but
+  single-turn math with an 8B teacher; 4B/LoRA/partial-credit at 25 turns remains
+  measured nowhere.*
 - *(2026-12-25 midday pass, new)* AutoTool's warm-up-vs-no-warm-up ablation is absent from
   its abstract — whether its difficulty-perception warm-up genuinely aids the RL stage or is
   removable scaffolding is unverified; flagged before any #E077/#E080 design cites it.
+- *(2026-12-25 evening pass, new)* WorldOPD [2612.33946] puts a third constraint-ruling axis
+  on the table beside rubric-scoring and privileged context: teacher-simulated environment
+  responses (world-authoring vs trajectory supervision). Our synthetic pipeline — teacher
+  authors tasks, an executable environment responds — is the already-legal half of the same
+  axis; whether a teacher-as-simulator response channel could substitute for an executable
+  environment at 25 turns is untested. The OPSD primary [2601.18734] is now fetched, so the
+  privileged-context ruling (the granted hint arm as "OPSD minus the token-level loss") no
+  longer depends on survey-reported claims.
+- *(2026-12-25 evening pass, new)* The granted hint arm gained its first published in-agent
+  harm datapoint: answer-turn privileged self-distillation "curtailed search and reversed
+  the tool benefit" in a 4B multi-turn tool agent [2612.19153] — hint-induced reflection
+  must not curtail search, so #E081's breadth readout is now literature-warned, not just
+  locally prudent.
 
 ## Verification notes
 
@@ -1393,3 +1659,22 @@ erasure null [2505.11711, 2509.12235].*
   already covers the analogy); arXiv:2602.13942 (NTK early-stopping theory for non-random
   initializations — not fetched). Venue claims for 2505.11711 (NeurIPS 2025) and 2612.08461
   (AAAI 2027) are taken from the fetched pages' comments fields, not from proceedings.
+- Evening pass 2026-12-25: all seven new entries verified against arXiv abstract pages
+  fetched this pass (2611.02706, 2607.04235, 2612.33946, 2612.21617, 2612.19153, 2609.22194,
+  2601.18734 v4); quotes are taken directly from those pages. Venue claims (ICLR 2026 for
+  2607.04235; ICML 2026 for 2601.18734; EMNLP 2026 Industry Track for 2609.22194) are from
+  the fetched pages' comments fields, not from proceedings. 2601.04537 (linear dynamics) is
+  cited in the synthesis and gaps but registered as a full entry in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md), so it is cross-referenced, not re-entered. The
+  rank-32 LoRA detail for 2612.19153 and the "pure RL collapses when nearly every rollout
+  fails" claim for 2609.22194 appeared only in search-result snippets of their HTML —
+  flagged inline, not asserted. Surfaced but not verified or registered this pass:
+  arXiv:2611.33102 (RL recovered from its own rollouts — domain unclear from snippets, not
+  fetched); arXiv:2606.31813 (orthonormal LoRA initialization for RLVR —
+  lora-peft-for-rl territory); arXiv:2605.20061 (ReBel — long-horizon credit assignment
+  with an SFT warm start, agentic-rl territory); arXiv:2605.13405 (pretraining-scale
+  warmstarting via shrink-zero-perturb — off-topic). Checked and excluded as already
+  registered: HCAPO [2603.08754], RESCUE [2612.22000] (agentic-rl / curriculum), EigenData
+  [2601.22607], Group-Turn PO [2511.14846], PATH-GRPO [2612.32529] (agentic-rl /
+  synthetic-data), and the Limit-of-RLVR project page (Q&A claim already logged in the
+  midday block).
