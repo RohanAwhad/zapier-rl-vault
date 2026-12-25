@@ -687,6 +687,32 @@ budgets), real 100-task set held out as the transfer test throughout.
   simulated tool calling and MBPP program repair — not 25-turn partial-credit
   agents.
 
+### How Should a Prompt Optimizer Spend a Tight Budget? BudgetAPO with Noise-Adaptive Evaluation (arXiv:2610.05671, 2026)
+
+- **Takeaway:** Prices the evaluation-budget axis: "existing methods such as
+  GEPA and OPRO assume hundreds to thousands of subject-model calls"; under
+  tight budgets, "multi-stage pipelines can exhaust the budget and return the
+  seed prompt unchanged, while single-stage methods compare candidates on
+  fixed-size minibatches, regardless of each task's noise." BudgetAPO is
+  single-stage: a "noise-adaptive rule that sizes the evaluation slice to each
+  task's noise, measured by a short probe," a "fixed slice that turns every
+  accept/reject decision into a paired comparison," and a reflective operator
+  that rewrites "reasoning strategy and output format jointly." Across seven
+  benchmarks and five subject models it "ranks first on every subject and
+  beats every baseline under Holm-corrected paired tests, while returning the
+  seed in 13% of runs at 250 calls against 86% for GEPA. On GPT-OSS-20B, GEPA
+  needs 5 times as many calls to match BudgetAPO's 100-call score."
+- **Applies to us?** Yes — it formalizes the acceptance-gate layer era-06
+  derived empirically, as a budget-allocation policy: exp021 (300 calls on a
+  50/50 real split) sat exactly in this regime and selected its candidate on a
+  fixed 50-task slice regardless of task noise — the condition BudgetAPO's
+  probe-priced slice sizing and paired fixed-slice accept/reject replace. Its
+  seed-return accounting also reframes tight-budget nulls: an optimizer that
+  "finds nothing" at low budget may simply never have left the seed (GEPA did
+  so in 86% of 250-call runs). Caveats: seven single-stage benchmarks (no
+  25-turn agents), budget = metric calls (not agent turn caps), and
+  in-distribution accounting only — no held-out-distribution transfer test.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -767,6 +793,19 @@ budgets), real 100-task set held out as the transfer test throughout.
   reflective gains (arXiv:2612.11786), and a recurring-error threshold gates
   reflection noise (arXiv:2612.15968) — both point again at the reflection
   columns (decomposed feedback) as the highest-value reopener.
+- **Afternoon pass (2026-12-25): the guardrail convergence now has its
+  budget-allocation layer, and it prices our acceptance gate.** BudgetAPO
+  (arXiv:2610.05671) completes the set era-06 paid to discover — budget
+  compliance (PS-Harness), budget allocation and stop decisions (RLMOpt), and
+  now noise-adaptive evaluation spending: size each task's evaluation slice to
+  its measured noise, make every accept/reject a paired comparison on a fixed
+  slice, and default to returning the seed. GEPA returning its seed in 86% of
+  250-call runs (vs 13%) means tight-budget nulls are often "never left the
+  seed," not "searched and found nothing" — and exp021 (300 calls) was exactly
+  a tight-budget run whose fixed-slice scalar selection produced the
+  held-out regression. Gap residues all hold: decomposed-feedback transfer
+  evidence remains single-source, and nothing new on turn caps or 4B/25-turn
+  agents.
 
 ## Open questions / gaps (updated 2026-12-25)
 
@@ -790,6 +829,10 @@ budgets), real 100-task set held out as the transfer test throughout.
     sample-specific reflection noise (arXiv:2612.15968); and the selection
     side is now quantified end-to-end (arXiv:2612.18423, arXiv:2611.40858).
     The local per-assertion ablation on the real set remains the reopener.
+  - *2026-12-25 afternoon:* re-searched with two further query shapes
+    (per-dimension feedback × held-out generalization; overfitting/negative
+    transfer × agent) — still single-source: only 2610.12601 and its mirrors
+    surface. Dated null; the local per-assertion ablation remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -814,6 +857,15 @@ budgets), real 100-task set held out as the transfer test throughout.
     single-author). Still unpublished: prompt optimization under a hard turn
     cap, and any of these mechanisms at 4B in 25-turn agents. Couples to the
     conditional turn-budget shaping gap in [README.md](README.md).
+  - *2026-12-25 afternoon:* both residues hold. The nearest new neighbor,
+    BudgetAPO (arXiv:2610.05671, full entry above), prices the
+    *evaluation*-call budget (noise-adaptive slice sizing; seed returned in
+    13% of runs vs GEPA's 86% at 250 calls) — its budget is metric calls, not
+    agent turn caps, so turn-capped flailing under prompt optimization stays
+    unstudied. The 4B/25-turn residue also holds: fresh Qwen3.5-4B hits are
+    RL-training papers already registered elsewhere (e.g., MT-GRPO
+    arXiv:2604.02869, agentic-rl-methods.md), not prompt-optimization
+    evidence. Dated null on both.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -891,6 +943,17 @@ budgets), real 100-task set held out as the transfer test throughout.
   GP surrogate combining "task-grounded correctness vectors with semantic
   prompt embeddings" for selection stability; competitive with reflection-based
   optimizers at fewer model calls. EACL 2027.
+- Compact pointers added 2026-12-25 (afternoon): eXTC (arXiv:2605.29076) — a
+  staged prompt→weights pipeline: structured prompt optimization learns a
+  natural-language SOP ("rulebook"), distillation compresses SOP-grounded
+  reasoning from a large teacher into a compact LM, then RL "expand[s]
+  reasoning capabilities beyond the SOP," with stage-by-stage gains on
+  complex-text classification. A sequential prompt-then-weights datapoint
+  where the final weights surpass the prompt — but its middle stage is teacher
+  distillation (constraint ruling routes to
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)),
+  single-turn classification, no held-out-transfer test; registered for the
+  sequencing axis only.
 
 ## Verification notes
 
@@ -918,3 +981,9 @@ budgets), real 100-task set held out as the transfer test throughout.
   way (arXiv:2607.01641, 2608.23623); three compact pointers (arXiv:2612.10844,
   2612.00629, 2612.02673) verified against arXiv's API abstract feed
   (export.arxiv.org), which serves the same abstract text as the abs pages.
+- Afternoon pass (2026-12-25): one new full entry verified against its arXiv
+  abstract page (arXiv:2610.05671); one compact pointer verified the same way
+  (arXiv:2605.29076). Gap-targeted re-searches (seven query batches) surfaced
+  no second source for decomposed-feedback transfer, no turn-cap paper, and no
+  4B/25-turn prompt-optimization evidence; the December-2026 fresh-posting
+  queries surfaced only already-ingested papers.
