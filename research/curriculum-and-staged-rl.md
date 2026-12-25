@@ -20,7 +20,8 @@ on single runs (paired nine-blocks for decisions).
 literature analysis (2026-12-19; its numbers were checked against full texts there). Unmarked entries
 were ingested on 2026-12-24, in two same-day passes (the last eleven in the evening pass), except the
 last twelve, ingested in the midnight pass on 2026-12-25 (routed from the zero-sum-reallocation loop
-question); every
+question), and the last seven, ingested in the morning pass on 2026-12-25 (gap-targeted: re-banding
+cadence estimators, retention measurement, fresh agentic postings); every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -607,6 +608,144 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   is multimodal multi-dataset RLVR, not staged agents — design inspiration for pre-registering
   mixture→outcome readouts, not a recipe.
 
+### Gradient-Aware Scheduling: Coupling Curriculum and Staleness for Async Reinforcement Learning (arXiv:2612.00091, 2026)
+
+- **Takeaway:** Rigorous audit of staleness in async LLM RL — "exact per-sample lag control,
+  held-out evaluation, at least four seeds per main comparison ... and 348 runs on eight H200
+  GPUs". With the clipped behaviour-policy ratio, "lags up to 8 cost nothing, while lags of 16 to
+  32 cost 2.5 to 7.7 points of on-policy pass rate and nothing measurable on held-out problems".
+  The difficulty coupling survives: "at lag 32, making only hard curriculum levels stale costs 5.8
+  points on those levels, versus 0.6 for easy levels" — but the mechanism is sequence-level
+  divergence (growing "as L^0.98 τ^1.30" with generated tokens and lag), not loss curvature. Every
+  stale-sample *rejection* rule tested, "including GAS, a version cap and a divergence threshold,
+  lowers pass rate by 1.3 to 10.5 points by discarding long responses that drive learning", while
+  "keeping all samples matches synchronous training update for update while making updates 1.9
+  times faster". Recipe: "record behaviour log-probabilities, clip, keep the data, and spend
+  unavoidable lag on short responses"; the same pattern holds at 7B (abstract).
+- **Applies to us?** **Direct for the cadence gap — the difficulty-conditioned staleness budget.**
+  Quantifies the asymmetry GRESO asserted qualitatively: at matched lag, stale statistics on
+  easy/mastered tasks cost ~nothing (0.6 pts) while equal staleness on hard tasks costs ~10× more
+  (5.8 pts) — so re-banding and mastered-set review cadence should be *difficulty-conditioned*
+  (last-epoch stats suffice for the mastered band; hard-band stats need current-policy
+  re-estimation), and keep-and-clip corroborates M2PO's clipping over rejection. Caveats:
+  single-author preprint auditing its own proposal; measures *gradient* staleness in async
+  rollouts, not banding-statistic staleness — the transfer to selection cadence is inference;
+  math/code, 7B, binary rewards.
+
+### Actor-Curator: Co-adaptive Curriculum Learning via Policy-Improvement Bandits for RL Post-Training (arXiv:2602.20532, 2026)
+
+- **Takeaway:** Learns "a neural curator that dynamically selects training problems from large
+  problem banks by directly optimizing for expected policy performance improvement". Formulates
+  problem selection "as a non-stationary stochastic bandit problem", derives "a principled loss
+  function based on online stochastic mirror descent", and establishes "regret guarantees under
+  partial feedback". It "consistently outperforms uniform sampling and strong curriculum
+  baselines", with "relative gains of 28.6% on AIME2024 and 30.5% on ARC-1D over the strongest
+  baseline and up to 80% speedup" (abstract).
+- **Applies to us?** **Direct counterpoint in the cadence gap — a principled selection estimator,
+  not a heuristic bandit.** The standing objection is that per-step bandits are too noisy at our
+  8 tasks/step (SEC, DUMP); Actor-Curator answers with a *learned* curator trained on observed
+  policy improvements with regret guarantees under partial feedback — the estimator class our
+  between-stage re-banding lacks. Fitting a neural curator on our observation stream and pool
+  scale is likely impractical, so the transferable piece is the objective: select for expected
+  policy improvement, not static difficulty labels. Binary-reward reasoning benchmarks.
+
+### Learning at the Right Pace: Adaptive Data Scheduling Improves LLM Reinforcement Learning (ADS) (arXiv:2606.22305, 2026)
+
+- **Takeaway:** Uniform sampling "ignores the semantic structure of the training data and the
+  evolving capability of the training policy". ADS is "a dual-level data scheduling framework that
+  combines adaptive sampling across semantic clusters with policy-boundary sample selection": it
+  "adapts the inter-cluster sampling distribution to prioritize clusters within the policy's
+  current reach", and within each cluster "tracks prompts near the policy's capability boundary
+  ... to obtain informative relative advantages". "Improves average accuracy by 5.5% over Group
+  Relative Policy Optimization (GRPO)" across three LLMs and seven reasoning benchmarks, and
+  "consistently improves RL methods with different objective designs" (abstract).
+- **Applies to us?** **Direct for the cadence gap — the two-timescale design.** Separates *what*
+  to re-estimate fast (per-task boundary membership inside a cluster) from *what* to adapt slowly
+  (cluster/family-level shares) — the published form of "per-step task bandits are too noisy, but
+  family-level mixture shares can move faster than stage boundaries". Maps onto our
+  construct-family × band structure. Binary rewards, single-turn reasoning; the partial-credit
+  definition of the boundary (which tasks sit at the informative-variance frontier) is our local
+  build.
+
+### DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Question Answering (arXiv:2612.31885, 2026)
+
+- **Takeaway:** Cold-start agentic RL that "requires no expert tool-use trajectories": "cold-start
+  reinforcement learning driven only by final-answer rewards tends to produce invalid calls and
+  inefficient exploration". DFAR formulates the task as "an evidence-constrained multi-step
+  decision process in which local perception actions may operate only on pages exposed by prior
+  interactions, ensuring both executability and consistent evidence provenance", and adds "a
+  curriculum reward that progresses from action executability to evidence relevance and answer
+  correctness, guiding the policy from valid interaction to effective evidence acquisition and
+  answering". Best results on ViDoSeek, SlideVQA, and MMLLongBench, "improving over the
+  Qwen3-VL-8B backbone by an average of 16.72% and surpassing the strongest compared baseline by
+  2.17%" (abstract; AAAI 2027).
+- **Applies to us?** **Partial — the published staged *reward-component* ladder for a demo-free
+  multi-step tool agent.** A constraint-legal shape for making never-pass rollouts informative:
+  stage partial-credit components (valid interaction → correct evidence acquisition → answer) so
+  training credits evidence-seeking even while the deciding assertion never passes — the
+  reward-side complement to task-side scaffolds. Caveats: components stage globally across
+  training, not gated per-task on q≈0; vision-doc QA, 8B full-parameter; our schema-constrained
+  tools already enforce executability, so the transferable rung is evidence-acquisition credit.
+
+### Reasoning or Memorization? Direction-Aware Diversity Exploration in LLM Reinforcement Learning (DiRL) (arXiv:2606.10346, 2026)
+
+- **Takeaway:** Existing exploration methods "encourage diversity in semantic or gradient spaces,
+  without distinguishing what drives this diversity. A trajectory may appear novel because it
+  follows a new reasoning process, or because it varies memorized patterns and shortcuts.
+  Rewarding both cases equally may steer exploration toward memorization rather than genuine
+  reasoning improvement." DiRL extracts a reasoning-vs-memorization direction from model
+  representations, constructs "direction-weighted gradient features to characterize rollout
+  updates", and shapes rewards "to amplify reasoning-aligned exploration while suppressing
+  memorization-aligned variations", integrating "seamlessly into standard Group Relative Policy
+  Optimization (GRPO)" (abstract).
+- **Applies to us?** **Partial for the reads-metric gap — the published "useful diversity" axis.**
+  Our reads metric counts distinct *useful* reads, and the hard part is defining useful. DiRL
+  operationalizes useful-vs-spurious novelty from the policy's own representations — the
+  instrument a reads-style retention readout needs to separate genuinely new evidence-acquisition
+  behavior from token-level churn. It is an exploration reward, not a retention metric (couples
+  to the reward-design breadth-reward cluster: DIVER/DPEPO/PSE), single-turn math/general
+  reasoning; the representation probe under LoRA at 4B is untested.
+
+### Mapping Post-Training Forgetting in Language Models at Scale (arXiv:2510.17776, 2025)
+
+- **Takeaway:** "Not all forgetting is equal: Forgetting one fact (e.g., a U.S. president or an
+  API call) does not 'average out' by recalling another." Proposes "a sample-wise paradigm to
+  measure what is forgotten and when backward transfer occurs": counts "1->0 transitions (correct
+  before post-training, incorrect after) to quantify forgetting and 0->1 transitions to quantify
+  backward transfer. Traditional task averages conflate these effects." Chance-adjusted variants
+  for multiple-choice. Across post-training stages, model sizes, and data scales: domain-continual
+  pretraining shows "moderate forgetting with low-to-moderate backward transfer"; "RL/SFT
+  post-training applied to base models and Instruction tuning yields moderate-to-large backward
+  transfer on math and logic with overall low-to-moderate forgetting"; RL/SFT on
+  instruction-tuned models is data-scale-sensitive; "Model merging does not reliably mitigate
+  forgetting" (abstract).
+- **Applies to us?** **Direct for the retention-measurement gap — the transition-counting
+  instrument.** Per-sample 1→0 / 0→1 counting is the churn-beside-net-delta diagnostic applied to
+  *stage transitions*: count assertion-level transitions between stage checkpoints instead of net
+  pass-rate deltas, which "conflate" acquisition and regression — the measurement form ReMind's
+  correct-set turnover and our nine-block churn reporting both imply. RL on instruction-tuned
+  models (our setting: GRPO on a post-trained base) is exactly its data-scale-sensitive arm, so
+  stage-8 shares sit in its unmeasured regime. Single-turn knowledge/math benchmarks, not
+  behavior breadth.
+
+### CapTrack: Multifaceted Evaluation of Forgetting in LLM Post-Training (arXiv:2603.06610, 2026)
+
+- **Takeaway:** Argues the accuracy-centric view of forgetting "is insufficient for modern
+  foundation models" and instead defines "forgetting as systematic model drift that degrades
+  behavior and user experience". CapTrack is "a capability-centric framework ... that combines a
+  behavioral taxonomy with an evaluation suite centered on capability-specific metrics", studied
+  across post-training algorithms, domains, and model families "up to 80B parameters". Finds
+  "forgetting extends beyond parametric knowledge, with pronounced drift in robustness and
+  default behaviors"; instruction fine-tuning "induces the strongest relative drift" while
+  preference optimization "is more conservative and can partially recover lost capabilities";
+  "no universal mitigation emerges" (abstract).
+- **Applies to us?** **Partial — legitimizes behavior-level retention metrics, the class our
+  reads readout belongs to.** Published evidence that forgetting must be measured at the
+  capability/behavior level (robustness, default behaviors), not just accuracy — the framing
+  under which a distinct-reads retention metric is a first-class measurement rather than a local
+  invention. But its taxonomy covers general post-training (SFT-heavy), not staged RL curricula,
+  and nothing like multi-turn exploration breadth; instrument templates only.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -637,7 +776,15 @@ their seed verdicts; new finds are marked new.)
    predictor, and our own probe data agrees (Spearman −0.15 to −0.19 vs base pass@8): band by the
    trained policy's own rollout history, and re-grade with an RL-trained checkpoint rather than the
    author model when a grader is involved (Magistral, [arXiv:2506.10910](https://arxiv.org/abs/2506.10910),
-   seed full-text).
+   seed full-text). The morning pass prices the staleness asymmetry behind that rule: at matched lag,
+   stale hard-curriculum levels cost 5.8 points where easy levels cost 0.6, and lags ≤8 are free under
+   clipped ratios (GAS, [arXiv:2612.00091](https://arxiv.org/abs/2612.00091), new) — mastered-band
+   statistics survive last-epoch reuse roughly an order of magnitude longer than hard-band statistics,
+   so refresh cadence should be difficulty-conditioned. Two new estimator candidates: a learned curator
+   selecting for expected policy improvement with regret guarantees under partial feedback
+   ([arXiv:2602.20532](https://arxiv.org/abs/2602.20532), new), and two-timescale scheduling — slow
+   family-level shares, fast per-task boundary tracking
+   ([arXiv:2606.22305](https://arxiv.org/abs/2606.22305), new); both binary-reward.
 3. **Selection is robust; ordering is null; over-selection hurts.** Frontier/mixed selection gives
    +2-5 pts or 1.7-2.4× speed-ups (Bae +3.8; VCRL +4.67 at 8B and 26.68→49.43 at Qwen3-4B-Base;
    learnability sampling [arXiv:2502.12272](https://arxiv.org/abs/2502.12272); PODS
@@ -751,7 +898,12 @@ their seed verdicts; new finds are marked new.)
    credit, not q≈0 unlocking. Every datapoint is ≥7B full-parameter (SOAR's seed evidence 3B),
    binary or rubric rewards, coding/webshop/deep-research domains — none at 4B LoRA multi-turn
    partial credit. Design order for stage 8 follows constraint legality: relabel → author neighbors
-   → (only if ruled legal) context diagnosis.
+   → (only if ruled legal) context diagnosis. The morning pass adds the reward-side rung: DFAR
+   ([arXiv:2612.31885](https://arxiv.org/abs/2612.31885), new) stages reward components (action
+   executability → evidence relevance → answer correctness) to bootstrap demonstration-free
+   multi-step tool RL where final-answer-only rewards produce "invalid calls and inefficient
+   exploration" — constraint-legal and agentic, though components stage globally across training
+   rather than being gated per-task on q≈0.
 9. **Conversion and breadth loss are decoupled in the literature — the stage-7 zero-sum is a design
    property, not a law (cycle-3 loop question, midnight pass 2026-12-25).** Three mechanisms now
    name what stage 7 did: primacy bias — mixed-data RLVR sharpens easy problems while prolonged
@@ -784,7 +936,16 @@ their seed verdicts; new finds are marked new.)
    late-layer interpolation with earlier checkpoints (+37% solution coverage at no pass@1 loss), a
    merge-time knob under LoRA ([arXiv:2608.29188](https://arxiv.org/abs/2608.29188)). Staleness
    evidence ([arXiv:2510.01161](https://arxiv.org/abs/2510.01161)) licenses per-epoch review from
-   slightly stale stats. What remains ours: every datapoint is single-turn reasoning or multimodal
+   slightly stale stats. The morning pass adds the missing measurement layer: sample-wise
+   forgetting/backward-transfer transition counting across post-training stages
+   ([arXiv:2510.17776](https://arxiv.org/abs/2510.17776), new), capability-level forgetting
+   frameworks tracking robustness and default-behavior drift
+   ([arXiv:2603.06610](https://arxiv.org/abs/2603.06610), new), and a reasoning-vs-memorization
+   direction that separates useful from spurious novelty
+   ([arXiv:2606.10346](https://arxiv.org/abs/2606.10346), new) — none measures reads-style breadth
+   inside a multi-turn episode, but the R3 readout can now be assembled from published instrument
+   templates rather than invented whole. What remains ours: every datapoint is single-turn
+   reasoning or multimodal
    tasks at full parameter — none in a multi-turn partial-credit tool agent at 4B LoRA; no paper
    measures distinct-useful-reads-style breadth as the retention target (published targets are
    pass@k/coverage/benchmark accuracy); and #E080's R3 ≥ 0.9x gate stays the decisive local test,
@@ -812,6 +973,9 @@ Where those intersect staging/curriculum, their IDs appear above.
   vs rerun multitask RLVR on Continual Reasoning Gym, where sequential training underperforms joint
   even with modest forgetting and only prompt replay closes the gap (arXiv:2608.18574) — but it is
   full-parameter text/visual reasoning, not agents at our scale.)*
+  *(2026-12-25 morning: still true — GAS, Actor-Curator, ADS, and DFAR are single-pool or
+  component-staging designs; the consolidation-schedule search surfaced no staged-vs-single arm
+  at our scale.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -821,6 +985,9 @@ Where those intersect staging/curriculum, their IDs appear above.
   validates 10-40-criterion rubric rewards at 4B with agentic OOD transfer (arXiv:2606.09118), and
   NGU shows per-test rewards fail under uniform sampling on mixed-difficulty problems at standard
   GRPO (arXiv:2609.13443) — neither selects/bands by partial-credit statistics.)*
+  *(2026-12-25 morning: still true — Actor-Curator and ADS select on binary-reward reasoning;
+  DFAR stages reward components in a demo-free multi-step tool agent (arXiv:2612.31885) but
+  bands nothing.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -831,6 +998,14 @@ Where those intersect staging/curriculum, their IDs appear above.
   rollouts stale by ≥256 updates stay informative under second-moment clipping (arXiv:2510.01161) —
   licenses whole-epoch-stat re-banding, and ReMind's repair-window principle (arXiv:2606.03087)
   pushes mastered-set *review* to per-epoch cadence, faster than our stage boundaries.)*
+  *(2026-12-25 morning: the estimator set grew to six — GAS (arXiv:2612.00091) prices staleness
+  by difficulty (hard levels 5.8 pts vs easy 0.6 at lag 32; lags ≤8 free under clipped ratios;
+  keep-and-clip beats every stale-sample rejection rule, matching synchronous update-for-update
+  at 1.9× speed), Actor-Curator (arXiv:2602.20532) replaces heuristic bandits with a learned
+  policy-improvement curator (+28.6% rel. AIME2024, up to 80% speedup, regret guarantees under
+  partial feedback), and ADS (arXiv:2606.22305) splits cadence across two timescales — slow
+  family-level shares, fast per-task boundary tracking (+5.5% over GRPO, objective-agnostic).
+  All binary-reward; the partial-credit multi-turn cadence build stays ours.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -849,7 +1024,11 @@ Where those intersect staging/curriculum, their IDs appear above.
 - **No published reward design unlocks credit specifically on q≈0 tasks.** MATCH's gated chain
   repairs credit leakage on wrong-tool calls; nothing shapes the reward to make a never-pass task's
   deciding sub-behavior visible to the group. Reward-side gating for q≈0 conversion remains ours to
-  design and pre-register. *(2026-12-24.)*
+  design and pre-register. *(2026-12-24.)* *(2026-12-25 morning: the closest published shape is now
+  DFAR's staged reward-component ladder (arXiv:2612.31885) — crediting action executability and
+  evidence relevance before answer correctness makes cold-start demo-free agentic RL trainable;
+  but it stages components globally, not per-task on q≈0, so the per-task gating design stays
+  ours.)*
 - **q≈0 scaffold evidence is all ≥7B full-parameter** (InScribe 9B, RESCUE 7B/14B, SIRI 7B; SOAR's
   seed evidence 3B). None at 4B LoRA multi-turn partial credit, so the stage-8 lever ordering
   (relabel → author → diagnose) is inference from mechanisms, not a replicated recipe. *(2026-12-24.)*
@@ -860,7 +1039,14 @@ Where those intersect staging/curriculum, their IDs appear above.
   breadth inside a multi-turn episode, and none of the repairs is validated in a multi-turn
   partial-credit agent. Our R3 readout (reads retention ≥ 0.9x) remains locally novel; the entrance
   study's first-action localization (arXiv:2608.29188) suggests instrumenting first-tool-call
-  entropy alongside it. *(2026-12-25.)*
+  entropy alongside it. *(2026-12-25.)* *(2026-12-25 morning: the metric itself remains unmeasured
+  anywhere, but its instrument layer now exists — per-sample 1→0/0→1 forgetting/backward-transfer
+  counting across post-training stages (arXiv:2510.17776; task averages conflate the two
+  directions), capability-level forgetting with robustness/default-behavior drift up to 80B
+  (CapTrack, arXiv:2603.06610), and a useful-vs-spurious diversity direction from model
+  representations (DiRL, arXiv:2606.10346). An assertion-level transition count plus a usefulness
+  axis is assemblable from published parts; the assembled reads-retention readout stays locally
+  novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -872,5 +1058,11 @@ Where those intersect staging/curriculum, their IDs appear above.
   two-author preprint (arXiv:2608.29188); CPR's model scale is unstated in the abstract
   (arXiv:2608.18574); NGU needs the full text for its off-policy robustness details
   (arXiv:2609.13443).)*
+  *(2026-12-25 morning pass: all seven new entries are abstract-verified only. Caveats — GAS is a
+  single-author preprint auditing its own proposal (348-run rigor, but one group); Actor-Curator's
+  curator-training cost at small pool scales is unstated; ADS's cluster machinery is single-turn
+  reasoning; DFAR's numbers are backbone-relative averages (AAAI 2027 accepted, vision-doc QA);
+  DiRL's representation direction is untested under LoRA; 2510.17776's chance-adjusted variants
+  cover multiple-choice; CapTrack's taxonomy is SFT-heavy post-training, not staged RL.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.

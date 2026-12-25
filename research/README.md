@@ -38,13 +38,15 @@ overnight passes; benchmarks-and-eval-methodology in the 2026-12-25 morning and
 landscape passes; glm-qwen-recipes in the 2026-12-25 early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning architectures pass; tool-use-training in the 2026-12-25
-morning tools pass; prompt-optimization in the 2026-12-25 morning pass.
+morning tools pass; prompt-optimization in the 2026-12-25 morning pass;
+curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight and
+morning passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection), entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-25 | 50 |
 | [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval, Cooperation Bench, TwIntent-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, equivalence (TOST) certification and churn reporting for near-zero deltas, micro-benchmark reliability bounds, claim-dependent leaderboard reliability | 2026-12-25 | 52 |
-| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing) | 2026-12-25 | 38 |
+| [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions), staged reward-component ladders | 2026-12-25 | 45 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text); constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints, self-trace replay, RLVR merging fragility) | 2026-12-25 | 36 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO), AutomationBench-scoring lineages (Kimi K3, DeepSeek-V4), small-scale calibration points, and the fully-RL 4B recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax) | 2026-12-25 | 27 |
 | [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR (incl. recurrent-state instability mechanisms and SFT-vs-RL fine-tuning-type fragility); PEFT-method evaluations under RLVR, effective-rank maximization, spectral preconditioning, rank×LR scaling | 2026-12-25 | 24 |
@@ -55,7 +57,7 @@ morning tools pass; prompt-optimization in the 2026-12-25 morning pass.
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 30 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); strategy-space exploration and controlled-failure recovery (retry/switch/abstain) training; implicit-constraint carrier benchmarks; data-training loops; the breadth-unrewarded gap | 2026-12-25 | 38 |
 
-Counting rule: "papers" is the number of full template entries per note (406 total).
+Counting rule: "papers" is the number of full template entries per note (413 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~56 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -163,7 +165,15 @@ release posts / repository documentation in
   arXiv:2610.25957) and new-progress-only step credit (SCPO arXiv:2606.25852) can pay for distinct
   useful reads inside failing rollouts — but no paper ties them to retention across stage
   transitions or measures reads-style breadth in a conversion stage; step-level retention credit
-  stays unpublished (reward-design.md). Carried by
+  stays unpublished (reward-design.md). *Update (2026-12-25 morning curriculum pass):* the
+  retention *measurement* layer now exists — sample-wise forgetting/backward-transfer
+  transition counting across post-training stages (arXiv:2510.17776), capability-level
+  forgetting frameworks that track robustness and default-behavior drift (arXiv:2603.06610),
+  and a reasoning-vs-memorization direction for useful-vs-spurious diversity
+  (arXiv:2606.10346) — none measures distinct-useful-reads breadth in a multi-turn agent, so
+  the R3 gate stays locally novel but with published instrument templates; re-banding cadence
+  also gained its first difficulty-conditioned staleness pricing (hard-band staleness ~10×
+  costlier than easy-band at matched lag, arXiv:2612.00091). Carried by
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
   [distillation-and-warm-start.md](distillation-and-warm-start.md); couples to the entropy-decay
   theme.
@@ -454,7 +464,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    exploration-focused RL baselines with tool-calling in its suite; untested at
    4B/LoRA/partial-credit and untied to retention across stages, so #E080's R3 gate
    stays decisive with a third lever class (rollout policy) beside data-mix and
-   reward-side options.
+   reward-side options. *Update (2026-12-25 morning curriculum pass,
+   curriculum-and-staged-rl.md):* the R3 readout now has published instrument templates —
+   per-sample forgetting/backward-transfer transition counting across post-training stages
+   (arXiv:2510.17776), a capability-level forgetting taxonomy tracking robustness and
+   default behaviors (arXiv:2603.06610), and a useful-vs-spurious diversity direction
+   (arXiv:2606.10346) — while reads-style breadth retention itself remains unmeasured
+   anywhere, keeping R3 locally novel; DFAR (arXiv:2612.31885) additionally supplies the
+   first constraint-legal staged reward-component ladder for demo-free multi-step tool RL,
+   a candidate conversion-stage shape beside the data-mix, reward-side, and rollout-policy
+   levers.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
