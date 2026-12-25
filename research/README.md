@@ -47,9 +47,9 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design, zero-variance group repairs, reward hacking of extensional verifiers, restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, the entropy-performance law, attribution discipline | 2026-12-24 | 20 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate, information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, RL plumbing failure modes | 2026-12-24 | 19 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues); the breadth-unrewarded gap | 2026-12-24 | 31 |
 
-Counting rule: "papers" is the number of full template entries per note (305 total).
+Counting rule: "papers" is the number of full template entries per note (309 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
@@ -110,7 +110,15 @@ release posts / repository documentation in
   banding that avoids the resampling bill (RIDGE — with the group-std identity
   unifying divide/drop/filter as operations on one dial, and RLVP's variance rule
   judging any reward-side addition) all attack the
-  deterministic-single-check failure mode without touching the constraint. Carried by
+  deterministic-single-check failure mode without touching the constraint.
+  *Update (2026-12-24 evening tools pass):* tool-calling RL is the quantified
+  extreme — ~80% of prompts are zero-variance with a drifting informative set,
+  so filtering must be online, not one-shot — and the named repairs are
+  k-epoch pre-rollout filtering, variance-aware down-sampling (caveat: hurt in
+  single-turn tool calling), and Tool-R1's pass-rate-banded dynamic sample
+  queue (training time 41.5h→22.3h; unfiltered vanilla GRPO degraded the model
+  below its zero-shot baseline) (arXiv:2606.00135, arXiv:2509.12867,
+  tool-use-training.md). Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
@@ -190,7 +198,12 @@ release posts / repository documentation in
   Shaping, complete failure to 97% purely from schema factoring), and
   "training repairs a schema variant only when that variant appears in the
   training data" — so schema/naming diversity in synthetic task authoring is a
-  first-class requirement, not cosmetics. Carried by
+  first-class requirement, not cosmetics. *Update (2026-12-24 evening tools
+  pass):* the interface extends to serialization and history — native
+  multi-turn templates beat context-concatenation by ~6-8%, thinking-history
+  retention adds ~2-5% on multi-turn tool calling, and a small manual
+  system-prompt strengthening moved BFCL multi-turn 22.9→37.5, rivaling RL
+  training gains (arXiv:2606.00135, tool-use-training.md). Carried by
   [tool-use-training.md](tool-use-training.md).
 - **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
   and transfer to a held-out real benchmark fails unless the protocol meets named

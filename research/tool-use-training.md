@@ -21,6 +21,14 @@ decoding, schema naming and factoring, checklist and multiplicative reward decom
 user-interaction RL, tool-knowledge internalization, tool discovery. All new entries were
 verified against their arXiv abstract pages on 2026-12-24.
 
+Ingestion pass 3 (same day, 2026-12-24 evening): queue-clearing pass. Full texts
+(arXiv HTML) fetched for the five flagged entries — ICRL, CM2, ToolRLA, the
+effectiveness/efficiency paper, ToolMaster — and their entries upgraded with
+verified details; provisional flags removed where satisfied. Tool-R1 promoted
+from the gaps list to a full entry; +3 further new entries (APIGen/xLAM lineage,
+user dynamics, anchored comparative feedback), all verified against their arXiv
+abstract pages on 2026-12-24.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -34,6 +42,27 @@ verified against their arXiv abstract pages on 2026-12-24.
   stages: never-pass carrier tasks are task-planning failures, channel-breadth collapse
   is tool-selection, epoch-timestamp bugs are tool-calling, assertion misses are
   response-generation. Use this taxonomy to place the other 14 papers below.
+
+### APIGen: Automated Pipeline for Generating Verifiable and Diverse Function-Calling Datasets (arXiv:2406.18518, 2024; with xLAM, arXiv:2409.03215) (new)
+
+- **Takeaway:** Automated pipeline synthesizing function-calling data verified
+  "through three hierarchical stages: format checking, actual function
+  executions, and semantic verification," over "3,673 executable APIs across
+  21 different categories" (60k released entries). Models trained on the
+  curated data "even with only 7B parameters" achieve SOTA on the Berkeley
+  Function-Calling Benchmark, "outperforming multiple GPT-4 models," and a 1B
+  model "surpass[es] GPT-3.5-Turbo and Claude-3 Haiku." The xLAM model family
+  (1B to 8x22B) built on this data pipeline "secur[ed] the 1st position on
+  the Berkeley Function-Calling Leaderboard."
+- **Applies to us?** Yes, as lineage rather than recipe — this is the data
+  pipeline beneath the ToolRL / Tool-N1 RL training sets (elevated from the
+  neighbor-lineage list, 2026-12-24 pass 3). Their verification hierarchy
+  (structure → actual execution → semantic check) is the same discipline as
+  our structure-validate + solver-band + dedupe pipeline; the transferable
+  claim is that execution-verified synthetic data carries small models past
+  much larger ones, and that the verification stages — not the raw
+  generation — decide dataset quality. SFT-data lineage, so no recipe
+  transfer under FULLY-RL.
 
 ### ToolACE: Winning the Points of LLM Function Calling (arXiv:2409.00920, 2024; rev. 2025)
 
@@ -128,6 +157,29 @@ verified against their arXiv abstract pages on 2026-12-24.
   parameter accuracy from RL reward alone. Verification caveat: the abstract quotes
   no numbers ("significant improvements" only), so treat this as qualitative
   support, not quantitative evidence.
+
+### Tool-R1: Sample-Efficient Reinforcement Learning for Agentic Tool Use (arXiv:2509.12867, 2025) (new)
+
+- **Takeaway:** RL framework for "general, compositional, and multi-step tool
+  use by generating executable Python code" with variable sharing across
+  steps, an outcome-based reward (LLM-judged answer correctness ∈ {1, 0.5, 0}
+  plus code-parsing and execution-success rates), and "a dynamic sample queue
+  to cache and reuse high-quality trajectories, reducing the overhead of
+  costly online sampling." On GAIA: "about 10% gain over strong baselines,"
+  with Qwen2.5-7B-Instruct at 19.39 AnsAcc vs 10.30 zero-shot.
+- **Applies to us?** Directly for the training-efficiency machinery, not the
+  format (Python-code tool calls are off-format for our structured per-task
+  tools). Full-text details: the queue is a per-question FIFO of size G=16
+  with only g=8 fresh rollouts generated per step (cached entries reused),
+  and cached trajectories are filtered to a 0.2-0.8 pass-rate band and
+  resampled when outside it — training time 41.5h → 22.3h at the best final
+  score. Their difficulty filter is our banding exactly (10-sample pass rate
+  0.2-0.8 retained), and its ablation is a warning we already act on: vanilla
+  GRPO on unfiltered data *degraded* the model below its zero-shot baseline
+  (9.09 vs 10.30), with filtering the single biggest lever (+6.06). The
+  reward judge is a Qwen2.5-3B — outcome judgment at our scale class sufficed
+  — and loss masking over tool outputs ("response-masked GRPO") matches our
+  masking of environment tokens.
 
 ### Instruction-Following Evaluation in Function Calling for Large Language Models (IFEval-FC) (arXiv:2509.18420, 2025)
 
@@ -225,10 +277,22 @@ verified against their arXiv abstract pages on 2026-12-24.
   unfamiliar tools."
 - **Applies to us?** Yes in spirit — our breadth collapse (channels tried 3.19 →
   1.56) is a failure to trial, and this is the only paper here that treats probing
-  calls as a trainable behavior rather than waste. Caveat: stage one is SFT on
-  teacher trajectories, which we cannot copy under FULLY-RL; the transferable idea
-  is giving exploratory/probing calls their own reward credit or curriculum stage
-  in pure RL.
+  calls as a trainable behavior rather than waste. Full-text verified
+  (2026-12-24, pass 3): the trial phase gets *no separate reward* — GRPO still
+  optimizes binary format + LLM-judged correctness; trial behavior is seeded by
+  the SFT stage (teacher trajectories with explicit tool trials and
+  self-correction) and survives RL only because trials causally improve the
+  outcome. Their related-work diagnosis names our failure mechanism explicitly:
+  under accuracy-only rewards, "the model performs fewer trials to maximize the
+  tool-calling accuracy reward" — reward hacking as breadth suppression.
+  Numbers: Qwen2.5-7B-Instruct reaches 66.37 avg on StableToolBench vs 58.39
+  (FTRL), 48.57 (ToolRL), 43.43 (zero-shot), with gains holding OOD (TMDB,
+  ToolHop); their three-way failure taxonomy (under-calling/scope
+  insufficiency; tool-execution failure unrecovered; reasoning discontinuity)
+  is a ready-made labeling scheme for our eval traces. Rebuilding trials
+  without the SFT stage means giving exploratory/probing calls their own
+  reward credit or a curriculum stage in pure RL — still our design work, but
+  the mechanism is now named.
 
 ### CM2: Reinforcement Learning with Checklist Rewards for Multi-Turn and Multi-Step Agentic Tool Use (arXiv:2602.12268, 2026) (new)
 
@@ -245,8 +309,25 @@ verified against their arXiv abstract pages on 2026-12-24.
   credit generalized to per-turn behavior criteria, and their sparse/dense split
   is a candidate answer to our zero-variance problem: dense criteria keep the
   information while sparse assignment keeps the GRPO signal discriminative.
-  Caveats: checklist judging is model-based where ours is executable; 8B base,
-  not 4B; the LLM-simulated tool environment parallels our mock world.
+  Full-text mechanics (2026-12-24, pass 3): granularity splits into two
+  orthogonal axes — *assignment* (trajectory/turn/step, where reward lands)
+  and *criteria* (holistic vs decomposed, what is judged) — with the final
+  model using trajectory-level assignment (group size 48, GRPO std term fixed
+  to 1). Each checklist item is a binary question carrying evidence pointers,
+  focus, pass/fail condition, dependency, weight (summing to 1 per turn), and
+  a strictness flag that *terminates the rollout early* when a must-pass item
+  fails — a rollout-waste guard directly relevant to our zero-variance
+  filtering; a reward-backfilling mechanism attributes delayed item
+  satisfaction to earlier dependency-satisfying steps (step-level variant
+  only). Checklist labeling costs ~$0.1/trajectory. Two caveats sharpened by
+  the full text: the pipeline is cold-start SFT *then* RL (the +8/+10/+12 is
+  SFT+RL vs SFT, not vs pure RL), and the binary classification-style judging
+  exists because continuous judge scores get amplified into unstable or
+  contradictory gradients by per-batch advantage normalization — the noise
+  mechanism our executable binary assertions avoid by construction. Checklist
+  judging is model-based where ours is executable; 8B base, not 4B; the
+  LLM-simulated tool environment (5,000 tools, hybrid replay + LLM simulation)
+  parallels our mock world.
 
 ### ToolRLA: Multiplicative Reward Decomposition for Tool-Integrated Agents (arXiv:2603.01620, 2026) (new)
 
@@ -265,10 +346,28 @@ verified against their arXiv abstract pages on 2026-12-24.
   is the transferable point: how reward components *combine* is a design dial
   separate from granularity, and multiplicative compliance gating encodes
   restraint as a gate rather than a subtracted penalty — a shape our additive
-  partial credit lacks. Worth a local ablation (additive vs multiplicative vs
-  gated). Verification caveat: retitled across arXiv versions (v1 circulated as
-  "Fine-Grained Reward Decomposition ... Domain-Specific Agents"); treat the
-  numbers as provisional.
+  partial credit lacks. Full-text verified (2026-12-24, pass 3): the four
+  dimensions combine additively at the top (R = R_fmt + R_cor + R_eff + R_cpl)
+  but correctness is multiplicative within — R_cor = S_name × S_comp × S_acc —
+  so one hallucinated tool name vetoes correctness regardless of parameter
+  quality. The veto matters because the additive ablation names the exact
+  pathology it prevents: "the optimizer learns to compensate wrong tool
+  selection with high parameter scores" (TIER 15%→22%, TCR 88%→80%).
+  Compliance is a −10 penalty (λ=5 insufficient, λ=20 no better) that makes a
+  perfect-but-violating trajectory (≈−7) score below any non-violating one
+  (≥0). Two fragments transfer beyond the reward: a three-layer hallucination
+  defense (prompt tool enumeration; runtime tool-name validation returning a
+  structured error plus the valid-tool list; error-recovery demonstrations)
+  cut hallucinated calls ~8%→<1% — the runtime-validation layer is
+  inference-time and FULLY-RL legal — and their failure taxonomy is our
+  profile: wrong parameter values 39% (mainly ID formatting and date parsing —
+  our timestamp-decoding pain point published elsewhere), missing required
+  tool calls 26%. Worth a local ablation (additive vs multiplicative vs
+  gated). Verification caveat: single-author (unaffiliated); retitled across
+  arXiv versions (v1 circulated as "Fine-Grained Reward Decomposition ...
+  Domain-Specific Agents"); deployment and FA-Bench numbers unverifiable, but
+  the ablation design and the ToolBench/API-Bank results (51.3% / 71.8%) are
+  internally consistent.
 
 ### In-Context Reinforcement Learning (ICRL) for Tool Use in Large Language Models (arXiv:2603.08068, 2026) (new)
 
@@ -281,9 +380,20 @@ verified against their arXiv abstract pages on 2026-12-24.
   as a scalable, data-efficient alternative to traditional SFT-based pipelines."
 - **Applies to us?** Yes — the most direct constraint-legal substitute for SFT
   cold-start in the tool-calling literature: teach format via the prompt during
-  RL rollouts, anneal to zero-shot. Needs a ruling first (do model-authored
-  in-context demonstrations count as distillation?), and the abstract quotes no
-  numbers — full text needed for effect size and the annealing schedule.
+  RL rollouts, anneal to zero-shot. Full-text verified (2026-12-24, pass 3):
+  average EM 40.16 vs 31.10 for the best baseline (Search-R1) on Qwen2.5-3B
+  (+8.94 as reported) and 49.12 vs 41.78 (ParallelSearch) on Qwen2.5-7B
+  (+7.34); without any SFT it beats the cold-start-SFT O2-Searcher (40.16 vs
+  37.26 avg EM) and matches or exceeds the SFT+RL ReTool on AIME2024/2025 at
+  Qwen3-8B (64.1 vs 67.0; 51.7 vs 49.3). The annealing schedule is coarse:
+  3-shot → 2-shot → 0-shot; a finer 3→2→1→0 variant is much *worse* (TriviaQA
+  20.8 vs 75.4) because the extra intermediate stage encourages premature
+  stopping (>80% of queries finish within two search turns) at the cost of
+  answer quality. Two sharp edges for us: the few-shot demonstrations are
+  authored by a stronger model, so the distillation ruling is still required;
+  and their format reward *penalizes absent tool usage* ("no <search> usage"
+  costs 0.1) — the mirror image of our restraint axis, and proof that the
+  reward's implicit exploration stance must be chosen deliberately.
 
 ### TSCG: Deterministic Tool-Schema Compilation for Agentic LLM Deployments (arXiv:2605.04107, 2026)
 
@@ -356,9 +466,22 @@ verified against their arXiv abstract pages on 2026-12-24.
   use paired nine-blocks for decisions — their sensitivity list is a
   standardization checklist for our eval config. (b) "Prompts that produce no
   learning signal" is our zero-GRPO-variance problem (deterministic failures give
-  an all-zero group); their waste-reduction techniques are candidates for
-  filtering never-pass tasks out of rollout batches. Verification caveat: the two
-  techniques are not named in the abstract — full-text read needed.
+  an all-zero group). Full text names both techniques (2026-12-24, pass 3):
+  *online pre-rollout filtering* — skip prompts whose rollouts were all-correct
+  in the previous k epochs (k=1-2 suffices; ~80% of prompts are zero-variance
+  during tool-calling RL and the informative set drifts as the policy evolves,
+  so filtering must be online, not one-shot) — and *variance-aware rollout
+  down-sampling* (adopted from Xu et al., arXiv:2504.13818) — update on a
+  reward-variance-maximizing subset, attacking the update stage that costs
+  3-5× rollout generation; caveat: down-sampling "can even hurt" in single-turn
+  tool calling, so it is not a free win. Two more verified findings calibrate
+  our pipeline: native multi-turn templates beat context-concatenation by
+  ~6-8% and thinking-history retention adds ~2-5% on multi-turn BFCL; and at
+  matched 0.7k budget, *multi-turn* training data degraded multi-turn BFCL
+  below single-turn training (15.9 vs 20.2) — noisy multi-turn trajectories
+  are worse supervision than clean single-turn, so multi-turn synthetic data
+  needs the same banding discipline as everything else. Trained at our scale
+  class (Qwen3-4B multi-turn).
 
 ### Getting the Parameters Right: A Difficulty-Graded Benchmark and Probe-Guided Training for LLM Tool Calls (arXiv:2608.03071, 2026)
 
@@ -481,6 +604,61 @@ verified against their arXiv abstract pages on 2026-12-24.
   alone, echoing TSCG/PA-Tool). Inference-time and prompt-side, so
   constraint-legal if ever adopted.
 
+### Human-Grounded User Dynamics for Evaluating and Training Tool-Calling Agents (arXiv:2612.36176, 2026) (new)
+
+- **Takeaway:** Tool-calling benchmarks "evaluate agents with LLM simulators
+  that homogenize user behavior into uniformly cooperative dialogues," but
+  "real users raise concerns, withhold approval, revise constraints, and
+  request verification during dialogue," and "agents degrade sharply under
+  these shifts." A six-dimensional user-interaction state plus seven
+  fixed-goal user dynamics added to τ³-bench "reduces task success across
+  five agents by 7.97-14.95 percentage points," and turn-level evaluation
+  "exposes an illusion of task success: 71.0-91.8% of successful dynamics
+  runs contain at least one local failure." Fine-tuning "solely on
+  homogenized ordinary dialogues does not reliably improve dynamic
+  performance and can even degrade it," while SFT on dynamics trajectories
+  raises single-trial dynamics success by 6.49-8.80 points with local
+  failures down 23.5-33.9% (relative); "a 4B model then surpasses a base 27B
+  model."
+- **Applies to us?** Directly, three ways. (a) The dynamics — withheld
+  approval, revised constraints, requested verification — are the behavioral
+  surface our never-pass carrier tasks live on: the deciding rule arrives in
+  a user turn, not the initial request. (b) The "illusion of task success" is
+  the published twin of our empty-success misread: outcome-only scoring hides
+  local failures that our per-assertion partial credit is built to catch —
+  external validation that assertion-level scoring is the right granularity.
+  (c) The training finding warns our generator: if synthetic dialogues
+  homogenize user behavior, training on them can *degrade* dynamic-task
+  performance — synthetic user turns need the same diversity discipline as
+  schemas (echoing Action-Space Shaping's training-coverage result). Caveat:
+  their intervention is SFT, not RL; the environment-design lesson transfers
+  regardless.
+
+### Learning to Surpass: Training Tool-Using Agents with Anchored Feedback (arXiv:2612.36912, 2026; NeurIPS 2026) (new)
+
+- **Takeaway:** When "high-quality demonstrations exist only as final outcomes
+  without the intermediate tool traces that produced them," imputing traces
+  and imitating is "structurally limited to matching the reference rather
+  than improving upon it." Anchored comparative feedback instead "train[s]
+  agents to surpass it under a comparative LLM judge while satisfying hard
+  constraints"; "comparing two identically rendered plans neutralizes
+  surface-level judge biases." On TripTailor, "anchored GRPO achieves 80.1%
+  final success rate compared to 43.7% for imitation learning on imputed
+  traces," with a "fivefold improvement on the held-out TravelPlanner
+  benchmark" and gains persisting "across judge families, rubrics, and a
+  held-out reward model."
+- **Applies to us?** Partially. The setting is not ours (travel planning,
+  preference-judged, reference outcomes available), but two mechanisms
+  transfer. (a) Outcome-only supervision can beat trace-imitation by a wide
+  margin — supporting the FULLY-RL premise that verifiable outcomes without
+  demonstrations suffice to exceed imitation. (b) If an LLM-judged component
+  is ever added (soft assertions, restraint judgment), their
+  identical-rendering comparative trick is the published defense against
+  judge surface bias — compare candidate against reference in the same
+  rendering, never score in isolation. Constraint-legal in spirit: the agent
+  is never trained on reference traces, only scored against a reference
+  outcome.
+
 ## Synthesis for the project
 
 - **FULLY-RL is externally validated for tool calling.** Tool-N1 finds SFT-then-RL
@@ -518,11 +696,21 @@ verified against their arXiv abstract pages on 2026-12-24.
   system prompt, multi-turn template, history carrying). This justifies the
   paired nine-block decision rule and gives a concrete checklist for keeping our
   eval config frozen.
-- **Zero-variance rollouts are recognized waste.** The same paper names "prompts
-  that produce no learning signal" as a primary source of RL waste — our
-  deterministic never-pass tasks are exactly that. Filtering or re-banding these
-  out of rollout batches is a literature-supported move, and our staged
-  re-banding curriculum is the right vehicle.
+- **Zero-variance rollouts are recognized waste — and the repairs are now named
+  (pass 3).** The same paper names "prompts that produce no learning signal"
+  as a primary source of RL waste — our deterministic never-pass tasks are
+  exactly that. Full text quantifies it: ~80% of tool-calling RL prompts are
+  zero-variance, the informative set drifts as the policy trains (filtering
+  must be online, not one-shot), and the policy-update stage costs 3-5×
+  rollout generation. The two published repairs: online pre-rollout filtering
+  (skip prompts all-correct for k=1-2 epochs) and variance-aware rollout
+  down-sampling — with the caveat that down-sampling hurt in single-turn tool
+  calling. Tool-R1's dynamic sample queue (FIFO reuse + 0.2-0.8 pass-rate
+  banding) cuts training time ~46% at no quality cost, and its biggest single
+  lever was difficulty banding itself: unfiltered vanilla GRPO *degraded* the
+  model below its zero-shot baseline. Filtering and re-banding these out of
+  rollout batches is literature-supported; our staged re-banding curriculum
+  is the right vehicle.
 - **The pipeline around the policy (schemas, parsers, prompts, eval config) is as
   load-bearing as the policy.** TSCG, Notation Matters, IFEval-FC, and the
   smuggling paper all manipulate non-policy components and move results by tens
@@ -552,7 +740,16 @@ verified against their arXiv abstract pages on 2026-12-24.
   reward assignment but dense evaluation criteria" is the same stabilization
   insight from the checklist side. Both provisional (single-author /
   model-judged), but they define the ablation: additive vs multiplicative vs
-  gated on our own partial credit.
+  gated on our own partial credit. *Update (pass 3, full texts):* the ToolRLA
+  ablation now has its mechanism named — additive composition lets the
+  optimizer "compensate wrong tool selection with high parameter scores"
+  (TIER 15%→22%), the exact pathology the name-veto prevents; compliance as a
+  −10 penalty makes a perfect-but-violating trajectory (≈−7) score below any
+  non-violating one (≥0). CM2's sparse/dense split is motivated by noise
+  amplification: continuous judge scores get turned into contradictory
+  gradients by advantage normalization, which is why binary
+  classification-style judging is stabler — the same reason our executable
+  binary assertions beat judge scores.
 - **The FULLY-RL bet has its first published counter-evidence on the interaction
   axis (pass 2).** UserRL: SFT cold start "critical for unlocking initial
   interaction ability" — never-pass carrier-task territory. ICRL is the
@@ -560,40 +757,76 @@ verified against their arXiv abstract pages on 2026-12-24.
   RL rollouts), pending a distillation ruling on model-authored demonstrations.
   This sharpens the already-named base-model pass@k probe: separate
   interaction-dependent tasks from the rest before reading it.
+  *Update (pass 3):* ICRL verified in full — +8.94/+7.34 avg EM over the best
+  baselines at Qwen2.5-3B/7B, beating the cold-start-SFT O2-Searcher without
+  any SFT (40.16 vs 37.26) and matching SFT+RL ReTool on AIME; the anneal is
+  coarse (3→2→0-shot; the finer 3→2→1→0 schedule was much worse — premature
+  stopping), and the demonstrations are stronger-model-authored, so the
+  ruling request stands.
 - **Zero-training environment repairs keep accumulating (pass 2).**
   FuncBenchGen's state-tracking fix — restating prior variable values each turn
   — moves GPT-5 "from 62.5% to 81.3%" on multi-step function calling;
   stale-argument propagation is our carrier/parameter-derivation failure mode
   published elsewhere. Like schema re-rendering, it changes the environment,
-  not the policy.
+  not the policy. Pass 3 adds ToolRLA's runtime tool-name validation
+  (structured error + valid-tool list returned to the agent; hallucinated
+  calls ~8%→<1%) and the effectiveness/efficiency paper's serialization
+  findings (native multi-turn template +6-8% over context-concatenation;
+  thinking-history retention +2-5%) to the inference-side repair pile — all
+  FULLY-RL legal.
+- **Every reward component is also an implicit exploration prior (pass 3).**
+  ICRL's format reward penalizes *absent* tool usage; ToolMaster documents
+  accuracy-only rewards suppressing trials ("the model performs fewer trials
+  to maximize the tool-calling accuracy reward"); ToolRLA's efficiency
+  component penalizes steps beyond an annotated optimum; OTC-PO penalizes
+  call counts outright. The literature sets this dial implicitly everywhere —
+  for our breadth collapse (3.19 → 1.56 channels tried) the design question
+  is whether any component of our partial credit implicitly punishes trying
+  another channel, and no paper here yet trains breadth as an explicit
+  objective.
+- **Multi-turn supervision is a quality problem before it is a quantity
+  problem (pass 3).** The effectiveness/efficiency paper's controlled
+  experiment: at matched budget, multi-turn training data *degraded*
+  multi-turn BFCL below single-turn training (15.9 vs 20.2) — errors and
+  ambiguities accumulate over steps, and early-turn "correct" labels encode
+  suboptimal decisions that derail later turns. Our synthetic multi-turn
+  trajectories need the same banding/filtering discipline as everything else
+  in the pipeline, which is one more argument for the solver-band gate.
 
 ## Open questions / gaps
 
-- **Nothing here rewards breadth — still open after pass 2 (2026-12-24).** No
-  paper in either pass trains agents to explore more tools/channels; efficiency
+- **Nothing here rewards breadth — still open after pass 3 (2026-12-24).** No
+  paper in any pass trains agents to explore more tools/channels; efficiency
   still dominates the objective-design literature, and the new entries add
-  inference-side seeking (ToolDerive) but no reward design. Next pass: search
-  for exploration bonuses / entropy-targeted RL in agentic settings, and
+  inference-side seeking (ToolDerive) but no reward design. Pass 3 named the
+  *mechanism* from two directions: ToolMaster documents accuracy-only rewards
+  inducing trial-suppressing reward hacking, and ICRL's format reward
+  explicitly *penalizes* absent tool use (the anti-restraint mirror) — so the
+  suppression is reward-made, not model-made. Next pass: search for
+  exploration bonuses / entropy-targeted RL in agentic settings, and
   RL-mechanics papers (entropy collapse, dynamic sampling of zero-variance
-  groups).
-- **Carrier tasks: partially covered (2026-12-24, pass 2).** UserRL fills the
-  user-interaction RL slot this gap named (the τ²-bench benchmark itself,
-  arXiv:2506.07982, is already a full entry in
+  groups); the fix's likely home is [agentic-rl-methods.md](agentic-rl-methods.md).
+- **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
+  UserRL fills the user-interaction RL slot this gap named (the τ²-bench
+  benchmark itself, arXiv:2506.07982, is already a full entry in
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)),
   and its finding cuts against pure RL: SFT cold start is "critical for
-  unlocking initial interaction ability." Still uncovered: environment-side
-  information-seeking — noticing that the deciding rule lives in a message the
-  request only alludes to, and going to read it. FuncBenchGen's
-  restate-prior-values mitigation covers the adjacent state-tracking slice;
-  the constraint ruling on ICRL-style in-context examples is now the gating
-  question for a legal cold-start substitute.
-- **Tool-R1 (arXiv:2509.12867)** was surfaced and its abstract fetched but cut
-  from this note at the seed pass's 15-paper cap: its tool calls are emitted as
-  Python code
-  (off-format for our structured per-task tools), but its "dynamic sample queue"
-  (caching and reusing high-quality trajectories to cut online-sampling
-  overhead) is directly relevant to our zero-variance waste. Read the full text
-  next pass.
+  unlocking initial interaction ability." Pass 3 adds the user-dynamics slice
+  (arXiv:2612.36176): non-cooperative user turns — concerns, withheld
+  approval, revised constraints, requested verification — degrade five agents
+  by 7.97-14.95pp, and training only on homogenized dialogues can worsen
+  dynamic-task performance; the user side of the carrier problem is now
+  mapped. Still uncovered: environment-side information-seeking — noticing
+  that the deciding rule lives in a message the request only alludes to, and
+  going to read it. FuncBenchGen's restate-prior-values mitigation covers the
+  adjacent state-tracking slice; the constraint ruling on ICRL-style
+  in-context examples is now the gating question for a legal cold-start
+  substitute.
+- **Tool-R1 (arXiv:2509.12867) elevated to a full entry (2026-12-24, pass 3)** —
+  full text read: the dynamic sample queue (FIFO reuse, 0.2-0.8 pass-rate
+  banding, 41.5h → 22.3h) and the difficulty-filtering ablation (vanilla GRPO
+  below zero-shot baseline without it) are now verified details in its entry;
+  the code-emission format keeps it machinery-only for us.
 - **Constrained decoding: answered (2026-12-24, pass 2); residuals remain.**
   Two new entries map the trade-off this gap flagged as absent: Repair, Not
   Improvement shows a tool-name grammar repairs format while deleting
@@ -611,17 +844,22 @@ verified against their arXiv abstract pages on 2026-12-24.
   operators plus the training-coverage result. The right local test now spans
   JSON-schema vs. compiled text vs. enriched descriptions × varied naming ×
   varied factoring.
-- **Full-text reads pending:** 2606.00135 (the two efficiency techniques are
-  unnamed in the abstract) and ToolMaster (how the trial phase's credit works,
-  to judge whether it can be rebuilt without its SFT stage). Added 2026-12-24:
-  ICRL (no numbers in the abstract; annealing schedule and effect size), CM2
-  (checklist-judging mechanics and the sparse/dense split), and ToolRLA
-  (multiplicative-gating implementation; deployment numbers single-author).
-- **Neighbor lineages: Hammer elevated to a full entry (2026-12-24, pass 2)** —
-  its irrelevance-detection data and naming-convention findings are the
-  relevant fragments. Still not ingested: xLAM / APIGen (function-calling data
-  curation), used as RL data sources by ToolRL/Tool-N1 and likely relevant to
-  our task-authoring and schema-conditioning questions.
+- **Full-text queue: cleared (2026-12-24, pass 3).** All five pending reads are
+  done — 2606.00135 (techniques named: online pre-rollout filtering,
+  variance-aware down-sampling), ToolMaster (trial credit: no separate reward,
+  SFT-seeded, survives RL causally), ICRL (numbers and annealing schedule
+  verified), CM2 (assignment/criteria granularity axes, strictness early-exit,
+  backfilling), ToolRLA (veto composition, λ=10 compliance gate, ablation
+  mechanism). Residual unverifiables stay as inline caveats, not queue items:
+  ToolRLA's deployment and FA-Bench numbers (single-author), CM2's
+  judge-stability claims (model-judged).
+- **Neighbor lineages: Hammer elevated (pass 2), xLAM/APIGen ingested (pass 3,
+  2026-12-24)** — APIGen now has a full entry, so the ToolRL/Tool-N1 data
+  lineage is mapped end-to-end. Next neighbor worth a compact entry: LoopTool
+  (arXiv:2511.09148) — "closing the data-training loop for robust LLM tool
+  calls"; it is the curated multi-turn source behind the effectiveness/
+  efficiency paper's multi-turn training set, and that paper's
+  multi-turn-quality finding makes its loop design relevant to our generator.
 - **Credit-assignment neighbor registered (2026-12-24), routed to the
   agentic-RL pass:** CrEST (arXiv:2608.13179, 2026) "anchors each sampled
   token's scalar advantage sign to verified rewards while incorporating dense
