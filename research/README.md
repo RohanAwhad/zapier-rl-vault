@@ -37,7 +37,7 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE), tool-token credit repair, zero-variance handling, entropy/exploration control, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-24 | 44 |
-| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage and AutomationBench positioning; eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 27 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, Claw-Eval); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference, checkpoint-selection statistics, seed-variance designs | 2026-12-24 | 38 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds | 2026-12-24 | 26 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality); the RLVR-as-amplifier debate and its agentic counter-evidence; constraint-legal middle paths (feedback-conditioned self-distillation, teacher-free on-policy distillation) | 2026-12-24 | 27 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs, small-scale calibration points | 2026-12-24 | 15 |
@@ -49,13 +49,13 @@ carry forward a 2026-12-19/23 seed pass, marked per entry).
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, verifier soundness and verifier-generation gates, failure-driven and stepping-stone task authoring, restraint gates, mirror-world precedents | 2026-12-24 | 24 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias; checklist vs multiplicative reward decomposition; user-interaction RL; the breadth-unrewarded gap | 2026-12-24 | 27 |
 
-Counting rule: "papers" is the number of full template entries per note (271 total).
+Counting rule: "papers" is the number of full template entries per note (282 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~53 further papers as compact entries (seed + 2026-12-24 evening pass),
 [prompt-optimization.md](prompt-optimization.md) carries 2 compact pointers, and
-[benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) registers 5
-compact (2026-12-24 evening pass). Entries
+[benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) registers 6
+compact (2026-12-24 evening and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (6 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md) (14 + 1), and
@@ -134,7 +134,12 @@ release posts / repository documentation in
   environments are verifier faults, and label audits find double-digit error rates.
   Generated verifiers add the mirror failure — they reject invalid solutions more
   reliably than they accept valid ones, and gold-only self-testing hides it
-  (VerifierBench). Carried by [reward-design.md](reward-design.md),
+  (VerifierBench). *Update (2026-12-24 landscape pass, benchmarks note):* the
+  ecosystem now audits itself on this axis — AutomationBench 1.5's hand review found
+  ~1% of tasks unsolvable as specified and graders that under-assessed specified
+  negative conditions, Claw-Eval measured trajectory-opaque grading missing 44% of
+  safety violations, and lab-reported public-set leaderboard scores carry unverified
+  contamination provenance (Benchleaking, HAL). Carried by [reward-design.md](reward-design.md),
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [glm-qwen-recipes.md](glm-qwen-recipes.md), and
@@ -306,7 +311,10 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    (arXiv:2612.30317, arXiv:2612.38976) supply the seed-variance protocol template;
    checkpoint-selection statistics exist (winner's-curse audits arXiv:2611.41071,
    uncertainty-guided selection arXiv:2511.09864); τ³-bench still has no primary
-   paper (repo-only; arXiv:2608.06329 is the arXiv-visible analysis). Local
+   paper (repo-only; arXiv:2608.06329 is the arXiv-visible analysis). **Update
+   (2026-12-24 landscape pass):** τ³'s banking domain now has a primary paper
+   (τ-Knowledge, arXiv:2603.04370, ingested in the benchmarks note); the standalone
+   τ³-bench paper remains absent. Local
    derivation and application of the formulas to our nine-block remains the open work.
 10. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
