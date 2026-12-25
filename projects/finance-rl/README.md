@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-25
-synced_from: private autoresearch/STATE.md + README.md + EXPERIMENTS.log + devlogs.md, 2026-12-25 (morning sync; verified unchanged since midnight)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
 ---
 
 # finance-rl — current status
@@ -16,7 +16,9 @@ objective: beat **GLM-5.3's 59.0% pass** with a **fully-RL** 4B — a checkpoint
 all-100 nine-block pass exceeds 59.0% on a primary AND a fresh confirmation nine-block.
 Fully RL = weights change only through online RL on task rewards: no SFT, no
 distillation, no preference warm starts; stronger models may only author, validate, and
-difficulty-filter training tasks. Full contract, constraints, open questions:
+difficulty-filter training tasks — plus, per the 2026-12-25 ruling, write short hints
+into training prompts for probe-confirmed never-pass families (never eval prompts;
+every hint row ships a no-hint twin). Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
 ## Status (2026-12-25)
@@ -33,7 +35,9 @@ difficulty-filter training tasks. Full contract, constraints, open questions:
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. Honest
-  internal odds of clearing the bar within the ~4-day horizon set 2026-12-22: ~5%.
+  internal odds of clearing the bar within the ~4-day horizon set 2026-12-22:
+  ~0.15-0.25 on the granted composed continue+hints path (was ~5% for continue
+  alone).
 - **Stage 7 decided — REFUTED on the primary (2026-12-25):** #E076 (exp084 from
   exp083 s650, steps 651-780, 9-source construct mix): s736 exploratory read
   **42.6% / 0.776** — flat at ~86% of the stage; s780 primary **42.4% / 0.762 /
@@ -46,10 +50,14 @@ difficulty-filter training tasks. Full contract, constraints, open questions:
   and a doubled 25-turn-cap share (22%) — a **zero-sum reallocation**: converting
   hard tasks spends the search/turn budget that carried easy ones. Corrected record:
   2 of 3 mechanism bars met (N, T) — a reallocation, not a transfer failure.
-- **Blocking gate fired:** best two-run 42.7 < the registered 46% gate → **stage 8 is
-  NOT funded pending the human's decision** (continue / grant hints / grant adapter
-  averaging / stop). The blocking ask went out early Dec 25 (UTC), re-pinged with the
-  cycle-4 probe cells; under silence only 0-token prep runs.
+- **The human ruled (2026-12-25 ~15:45 UTC): hint arm GRANTED** — "lets do this" =
+  the composed continue+hints path. The constraint is amended: GLM-5.3 may write
+  short hints into TRAINING prompts for the probe-confirmed information-bound
+  families (eval prompts verbatim; every hint row ships a no-hint twin; no teacher
+  tokens as targets; leak gates apply). **Stage 8 (#E080) is UNBLOCKED**, composing
+  with the hint arm at ~10-15% of the mix. Adapter averaging stays default-NO
+  (unruled); the serving-budget flag stays open. Composed-path odds of clearing the
+  bar by Dec 28: ~0.15-0.25 (continue alone was priced ~0.02-0.05).
 - **Cycle-4 residue probe (#E079**, pass@16 fresh × 7 tasks pooled with the
   nine-blocks → pass@34): **optimization-bound** — payroll_variance 33/34 (solved at
   k=16; a stage-7 faller, not a capability gap), contract_billing 22/34 —
@@ -59,16 +67,23 @@ difficulty-filter training tasks. Full contract, constraints, open questions:
   financial_ratio 0/34 (embargo form) — the #E081 hint candidates. Branch pricing:
   continue alone recovers the optimization-bound class (~+1.5-2 dev task-eq); hints
   target the information-bound class (~4 tasks).
-- **Registered next:** #E080 — stage-8 breadth re-dose from exp083 s650 (discovery
-  rows 15-20%, the only measured breadth-payer; anchor share below 50%; profiles
-  dropped per their falsifier; prediction +3.0 [+1, +6]; **adoption requires breadth
-  R3 ≥ 0.9x in both runs**) — blocked behind the human's gate; #E081 — hint-bearing
-  variants for the information-bound residue, dormant behind the hint ruling
-  (default NO; SOAR stepping stones are the compliant fallback); #E077 — soft-cap
-  arm (exp085) patched and ready under a bounded-courtesy ruling: launches on a
-  non-stop human answer or ~03:00 UTC Dec 26 under silence, with pre-registered
-  guards (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control). #E078
-  (GiGPO-style anchor-state credit) stays dead per its free pre-check.
+- **In flight (2026-12-25 afternoon):** the #E080+#E081 stage-8 build is COMPLETE —
+  739 rows: 426 hint-pair rows (213 pairs across the five information-bound
+  families — exemption / search-strategy / bump-rule / embargo / table-totals;
+  hint-lift gold 0.96-1.00 on all five; fact-not-answer gate enforced) + 313
+  breadth rows (discovery enum_ids 129, pipe-table computed-aggregate totals 109,
+  fragment ladders 75); 135.8M generated tokens, 147/147 build tests, leak gates
+  ≤ 0.45/0.18; a routing probe of the pooled rows on exp083 s650 is running.
+  #E077 soft-cap arm LAUNCHED ~15:50 UTC (the ruling released its bounded hold):
+  exp085 = the stage-7 design + a pc soft-cap on failing rollouts only
+  (θ 0.65 / β 0.12), steps 651-780; early signal at step 710 — training turn-cap
+  share 0.0% over 15 steps (the stage-7 arm: 18-21%), turns 10.5 vs 16-19, reward
+  0.90; the paired s780 read decides (guards: reads/R1 ≥ 0.9x, cap ≤ 12% both
+  runs, random-reward control). #E078 (GiGPO-style anchor-state credit) stays dead
+  per its free pre-check. A human-prompted reward-avenue audit (~18:45 UTC)
+  confirmed the dense per-assertion pc reward as load-bearing and named the
+  not-yet-registered next lever: #E080 data + a rule-based SCPO/DARS step-credit
+  component anchored to pc, under the R3 guard.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -183,20 +198,19 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 
 ## Next steps
 
-- **The human's blocking-gate decision** (continue / grant hints / grant adapter
-  averaging / stop) gates everything: stage 8 (#E080, the breadth re-dose from
-  exp083 s650) is pre-registered and blocked; under silence only 0-token prep runs
-  (the candidate-pool routing measurement; the #E077 read watcher).
-- **#E077 soft-cap arm** (exp085) is patched and ready under the bounded-hold
-  ruling: launches at the earlier of a non-stop human answer or ~03:00 UTC Dec 26
-  under silence, with pre-registered guards (reads/R1 ≥ 0.9x, cap ≤ 12% both runs,
-  random-reward control).
-- **Pending human rulings** (unchanged): the bar — 59.0% flat vs GLM-5.3's nine-block
-  mean (56.9%); GLM-authored hints inside RL task prompts (#E081 waits on this);
-  averaging two RL-trained adapters (default until ruled: no).
-- **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 (mean +1.95); at
-  that rate the ~61-62% double-clear point is unreachable by Dec 28 except in the
-  hints/decoupling tails — the honest odds stay ~5% absent a ruling change.
+- **Stage 8 (#E080+#E081) is unblocked and built:** the human granted the composed
+  continue+hints path; the 739-row build passed all gates and its routing probe on
+  exp083 s650 is in flight — training launches from the probe's routing.
+- **#E077 soft-cap arm is RUNNING** (launched ~15:50 UTC when the ruling released
+  the bounded hold): the paired s780 read decides against the pre-registered guards
+  (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control); early training
+  signal is favorable — churn cut without suppressing passing rollouts so far.
+- **Pending human rulings** (updated 2026-12-25): the bar — 59.0% flat vs GLM-5.3's
+  nine-block mean (56.9%); averaging two RL-trained adapters (default until ruled:
+  no); the model-serving budget (unstated). Hint authoring is GRANTED (see Status).
+- **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 (mean +1.95); the
+  composed continue+hints path is priced ~0.15-0.25 to clear the bar by Dec 28
+  (continue alone ~0.02-0.05) — the hints/decoupling tails are now the live branch.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
   pre-registered trigger — r16 stays unless stage gains stall);
   between-training-seed variance (never measured; largest unquantified uncertainty).

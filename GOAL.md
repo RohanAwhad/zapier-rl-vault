@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-25
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (morning sync; no milestones since midnight)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -35,22 +35,43 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   22% — a **zero-sum reallocation**, not a transfer failure (2 of 3 mechanism bars
   met). The forced s672 halfway read was 40.6% / 0.772 (no stop condition met).
   exp083 s650 stays the best confirmed.
-- **The registered blocking gate fired** (best two-run 42.7 < 46%): stage 8 is NOT
-  funded pending the human's decision (continue / grant hints / grant adapter
-  averaging / stop). The ask went out early Dec 25 (UTC), re-pinged with the cycle-4
-  probe cells; branch pricing: continue ~0.02-0.05, continue+hints ~0.15-0.25.
+- **Human ruling (2026-12-25 ~15:45 UTC): the hint arm is GRANTED** ("lets do this"
+  = the composed continue+hints path). The fully-RL constraint is amended: GLM-5.3
+  may write short hints into TRAINING prompts for the probe-confirmed
+  information-bound families; eval prompts stay verbatim/locked; every hint row
+  ships a no-hint twin; no teacher tokens as training targets; leak gates apply.
+  Adapter averaging stays default-NO (unruled); the model-serving budget flag stays
+  open. **Stage 8 (#E080) is UNBLOCKED**, composing with the hint arm at ~10-15% of
+  the mix. Branch pricing: composed path ~0.15-0.25 to clear the bar by Dec 28
+  (continue alone ~0.02-0.05).
 - **Cycle-4 residue probe (#E079**, 7 tasks × 16 fresh rollouts pooled with the
   nine-blocks → pass@34): the residue splits into **optimization-bound**
   (payroll_variance 33/34 — solved at k=16; contract_billing 22/34 — recoverable by
   a breadth re-dose) and **information-bound** (vendor_1099 1/34, wave_client 3/34,
   xero_quote 0/34, financial_ratio 0/34, weekly_expense 0/34 — hint/stepping-stone
   candidates).
-- **Registered next:** #E080 — stage-8 breadth re-dose from exp083 s650 (prediction
-  +3.0 [+1, +6]; adoption requires breadth R3 ≥ 0.9x in both runs), blocked behind
-  the human's "continue"; #E081 — hint arm, dormant behind the hint ruling (default
-  NO); #E077 — soft-cap arm held as a bounded courtesy (launches on a non-stop human
-  answer or ~03:00 UTC Dec 26 under silence). #E078 (GiGPO-style credit) stays dead
-  per its free pre-check.
+- **Registered next (2026-12-25 afternoon):** the #E080+#E081 stage-8 build is
+  COMPLETE (739 rows: 426 hint-pair rows — 213 pairs across the five
+  information-bound families, hint-lift gold 0.96-1.00, fact-not-answer gate — plus
+  313 breadth rows — discovery enum_ids 129, pipe-table totals 109, fragment ladders
+  75; 135.8M generated tokens; 147/147 build tests pass; leak gates ≤ 0.45/0.18); a
+  routing probe of the pooled stage-8 rows on exp083 s650 is running (measurement
+  class). #E080's registered bars stand: two-run pass +3.0 [+1, +6] predicted;
+  adoption requires breadth R3 ≥ 0.9x in both runs. #E077 — soft-cap arm LAUNCHED ~15:50 UTC when the human's answer released
+  the bounded hold (exp085 = the stage-7 design + a pc soft-cap on failing rollouts
+  only, θ 0.65 / β 0.12, steps 651-780); early training signal at step 710:
+  turn-cap share 0.0% over 15 steps (the stage-7 arm: 18-21%), turns 10.5 vs 16-19,
+  reward 0.90 — the paired s780 read decides (guards: reads/R1 ≥ 0.9x, cap ≤ 12%
+  both runs, random-reward control). #E078 (GiGPO-style credit) stays dead per its
+  free pre-check.
+- **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
+  standing reward — dense per-assertion partial credit, episode-level — is confirmed
+  load-bearing against the vault's literature (sparse terminal rewards predict
+  exactly the observed breadth collapse). Not yet pre-registered: a breadth-tied
+  step-credit arm (SCPO sibling-referenced new-progress credit / DARS
+  dependency-discounted step credit) as a stage-9 or stage-8 flank = #E080 data +
+  rule-based step credit anchored to pc, under the R3 guard; implementation evidence
+  at 4B pc-GRPO requested from the literature (loop question routed 2026-12-25).
 
 ## Constraints
 
@@ -58,7 +79,10 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 - **Fully RL:** weights change only through online RL on task rewards. No SFT on
   teacher/expert trajectories, no distillation, no offline preference tuning. Stronger
   models (GLM-5.3 et al.) may author, validate, and difficulty-filter RL tasks and serve
-  as references — the 4B never sees their tokens.
+  as references — the 4B never sees their tokens. Amended 2026-12-25: GLM-5.3 may also
+  write short hints into training prompts for probe-confirmed never-pass families
+  (never into eval prompts; every hint row ships a no-hint twin; hints are never
+  training targets).
 - Eval contract locked: upstream real-100, `limited_zapier` per-task named tools,
   verbatim system prompt, 25 turns, single trajectory per rollout, no test-time
   ensembling or retries.
@@ -117,3 +141,9 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   stage 8 (#E080) stays blocked and only 0-token prep runs (the #E080
   candidate-pool routing measurement; the #E077 read watcher). exp083 s650
   holds; #E077's bounded hold runs toward ~03:00 UTC Dec 26 under silence.
+- **2026-12-25 (afternoon):** the human GRANTED the hint arm and unblocked stage 8
+  (the composed continue+hints path, priced ~0.15-0.25 vs ~0.02-0.05 for continue
+  alone); #E077 launched early under its bounded-hold release clause (early signal:
+  churn cut without suppressing passing rollouts so far); the stage-8 build completed
+  (739 rows, all hint-lift gates pass) and its routing probe runs. No new best —
+  exp083 s650 (42.7%) holds; bar and gap unchanged (+16.3).

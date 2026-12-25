@@ -525,7 +525,8 @@ and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (ba
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
 marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
-2026-12-24 (evening sync) and 2026-12-25 (midnight sync).
+2026-12-24 (evening sync), 2026-12-25 (midnight sync), and 2026-12-25 (afternoon
+sync).
 
 1. **Turn-localised credit assignment for deterministic single-check failures**
    (serves Q6; the only mechanism GOAL names as a candidate for the never-pass pool).
@@ -643,6 +644,16 @@ marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
    4B/LoRA/online-GRPO/partial-credit, and none measures reads-style breadth
    or retention across stages; the R3 gate stays decisive, with #E080's
    re-dose now warned to key on distinct reads, not call counts.
+   *Loop inbox (2026-12-25 afternoon sync; routed to the RL training & reward pass —
+   [reward-design.md](reward-design.md), which holds the anchors and next fires this
+   evening):* SCPO/DARS-style step credit at 4B under pc-GRPO with LoRA —
+   implementation evidence only: how are per-step rewards computed from executable
+   assertions with rule-based (non-LLM) predicate marking, what anchors them against
+   the inaction trap, and what are the failure modes? Gates the stage-8/9
+   reward-design fork (a candidate stage-9 flank = #E080 data + rule-based
+   SCPO/DARS step credit anchored to pc, under the R3 guard); the uniform-spreading
+   default (arXiv:2609.02417) and Prism-GRPO's ordering invariant (arXiv:2608.17423)
+   are the wrappers any densification must clear.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,

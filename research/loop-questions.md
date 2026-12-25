@@ -45,7 +45,12 @@ usernames, or credentials. Sanitize before writing.
   tasks where the base scores "0% accuracy despite increasing pass@k sampling budgets,"
   transferring zero-shot). Both are full-parameter and far from tool agents (VLM spatial
   navigation; 1.5B math/logic), so the 4B/LoRA/multi-turn/partial-credit replication gap
-  stands.
+  stands. *Ruling update (2026-12-25 afternoon sync):* the premise is superseded — the
+  human GRANTED GLM-authored hints in training prompts for the probe-confirmed q≈0
+  families (eval prompts verbatim; every hint row ships a no-hint twin; no teacher
+  tokens as targets), so the prompt-side arm is live as #E081; the RL-only-scaffold
+  question stays open for whatever hints do not reach, and SOAR-style stepping stones
+  remain the complement, not just the fallback.
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?
@@ -199,4 +204,7 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Stage 7 proved our zero-sum problem (never-pass conversion +1.78/blk while distinct reads fell -6.2*): failing rollouts' useful reads score zero under episode-level pc. SCPO/DARS are the reward-side decoupling; #E080 is the data side. We need implementation detail before pre-registering a stage-9 (or stage-8 flank) arm.
 - **Gates:** Stage-8/9 reward-design decision; the R3 anti-regression adoption condition.
 - **Raised by:** cycle 4 / the human's reward-avenue question.
-- **Status:** open
+- **Status:** open — routed to the RL training & reward pass by the 2026-12-25
+  afternoon sync (ranked-gap item 2 in [README.md](README.md)); its anchors — SCPO
+  (arXiv:2606.25852) and DARS (arXiv:2610.01207) — are full entries in
+  [reward-design.md](reward-design.md)

@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-25
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (morning sync; verified unchanged since midnight)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
 ---
 
 # finance-rl — experiment register
@@ -240,3 +240,24 @@ E required content, F required record. Eval protocol and decision rules:
   question — TOST at a pre-declared margin certifies, churn-beside-net-delta is the
   cheap diagnostic — so #E076's refutation rests on its failed-count and breadth
   bars (failed +13.4*/+8.4*, distinct reads −6.2*), not the pass delta alone.
+- **2026-12-25 (afternoon):** the human's rulings landed (~15:45 UTC): **hint arm
+  GRANTED** ("lets do this" = the composed continue+hints path) — GLM-5.3 may write
+  short hints into training prompts for the probe-confirmed information-bound
+  families (eval prompts verbatim; every hint row ships a no-hint twin; no teacher
+  tokens as targets); adapter averaging stays default-NO (unruled). **#E080 is
+  UNBLOCKED** and composes with #E081 at ~10-15% of the mix. Rows above are stale:
+  #E077 **LAUNCHED** ~15:50 UTC per the bounded-hold ruling's release clause
+  (exp085 = the stage-7 design + pc soft-cap on failing rollouts only, θ 0.65 /
+  β 0.12, steps 651-780) — early training signal at step 710: turn-cap share 0.0%
+  over 15 steps (the stage-7 arm: 18-21%), turns 10.5 vs 16-19, reward 0.90; the
+  paired s780 read decides (guards: reads/R1 ≥ 0.9x, cap ≤ 12% both runs).
+  #E080+#E081 **build complete** (~20:50 UTC): 739 rows — 426 hint-pair (213 pairs:
+  exemption 39 / search 43 / bump-rule 42 / embargo 49 / totals 40; hint-lift gold
+  0.96-1.00 all pass; fact-not-answer gate) + 313 breadth (discovery enum_ids 129,
+  pipe-table computed-aggregate 109, fragment ladders 75); 135.8M generated tokens;
+  147/147 build tests; leak-gate maxima 0.45/0.18; a routing probe of the pooled
+  rows on exp083 s650 is running (measurement class). A human-prompted reward-avenue
+  audit (~18:45 UTC) confirmed the dense per-assertion pc reward as load-bearing and
+  named a not-yet-registered stage-9/flank candidate: #E080 data + rule-based
+  SCPO/DARS step credit anchored to pc, under the R3 guard (implementation evidence
+  requested from the vault's literature, 2026-12-25).

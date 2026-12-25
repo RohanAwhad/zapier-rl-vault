@@ -993,7 +993,12 @@ erasure null [2505.11711, 2509.12235].*
   uniformly beneficial for reward optimization" [2509.06948]; and misaligned synthetic
   priors are worse than no prior [2604.02527]. The constraint's benefit is real, not just
   principled — and our synthetic-task alignment risk cuts against a hypothetical warm start
-  and against our reward signal equally.
+  and against our reward signal equally. *(2026-12-25 midday pass, via the frontier-recipes
+  note:)* the hinge is now base-strength-dependent in our own family — SFT warm-starts drop
+  post-trained Qwen3.5-9B by up to 10 TB-Lite points while helping Qwen 3, "likely due to
+  its already strong performance" (Tmax full text, arXiv:2606.23321, glm-qwen-recipes.md)
+  — our base family sits on the SFT-hurts side of the hinge, which makes the constraint's
+  benefit empirical, not just principled.
 - **There is a middle path that keeps RL as the outer loop.** Dense guidance can enter
   inside RL rather than before it: GKD's teacher-on-rollout feedback [2306.13649], Distilled
   RL's teacher-supervised RL objective [2607.17247], and SDPO's self-distillation of
