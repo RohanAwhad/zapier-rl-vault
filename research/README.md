@@ -52,7 +52,7 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes and the 2026-12-26 morning and evening passes; synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
-passes, and the 2026-12-26 overnight and morning passes.
+passes, and the 2026-12-26 overnight, morning, and evening passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -80,9 +80,9 @@ prompt-optimization afternoon pass raises it from 556 with one entry, and the 20
 curriculum evening pass raises it from 557 with two entries).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~71 further papers as compact entries (seed + 2026-12-24 evening pass +
-2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight and
-morning passes),
+carries ~75 further papers as compact entries (seed + 2026-12-24 evening pass +
+2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight,
+morning, and evening passes),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
@@ -956,7 +956,15 @@ sync).
    AgentPerturb's prompted-models-only caveat; its repair is
    perturbation-augmented SFT (outside the constraint), and content-surface
    binding plus surface-coverage repair measurement in tool-agent RL remain
-   unpublished — depreciation 0/9 stays decisive.
+    unpublished — depreciation 0/9 stays decisive. *Update (2026-12-26 evening
+    synthetic-data pass):* re-searched — dated null: the content-surface
+    binding diagnosis and surface-coverage repair measurement stay unpublished;
+    the nearest new item is mechanism-adjacent — crosscoder localization of
+    RL-induced tool-calling into a minimal steerable feature set with passive
+    transfer to the frozen base (arXiv:2606.26474, compact entry in
+    synthetic-data-and-environments.md) — an instrument upgrade for the
+    binding-vs-knowledge pre-check at the tool-call-format level, not content
+    surfaces. Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -1334,9 +1342,16 @@ sync).
    hacked by padding (sufficiency proxy 0.940 while true faithfulness falls
    0.731→0.667), outcome-only verifiers saturate and stop teaching, and
    ranking-preserving gaps do no harm — so the assertion audit measures gap sign and
-   rank-reordering, not just error rate; two adapter sizes in the replication grid
-   make it the nearest PEFT-scale hack datapoint.
-   Leads in
+    rank-reordering, not just error rate; two adapter sizes in the replication grid
+    make it the nearest PEFT-scale hack datapoint.
+    *Update (2026-12-26 evening synthetic-data pass):* the hardening side is
+    now automated — weak-to-strong verifier hardening (arXiv:2610.15924,
+    compact entry in synthetic-data-and-environments.md) runs an
+    isolated-sandbox attacker-fixer loop that scales with hardening budget and
+    beats static one-shot hardening (adopted by the official Terminal Bench
+    repository), the published automation shape for the adversarial
+    must-fail probes this gap already prescribes.
+    Leads in
    [reward-design.md](reward-design.md) and
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
@@ -1551,3 +1566,9 @@ sync).
     profiles per spec at fixed spec count; Trustworthy Worlds (arXiv:2608.21898)
     verifies and repairs environment defects (feasible-task rate 48.6% → 94.8%)
     without an S-axis split. #E076 stays decisive.
+    *Update (2026-12-26 evening synthetic-data pass):* still no direct S-axis
+    ablation — re-searched; ToolVerse (arXiv:2607.15660) scales real-MCP
+    tool-registry breadth (~4,500 tools across ~400 MCPs) with
+    dependency-graph task sampling, an environment-breadth datapoint with no
+    profiles-per-spec split, and Nacra (arXiv:2612.06559) is eval/rollout
+    infra only; #E076 stays decisive.
