@@ -696,6 +696,166 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   Calibration: 106B-A12B remains the smallest GLM-base recipe published; nothing
   GLM-lineage lives near 4B.
 
+### Kimi K3.1 Pro release: "Advancing Open Intelligence" (Kimi tech blog, 2026; no arXiv ID)
+
+- **Takeaway:** "a post-trained version of Kimi K3, with substantially larger
+  post-training compute" — the first model of the K3.1 series, 3T-class open
+  weights with a 1M-token context (weights out Nov 4, 2026). "To enable
+  large-scale joint RL across hundreds of downstream domains, we optimized
+  every layer of the stack — the RL framework, long-context inference,
+  training efficiency, sandbox infrastructure, rollout scheduling, and a
+  shared platform for environment quality checks — so that each increment of
+  RL compute delivers stable, predictable returns." Terminal-Bench 4.0 65.7
+  (ahead of GPT-6 Astra 58.2, behind Claude Opus 5.5 66.4); OfficeQA Pro v2
+  64.4 — "state-of-the-art results" on "complex fiscal data analysis over
+  real financial documents through retrieval, cross-document verification, and
+  multi-step numerical reasoning"; internal Financial Research +11.6 and
+  Business Operation ~4.2× over K3; claim-level hallucination on their hard
+  bench 23.4% → 8.3%. Capability control via data composition: "we identified
+  and removed cyber-related data from both training stages" (mid-training
+  corpus and the RL environment mix) — the unfiltered checkpoint solves 90.5%
+  of xdev-bench-hard at pass@3 vs 81.0% for the released model.
+- **Applies to us?** Medium-high. The AutomationBench-scoring lineage's newest
+  report pins its whole gain on joint RL over hundreds of domains behind "a
+  shared platform for environment quality checks" — the industrial form of the
+  verifier-triad discipline, and the "stable, predictable returns per increment
+  of RL compute" claim is what our per-stage reward plateaus test at tiny
+  scale. OfficeQA Pro v2's skill decomposition (retrieval → cross-document
+  verification → multi-step numerical reasoning over real financial documents)
+  names exactly the skills our carrier tasks need. The cyber finding is a
+  restraint datapoint: RL-environment-mix composition is a measurable
+  capability-control lever. Caveats: 3T-class scale; blog-level recipe detail
+  (no optimizer/reward specifics, no arXiv TR); post-trained from K3, so
+  SFT-stage questions inherit K3's report.
+
+### Nemotron-Labs Cascade-3 (NVIDIA research page, 2026; no arXiv ID yet)
+
+- **Takeaway:** "an open 30B Mixture-of-Experts (MoE) model with 3B activated
+  parameters that delivers best-in-class agentic coding capabilities"; "we
+  massively scaled environments and data for agentic coding, building nearly 1M
+  environments and tasks across software engineering (SWE), terminal use,
+  front-end coding, cybersecurity, and 3D creation." "It is trained with
+  Cascade RL and multi-domain on-policy distillation (MOPD)," building on
+  earlier Nemotron-Cascade / Cascade-2 work. "A technical report with full
+  details on our data curation and model training will be released soon."
+  Third-party reports (not stated in the official page text): released Dec 18,
+  2026, OpenMDW license, 75.7 SWE-bench Verified.
+- **Applies to us?** Medium-high. The Nemotron lineage (our closest precedent's
+  family) now ships an agentic tier at 30B-A3B — 3B active is the smallest
+  active count any frontier lineage has put into agentic coding, and ~1M
+  environments/tasks is the largest environment-scaling figure we have
+  registered (vs GLM-5.3's "more environments" and PRIME's 512 below). Cascade
+  RL is a new named RL recipe with no public details — the pending technical
+  report is a dated watch item (gap below); MOPD again prices the distillation
+  our constraint forgoes. Caveats: release-page detail only; the SWE-bench
+  figure and release date are secondary-sourced and unverified against the
+  official page.
+
+### Learning to Scale at Test Time: RL from LLM Feedback Loops (arXiv:2612.32382, 2026)
+
+- **Takeaway:** Builds 200K offline trajectories by "iteratively generating
+  solutions and feedback for 6K mathematics problems," then studies which RL
+  contexts are worth training on: "training on a single solution-feedback pair
+  transfers effectively to multi-branch aggregation at inference." Selecting
+  trajectories "from the latest revision round that satisfy accuracy and
+  diversity constraints for each problem," they "train Qwen3.5-4B without
+  additional supervised fine-tuning, achieving 82.5% accuracy on
+  IMO-AnswerBench with test-time scaling, surpassing DeepSeek-Math-V2 (75.8%)
+  and Gemini Deep Think (IMO Gold, 80.0%)"; a Qwen3-4B-Thinking-2507 run
+  matches "QED-Nano's accuracy with approximately half the inference compute."
+- **Applies to us?** Medium. The fifth no-SFT RL recipe on our exact base —
+  extending the fully-RL Qwen3.5 family out of agentic domains into math with
+  test-time scaling — and its data principle (select RL contexts by accuracy +
+  diversity against the latest revision round) is the same learnability-frontier
+  discipline as FrogNano's calibration and our re-banding, applied to curated
+  offline contexts instead of online rollouts. Caveats: single-turn math,
+  offline curated trajectories with LLM-generated feedback rather than
+  environment rollouts, judge-style data construction, and parameterization not
+  stated in the abstract — the family's usual silence.
+
+### PRIME: Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds (arXiv:2612.33800, 2026)
+
+- **Takeaway:** Multi-turn RL "in programmable physical worlds where both tasks
+  and actions are programs": the agent writes and executes Python against raw
+  RGB-D observations each turn, while "a separate coding agent builds 512
+  procedural environments that generate task instances and verify success."
+  "We post-train Qwen3.8-27B with reinforcement learning alone. There is no
+  supervised fine-tuning stage and no demonstration data. All parameters of the
+  model are updated." Sparse binary reward; GRPO-style group-relative
+  advantages (G=8) with DAPO-style discarding of all-success/all-fail groups
+  until 32 mixed groups per update; "no ratio clipping, no KL penalty, and no
+  entropy bonus," with score centering (arXiv:2609.20807) instead of importance
+  weights for async lag; AdamW constant 1e-6, 100 steps. Results: "1.8-5.6x the
+  base model's zero-shot success rate across four held-out manipulation
+  benchmarks"; 92% vs 28% on a real robot with no real-robot training data;
+  general capabilities preserved ("every difference is within 2.3 points, and
+  its 95% confidence interval contains zero," on nine non-robot benchmarks);
+  after a failed grasp the trained policy re-requests an observation 95.2% vs
+  67.3% for the base.
+- **Full text (read this pass):** The environment-diversity ablation is the
+  headline for us: "scaling from 32 to 512 training environments at a fixed
+  number of RL updates raises success by 25.8 percentage points on LIBERO and
+  doubles it on RoboCasa... Since the amount of training data is the same,
+  these gains come from the diversity of the environments." Environment
+  authoring protocol: a coding agent proposes task instruction + success check
+  + sampling distribution and "identifies potential shortcuts that would
+  satisfy the check without accomplishing the intended task"; a human reviews
+  consistency between instruction and check; a scripted solution validates the
+  check on one fixed instance and "is never provided to the policy." Success
+  checks constrain final state (sometimes process as well); reward is 1/0 with
+  no other term. The code-vs-pose ablation: after 30 RL updates, training
+  success reaches 19% with code actions vs 9% with end-effector poses — the
+  action interface decides how many groups are mixed at the start.
+- **Applies to us?** Medium-high. The first fully-RL recipe on a newer Qwen
+  generation (Qwen3.8-27B, full-parameter, stated explicitly — the family's
+  third explicit full-parameter member), and the closest thing to a published
+  environment-count-under-pure-RL ablation our data bet has: diversity alone,
+  at fixed compute, buys +25.8 pp. The authoring protocol (shortcut
+  identification before admission, scripted solutions for validation only) is
+  a copyable upgrade for our synthetic task pipeline — an anti-reward-hacking
+  pre-flight. The optimizer config is a fourth published arm for our
+  DPPO-vs-GRPO spec: plain REINFORCE with group-relative advantages, no
+  clipping, no KL, no entropy bonus, DAPO-style mixed-group resampling —
+  stable at 27B. Verify-before-retry (re-observation after failure) emerging
+  from outcome-only rewards is the carrier-task skill in miniature. Caveats:
+  robotics domain, binary rewards, 27B VLM, full-parameter.
+
+### Small Language Models as Autonomous Operational Agents (arXiv:2612.38017, 2026)
+
+- **Takeaway:** Asks "whether an 8B model can instead hold the planning role in
+  a production incident-response pipeline, for a domain absent from public
+  pretraining corpora." The recipe "combines continued pretraining over roughly
+  100,000 internal domain documents with Reinforcement Learning with Verifiable
+  Rewards (RLVR) via GRPO against a reference-grounded judge, preceded by a
+  diagnostic establishing that reward, rather than further imitation, is the
+  instrument the model's deficit calls for": across 337 incident reports the
+  deficit "tracks how much it must infer rather than what it knows," and
+  shortfalls are "failures of precision rather than direction." Over 160 paired
+  live incidents, mean end-to-end quality rose "from 5.72 to 6.53 out of 10
+  (p = 1.1×10⁻⁵)" with the actionable share rising 37% → 60%; an 8B planner
+  invoked once with retrieval withheld showed no measured difference from a
+  retrieval-augmented frontier planner on cause identification and next-action
+  accuracy (p = 0.073 / 0.628 — "these tests bound a difference rather than
+  establish equivalence"). The residual deficit localizes to "resolving an
+  aggregate descriptor into the elements it currently contains — which is
+  dynamic state that does not belong in model weights"; training "settles at a
+  KL divergence of ~0.10 without degenerating."
+- **Applies to us?** Medium. Not fully-RL (continued pretraining; "trained on
+  9,400 expert trajectories" whose role the abstract does not pin down —
+  abstract-verified only, no HTML available), but three things transfer.
+  First, the diagnostic-first methodology: measure whether the deficit calls
+  for reward or imitation before choosing the instrument — the published form
+  of our own SFT-vs-RL ruling, with a deficit taxonomy (inference burden vs
+  knowledge; precision vs direction) computable from our existing traces.
+  Second, the residual-deficit localization: dynamic state resolution "does
+  not belong in model weights" — the same boundary our carrier tasks hit, and
+  an argument for environment/state-side machinery over more training for that
+  family. Third, an 8B planner without retrieval matching a retrieval-augmented
+  frontier planner bounds what scale-plus-retrieval buys for planning roles.
+  Caveats: single-shot planning role (not multi-turn tool execution),
+  judge-based reward rather than executable assertions, base model not named
+  in the abstract.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -813,6 +973,24 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   sub-1B (Qwen3.5-0.8B search agent, three reward shapes × three seeds, sparse
   exact-match worst at every seed), cross-registered in
   [agentic-rl-methods.md](agentic-rl-methods.md).
+- **(2026-12-25 evening pass) The fully-RL family crosses generations, and the
+  environment-first bet got its cleanest ablation yet.** A fifth no-SFT RL
+  recipe arrives on our exact base (arXiv:2612.32382 — math with test-time
+  scaling, offline-curated contexts), and PRIME (arXiv:2612.33800) carries the
+  fully-RL signature into the Qwen3.8 generation at 27B: full-parameter,
+  stated explicitly, and stable with "no ratio clipping, no KL penalty, and no
+  entropy bonus" under GRPO-style advantages plus DAPO-style mixed-group
+  resampling — a fourth published arm for the DPPO-vs-GRPO spec. PRIME's
+  fixed-compute ablation (32 → 512 environments: +25.8 pp LIBERO, doubled
+  RoboCasa; "these gains come from the diversity of the environments"),
+  Cascade-3's ~1M environments, and K3.1 Pro's hundreds-of-domains joint RL
+  behind "a shared platform for environment quality checks" are the strongest
+  single-pass confirmation of the environment-first synthesis above. K3.1 Pro
+  adds the first published restraint-by-environment-mix lever (removing cyber
+  tasks from the RL mix cut exploit pass@3 90.5 → 81.0 while general gains
+  persisted), and the 8B operational-agent recipe (arXiv:2612.38017) adds the
+  diagnostic-first precedent for the reward-vs-imitation instrument choice plus
+  the dynamic-state boundary finding that mirrors our carrier-task structure.
 
 ## Open questions / gaps
 
@@ -843,11 +1021,22 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   "has since been used across the Qwen3.5, Qwen3.6, Qwen3.7 and Qwen3.8 series" —
   the lineage is now two-plus generations past 3.5 with no text-model TR; a
   retroactive Qwen3.5 TR looks effectively dead. Watch drops to minimal.
+  **Still absent as of 2026-12-25 (evening pass):** quick re-check per the watch
+  plan (arXiv search + release pages) — only Qwen3.5-Omni (arXiv:2604.15804)
+  exists; no text-model TR. The lineage now runs 3.5 → 3.6 → 3.7 → 3.8
+  (Qwen3.8-27B is PRIME's released base, arXiv:2612.33800) → Qwen4. Watch stays
+  at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
   pass):** Super is now a full entry above (abstract-verified); the full-text reads of
   Super / Ultra / 3.5 for multi-environment RLVR construction detail remain open.
+  **Update (2026-12-25 evening pass):** a new tier landed below Super —
+  Nemotron-Labs Cascade-3 (30B-A3B, agentic coding, ~1M environments/tasks,
+  Cascade RL + MOPD; release page registered above). Its technical report is
+  explicitly pending ("will be released soon") and Cascade RL's details — and
+  the earlier Nemotron-Cascade / Cascade-2 work it builds on — are
+  unpublished/unread; the full-text read now has a dated target.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -861,6 +1050,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv:2607.24653) and DeepSeek-V4 (arXiv:2606.19348) are full entries above;
   full-text RL-recipe reads remain open, and V4's OPD-for-RL consolidation swap is
   survey-reported only (arXiv:2604.00626).
+  **Update (2026-12-25 evening pass):** the Kimi lineage moved — K3.1 Pro
+  (post-trained from K3, joint RL across hundreds of domains) is registered
+  above from its official tech blog; recipe detail is blog-level (no optimizer
+  or reward specifics, no arXiv TR), so the full-text RL-recipe read stays
+  open, now with a concrete artifact to mine for environment quality-check
+  infrastructure.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -914,6 +1109,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   likewise LoRA-silent (grep-verified; AdamW 1e-6, bfloat16, gradient checkpointing).
   The family's parameterization silence is now uniform — only OpenFrogNano and
   FrogNano state full-parameter explicitly.
+  **Update (2026-12-25 evening pass):** PRIME joins OpenFrogNano and FrogNano as
+  a third explicit full-parameter member ("all parameters of the model are
+  updated"), on a Qwen3.8-27B base; the new math recipe (arXiv:2612.32382)
+  stays parameterization-silent. The curve still has exactly one LoRA point
+  (rank-32, 12B-active) — our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -955,3 +1155,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   published ablation table). Every arm is now published at our base; the local run is
   the missing piece, with the FP32-LM-head / train-serve logprob audit as its
   pre-registered infrastructure control.
+  **Fourth arm (2026-12-25 evening pass):** PRIME trains stably with none of the
+  trust-region machinery — plain REINFORCE, GRPO-style centered advantages,
+  DAPO-style mixed-group resampling, "no ratio clipping, no KL penalty, and no
+  entropy bonus," score centering for async lag (arXiv:2612.33800) — so the
+  local test now has a no-trust-region control arm alongside clip / filter /
+  divergence-constraint.
