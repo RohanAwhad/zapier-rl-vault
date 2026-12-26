@@ -41,7 +41,7 @@ re-checks; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
 passes;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes; tool-use-training in the
-2026-12-25 morning and afternoon tools passes; prompt-optimization in the
+2026-12-25 morning, afternoon, and night tools passes; prompt-optimization in the
 2026-12-25 morning and afternoon passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes; synthetic-data-and-environments in the
@@ -60,9 +60,9 @@ morning, and afternoon passes; synthetic-data-and-environments in the
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 37 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure), RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 26 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 37 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; the breadth-unrewarded gap | 2026-12-25 | 44 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-25 | 46 |
 
-Counting rule: "papers" is the number of full template entries per note (511 total).
+Counting rule: "papers" is the number of full template entries per note (513 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~66 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -371,7 +371,17 @@ release posts / repository documentation in
   decision-oriented RL to "weaker exploration signals" via weakened
   uncertainty separation — none at 4B/LoRA/partial-credit, so the
   validity-aware diagnosis still gates, now with a published
-  frequency-vs-diversity warning for #E080's design. Carried by
+  frequency-vs-diversity warning for #E080's design.
+  *Update (2026-12-25 night tools pass, tools note):* the call-contingent class
+  as a whole now has a published data-centric alternative — AOVO
+  (arXiv:2611.28558) drops tool-specific rewards for counterfactual attribution
+  probes (which failures are observation-sensitive) plus policy-adaptive data
+  reallocation under an outcome-only reward (visual-tool domain, abstract
+  unnumbered), and EAPO (arXiv:2606.02132) contributes the conditioning rule —
+  penalize redundant calls mainly on easier queries so "useful tool-assisted
+  exploration" survives on hard ones — a third constraint-legal lever class and
+  a design constraint for #E080/#E077; still nothing at 4B/LoRA/partial-credit.
+  Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
   [reward-design.md](reward-design.md),
@@ -751,6 +761,16 @@ sync).
    4B/LoRA/online-GRPO/partial-credit, and none measures reads-style breadth
    or retention across stages; the R3 gate stays decisive, with #E080's
    re-dose now warned to key on distinct reads, not call counts.
+   *Update (2026-12-25 night tools pass, tool-use-training.md):* the design
+   space gained its data-centric arm and a conditioning rule — AOVO
+   (arXiv:2611.28558) replaces call-contingent rewards with attribution-gated,
+   policy-adaptive reallocation toward observation-sensitive queries under an
+   outcome-only reward (visual domain; the attribution probe is the published
+   instrument shape for the information-bound vs optimization-bound split,
+   usable at data-selection time), and EAPO (arXiv:2606.02132) penalizes
+   redundant calls mainly on easier queries so exploration survives on hard
+   ones — candidate stage-8 banding signal and penalty condition; R3 still
+   gates.
    *Loop inbox (2026-12-25 afternoon sync; routed to the RL training & reward pass —
    [reward-design.md](reward-design.md), which holds the anchors and next fires this
    evening):* SCPO/DARS-style step credit at 4B under pc-GRPO with LoRA —
@@ -1229,6 +1249,13 @@ sync).
     signal (32-80% reasoning-token cuts at maintained success, 9B,
     success-graded). #E077's failing-only condition stays novel, now with a
     published mechanism to compose against.
+    *Update (2026-12-25 night tools pass, tool-use-training.md):* the
+    conditionality now has a published tool-axis instance — EAPO
+    (arXiv:2606.02132) penalizes redundant tool calls "mainly on easier
+    queries" (difficulty-aware shaping, tool-free trajectories mixed into
+    rollout groups), improving accuracy while cutting calls at
+    Qwen2.5-3B/7B/Llama3.1-8B — the condition-by-difficulty rule #E077 needs,
+    on the tool axis; the failing-only turn condition stays novel.
 14. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).

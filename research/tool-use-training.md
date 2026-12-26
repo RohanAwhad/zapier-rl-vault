@@ -50,6 +50,16 @@ arXiv:2611.06483) was found already cross-registered in
 [small-model-capacity.md](small-model-capacity.md) and was not re-added. All
 new entries were verified against their arXiv abstract pages on 2026-12-25.
 
+Ingestion pass 6 (2026-12-25, night): +2 entries marked **(new)** — EAPO
+(difficulty-aware tool-call penalty shaping that explicitly preserves exploration
+on harder queries, plus tool-free trajectories as a group-composition variance
+source; v3 revised 2026-12-23) and AOVO (the call-contingent-reward critique and
+its data-centric alternative: attribution-gated, policy-adaptive reallocation
+under an outcome-only reward). Two observation/environment-supervision neighbors
+(ActObs, EnvRL) registered compact in the gaps and routed to the architectures
+pass. All new items were verified against their arXiv abstract pages on
+2026-12-25.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -674,6 +684,36 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   needs the same banding discipline as everything else. Trained at our scale
   class (Qwen3-4B multi-turn).
 
+### Learning When Not to Act: Mitigating Tool Abuse in Agentic Reinforcement Learning (EAPO) (arXiv:2606.02132, 2026; rev. v3 2026-12-23) (new)
+
+- **Takeaway:** Agentic RL "can induce tool abuse, where models overuse
+  external tools even for queries solvable by internal reasoning," and
+  existing fixes — "uniform tool-use penalties or hard limits" — "reduce tool
+  frequency but may also suppress useful tool-assisted exploration." EAPO
+  instead "introduces tool-free trajectories into each rollout group, applies
+  difficulty-aware reward shaping to penalize redundant tool calls mainly on
+  easier queries, and uses confidence-aware token reweighting." Across nine
+  math/knowledge benchmarks at Qwen2.5-3B, Qwen2.5-7B, and Llama3.1-8B it
+  "consistently improves the accuracy efficiency trade-off": vs GRPO, average
+  performance +10.45%/+7.27%/+9.69% at −18.33%/−18.33%/−24.59% average tool
+  calls.
+- **Applies to us?** Partially, on shape rather than direction — our failure
+  is the mirror image (breadth collapsed 3.19 → 1.56 channels, not tool
+  abuse). Three fragments transfer. (a) The difficulty-conditioned penalty is
+  the published form of the conditioning rule our designs were converging on:
+  penalize redundant calls *only on easier queries* so "useful tool-assisted
+  exploration" survives on hard ones — #E077's failing-only condition on the
+  tool axis (ALP's per-prompt solve-rate gate, arXiv:2506.05256, is its
+  cousin), and a direct warning that OTC-PO-style flat penalties are exactly
+  the class that suppresses exploration. (b) Tool-free trajectories inside
+  each rollout group manufacture within-group variance on the tool axis
+  itself — a group-composition companion to RC-GRPO's conditioning
+  (arXiv:2602.03025) and SAGE's self-hints (arXiv:2602.03143), giving GRPO a
+  solve-internally vs solve-with-tools contrast on the same query. (c)
+  Confidence-aware token reweighting is a policy-learning-side refinement.
+  Caveats: math/knowledge reasoning, not multi-turn partial-credit agents;
+  full text unread.
+
 ### Exploring Agentic Tool-Calling Decisions via Uncertainty-Aligned Reinforcement Learning (TRUST) (arXiv:2606.06976, 2026) (new)
 
 - **Takeaway:** Agents make "suboptimal tool-use decisions, including
@@ -842,6 +882,41 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   binary verifier rewards (no partial credit), a verifier-assisted
   protocol, and chains change rollout economics (at most two attempts per
   chain in training).
+
+### From Reward Engineering to Data-Centric Reinforcement Learning for Effective Agentic Visual Tool Use (AOVO) (arXiv:2611.28558, 2026) (new)
+
+- **Takeaway:** Tool-use RL methods "often rely on call-contingent rewards to
+  encourage beneficial tool use, but such reward engineering can distort the
+  task objective and lead to degenerate calling behaviors." Effective
+  tool-use learning instead requires "identifying not merely which questions
+  are difficult, but which failures are attributable to missing visual
+  evidence." AOVO goes data-centric: perception attribution "counterfactually
+  probes the model's reasoning states to identify observation-sensitive
+  questions, distinguishing them from reasoning-dominated ones," and
+  policy-adaptive data sampling "periodically estimates category-level
+  observation effects from recent policy rollouts and dynamically reallocates
+  the training distribution toward questions where visual observations
+  provide informative learning signals, while optimizing solely for
+  final-answer correctness" — no tool-specific rewards; "consistent
+  improvements" across visual-perception and multimodal-reasoning benchmarks.
+- **Applies to us?** Partially — visual-tool domain (MLLM), but the design
+  split transfers. (a) It publishes the critique this note's
+  exploration-prior bullet was assembling: every call-contingent component
+  (ICRL's absent-usage penalty, OTC-PO's call-count penalty, any #E080
+  frequency incentive) is in the objective-distorting class, and AOVO's
+  alternative keeps the reward outcome-only while moving tool-use targeting
+  into *data selection* — the frequency-vs-diversity warning (DoF) now has a
+  reward-design-free answer. (b) The attribution probe — separating
+  observation-sensitive failures (correctable through tool observations) from
+  reasoning-dominated ones — is the published instrument shape for the #E079
+  information-bound vs optimization-bound split, applied at data-selection
+  time: a candidate generator-side gate for stage-8 banding (which failures
+  would environment reads fix) alongside pass-rate banding. (c) PADS is
+  re-banding keyed to observation effect rather than pass rate — the same
+  loop shape as our staged re-banding with a different signal. Caveats:
+  abstract carries no numbers; the counterfactual probing mechanism and its
+  cost are unread; scale/LoRA unstated; single-stage, no multi-turn partial
+  credit.
 
 ### Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents (arXiv:2611.30624, 2026)
 
@@ -1097,6 +1172,11 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   inside mixed groups without extra model inference, and FC-SWE's
   active-set advantage estimation manufactures mixed groups from attempt
   chains — both credit-side, complementary to filtering and queueing.
+  *Update (pass 6):* EAPO adds a group-composition shape — tool-free
+  trajectories mixed into each rollout group give the same query a
+  solve-internally vs solve-with-tools contrast, manufacturing within-group
+  variance on the tool axis itself; untested under partial-credit multi-turn
+  rewards.
 - **The pipeline around the policy (schemas, parsers, prompts, eval config) is as
   load-bearing as the policy.** TSCG, Notation Matters, IFEval-FC, and the
   smuggling paper all manipulate non-policy components and move results by tens
@@ -1174,6 +1254,14 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   configuration — SPaRK optimizes tool diversity explicitly (offline PPO,
   8B, judge-scored), and DoF shows the dial matters: usage incentives and
   diversity incentives dissociate, with only the diversity arm paying.
+  *Update (pass 6):* the critique is now published, not just inferred —
+  AOVO (arXiv:2611.28558) names the whole call-contingent class as
+  objective-distorting and relocates the dial: keep the reward outcome-only,
+  target tool-use learning through data selection (attribution-gated
+  reallocation toward observation-sensitive queries). EAPO
+  (arXiv:2606.02132) contributes the same rule from the penalty side:
+  condition call penalties on query difficulty so exploration survives where
+  it pays.
 - **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
   TRIAL taxonomizes interruptions (runtime execution, response integrity, content
   consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
@@ -1251,6 +1339,19 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   multi-turn, and any breadth mechanism tied to retention across stage
   transitions. #E080's design constraint sharpened by DoF: key the re-dose to
   distinct reads (diversity), not call counts (frequency).
+  **Update (2026-12-25, pass 6): a third lever class and a conditioning rule.**
+  AOVO (arXiv:2611.28558, full entry above) extends the frequency-vs-diversity
+  warning to the entire call-contingent reward class ("can distort the task
+  objective and lead to degenerate calling behaviors") and replaces it with
+  attribution-gated data reallocation under an outcome-only reward — targeting
+  where observations pay rather than how often tools fire; constraint-legal in
+  shape, but visual-domain and abstract-unnumbered. EAPO (arXiv:2606.02132,
+  full entry above) supplies the conditioning rule from the restraint side:
+  penalize redundant calls mainly on easier queries so "useful tool-assisted
+  exploration" survives on hard ones — the constraint any #E080 breadth
+  component and #E077 penalty must satisfy. Still unpublished:
+  4B/LoRA/online-GRPO/partial-credit channel-breadth as an objective, and any
+  breadth mechanism tied to retention across stage transitions.
 - **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
   UserRL fills the user-interaction RL slot this gap named (the τ²-bench
   benchmark itself, arXiv:2506.07982, is already a full entry in
@@ -1355,6 +1456,24 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   breadth/diversity is entering recipe objectives — but the setting
   (multi-agent orchestration, parallel subtask decomposition) and the SFT
   warm start do not transfer under FULLY-RL.
+- **Observation/environment-supervision neighbors registered compact (2026-12-25,
+  pass 6), routed to the architectures pass:** ActObs (arXiv:2609.20715, 2026)
+  supervises the observation tokens already present in trajectories at
+  initialization; after similar SFT, GRPO from ActObs "achieves higher pass@k
+  at every evaluated sampling budget" than its action-only counterpart on
+  Terminal-Bench 2.0 at Qwen3-4B, "retains more entropy during RL while
+  requiring less policy movement," because action-only training "leaves a
+  large residual observation gradient and degrades environment prediction
+  below the base model" — SFT-stage, so no recipe transfer under FULLY-RL,
+  but it is the mechanism evidence behind the observation-prediction
+  auxiliary-loss substitute already registered in
+  [small-model-capacity.md](small-model-capacity.md) (ECHO, arXiv:2605.24517).
+  EnvRL (arXiv:2606.17680, 2026) is the RL-time member of the family —
+  state-prediction and inverse-dynamics auxiliary objectives jointly
+  optimized with GRPO from the agent's own interaction experience,
+  "lifting Qwen-2.5-1.5B-Instruct from 72.8% to 77.4% on ALFWorld, and from
+  56.8% to 67.0% on WebShop" — constraint-legal by construction (no teacher,
+  no SFT). Both belong with the auxiliary-loss cluster there, not this note.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -1374,3 +1493,11 @@ new entries were verified against their arXiv abstract pages on 2026-12-25.
   Searched and left unregistered: SINKFLEX-RL (arXiv:2608.10357 —
   training-systems/attention-kernel paper, off-lens for formats, parsers,
   and reward design).
+- **Pass-6 remainder (2026-12-25, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (nearest
+  now AOVO: data-centric, visual domain; SPaRK/DoF stay the reward-side
+  nearest); RL training of pointer-following allusion-reading (TTExplore
+  remains nearest — feedback-inference, not pointer-following); any breadth
+  mechanism tied to retention across stage transitions; interruption-recovery
+  inside a partial-credit multi-turn agent at small scale (TRIAL's model
+  scales still unread).
