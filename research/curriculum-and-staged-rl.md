@@ -26,7 +26,10 @@ ingested in the afternoon pass on 2026-12-25 (priority: hints and privileged inf
 training prompts as a curriculum device — the hint arm was granted the same day — then the
 staged-vs-joint, cadence, and curriculum-entropy opens), and the last three, ingested in the
 morning pass on 2026-12-26 (routed leads — TRUSTEE and ResearchTree, both verified from their
-full texts — plus a search-found hint-dosage mechanism); every
+full texts — plus a search-found hint-dosage mechanism), and the last two, ingested in the
+evening pass on 2026-12-26 (retention-dose scheduling for the stage-9 retention arm:
+variance-prioritized retention replay and a scheduled solved/unsolved-pool retest design, the
+latter full-text-verified); every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -1081,6 +1084,60 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   readout — the published instrument for reading hint-driven diversity loss beside our R3 gate.
   Single-turn math, binary rewards, 1.5B-7B full parameter, GRPO.
 
+### MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay (arXiv:2612.30181, 2026)
+
+- **Takeaway:** Studies RL-trained LLM memory builders (compressing multi-session dialogues into
+  external memory), where existing rewards "leave retention under-supervised" — later memory
+  maintenance "can therefore render previously answerable questions unanswerable without these
+  rewards noticing", a failure mode formalized as *silent forgetting* and measured with "a
+  longitudinal protocol separating never-acquired, stably retained, and silently forgotten
+  outcomes, plus the normalized Memory Retention Length (nMRL)". MemRetain "replays historical
+  questions against the current memory as a retention reward"; uniform replay already reduces
+  forgetting, yet a training-side diagnosis shows "it squanders most of its budget: ∼75% of
+  replay groups score identically across rollouts and carry no retention signal", so
+  Variance-Prioritized Replay "allocates the budget to questions whose cross-rollout answer
+  variance predicts informative GRPO gradients". On LoCoMo, LongMemEval, and PerLTQA it reduces
+  the silent-forgetting rate "by 1.69, 1.33, and 0.61 points over the MemBuilder baseline (RL
+  without replay)" while improving end-of-dialogue accuracy and nMRL on all three (abstract).
+- **Applies to us?** **Direct — the first published allocation rule for a scheduled retention
+  dose.** A uniform mastered-set dose would hit exactly the waste MemRetain quantifies (∼75%
+  identical-score replay groups ≈ our 0.21-0.34 zero-advantage share): dose rows should be
+  selected by cross-rollout variance, not sampled uniformly — the group-informativeness logic
+  of our banding filters applied to the *retention* channel, i.e. the dose-allocation half of
+  the stage-9 scheduled-dose design. Its never-acquired / stably-retained / silently-forgotten
+  split is the longitudinal form of the 1→0/0→1 transition counting already registered
+  (arXiv:2510.17776). Caveats: dialogue-memory construction, not staged tool-agent curricula;
+  answerability there is binary, so the partial-credit dose analogue is our build.
+
+### Prioritized Replay for RL Post-training (arXiv:2601.02648, 2026)
+
+- **Takeaway:** Problem-level prioritization for GRPO post-training with priority ω = p(1−p) —
+  the mean squared group advantage — "derived from empirical success statistics", so the
+  schedule "naturally focuses training on problems that are neither consistently solved nor
+  consistently failed, while deprioritizing those that contribute little gradient information",
+  requiring "no predefined difficulty tiers, auxiliary predictors, or external labels";
+  deployment adds "heap-based prioritized sampling and periodic retesting of solved and
+  unsolved problems to mitigate starvation and forgetting" (abstract). *Full text (v1 HTML):*
+  solved and currently-unsolvable problems leave the heap into separate pools retested every 10
+  steps (one solved, three unsolved) via min-heaps keyed by most-recent-test timestamp
+  (round-robin, oldest first); a still-solved retest applies no gradient update, a regressed one
+  re-enters the heap with positive priority; tolerance bands (p ≥ 1−ε) absorb estimation noise;
+  12.5% of batches are sampled uniformly for exploration. Proof-of-concept at Qwen2.5-7B GRPO on
+  a stratified 1,000-problem GURU subset: the prioritized sampler "almost always outperforms
+  uniform sampling" on MATH-500 and AIME 2024 pass@1/pass@4 within 250 steps; beyond that,
+  performance "began to fluctuate and appeared to plateau"; prioritization amplifies gradient
+  magnitude, so "learning rates tuned for standard GRPO may become overly aggressive".
+- **Applies to us?** **Partial — deployment-grade mechanics for scheduled retention doses and
+  the stuck-task carve-out.** The solved-pool retest is a published retention dose: scheduled,
+  round-robin, and conditional — no gradient while the retested row stays solved, so the dose's
+  rollout bill converts to signal only where regression appears — and the symmetric unsolved-pool
+  retest is the never-pass starvation guard at a published cadence (the operational form of the
+  fixed-share carve-out already derived). The ω = p(1−p) identity (E[A²] = p(1−p)) is the
+  binary-reward special case of variance banding. Caveats: single-author proof-of-concept, one
+  seed, binary math rewards at 7B full-parameter, self-reported late-stage instability, and the
+  score's symmetry around p = 1/2 (p = 0.25 ranks with p = 0.75) has no partial-credit analogue,
+  where mean and variance decouple.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1423,6 +1480,11 @@ entry stays in the synthetic-data note.)
   reward, with a 50% soft-curriculum probability of sampling dimensions randomly within the
   current difficulty; the selection-side estimator set stands at seven, and the partial-credit
   multi-turn cadence build stays ours.)*
+  *(2026-12-26 evening: a ninth, non-parametric and fully model-driven — Prioritized Replay
+  (arXiv:2601.02648) scores every problem by ω = p(1−p), the mean squared GRPO advantage
+  computed from its own rollout history, with solved/unsolved pools retested round-robin every
+  10 steps; single-author binary-reward proof-of-concept at Qwen2.5-7B with self-reported
+  late-stage fluctuation, so the partial-credit multi-turn cadence build stays ours.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1511,6 +1573,14 @@ entry stays in the synthetic-data note.)
   search breadth against penalty suppression (the entrance-narrowing mechanism,
   arXiv:2608.29188, remains the only ingested anchor), so a soft-cap enumeration
   guard stays locally novel.)*
+  *(2026-12-26 evening: the retention dose itself gained its first published allocation rule
+  and mechanics — MemRetain (arXiv:2612.30181) shows uniform retention replay squanders ~75%
+  of its groups on identical cross-rollout scores and allocates the dose by predicted group
+  variance (RL-trained dialogue-memory builders), and Prioritized Replay (arXiv:2601.02648)
+  retests solved rows on a scheduled round-robin, applying no gradient while the retested row
+  stays solved — dose-allocation and conditional-dose templates for the stage-9 scheduled-dose
+  design; neither measures reads-style breadth in a multi-turn partial-credit agent, so the R3
+  readout stays locally novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -1544,5 +1614,12 @@ entry stays in the synthetic-data note.)
   it); PieceHint's fixed-hint ablation number (60.8) is quoted from its appendix text, its
   hints are GPT-4-scored solution content (excluded as a form under our ruling), and LoRA is
   disabled in its config.)*
+  *(2026-12-26 evening pass: both new entries are abstract-verified, and Prioritized Replay
+  (2601.02648) is full-text-verified from the paper HTML — caveats: single-author, one seed,
+  250-step proof-of-concept with the authors' own late-stage-fluctuation report, and its
+  ω = p(1−p) priority presumes binary rewards (under partial credit the mean and the variance
+  decouple); MemRetain's (2612.30181) SilF deltas (1.69/1.33/0.61 points) are abstract-quoted
+  against its no-replay MemBuilder baseline in the dialogue-memory domain, and its replay
+  groups are answerability checks, not partial-credit rollouts.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
