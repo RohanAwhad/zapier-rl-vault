@@ -37,8 +37,8 @@ reward-design were re-ingested in the 2026-12-25 overnight, midday, and evening 
 and the 2026-12-26 overnight RL pass;
 distillation-and-warm-start in the 2026-12-25
 overnight, midday, and evening passes and the 2026-12-26 overnight pass; benchmarks-and-eval-methodology in the 2026-12-25 morning,
-landscape, midday, and evening passes and in the midday and evening landscape
-re-checks; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
+landscape, midday, and evening passes, in the midday and evening landscape
+re-checks, and in the 2026-12-26 methodology pass; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
 passes;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes; tool-use-training in the
@@ -52,7 +52,7 @@ passes, and the 2026-12-26 overnight pass.
 | note | focus | last_ingested | papers |
 |---|---|---|---|
 | [agentic-rl-methods.md](agentic-rl-methods.md) | Algorithms: multi-turn GRPO/PPO variants, turn-level credit assignment (GiGPO, ARPO, TRACE, turn+token coordination), tool-token credit repair, zero-variance handling (incl. filter-metric semantics, quality-spectrum splitting, pre-generation selection, gate theory: degeneracy bounds and verifier-gate distribution equivalence), capability-region advantage decomposition, hindsight credit assignment (HCAPO), context-consistent step grouping (HGPO), early-turn credit repair (FOLIA, FocalRL), counterfactual credit-assignment validation (CreditBench), stepwise progress attribution, sub-outcome-corrected grounding credit (GCA), entropy/exploration control, post-training diversity-retention metrics, abstention mechanics, pure-RL tool-agent existence proofs | 2026-12-26 | 64 |
-| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance, contamination-audit power limits, tool-contract audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, AgenticFinBench, ATLAS-Finance, Claw-Eval, Cooperation Bench, TwIntent-Bench, TACT-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference (incl. first measured tool-agent ρ̂), checkpoint-selection statistics (winner's-curse gates, uncertainty-ranked selection, claims-decomposition audits) and seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, two-stage rollout reuse/allocation and cost-based block sizing, variance-optimal (Neyman) rollout allocation, design-effect planning from pilot data, equivalence (TOST) certification and churn reporting for near-zero deltas, mid-band subset pre-screens, micro-benchmark reliability bounds, claim-dependent leaderboard reliability, trajectory-level reliability meta-metrics, agent-RL crossed data-draw × seed variance decomposition with k-seed reporting, accuracy-vs-instability (churn) decomposition with pre-generation instability prediction, train/eval grader-coupling bias and known-defect pre-flight probes, paired-seed (common-random-numbers) design theory, cross-benchmark process-signal transfer | 2026-12-25 | 66 |
+| [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) | τ-bench lineage (incl. τ-Knowledge/τ³ banking, τ^τ-bench) and AutomationBench positioning incl. the 1.5 release, its public-set refresh, benchmark-run leaderboard provenance, and contamination auditing (HAL, Benchleaking, measurement-first audits, Goodhart mirage, contamination rank-invariance, contamination-audit power limits, tool-contract audits); office/finance/organization suites (TheAgentCompany, ORGWorld, FORCE-Bench, FrontierCowork, AgenticFinBench, ATLAS-Finance, Claw-Eval, Cooperation Bench, TwIntent-Bench, TACT-Bench, WorkBench saturation revisit); eval variance, paired nine-block decision protocols, benchmark audits, harness-vs-model attribution; pass@k/pass^n estimator theory, correlated-rollout inference (incl. first measured tool-agent ρ̂), checkpoint-selection statistics (winner's-curse gates, uncertainty-ranked selection, claims-decomposition audits) and seed-variance designs; task-level bootstrap certificates, variance ceilings for repeated runs, paired power/resolution sizing, two-stage rollout reuse/allocation and cost-based block sizing, variance-optimal (Neyman) rollout allocation, design-effect planning from pilot data, equivalence (TOST) certification and churn reporting for near-zero deltas, mid-band subset pre-screens, micro-benchmark reliability bounds, claim-dependent leaderboard reliability, trajectory-level reliability meta-metrics, agent-RL crossed data-draw × seed variance decomposition with k-seed reporting, accuracy-vs-instability (churn) decomposition with pre-generation instability prediction, train/eval grader-coupling bias and known-defect pre-flight probes, paired-seed (common-random-numbers) design theory, cross-benchmark process-signal transfer, repeated-execution unreliability factor decomposition, duration-bucketed reliability decay, tolerance-declared adaptive evaluation budgets | 2026-12-26 | 69 |
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, prompt-side hint curricula for q≈0 families (privileged-sampler hints, adaptive scaffold revision, self-hint adaptive curricula, hint-reliance and affinity instrumentation, minimal-sufficient hint content, fading/withdrawal schedules), capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling, manifold-structured Bayesian sampling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions, multi-stage agent continual learning), staged reward-component ladders, difficulty-conditioned entropy regularization | 2026-12-26 | 58 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime, parameter-update sparsity and identical-convergence mechanics, OOD forgetting-and-recovery, linear-dynamics init-insensitivity); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text; hindsight-credentialed OPD beating RL at Qwen3-4B); constraint-legal middle paths (feedback-conditioned self-distillation incl. agentic feedback modeling, teacher-free on-policy distillation incl. epistemic-contrast variants, replay-as-RL-efficiency vs replay-as-supervision, teacher-free hindsight credit over rollout trees, hindsight-relabeled self-trace supervision, teacher-simulated worlds as an environment-channel warm-start axis, outcome-corrected teacher targets at student-uncertainty prefixes, compressed-hindsight turn-diagnosis self-teaching with G=1 no-contrast supervision, group-reflective sign-preserving advantage modulation); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints + reflection-contrast precondition, self-trace replay, RLVR merging fragility, SFT-vs-RL regime routing, a replicated 4B/LoRA tool-agent ablation cautioning single-run RL gains, the OPSD primary, the demonstration-copying failure mode) | 2026-12-26 | 56 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO, a no-trust-region arm), AutomationBench-scoring lineages (Kimi K3 / K3.1 Pro, DeepSeek-V4), small-scale calibration points, the fully-RL Qwen3.5 recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax with 2B-27B brackets, plus a no-SFT test-time-scaling recipe), a fully-RL Qwen3.8-27B robot-agent recipe with the first environment-diversity-at-fixed-compute ablation (PRIME), Nemotron-Labs Cascade-3, a GLM-base serial-recipe reproduction (Rufus-Air), and expert-vs-generalist recipe shapes | 2026-12-25 | 34 |
@@ -64,15 +64,15 @@ passes, and the 2026-12-26 overnight pass.
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-26 | 38 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-25 | 46 |
 
-Counting rule: "papers" is the number of full template entries per note (522 total).
+Counting rule: "papers" is the number of full template entries per note (525 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~68 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight pass),
 [prompt-optimization.md](prompt-optimization.md) carries 8 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
-registers 21 compact (2026-12-24 evening and landscape passes; 2026-12-25
-morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks). Entries
+registers 22 compact (2026-12-24 evening and landscape passes; 2026-12-25
+morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology pass). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (14 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
@@ -546,8 +546,21 @@ release posts / repository documentation in
   prompts and predictable pre-generation; arXiv:2612.39664) and train/eval
   grader coupling gained a known-defect pre-flight probe that moved a
   six-run-replicated RL gain to insignificance once corrected
-  (arXiv:2612.31761). Still unpublished: UGCS-under-pc and the multi-turn
-  partial-credit crossed-seed run — both stay ours. Carried by
+  (arXiv:2612.31761). *Update (2026-12-26 methodology pass, benchmarks note):*
+  repeated-execution reliability gained its factor-decomposition frame —
+  execution stochasticity vs task-specification ambiguity vs behavior
+  variability, via paired task-level tests on OSWorld (arXiv:2604.17849; our
+  deterministic simulator zeroes the first factor, localizing churn to task
+  ambiguity and policy variability); the duration axis gained reliability-side
+  metric shapes with capability-vs-reliability rank inversions at long horizons
+  (arXiv:2603.29231); Titrate (arXiv:2612.40453, ICLR 2027) adds
+  tolerance-declared adaptive stopping calibrated by replaying stored run
+  histories (20% fewer multi-attempt runs at matched error); and the ghost
+  pass^k statistics paper resolved as a rejected ICLR 2027 submission — its
+  plug-in-bias warning absorbed via 2611.19614's published derivations, so
+  pass^n readouts use the unbiased combinatorial estimator. Still unpublished:
+  UGCS-under-pc and the multi-turn partial-credit crossed-seed run — both stay
+  ours. Carried by
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   [tool-use-training.md](tool-use-training.md),
   [reasoning-models-and-rl.md](reasoning-models-and-rl.md),
@@ -1247,6 +1260,23 @@ sync).
     pre-generation instability prediction (arXiv:2612.39664). A referenced
     "statistical treatment of the pass^k metric" (Anonymous 2026, ICLR 2027)
     remains unlocatable — flagged unverified in the benchmarks note.
+    *Update (2026-12-26 methodology pass):* the pass^k ghost resolved — a real,
+    content-verified ICLR 2027 submission (Submission2786, OpenReview NH98Pcbbwd,
+    located through 2611.19614's reference list) and **rejected** (17 Dec 2026, all
+    reviewers, no author response): plug-in (c/n)^k pass^k is upward-biased (3% at
+    k=2 → 101% at k=8 relative bias at p=0.75, n=10), the hierarchical task×trial
+    bootstrap's coverage collapses with task count (91%→36%→7% at M=25/115/230)
+    while the plain task-level bootstrap holds, and its six-leaderboard audit finds
+    33% of model pairs indistinguishable; the bias core survives published inside
+    2611.19614, so the never-report-plug-in-pass^k rule stands on citable ground.
+    Both routed snippet leads are verified and ingested (2604.17849: paired
+    repeated-execution reliability with the three-factor unreliability
+    decomposition; 2603.29231: duration-bucketed reliability decay — the T-axis
+    metric shapes for the residue-probe turn-depth sweep); Titrate
+    (arXiv:2612.40453, ICLR 2027) adds tolerance-declared adaptive stopping
+    calibrated by replaying stored runs — the first budget instrument our nine-block
+    archive feeds directly; ρ-from-own-traces, the crossed-seed multi-turn pc run,
+    and UGCS-under-pc stay ours (dated nulls).
 12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
