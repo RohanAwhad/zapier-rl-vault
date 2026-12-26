@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: private loop literature note
 ---
 
@@ -1374,6 +1374,10 @@ entry stays in the synthetic-data note.)
   instruments to adapt: hint reliance (arXiv:2604.00698), Affinity (arXiv:2510.09388), on-policy
   per-item lift (arXiv:2604.02268), gap-adaptive retirement (arXiv:2609.37898), and
   AutoScaffold's revise-vs-freeze A/B (arXiv:2611.14515). *(Raised 2026-12-25 afternoon pass.)*
+  *(2026-12-26 midnight pass: re-searched hint fading/withdrawal schedules and composed
+  hint+breadth mixes — dated null: nothing new beyond the ingested cluster; withdrawal
+  dynamics under a composed mix running beside a parallel no-hints control stay unmeasured
+  anywhere, leaving the exp086/exp087 arm-vs-control read first-of-kind.)*
 - **Retention is now a named optimization target, but no paper measures search breadth the way we
   do.** Correct-set turnover, primacy-bias forgetting, and entrance narrowing are published
   phenomena with published repairs (2026-12-25 midnight pass), yet every retention metric in that
@@ -1393,6 +1397,11 @@ entry stays in the synthetic-data note.)
   forgetting and generalization across sequential agent stages decomposed at model and token
   level — but it measures capability recovery, not distinct-reads breadth; the R3 readout stays
   locally novel.)*
+  *(2026-12-26 midnight: re-searched enumeration/exploration guards under turn- or
+  length-penalty shaping — dated null; no published instrument protects enumerative
+  search breadth against penalty suppression (the entrance-narrowing mechanism,
+  arXiv:2608.29188, remains the only ingested anchor), so a soft-cap enumeration
+  guard stays locally novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
