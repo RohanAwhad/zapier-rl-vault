@@ -24,7 +24,9 @@ question), and the last seven, ingested in the morning pass on 2026-12-25 (gap-t
 cadence estimators, retention measurement, fresh agentic postings), and the last thirteen,
 ingested in the afternoon pass on 2026-12-25 (priority: hints and privileged information in
 training prompts as a curriculum device — the hint arm was granted the same day — then the
-staged-vs-joint, cadence, and curriculum-entropy opens); every
+staged-vs-joint, cadence, and curriculum-entropy opens), and the last three, ingested in the
+morning pass on 2026-12-26 (routed leads — TRUSTEE and ResearchTree, both verified from their
+full texts — plus a search-found hint-dosage mechanism); every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -1001,6 +1003,84 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   stage finding calibrates our ~50%-band emphasis. Single-author, Countdown-only, RLOO, scale
   unstated — a design hypothesis, not a recipe.
 
+### TRUSTEE: Tool Learning with Environments Fully Simulated by a Free 8B LM (arXiv:2604.17739, 2026)
+
+- **Takeaway:** NeurIPS 2026 (main track, v5 2026-12-22). Tool-calling RL in environments fully
+  simulated by a free Qwen3-8B (task generation, user simulation, tool simulation, trajectory
+  evaluation), trained with GRPO on Qwen3-4B/8B/8B-Base, "paired with an adaptive curriculum
+  learning mechanism that controls task difficulty dynamically" (abstract). *Full text:* difficulty
+  is an authoring-time dial (range 1-100) steering six generation dimensions — number of tools,
+  expected calls, interaction turns, system-prompt specificity (four levels, from hands-on
+  instructions down to "You are a helpful assistant."), user persona × query ambiguity, and
+  verifier-criteria strictness (five levels: meeting user intent → using expected tools correctly
+  → no hallucination → no redundant trials → efficiency); it moves ±δ=3 per iteration on the
+  batch-average reward (η_low=0.0, η_high=0.5), with a soft-curriculum ε=0.5 that samples
+  dimensions randomly within the current difficulty to preserve task diversity. Rewards are
+  ternary {−1, 0, 1} from the simulated verifier.
+- **Applies to us?** **Partial — the curriculum mechanics; the environment-simulation half is
+  synthetic-data-note material.** Three transferable designs: (a) difficulty as an *authoring-time*
+  parameter rather than a filter over a fixed pool — our stage-boundary refresh could steer the
+  task generator's own dimensions instead of only re-banding; (b) system-prompt specificity as a
+  graded scaffold dimension whose hardest level is the bare general prompt — a prompt-side fade
+  trained *toward* our eval contract; (c) efficiency/restraint criteria ("no redundant trials",
+  "efficiency") enter only at later difficulty stages — restraint pressure staged after
+  competence, the curriculum-side answer to composing efficiency penalties with new-signal mixes.
+  The per-iteration batch-reward trigger is an online, training-log-only controller beside A-RSI.
+  Caveats: the verifier is LLM-simulated (a hacking surface our programmatic assertions avoid),
+  stateless REST tools dominate (BFCL Multi-Turn 7.88 default, 1.00 stateful, at Qwen3-8B-Base),
+  full-parameter, no partial credit.
+
+### ResearchTree: Measuring the Research Horizon of Language Models (Curriculum RL) (arXiv:2612.39702, 2026)
+
+- **Takeaway:** Turns research papers into trees of self-contained problems (main result at the
+  root, atomic steps with reference solutions at the leaves) and proposes Curriculum RL, which
+  "trains a model bottom-up through the trees, from atomic steps to larger composite problems"
+  (abstract). *Full text:* Qwen3.5-9B with LoRA + GRPO (CISPO loss), single-turn tool-free,
+  rubric rewards from a local judge with a length penalty; problems grouped by tree *height*.
+  Curriculum RL (atomic steps 176 updates, then heights 1/2/3 at 40/24/16) vs Batch RL drawing
+  all heights every update in proportion (~72/16/8/4%) at matched data, budget, and seed, with
+  the comparison fixed in advance: Curriculum RL ends +0.046 [0.037, 0.056] ahead on held-out
+  heights 1-3 pooled under the reward judge (higher on 217/284 problems, 20/22 papers);
+  +0.100 vs +0.054 over the base; under an independent judge the lead halves (+0.021
+  [0.014, 0.030]). Batch RL "stops improving after about 160 updates" and ends level with
+  Curriculum RL's atomic-stage-only checkpoint; the authors "trace the gap to batch-wide reward
+  normalization and to updates spent on atomic steps that are already learned." Training on
+  atomic steps alone transfers upward (+0.076/+0.058/+0.035 on heights 1-3), surviving
+  length/format controls, and gains appear on outside benchmarks (PRL-Bench +5.5; answer-checked
+  pools +0.1 to +2.9).
+- **Applies to us?** **Direct for two standing gaps.** (a) The first clean staged-vs-mixed-batch
+  ablation at our configuration class (LoRA + GRPO + Qwen3.5) with a pre-registered readout:
+  mixed batches let already-learned easy rows eat updates while batch-wide normalization
+  down-weights the hard ones — the Matthew-effect diagnosis with its causal test attached, and
+  the mechanism our stage boundaries exist to exploit. (b) Height (decomposition depth) is a
+  difficulty axis that needs no pass-rate estimates, and atomic-step-first training transfers
+  upward into composites — published support for stepping-stone ordering. Caveats: single-turn
+  tool-free, LLM-judge rubric rewards (lead halves under the independent judge — grader coupling),
+  one seed per method, and a resume bug discarded 16 of Curriculum RL's planned updates (against
+  it); not multi-turn partial credit.
+
+### Placing Puzzle Pieces Where They Matter: Question Augmentation for RL (PieceHint) (arXiv:2604.15830, 2026)
+
+- **Takeaway:** Names the hint-*dosage* failure mode: "uniform hint provision may introduce
+  redundant information while missing critical reasoning bottlenecks, and excessive hints can
+  reduce reasoning diversity, causing pass@k degradation" (abstract). PieceHint scores
+  ground-truth reasoning steps for importance (novelty/difficulty/impact), allocates hint counts
+  by the training model's own measured pass rate (hard rows up to 3 pieces, medium rows half,
+  easy rows zero — "preserving exploration"), and withdraws hints progressively: every
+  N_check=2 samples of a problem, remove the least-valuable piece first, keeping critical
+  bottlenecks longest; evaluation runs hint-free. Nemotron-1.5B reaches 62.6 avg across six math
+  benchmarks (fixed hints 60.8, positional-prefix StepHint 58.8, base 55.5) "while preserving
+  pass@k diversity across all k values"; in the case study the single critical-bottleneck step
+  alone lifts pass@16 to 28.1% where the three routine prefix steps together give 6.2%.
+- **Applies to us?** **Partial — the overshoot design rule for the hint arm, not the hint form.**
+  PieceHint's hints are solution content (excluded under our fact-not-answer gate; its scoring
+  model is GPT-4). The transferable pieces: dosage keyed to measured difficulty (extends our
+  probe-confirmed q≈0 gating with the zero-hints-for-easy-rows rule that protects exploration),
+  per-row withdrawal on a sampling counter removing least-valuable content first (a schedule
+  beside SKILL0's benefit gate and CGS's global fade), and pass@k as the hint-arm diversity
+  readout — the published instrument for reading hint-driven diversity loss beside our R3 gate.
+  Single-turn math, binary rewards, 1.5B-7B full parameter, GRPO.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1023,7 +1103,13 @@ their seed verdicts; new finds are marked new.)
    refresh when learning signal declines — no eval runs) and a *rewrite rule* (Learning at the
    Frontier, [arXiv:2612.39101](https://arxiv.org/abs/2612.39101): rewrite request and checks
    together from evidence the policy already retrieved; rubric-only rewrites turn unstated facts
-   into new scoring conditions — our carrier-task trap, manufactured by the fix itself).
+   into new scoring conditions — our carrier-task trap, manufactured by the fix itself). The
+    morning pass adds a boundary condition: staging itself can move the endpoint with no data
+    change at all — ResearchTree ([arXiv:2612.39702](https://arxiv.org/abs/2612.39702), new)
+    holds trees, budget, and seed fixed and still finds bottom-up height-staged training beating
+    proportional mixed batches (+0.046, pre-registered readout), because mixed batches spend
+    updates on already-learned easy rows while batch-wide reward normalization down-weights the
+    hard ones — *which rows share a batch* is a lever beside what the data contains.
 2. **Difficulty is a property of the current policy; re-estimate it at every boundary.** Fixed
    difficulty estimates go stale under policy drift (DARE, new; A Step Harder), but prompt value is
    temporally consistent enough that last-epoch statistics suffice for *retiring mastered* tasks
@@ -1283,6 +1369,11 @@ entry stays in the synthetic-data note.)
   and token level and a routed-LoRA-expert repair recipe — but it compares integration paradigms
   (OPD, self-distilled fine-tuning, merging), not stage-vs-no-stage at fixed data, and is under
   review with scale unstated; the restart-control arm remains ours.)*
+  *(2026-12-26 morning: ResearchTree (arXiv:2612.39702) is now the cleanest controlled
+  staged-vs-mixed comparison anywhere — LoRA+GRPO at Qwen3.5-9B, matched trees/budget/seed, a
+  pre-registered held-out readout, and a mixed-batch plateau with the batch-normalization
+  diagnosis — but single-turn, tool-free, judge-scored; the multi-turn partial-credit
+  restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1299,6 +1390,10 @@ entry stays in the synthetic-data note.)
   AutoScaffold, SAGE, HiLL, HINT, KnowRL, CGS, SKILL0, GATS) trains under binary or
   rubric-free verifiable rewards, and none bands or selects by partial-credit statistics.
   SAGE's hint-diversity mechanism is reward-shape-agnostic in principle but untested under pc.)*
+  *(2026-12-26 morning: still true — TRUSTEE (arXiv:2604.17739) stages *verifier-criteria
+  strictness* (five levels, ending in no-redundant-trials and efficiency) and ResearchTree
+  (arXiv:2612.39702) stages by decomposition height, but both train under LLM-judged or ternary
+  rewards; nothing bands by partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -1323,6 +1418,11 @@ entry stays in the synthetic-data note.)
   sampling) and shows difficulty-only prioritization loses to a productivity/diversity/utility
   tradeoff — the selection-side statement of our breadth-vs-conversion coupling; no headline
   numbers, single-turn reasoning.)*
+  *(2026-12-26 morning: an eighth shape, generation-side this time — TRUSTEE
+  (arXiv:2604.17739) moves an authoring-time difficulty dial ±3 per iteration on batch-average
+  reward, with a 50% soft-curriculum probability of sampling dimensions randomly within the
+  current difficulty; the selection-side estimator set stands at seven, and the partial-credit
+  multi-turn cadence build stays ours.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1378,6 +1478,15 @@ entry stays in the synthetic-data note.)
   hint+breadth mixes — dated null: nothing new beyond the ingested cluster; withdrawal
   dynamics under a composed mix running beside a parallel no-hints control stay unmeasured
   anywhere, leaving the exp086/exp087 arm-vs-control read first-of-kind.)*
+  *(2026-12-26 morning pass: re-searched composed-mix search-budget blowout and hint-overshoot
+  designs — dated null on the blowout itself: no published analysis of turn-cap blowout under
+  composed hint+breadth mixes (the nearest registered anchor, arXiv:2611.06483 in
+  small-model-capacity.md, says multi-turn RL gains need the turn budget the blowout destroyed,
+  but nothing studies the failure mode); the one new mechanism is PieceHint
+  (arXiv:2604.15830): excessive/uniform hint provision reduces reasoning diversity and degrades
+  pass@k, with difficulty-keyed dosage (zero hints on easy rows, "preserving exploration") and
+  least-valuable-first per-row withdrawal as the published repair — dosage-and-withdrawal design
+  inputs for the post-exp087 hint arm, still single-turn math at full parameter.)*
 - **Retention is now a named optimization target, but no paper measures search breadth the way we
   do.** Correct-set turnover, primacy-bias forgetting, and entrance narrowing are published
   phenomena with published repairs (2026-12-25 midnight pass), yet every retention metric in that
@@ -1427,5 +1536,13 @@ entry stays in the synthetic-data note.)
   ACLArena is under review with scale unstated; GATS and Guided-OPD are distillation-based
   (excluded as methods, designs transferred); SKILL0's skills are structured packages, not short
   hints; PSP's full-text numbers inherit the seed's 2026-12-19 verification.)*
+  *(2026-12-26 morning pass: all three new entries are abstract-verified, and TRUSTEE (v5) and
+  ResearchTree (v1) are full-text-verified. Caveats — TRUSTEE's multi-turn evidence is weak
+  (BFCL Multi-Turn 7.88 stateless / 1.00 stateful at Qwen3-8B-Base) and its verifier is
+  LLM-simulated; ResearchTree ran one seed per method, its curriculum lead halves under the
+  independent judge, and a resume bug discarded 16 of Curriculum RL's planned updates (against
+  it); PieceHint's fixed-hint ablation number (60.8) is quoted from its appendix text, its
+  hints are GPT-4-scored solution content (excluded as a form under our ruling), and LoRA is
+  disabled in its config.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
