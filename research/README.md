@@ -45,7 +45,8 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, afternoon, and night passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes; synthetic-data-and-environments in the
-2026-12-24 evening and 2026-12-25 overnight, morning, and afternoon passes.
+2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
+passes, and the 2026-12-26 overnight pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -59,14 +60,14 @@ morning, and afternoon passes; synthetic-data-and-environments in the
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL (incl. cross-turn reasoning-persistence allocation in multi-turn agents), multi-turn trace reliability, per-turn interleaved deliberation in tool loops, information-theoretic view of zero-variance groups | 2026-12-25 | 28 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 37 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure), RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 26 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 37 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-26 | 38 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-25 | 46 |
 
-Counting rule: "papers" is the number of full template entries per note (514 total).
+Counting rule: "papers" is the number of full template entries per note (515 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~66 further papers as compact entries (seed + 2026-12-24 evening pass +
-2026-12-25 overnight, morning, and afternoon passes),
+carries ~68 further papers as compact entries (seed + 2026-12-24 evening pass +
+2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight pass),
 [prompt-optimization.md](prompt-optimization.md) carries 8 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 21 compact (2026-12-24 evening and landscape passes; 2026-12-25
@@ -868,6 +869,14 @@ sync).
    dated null: no content-surface binding diagnosis or surface-coverage repair
    measurement in tool-agent RL; COVERT (arXiv:2604.09813) stays the only
    training-side repair; depreciation 0/9 stays decisive.
+   *Update (2026-12-26 overnight synthetic-data pass):* the perturbation audit
+   now exists for trained policies — OpenAgent (arXiv:2607.01084, ICML 2026)
+   finds both SFT- and RL-trained tool agents degrade under a four-tier
+   taxonomy of open-world shifts (query/action/observation/domain), closing
+   AgentPerturb's prompted-models-only caveat; its repair is
+   perturbation-augmented SFT (outside the constraint), and content-surface
+   binding plus surface-coverage repair measurement in tool-agent RL remain
+   unpublished — depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -1323,3 +1332,10 @@ sync).
     prices curation-vs-synthesis where a pre-existing pool exists (Qwen3.5-4B
     62.0% vs FrogNano 61.5% SWE-bench Verified at ~1/6 rollouts); #E076 stays
     decisive.
+    *Update (2026-12-26 overnight synthetic-data pass):* still no direct S-axis
+    ablation — PRIME (arXiv:2612.33800, glm-qwen-recipes.md) is now the nearest
+    pure-RL evidence (32→512 environments at a fixed number of RL updates,
+    +25.8pp LIBERO, data volume constant), but it varies environment count, not
+    profiles per spec at fixed spec count; Trustworthy Worlds (arXiv:2608.21898)
+    verifies and repairs environment defects (feasible-task rate 48.6% → 94.8%)
+    without an S-axis split. #E076 stays decisive.
