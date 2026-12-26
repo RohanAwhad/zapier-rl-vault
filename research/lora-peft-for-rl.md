@@ -790,6 +790,16 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   recurrent-layer targets, partial-credit multi-turn evidence on hybrid bases,
   and RL-side long-run dynamics — the 25-turn/712-assertion readout stays
   ours.)*
+  *(2026-12-26 midday pass: re-searched hybrid linear-attention under RLVR and
+  LoRA rank/module findings — dated null; the search rounds surfaced only
+  already-registered items (GDN-2 2605.22791, spectral/subspace dynamics
+  2611.08414, Hybrid-LoRA 2605.18822, the alphaXiv recurrent-state study) and
+  one out-of-scope theory paper (SGD-convergence analysis of attention/LoRA
+  trainability, arXiv:2605.07959 — no RL, no rank or target-module findings).
+  Standing opens re-date unchanged: recurrent-layer-target rank/LR guidance,
+  partial-credit multi-turn evidence on hybrid bases, intruder dimensions
+  under RL, merging under verifiable-reward GRPO — and RL-side long-run
+  dynamics on a shipped hybrid, which stays ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
