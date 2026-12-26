@@ -1,6 +1,6 @@
 ---
 topic: Small-model capacity under RL: what 3B-7B models can and cannot learn
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: none — built from scratch in this pass
 ---
 
@@ -24,6 +24,13 @@ rule; one paper verified from full HTML where the abstract lacked the detail (fl
 Evening architectures pass (2026-12-25): +1 paper (the temporal-transfer diagnosis,
 now a full entry here — agentic-rl-methods.md keeps its compact registration), same
 verification rule; two adjacent 4B/time reports registered one-line in the gaps below.
+
+Morning architectures pass (2026-12-26): +2 papers (a controlled GRPO null with a
+positive-control design and headroom gate at 4B-8B; a harness-as-capacity-substitute
+study at 0.8-4B), same verification rule; one multi-seed RLVR evaluation paper
+verified and left as a one-liner in the gaps below — its load-bearing erosion
+finding is already registered via the pass@k-inversion entry in
+curriculum-and-staged-rl.md.
 
 ## Papers
 
@@ -329,6 +336,79 @@ verification rule; two adjacent 4B/time reports registered one-line in the gaps 
   abstract (flagged). A compact registration already exists in
   agentic-rl-methods.md; this entry owns the capacity/temporal lens.
 
+### A Learning-Rate-Gated Failure of GRPO in a Small Language and Vision-Language Model Web Agent: A Controlled Null and Its Mechanism (arXiv:2607.12640, 2026) (new, 2026-12-26)
+
+- **Takeaway:** Asks whether GRPO "adds skill to a small language and
+  vision-language model web agent at the 4B to 8B scale, or whether it mostly
+  reshapes behavior the supervised model already has." Across "a control grid
+  of 18 runs that varies learning rate, KL weight, seed, initialization, and
+  clipping, no configuration credibly improves the success rate of a strong
+  supervised baseline on tasks the agent has largely mastered," and on the
+  text track "moderate to high learning rates make it credibly worse." The
+  null "holds under paired testing, 25 evaluation seeds, 6 training seeds,
+  changes to the recipe, both text and Set-of-Marks screenshot observations,
+  and scaling the backbone to 8B." Positive control: running "the identical
+  harness, reward, and recipe on tasks whose reward is reachable by sampling"
+  raises success by 22 points "with a paired interval that excludes zero" —
+  "GRPO therefore helps only when there is headroom to climb, meaning the
+  sampled policy already succeeds more often than the greedy one." Mechanism:
+  a middle LR degrades and a high LR collapses (double dissociation by
+  grafting: degrade localizes to attention and MLP blocks; the dominant
+  embedding change is causally inert); "at 4B, effective rank in the late
+  layers tracks capability in both directions; at 8B the two come apart."
+- **Applies to us?** Yes — the sharpest operational form of the
+  base-competence gate, plus the null-design template our own nulls need.
+  (a) The headroom rule (sampled > greedy success, per task) is measurable on
+  our traces and turns the pending base-model pass@k probe into a per-task
+  GRPO-eligibility screen for the never-pass pool: tasks where sampling never
+  beats greedy are where GRPO provably cannot pay in this paper's design.
+  (b) The null-with-positive-control design — same harness, same reward, same
+  recipe on headroom tasks — is how to separate "no headroom" from "broken
+  pipeline," the exact ambiguity this note flags for small-scale nulls
+  (2612.11854, 2607.25091). (c) LR-gated harm on largely-mastered tasks
+  supports mastered-band pruning in re-banding and warns the LR stays a live
+  dial even when pass rates look flat. Caveats: web agent, not finance tools;
+  the studied tail is "largely mastered" tasks — the opposite of our
+  never-pass pool; parameterization unstated in the abstract (the
+  embedding-movement finding implies full-parameter training; flagged).
+
+### Harness Engineering as a Capacity Substitute for Small Language Models on Commodity Hardware (arXiv:2612.27703, 2026) (new, 2026-12-26)
+
+- **Takeaway:** Against the position that hand-designed harness presets are "a
+  crutch for weak models that strong models will outgrow," argues that for
+  locally-run small models "the crutch is the point: harness engineering is a
+  deliberate capacity substitute that moves every decision with a
+  deterministic specification out of the model and into inspectable software."
+  Formalizes a harness as "a context function, an action interface, a control
+  policy and an acceptance function," with the model's residual role "the
+  decisions that remain stochastic under the harness"; KEEL instantiates six
+  layers (semantic context, typed intent compilation, deterministic temporal
+  grounding, coverage contracts, budgeted control with graceful degradation,
+  model-free output verification). Ablation on a synthetic warehouse, five
+  open-weight models 0.8B-4B (4-bit, CPU-only): the full harness raises
+  accuracy "from 17-37% to 75-85%" for 0.8-2B models while "the gain shrinks
+  to 16-17 points at 3-4B," and "a harnessed 1B model is more accurate than a
+  raw 4B model at about a quarter of its latency." "Deterministic temporal
+  grounding alone lifts relative-date questions to 100%," "richer context by
+  itself increases hallucination," and once computation is deterministic "the
+  residual errors concentrate on intent selection."
+- **Applies to us?** Yes, as the harness-vs-weights split made quantitative at
+  our scale band — with the first direct repair-side evidence on the temporal
+  gap. (a) Harness substitution pays 16-17 points at 3-4B (down from 38-58
+  points at 0.8-2B): at our scale the environment buys real but shrinking
+  capability — calibration for how much of the 59% bar the locked harness can
+  carry versus the weights. (b) Deterministic temporal grounding reaching 100%
+  on relative-date questions is the first published evidence that date
+  computation is fully harness-absorbable: with 2610.29507's
+  knowledge-not-computation rule, it routes the epoch-timestamp repair away
+  from arithmetic-sharpening rewards and toward epoch-surface exposure in task
+  data — our eval harness is locked, so the deterministic layer itself is not
+  available at eval and the model must internalize what a harness could have
+  done. (c) "Richer context by itself increases hallucination" is a warning
+  for any context-engineering lever aimed at carriers. Caveats: single-author
+  position paper with a synthetic text-to-SQL ablation; no RL, no LoRA;
+  data-agent failure classes, not 25-turn tool agents.
+
 ## Synthesis for the project
 
 - **The 42 never-pass carrier tasks sit on the field's live fault line.** One line (arXiv:2504.13837) says verifiable-reward RL cannot install behaviors the base model never samples; the counter-line (arXiv:2505.24864, 2507.12507) says prolonged, KL-controlled, reset-anchored RL can expand boundaries, gated on base competence and training duration. Small-scale tool-use evidence (arXiv:2612.28037, 2612.11854) lands in between: tasks the model cannot already solve need *information* — answer exposure through fine-tuning in their settings, or informative reward/rollout structure in ours. Decisive cheap experiment: run a base-model pass@k probe on the never-pass tasks. Occasional high-k passes → bet on ProRL-style prolonged training with reference resets. Never passes → the deciding rules must enter through the environment (rules-in-context à la arXiv:2611.15268, prefix-replay exposure à la arXiv:2605.05112, or ECHO-style observation supervision à la arXiv:2605.24517).
@@ -342,11 +422,12 @@ verification rule; two adjacent 4B/time reports registered one-line in the gaps 
 - **(Morning pass) The boundary debate now has two clean q≈0 conversion proofs — and one same-scale caution.** ProRL's body (1.5B, full-parameter) reports tasks the base never solves at any sampling reaching 100% pass under prolonged KL-controlled RL, with gains anti-correlated with base competence; Ariadne converts 0%-at-any-pass@k maze tasks under pure RLVR with zero-shot transfer. Both say the never-pass pool is not provably outside RL's reach. Against that, CacheRL at our exact scale and domain reports RL adding stability but little beyond strong SFT — the capability carriage lives in the SFT arm we forbid. Net: q≈0 conversion under pure RL is published twice, but never at 4B/LoRA/multi-turn/partial-credit — the residue probe's optimization-bound vs information-bound split stays the decisive local instrument, and the LoRA arm of the conversion question is untouched by all three papers.
 - **(Midday pass) The scale question gained same-recipe sweeps, and they make RLVR's edge conditional, not monotone.** The causal-reasoning testbed (arXiv:2512.20760 above; 3B-32B) makes RLVR-vs-SFT flip with model size and initial competence — the base-competence gate replicated as a scale result; the VLM-time grid (2610.03792; 4B-12B) finds ordered-temporal gains within noise at 8B and GRPO losing to SFT by ~4 points in its scene-disjoint control; Memory-T1 shows the temporal reward side trainable at 7B. Together with CacheRL, the pattern near our band is consistent: RLVR's advantage is conditional, and the conditions (base competence, verifier coverage, reward density, training-distribution match) are all measurable before spending a run.
 - **(Evening pass) The temporal gap's shape is now diagnosable: knowledge, not arithmetic.** 2610.29507's within-mode transfer failure (−3.2 to +1.1 pp) plus its knowledge-driver finding predict our DATE-rung ladder is not one skill failing at two difficulty levels but two competences — written-date convention knowledge (79-84%) vs epoch-format convention knowledge (3-8%) — with gains in one not reaching the other. Under the fully-RL constraint the practical consequence: epoch-row conversion must come through environment exposure (epoch surfaces in synthetic tasks), not through arithmetic-side rewards or written-date training, and any date-reasoning reward term should pass the base-competence gate (2512.20760) before a null is read as a capacity wall.
+- **(Morning pass 2026-12-26) The headroom gate is now a controlled result, and the harness side of the split is priced.** 2607.12640 gives the base-competence gate its operational form — across an 18-run grid at 4B-8B, GRPO gains (+22 pts) appeared exactly where sampled success exceeded greedy success and nowhere else — turning the pending base-model pass@k probe into a per-task GRPO-eligibility screen, and supplying the null-plus-positive-control design every local null should copy. KEEL (2612.27703) prices the harness as a capacity substitute (16-17 points at 3-4B, shrinking with scale) and shows deterministic temporal grounding absorbs relative-date questions entirely — so the epoch-row repair stays a data-design problem (exposure), not an arithmetic-reward problem. Neither studies RL on a LoRA'd 4B tool agent; that question remains ours.
 
 ## Open questions / gaps
 
-- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)* *(Midday pass 2026-12-25: re-searched; the direct literature is still absent — dated null. Nearest new evidence: Memory-T1 (arXiv:2512.20092, full entry above) trains a dense temporal-consistency reward at 7B, and the VLM-time grid (arXiv:2610.03792, full entry above) shows GRPO teaching temporal-order sensitivity at 4B/8B but failing to transfer from synthetic-only training (−26.7/−25.2). Neither is date arithmetic; 2512.20760's calculation-subskill result (RLVR reduces intermediate probability-calculation errors when base competence suffices) is the new gate for interpreting the 3-8% rows.)* *(Evening pass 2026-12-25: re-searched — the direct epoch-timestamp-decoding literature is still absent (dated null). The nearest evidence strengthened decisively: 2610.29507 (full entry above) shows within-mode temporal-arithmetic transfer near zero (−3.2 to +1.1 pp), so written-date training gains should not be expected to reach epoch rows — the repair frame shifts to epoch-surface exposure in task data. Two fresh adjacent reports surfaced and left as one-liners below.)*
-- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)* *(Midday pass 2026-12-25: the bracket tightened but the curve stays absent — 2512.20760 runs one RLVR recipe across Qwen2.5 3B-32B (causal reasoning, single-turn), 2610.03792 runs a four-model 4B-12B GRPO grid (video temporal), 2609.17848 (full entry in lora-peft-for-rl.md) runs six Qwen3 models 0.6B-32B in tool calling (SFT-LoRA vs GRPO), and 2609.02417 adds Qwen3 4B/8B/14B arms under identical GRPO + LoRA r16 on τ²-style tasks. An identical-GRPO 3B/4B/7B curve on multi-turn tool agents with capacity as the readout remains unpublished.)* *(Evening pass 2026-12-25: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Fresh 4B postings are banned-pipeline scientific reasoning (Sumeru-4B, one-liner below) or already-registered single-point recipes (2612.38017 in glm-qwen-recipes.md); none is a scale readout for tool agents.)*
+- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)* *(Midday pass 2026-12-25: re-searched; the direct literature is still absent — dated null. Nearest new evidence: Memory-T1 (arXiv:2512.20092, full entry above) trains a dense temporal-consistency reward at 7B, and the VLM-time grid (arXiv:2610.03792, full entry above) shows GRPO teaching temporal-order sensitivity at 4B/8B but failing to transfer from synthetic-only training (−26.7/−25.2). Neither is date arithmetic; 2512.20760's calculation-subskill result (RLVR reduces intermediate probability-calculation errors when base competence suffices) is the new gate for interpreting the 3-8% rows.)* *(Evening pass 2026-12-25: re-searched — the direct epoch-timestamp-decoding literature is still absent (dated null). The nearest evidence strengthened decisively: 2610.29507 (full entry above) shows within-mode temporal-arithmetic transfer near zero (−3.2 to +1.1 pp), so written-date training gains should not be expected to reach epoch rows — the repair frame shifts to epoch-surface exposure in task data. Two fresh adjacent reports surfaced and left as one-liners below.)* *(Morning pass 2026-12-26: re-searched — the direct epoch-timestamp-decoding-under-RL literature is still absent (dated null). Nearest new evidence is harness-side: KEEL (2612.27703, full entry above) lifts relative-date questions to 100% with a deterministic temporal-grounding layer — date computation is fully spec-able and harness-absorbable, which alongside 2610.29507 re-reads the 3-8% rows as a computation-placement problem; since our eval harness is locked, the repair frame stays epoch-surface exposure in task data.)*
+- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)* *(Midday pass 2026-12-25: the bracket tightened but the curve stays absent — 2512.20760 runs one RLVR recipe across Qwen2.5 3B-32B (causal reasoning, single-turn), 2610.03792 runs a four-model 4B-12B GRPO grid (video temporal), 2609.17848 (full entry in lora-peft-for-rl.md) runs six Qwen3 models 0.6B-32B in tool calling (SFT-LoRA vs GRPO), and 2609.02417 adds Qwen3 4B/8B/14B arms under identical GRPO + LoRA r16 on τ²-style tasks. An identical-GRPO 3B/4B/7B curve on multi-turn tool agents with capacity as the readout remains unpublished.)* *(Evening pass 2026-12-25: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Fresh 4B postings are banned-pipeline scientific reasoning (Sumeru-4B, one-liner below) or already-registered single-point recipes (2612.38017 in glm-qwen-recipes.md); none is a scale readout for tool agents.)* *(Morning pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Nearest new neighbor: 2607.12640 (full entry above) runs one GRPO recipe across a 4B-8B web-agent control grid with paired testing and 6 training seeds, but its readout is a null-with-positive-control, not a capacity curve across 3B/4B/7B tool agents.)*
 - **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404). *(Evening pass: 2607.25091 promoted to a full entry above — it is PPO/preference-training plumbing failures, not RLVR; 2502.08235 is already a full entry in reasoning-models-and-rl.md; the rest remain cut.)*
 - **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales. *(Morning pass 2026-12-25: ProRL resolved from the paper body — 1.5B full-parameter, see the entry above; SeTPO and EPPO remain unfetched. Ariadne's parameter count (2511.00710) is likewise unstated in its abstract.)*
 - **Harness-rules pattern (2611.15268):** does a validated rules-in-context layer complement or violate our fully-RL constraint? Needs an explicit project decision, not just a citation.
@@ -355,3 +436,4 @@ verification rule; two adjacent 4B/time reports registered one-line in the gaps 
 - **Morning-pass leftovers (2026-12-25):** CacheRL's SFT-vs-RL split (2606.14179) — "reinforcement learning improves training stability but yields limited gains beyond strong supervised fine-tuning" at 4B multi-turn tool calling — is the sharpest published same-scale caution for the fully-RL bet's capability claims, but its RL-only arm is never isolated; the SFT-boundary treatment routes to distillation-and-warm-start.md, and a controlled read from our side would need the pass@k probe on an SFT-free arm.
 - **Midday-pass leftovers (2026-12-25):** Terminus-4B (arXiv:2605.03195; abstract fetched) — Qwen3-4B post-trained with SFT + RL and rubric-based LLM-as-judge rewards for subagent terminal execution, matching frontier subagents on SWE-Bench Pro at ~30% main-agent token savings — left out: banned pipeline, non-verifiable reward, and the arXiv comment flags a product-IP withdrawal/re-approval, so it is not a capacity datapoint to lean on. Datum-4B surfaced via a secondary blog only (Qwen3.5-based 4B robot agent; 40 steps of online RL lifting LIBERO to 80.6%) — primary source not located, embodied domain; not ingested.
 - **Evening-pass leftovers (2026-12-25):** Sumeru-4B ([arXiv:2612.22238](https://arxiv.org/abs/2612.22238); abstract fetched) — a 4B scientific-reasoning report whose diagnoses matter more than its pipeline: SFT "sharply concentrates the output distribution and limits subsequent RL exploration," and entropy-regularized on-policy distillation is their repair — both confirming the low-entropy-start hazard our fully-RL constraint avoids by construction; pipeline is banned (proof-SFT → ER-OPD → domain-RL teachers → MOPD), domain is not tool agents. AsOf-θ ([arXiv:2612.31803](https://arxiv.org/abs/2612.31803); abstract fetched) — single-author study compiling a retrospective register of subjects and dates into daily weight updates (gate rows in the final feed-forward block) for point-in-time finance behaviour, concluding "scheduled suppression alone cannot establish that a financial backtest is free of future information" — weight-level date compilation, not timestamp decoding; idiosyncratic evaluation; not ingested as a full entry. VibeThinker-3B ([arXiv:2606.16140](https://arxiv.org/abs/2606.16140)) surfaced in search but its abstract was not fetched this pass.
+- **Morning-pass leftovers (2026-12-26):** What Standard Evaluation Misses in Small-Model RLVR ([arXiv:2612.04560](https://arxiv.org/abs/2612.04560); abstract fetched) — 30 Countdown runs of Qwen2.5-1.5B-Instruct (ten seeds each of PPO, GRPO, and DAPO-style) quantifying what validation accuracy misses: same-method run differences up to 52 percentage points, an early-short bifurcation averaging 26 points below the rest, late entropy explosions in seven runs, strict-gain formatting artifacts (a format instruction alone produced a similar strict gain in the base model), and 22 of 30 checkpoints solving fewer MATH-500 problems within 64 attempts than the base model in any of five sampling runs. Left out: the erosion finding is already registered via the pass@k-inversion entry in curriculum-and-staged-rl.md (arXiv:2607.20543), and the run-to-run-variance and formatting-vs-correctness content routes to the benchmarks pass. Single author; its pipeline does not reproduce the published baselines it re-analyzes.

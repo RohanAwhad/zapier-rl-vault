@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -530,6 +530,101 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   no LoRA, no RL, no partial credit — the distillation-side complement to the
   alphaXiv study's RL-side account of the same drift.
 
+### Kwen: From Post-Trained Qwen to Fixed-State Recurrence ([arXiv:2612.28848](https://arxiv.org/abs/2612.28848), 2026) (new, 2026-12-26)
+
+- **Takeaway:** Converts post-trained Qwen3.5 hybrid teachers into fully
+  recurrent models: the teacher's GDN layers become ordinary Kimi Delta
+  Attention and the teacher's full-attention layers become expanded-state KDA
+  (ES-KDA), "doubling the recurrent state capacity at those former attention
+  layers," with "compatible teacher projections and GDN decay parameters"
+  transferred, then the replacement mixers adapted "under teacher supervision
+  before fine-tuning the full model." Motivating mechanism for the fixed-state
+  family: KDA-style compression means "later updates can overwrite earlier
+  associations before a relevant query arrives, impairing long-range
+  retrieval." At 2B and 4B the converted models "recover substantial
+  performance on knowledge, mathematics, and coding," with "reasoning-intensive
+  tasks improv[ing] more gradually"; Kwen 4B "averages 96.5% over nine tasks
+  and six input lengths from 4K to 128K while keeping request-state allocation
+  fixed," with a 131 MiB vs 4,158 MiB request cache at 128K and "1.65 times
+  faster" optimized runtime.
+- **Applies to us?** **Yes — architecture context and mechanism, not recipe**
+  (teacher-supervised conversion is constraint-banned; no RL, no LoRA).
+  (a) The fourth independent instance of GDN-family state-degradation
+  sensitivity (with pretraining-side GDN-2/KDA+, RL-side alphaXiv, decoding-side
+  HALO) and the first to state the failure as *content interference* —
+  associations overwritten before the query arrives — rather than state-norm
+  drift. Stated for KDA; our GDN is the same fixed-state delta-rule family with
+  coarser gating (Kimi Linear, above). It is the most direct published
+  mechanism candidate for our carrier failures: the deciding rule is written
+  into the recurrent state early and subsequent tool outputs keep writing
+  before the turn that needs it. (b) That state expansion at the former
+  attention layers is what "support[s] capability recovery" says the binding
+  constraint in this class is state capacity, not parameters — and our base
+  keeps 8 full-attention layers carrying exactly that retrieval load.
+  Caveats: conversion study (architecture surgery, not fine-tuning of a
+  shipped hybrid); single submission, not peer-reviewed.
+
+### Knowing the Questions before the Exam: Enabling Selective Memory in Linear Attention Layers ([arXiv:2612.25687](https://arxiv.org/abs/2612.25687), 2026; NeurIPS 2026 SLM-Agents workshop) (new, 2026-12-26)
+
+- **Takeaway:** Linear-attention models "compress their input into a
+  fixed-size state and while processing tokens must decide what information to
+  retain," so an advance question "should facilitate this selection." Tested on
+  multi-document QA with the question placed before or after the context:
+  "Contrary to expectation, both a recurrent model (RWKV-7 7.2B) and a hybrid
+  model (Qwen3.5 0.8B) recall less when the question appears first."
+  "Low-rank adaptation on question-first data reverses this result, enabling
+  selective retention at lengths far beyond fine-tuning and even beyond the
+  pretrained context window"; fine-tuning "makes state writing, erasing, and
+  decay depend on question relevance, a behavior we call selective memory,"
+  and "varying question reliability during training controls the trade-off
+  between selectivity and breadth."
+- **Applies to us?** **Yes — the closest GDN-cluster finding to the carrier
+  mechanism, on our model family.** (a) Our episodes are question-first by
+  construction (the user request precedes the environment messages carrying
+  the deciding rule), and the default finding is that question-first placement
+  *impairs* hybrid recall — a position-of-question effect no ingested paper
+  covers, and a concrete reason the rule message may be weakly written into
+  the GDN state or overwritten later (Kwen's mechanism, above). (b) LoRA alone
+  trains relevance-gated state writing/erasing/decay — the recurrent layers'
+  state mechanics are adapter-trainable, answering a piece of this note's
+  GDN-as-LoRA-targets gap at 0.8B. (c) The trade-off dial warns both ways:
+  our requests only *allude* to the deciding rule, so a question-relevance
+  gate could discard exactly the alluded-to content — selective memory must
+  not overshoot into dropping un-requested-looking but decisive messages.
+  Caveats: 0.8B (below our band), multi-document QA not tool agents,
+  adaptation is SFT-style (not RL), workshop paper.
+
+### Eliciting the Recall Capacity of Linear Attention ([arXiv:2611.32969](https://arxiv.org/abs/2611.32969), 2026) (new, 2026-12-26)
+
+- **Takeaway:** Linear attention shows "a disproportionate deficit relative to
+  softmax attention in associative recall (AR) in language modeling,"
+  investigated through natural-language evaluations, synthetic recall tasks,
+  and targeted training interventions. State-size "quantif[ies] the role" in
+  how many items can be recalled, "with a similar empirical scaling across the
+  tested linear-attention architectures," and "even a single layer at scale
+  can learn to retrieve thousands of associations across long distances."
+  Yet "standard language model training does not reliably teach a linear model
+  to copy from context, whereas a comparable softmax model learns to do so";
+  in-context sentence repetition and context-sensitive loss reweighting
+  "improve recall-intensive benchmark performance and narrow the long-distance
+  AR gap to the softmax baseline" with no architecture, token-budget, or step
+  changes, "at a slight cost to general language modeling." Conclusion: the
+  architectures "have substantial capacity for recall," but their inductive
+  biases and standard training "make it difficult to develop this capability
+  without dedicated incentives."
+- **Applies to us?** **Yes — the capacity-vs-incentive split for exactly our
+  failure class.** GDN-side retrieval of a mid-episode rule is not a
+  state-capacity wall — the capacity is present even in a single layer — it is
+  an incentive problem: standard training leaves it underdeveloped. That
+  reframes the 42 never-pass carrier tasks: rule retrieval is a behavior the
+  base plausibly can express but our signal has not paid for (zero-variance
+  groups block the payment), independent of adapter rank. Under FULLY-RL the
+  "dedicated incentive" must be reward-side (assertions that score rule
+  application) or data-side (rule-bearing surfaces in synthetic tasks); their
+  levers (repetition, loss reweighting) are LM-training-side and so banned or
+  out of reach. Caveats: pretraining/LM-training study, no RL, no LoRA; the
+  tested architectures are not named in the abstract (flagged).
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -627,6 +722,23 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   that teaches drift recovery. OPAL's teacher-supervised fix is banned for us, so the
   residual risk is quantified, not repaired: watch late-episode recall in our traces
   before attributing failures to capacity or reward.
+- **(2026-12-26 pass) The GDN long-range-retrieval picture gained its capacity,
+  mechanism, and trainability legs — all three point at incentives, not
+  architecture.** Recall capacity is latent, not absent (2611.32969: a single
+  linear-attention layer at scale retrieves thousands of associations, but standard
+  training never elicits it without dedicated incentives); the failure mode is
+  content interference (Kwen, 2612.28848: later updates overwrite earlier
+  associations before the query arrives; state expansion at the former attention
+  layers is what buys recovery); and relevance-gated state writing is
+  LoRA-trainable, reversing the counter-intuitive question-first recall deficit in
+  a Qwen3.5 hybrid (2612.25687). For the carrier pool this composes into one
+  claim: the deciding rule is plausibly written into the recurrent state and then
+  lost — by overwrite, by weak write, or by a relevance gate the allusive request
+  never primes — and every leg says the repair is a training-signal problem (pay
+  for retrieval), not an adapter-capacity or architectural one. None of the three
+  is RL, so the RL-side exercise of retrieval under our own drift stays with
+  online GRPO (OPAL's lesson), and the cluster's biggest missing number — long-run
+  dynamics on a shipped hybrid under partial-credit multi-turn RL — remains ours.
 
 ## Open questions / gaps
 
@@ -668,6 +780,16 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   converted from full-attention teachers rather than our shipped hybrid. RL-side
   long-run dynamics under partial-credit multi-turn rewards remain unstudied — the
   25-turn/712-assertion readout stays ours.)*
+  *(2026-12-26 morning pass: three same-family members landed — Kwen
+  (arXiv:2612.28848, full entry above) names the overwrite-before-query mechanism
+  and shows state capacity at the former attention layers is the recovery axis;
+  Selective Memory (arXiv:2612.25687, full entry above) is the first
+  Qwen3.5-hybrid LoRA study and trains relevance-gated state writing; Recall
+  Capacity (arXiv:2611.32969, full entry above) shows the recall capacity is
+  latent rather than absent. Still missing: rank/LR guidance for
+  recurrent-layer targets, partial-credit multi-turn evidence on hybrid bases,
+  and RL-side long-run dynamics — the 25-turn/712-assertion readout stays
+  ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
