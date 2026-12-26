@@ -45,6 +45,12 @@ read the GCA full text (closing its queue item — mechanics folded into its ent
 the two entries marked **(new, midday)**, same standard; its searches were the GCA queue, the
 step-credit composition residual, and fresh credit-assignment postings (ARG, iStar; DRACO
 cross-registered to reward-design.md, which owns the rubric cluster it extends).
+An eighth pass (2026-12-26 evening) handled the routed ToolVerse credit-algorithm lead (its
+environment half is registered in synthetic-data-and-environments.md) and added the four
+entries marked **(new, evening 2026-12-26)** — ToolVerse's HTML was read for the algorithm
+equations, the rest are abstract-verified; its searches prioritized the #E087 offline gate
+(step-credit readouts, advantage diagnostics) and the #E084 adapter-averaging pilot (two
+compact registry entries).
 
 ## Papers
 
@@ -481,6 +487,126 @@ cross-registered to reward-design.md, which owns the rubric cluster it extends).
   Math-Shepherd ruling family). Registered as the implicit-PRM pole of the step-credit
   design space, not a candidate; the DPO-free routes over the same failure mode are SCPO
   (sibling matching) and DARS (predicate marking) in reward-design.md.
+
+### ToolVerse — Turn-Aware Relative Advantage estimation for long-horizon tool RL ([arXiv:2607.15660](https://arxiv.org/abs/2607.15660), 2026) (new, evening 2026-12-26)
+
+- **Takeaway:** The credit-assignment half of the environment suite the synthetic-data pass
+  registered (environment + GUST dataset halves live in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md); the tools pass
+  routed both halves out of its note). Per turn, a binary reward is marked by rule-based
+  dictionary-level matching of the rollout's tool-call JSONs against the Golden Trace's
+  required tools ("not string-level exact matching"; dependency-compatible orders allowed);
+  the advantage is then "the normalized advantage for each turn based on the group
+  distribution at that turn" (local term) plus a gated future term — the discounted future
+  reward sum is multiplied by a consistency gate δ=r_t "ensuring that future rewards are
+  only credited if the current step is valid" — fused as A_total = A_local + λ·A_future
+  (λ=0.5, γ=0.5) and "propagate[d] ... uniformly to all tokens within the corresponding
+  turn"; a turn with zero group variance contributes exactly zero. Their appendix proves a
+  distractor action's total advantage is non-positive "regardless of the magnitude of
+  future returns" (lucky-guess credit is blocked). Qwen3-8B ablations (HTML full text):
+  turn-local-only (λ=0) "is weaker than GRPO" on τ²-Bench; future-without-gate
+  underperforms full TARA; full TARA reaches 37.50% BFCL-v3 / 32.37% τ²-Bench vs
+  28.88/27.87 for the base.
+- **Applies to us?** Partially — a published instance of rule-based (non-LLM) per-turn
+  marking under GRPO, but reference-trace-keyed rather than predicate-keyed: our benchmark
+  tasks carry end-state assertions, not golden traces, and trace-conformity marking pays a
+  valid alternative path 0 where our pc would pay it — the marking is not transplantable,
+  while the estimator decomposition is (same-turn group normalization is the group-std
+  identity applied per turn; zero-variance turns falling silent matches our filter's
+  semantics; uniform within-turn propagation must still clear the uniform-spreading
+  control, arXiv:2609.02417). Two design datapoints for #E087: the λ=0 ablation is the
+  newest caution that pure turn-local credit underperforms even trajectory-level GRPO
+  (future coupling carries real signal — price it in the offline gate), and the
+  consistency gate hard-zeroes future credit through a failed turn — the anti-distractor
+  form of DARS's dependency discount, but in our multi-assertion world it would zero
+  exactly the useful-reads-after-error credit SCPO exists to pay, so the gate belongs on
+  the rigid-environment side of any transplant. Caveats: 8B, parameterization unstated,
+  KL loss disabled, binary turn rewards, headline numbers from the HTML ablations only.
+
+### CRR — Counterfactual Rollout Replay: Forkable Environments as Free Process Rewards for Software Engineering Agents ([arXiv:2609.33875](https://arxiv.org/abs/2609.33875), 2026; NeurIPS 2026) (new, evening 2026-12-26)
+
+- **Takeaway:** "Outcome-only reinforcement learning gives software engineering (SWE)
+  agents a terminal success signal but little direct guidance about intermediate
+  decisions." CRR is a training-time procedure that "selects a small set of decision
+  points, restores each state, samples an alternative action, and rolls the branch forward
+  under the policy," retaining the realized trajectory and replacing the advantage at
+  selected steps with "the difference between its terminal return and the sampled
+  counterfactual return." It "needs no human process labels or learned process reward
+  model" ("free refers to those supervision costs, not replay compute"). With a 14B policy
+  it improves pass@1 on SWE-bench Verified, Live, and rebench, and combines with
+  process-reward and trajectory-search methods; an equal-wall-clock comparison on the same
+  hardware yields "41.7% versus 36.7% for extended vanilla (outcome-only) GRPO, a
+  5.0-point gain with fork overhead included." Author-stated limits: the results "apply to
+  environments with affordable, reliable state restoration; stochastic continuations and
+  expensive or imperfect replay remain limitations."
+- **Applies to us?** Strongly — the published, constraint-clean training-time form of the
+  branch-and-replay credit our deterministic mock world makes nearly free (state restore +
+  on-policy continuation is CreditBench's validation mechanism turned into the training
+  signal): no labels, no judge, no learned component. For #E087 it is a fifth route beside
+  SCPO (sibling matching), DARS (predicate marking), RLPgR (bounded rescaling), and ARG
+  (reweighting) — counterfactual return contrasts need no marking at all, and the offline
+  gate's re-crediting machinery over persisted rollouts is the same operation priced
+  before training; CRR's equal-wall-clock accounting is the budget template the gate
+  readout should copy. Caveats: 14B SWE agents (parameterization unstated), binary
+  terminal returns, the counterfactual advantage *replaces* rather than bounds the group
+  advantage (the ordering invariant our wrappers enforce is not stated), the "small set of
+  decision points" selection rule is the unspecified detail to read before any build, and
+  all-fail tasks whose branches also fail get zero contrast — the never-pass coverage gap
+  SCPO shares.
+
+### Credit Without Ground Truth: Claim-Matched Evaluation of Step-Level Credit with Finite Executed Replay ([arXiv:2608.19760](https://arxiv.org/abs/2608.19760), 2026) (new, evening 2026-12-26)
+
+- **Takeaway:** Methodology audit for exactly the offline-gate question: step-level credit
+  evaluation "can conflate numerical association with ordering and branch recovery with
+  position-selection value." Two independently seeded ALFWorld replay banks (27,520
+  continuations over 172 fixed turns): "at 16 continuations per arm per bank, cross-bank
+  replay-contrast associations are Pearson 0.736 and pooled Spearman 0.330" — "numerical
+  association alone does not establish reliable pooled ordering; branch recovery alone
+  does not establish better score-informed position selection." On 30 historical failures,
+  branch-selected interventions gain 8.54 pp over same-position factual reruns, but their
+  3.33-point advantage over frozen-random positions "remains unresolved"; judge alignment
+  is "modestly positive with an unresolved archived-control increment," and "incremental
+  hindsight training utility remains unestablished." Findings are "conditional on the
+  tested policies, intervention support and finite budgets."
+- **Applies to us?** Applies as the reliability layer for #E087's five-readout offline
+  gate: the Pearson-vs-Spearman divergence at 16 continuations per arm is the published
+  warning that an ordering readout off one replay pass is not yet an ordering claim — a
+  second seeded replay pass over the persisted rollouts is the cheap hardening; it
+  separates the two claims the gate must not conflate (marking fidelity vs ordering
+  preservation) as independent failure modes; and its "training utility remains
+  unestablished" is the honest boundary the gate inherits — fidelity readouts price the
+  arm's signal quality, not its training gain. Caveats: single-author 80-page v3,
+  ALFWorld, the audited credit signals are LLM judges (unlike our executable marking), no
+  headline training result.
+
+### TACE — Distributional Reward Calibration and Budget-Neutral Credit Assignment for Multimodal RLVR ([arXiv:2610.40250](https://arxiv.org/abs/2610.40250), 2026) (new, evening 2026-12-26)
+
+- **Takeaway:** "Any token-level advantage admits a two-stage factorization: a
+  sample-level baselining step that converts scalar verifier rewards into a comparable
+  sequence-level signal, and a token-level credit assignment step that distributes that
+  signal over the trajectory" — and existing estimators address one stage each ("affine
+  baselines preserve the shape of each task's reward law, so heavy tails and binary cliffs
+  propagate into the gradient," while token-level credit rules "need not conserve the
+  total credit issued by the verifier"). TACE's S1 replaces linear standardization with a
+  one-dimensional optimal-transport map to a standard normal (a common population reward
+  law across tasks with deterministic finite-sample outlier caps); S2 "rank-calibrate[s] a
+  stop-gradient evidence contrast within each trajectory and renormalize[s] the clipped
+  token weights to have mean one, so credit is redistributed across tokens while its total
+  mass and sign are conserved." Proves inter-task moment equity, a deterministic tail
+  bound, and "mass-conservation, boundedness, and sign-anchoring properties that affine
+  baselines and unnormalized token weights do not satisfy." Strongest on a majority of
+  multimodal benchmarks "but does not dominate every setting."
+- **Applies to us?** Partially — the two-stage factorization is the cleanest published
+  articulation of the #E087 composition question (our episode channel is S1; the
+  step-credit token interface is S2), and the S2 property set (mean-one mass conservation,
+  sign anchoring, boundedness) is the wrapper family our gate already enforces via ARG's
+  flat invariance and Prism-GRPO's ordering invariant — now with proofs under one frame.
+  S1 bears on our pc composite's heterogeneous per-task reward laws (task-idiosyncratic
+  gradient scales across families), but a per-task monotone map would promote pc spread
+  among all-fail groups to full-scale advantages — the phantom-advantage channel
+  (arXiv:2609.13866) our binary-pass-keyed filter exists to block — so S1 belongs on the
+  study list, not the config list, until its keying is task-outcome-based. Caveats:
+  multimodal reasoning (not agents), five authors, no dominance across settings.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -1034,6 +1160,31 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
 - **TraceGym / Envs-FORGE** — cited in the seed pass as small-model failure-targeted synthesis
   priors (+0.3–2 gains) but without arXiv IDs; re-source before citing onward.
 
+### Also ingested this pass (2026-12-26 evening, compact — #E084 adapter-averaging searches)
+
+- **NExt — Low-rank Optimization Trajectories Modeling for LLM RLVR Acceleration**
+  (arXiv:[2604.11446](https://arxiv.org/abs/2604.11446), 2026) — Empirically finds that
+  during LoRA-RLVR training "the rank-1 subspace of the model does not evolve linearly,
+  and its dominance over the original parameters is further amplified during LoRA
+  training"; prior linear parameter extrapolation is therefore insufficient, and NExt
+  trains a predictor over rank-1 subspaces extracted at multiple steps to extrapolate the
+  low-rank trajectory non-linearly, cutting RLVR compute ~37.5%. **For the #E084
+  adapter-averaging pilot:** the dominant subspace of a LoRA-RLVR run moves non-linearly,
+  so a checkpoint average is not a point on the optimization trajectory — the pilot's
+  parity gates are the right pre-flight, and rank-1 subspace extraction is the cheap
+  diagnostic for whether two adapters even share a dominant direction. Full entry belongs
+  to [lora-peft-for-rl.md](lora-peft-for-rl.md) (spectral concentration under RLVR).
+- **LambdaMix — Steerable Multi-Objective Group-Relative Preference Optimization with
+  Jointly Trained Low-Rank Adapters** (arXiv:[2611.09634](https://arxiv.org/abs/2611.09634),
+  2026) — "Jointly trains one low-rank adapter per objective over a frozen base model,"
+  with a preference vector selecting the adapter mixture at inference; achieves "higher
+  hypervolume than all evaluated conditioned and policy merging baselines" with "fewer
+  training completions" and "fewer adapter parameters than a set of GRPO specialist
+  policies." **For #E084:** published evidence that weighted LoRA mixtures stay steerable
+  under group-relative online RL (mixture weights are a live dial, not just uniform
+  0.5/0.5) — in the multi-objective setting rather than same-run consolidation. Full
+  entry belongs to [lora-peft-for-rl.md](lora-peft-for-rl.md).
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -1077,6 +1228,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   implicit-PRM pole built for the anchor-scarcity regime our #E078 pre-check measured
   (DPO core, constraint-banned); DRACO (arXiv:2609.04094, reward-design.md) carries the
   redistribute-don't-train rule to outcome-blind rubric rewards.
+  *(Evening pass additions, 2026-12-26:)* the routed ToolVerse flag registered TARA
+  (arXiv:2607.15660) — rule-based golden-trace turn marking with same-turn group
+  normalization and a consistency-gated future term, whose λ=0 ablation (turn-local-only,
+  weaker than GRPO) is the newest caution against pure turn-local credit — and the
+  #E087-gate searches added CRR (arXiv:2609.33875: counterfactual replay as label-free
+  step credit at equal wall-clock, the training-time form of the gate's replay machinery),
+  the replay-bank audit (arXiv:2608.19760: association ≠ ordering at finite replay
+  budgets), and TACE (arXiv:2610.40250: the two-stage baselining/credit factorization
+  with mean-one, sign-anchored token redistribution).
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -1163,12 +1323,25 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   routes through a DPO-PRM core that is constraint-banned twice over, so it names the pole we
   cannot use while confirming the failure mode is field-visible; the DPO-free routes stay
   SCPO/DARS/RLPgR.)*
+  *(Evening 2026-12-26: CRR (arXiv:2609.33875, entry above) opens a marking-free route —
+  counterfactual return contrasts from fork-and-replay, no labels/PRM/judge, priced at
+  equal wall-clock (+5.0 over extended vanilla GRPO at 14B) — so the #E087 gate's offline
+  re-crediting machinery doubles as a training-signal candidate; TARA (arXiv:2607.15660)
+  shows rule-based turn marking exists only in golden-trace-referenced form (binary
+  coverage, not signed progress predicates), leaving assertion-state-diff predicate
+  marking ours. The LoRA × pc-anchor residual is unchanged.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
 - **Constraint rulings needed before building:** whether a frozen reference model used only as a
   value estimator (TRACE) or a skill-conditioned self-teacher (AgentOPSD) sits inside the
   no-distillation constraint; whether env-outcome-trained scorers (Math-Shepherd family) count as
-  "task rewards"; adapter averaging (registry items).
+  "task rewards"; adapter averaging (registry items). *(Evening 2026-12-26: the #E084
+  pilot runs under the lifted default-NO; this pass's searches registered two adjacent
+  datapoints — NExt (arXiv:2604.11446: LoRA-RLVR rank-1 trajectories evolve non-linearly
+  with dominance amplified, so checkpoint averages are off-trajectory; parity gates are
+  the right pre-flight) and LambdaMix (arXiv:2611.09634: preference-weighted LoRA
+  mixtures stay steerable under group-relative online RL). Same-run LoRA-checkpoint
+  averaging under verifiable rewards stays untested in print.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -1220,6 +1393,8 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   stays open, and the fixed routing table means the transplant needs no learned component.
   ARG's reread tagger (what model, trained on what) is the new full-text read its entry
   needs before any build; iStar needs none — its core is unusable under the constraint.)*
+  *(Evening 2026-12-26: TARA's equations are read and folded into its entry; CRR's
+  decision-point selection rule joins the queue.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -1242,3 +1417,9 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   branching); SPEAR — self-imitation with progressive exploration for agentic RL (cited by SCPO
   as replaying whole successful trajectories from a buffer; re-source the arXiv ID before citing
   onward).
+  *(Evening pass additions, 2026-12-26:)* OAR — outcome-grounded advantage reshaping
+  redistributing token advantages (arXiv:2601.07408, math reasoning); LVRL — a frozen
+  strong LLM as value critic for per-step credit (arXiv:2610.15840; the constraint-ruling
+  family); graph-based credit assignment beyond trajectory-level attribution
+  (arXiv:2605.26684); a first-principles GRPO derivation naming an output-only-reward
+  credit-assignment failure (arXiv:2606.29238).
