@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: none
 ---
 
@@ -56,6 +56,14 @@ ablation [2612.19153], and the linear-dynamics paper adds the erasure mechanism
 [2601.04537, registered in lora-peft-for-rl.md]; fresh postings add WorldOPD's
 teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher targets
 [2612.21617], SFT/RL regime routing [2609.22194], and the OPSD primary [2601.18734].*
+
+*Overnight pass 2026-12-26 (sixth pass on this note): two further entries appended below the
+evening set, each marked (overnight) — same verification standard, abstract pages fetched this
+pass; the routed lead [2606.11559] additionally profiled from its full arXiv HTML (v2). Search
+priorities: the curriculum-night routed lead (multi-turn agent self-distillation with compressed
+hindsight), then fresh self-distillation postings. The note's sharpest dated open moved all the
+way: hindsight credit + feedback-only conditioning is now published as one package [2606.11559],
+with the sign-preserving advantage-modulation form [2607.28076] beside it.*
 
 ## Papers
 
@@ -1170,6 +1178,84 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   supervision?) stays with the human; SDAR [2605.15155] remains the published gated-agentic
   form.
 
+### Multi-Turn Agent Self-Distillation with Compressed Hindsight (HINT) (arXiv:2606.11559, 2026; v2 2026-11) (overnight)
+
+- **Takeaway:** The curriculum-night routed lead, verified. In multi-turn agent RL, on-policy
+  self-distillation's "natural multi-turn variant fails: when the teacher is given a complete
+  successful demonstration at every turn, training makes the agent worse than the untrained
+  model" (τ-bench-Retail 27.2 → 22.5, WebShop 21.8 → 17.4 at Qwen3-4B) — "the teacher ends up
+  rewarding the student for copying the demonstration, even when a copied action is not right
+  in the student's context." HINT instead has a reflector — "by default the policy itself" —
+  read the completed trajectory and outcome and emit short turn-level diagnoses; a self-teacher
+  (EMA copy) re-scores the student's original tokens conditioned on the diagnosis, so "the
+  teacher then sees what went wrong at each turn, not the actions that followed," and the
+  diagnosis "is used only as privileged context for the teacher and is not directly imitated."
+  "On τ-bench and WebShop, HINT matches GRPO with one-eighth as many rollouts" (4B: 34.9 vs
+  33.2 τ-bench-Retail at ~half the GPU-hours) and its objective "remains defined whenever a
+  turn receives a non-empty diagnosis, including failed trajectories and the single-rollout
+  setting G=1," where "GRPO's advantage is identically zero" — under tight training turn
+  budgets "GRPO flattens while Hint keeps improving." Supervising on the reflector's corrected
+  actions instead (SFT form) loses 5.8 points; "roughly a third of self-generated hints are
+  incorrect or vacuous," and a wrong hint "perturbs the supervision of one turn instead of
+  becoming a target"; the share of teacher-student divergence landing on the erroneous
+  decision rises "from 2.2% to 37.6%."
+- **Applies to us?** Yes — this closes the note's sharpest open design point: hindsight
+  credit + feedback-only conditioning is now published as one package, in agentic settings, at
+  our student's exact scale (Qwen3-4B on τ-bench; reflector = the policy itself; no external
+  teacher). Three imports. (a) The negative result is the constraint's argument made causal:
+  demonstration-shaped privileged context actively harms (copying reward) while feedback-shaped
+  helps — the same form rule as NuRL's abstract hints [2509.25666], EpiC's contrast law
+  [2612.40749], and the curriculum note's HINT/Affinity meta-hints [2510.09388 — unrelated
+  paper, same nickname], now with a mechanism attached; it is also a direct content warning
+  for the granted hint arm (#E081): HINT's reflector prompt bans exposing "future actions or
+  observations verbatim," and its SFT-on-corrected-action variant is the demonstration-shaped
+  failure in miniature. (b) G=1-defined supervision is the distillation-side zero-variance
+  repair SDPO promised [2601.20802] but never evidenced agentically: deterministic all-fail
+  groups get a defined loss without manufactured reward contrast. (c) Constraint status sits
+  in OPSD/SELF's ruling class — no external teacher and the privileged context is self-written
+  hindsight over own experience, but the token-level self-teacher loss is the OPSD objective
+  form, so the pending privileged-context / self-trace rulings govern it. Caveats:
+  full-parameter (2×A100), binary success metrics, ~10-15-turn horizons vs our 25-turn partial
+  credit; the authors flag "the 4B margin over GRPO on the two τ-bench domains is small" plus
+  higher per-trajectory cost; mean@4 eval, SD baselines single-seed.
+
+### Group-Reflective Self-Distillation for Agentic Reinforcement Learning (GRSD) (arXiv:2607.28076, 2026; v3 2026-12-24) (overnight)
+
+- **Takeaway:** Terminal RLVR rewards leave "successful behaviors, recurring mistakes, and
+  incidental choices entangled in the same outcome signal," and existing agentic
+  self-distillation relies on skills "retrieved externally or extracted from a single
+  trajectory by stronger models," which "may mismatch current experience, exceed the policy's
+  capability, or remain path-specific." GRSD has the policy reflect on each verified rollout
+  of its own GRPO group; a stop-gradient snapshot "contrasts the resulting reflections from
+  successful and failed rollouts to construct group-level privileged guidance" (a DO/AVOID
+  guide), and a self-teacher modulates the outcome advantage per turn, bounded so the
+  modulation "cannot reverse the sign" — "preserving the verifier-determined learning
+  direction" — falling back to standard GRPO on groups without both outcomes, with guidance
+  "never provided at inference time." Averaged over Qwen3-1.7B / Qwen2.5-3B / 7B backbones it
+  beats GRPO by "5.5% on ALFWorld and 2.7% on Search-based QA, while improving WebShop score
+  and success by 4.8% and 7.2%," and leads Skill-SD/SDAR; +8.2 over GRPO on ALFWorld Unseen.
+  Ablations: dropping failed-rollout reflections costs 3.9 points; turn-level modulation beats
+  token- and trajectory-level; policy-native reflections beat external-model reflection
+  generation while "maintain[ing] a lower magnitude of the mean teacher-student gap."
+  Reflection quality is scored 0-3 by a fixed external judge (DeepSeek-V4-Flash, per the
+  full text) that "provides only this scalar score and never generates or revises the
+  reflection content," training a separate reflection
+  objective (α=0.01).
+- **Applies to us?** Yes — the least invasive published middle-path form: the GRPO objective
+  is untouched except a bounded, sign-preserving turn-level rescaling of the outcome
+  advantage, so it composes with our trainer without a new loss or architecture. Its critique
+  of externally-extracted skills is the first published head-to-head support for policy-native
+  reflection over stronger-model analysis (the ablation), a datapoint the hint arm's
+  authoring ruling can cite. Two limits matter for us: the success-failure contrast requires
+  mixed groups, so unmixed all-fail groups fall back to plain GRPO — it does nothing for the
+  never-pass pool (HINT's G=1 property [2606.11559] is the complementary half); and the
+  reflection judge is a stronger model scoring policy-generated reflections during training —
+  scalar-only, but squarely the pending rubric-scoring ruling (dropping the reflection
+  objective leaves the method constraint-clean, at the published cost of the α=0 arm's weaker
+  late-stage gains). Caveats: 1.7B-7B full-parameter (veRL/FSDP), binary rewards, short
+  horizons (≤50 steps ALFWorld, ≤15 WebShop); no LoRA, no partial-credit, no user-simulated
+  interaction.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1391,6 +1477,24 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   at Qwen3-4B (+4.66 macro Pass@8 over vanilla OPD) while quantifying teacher-target
   unreliability at high-student-entropy prefixes — a further mechanism reason casual
   cross-family warm starts fail, beside EpiC's contrast law [2612.40749].
+- **(2026-12-26 overnight pass) The middle path's sharpest open design point is closed — and
+  the two new forms split exactly along our residue-probe classes.** HINT [2606.11559] is the
+  missing combination itself: hindsight credit (a policy-self reflector over the completed
+  trajectory) + feedback-only conditioning (diagnosis, never actions) in one package, published
+  at Qwen3-4B on τ-bench, with supervision defined at G=1 — the zero-variance/no-contrast
+  regime where "GRPO's advantage is identically zero." Its negative result is the strongest
+  published mechanism evidence yet for both the constraint and the hint arm's content rule:
+  demonstration-shaped privileged context trained the agent *below base* by rewarding
+  demonstration-copying — guidance must arrive as diagnosis, not action content, the same law
+  three prior papers approached from the positive side (NuRL, EpiC, curriculum HINT/Affinity).
+  GRSD [2607.28076] is the advantage-modulation form: sign-preserving turn-level rescaling
+  from policy-native group reflections, composable with plain GRPO but inert on unmixed
+  groups. The division of labor maps onto #E079's split: optimization-bound cells (mixed
+  groups, behavior still sampled) → GRSD-style credit refinement; information-bound all-fail
+  cells → HINT-style no-contrast supervision from self-written diagnoses. Both put pieces of
+  the pending rulings on the table (privileged-context self-teaching; GRSD's stronger-model
+  reflection judge re-raising rubric-scoring), and neither is tested at
+  LoRA/partial-credit/25-turn scale.
 
 ## Open questions / gaps
 
@@ -1565,7 +1669,12 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   credit over rollout trees in agentic RL, and HSL [2607.04235] does hindsight supervision
   from self-traces (SFT-form, via an auxiliary relabeler) — but the feedback-conditioned
   combination stays unpublished; the sharpest open design point now has published
-  ingredients.*
+  ingredients.* *Update (2026-12-26 overnight pass): published — HINT [2606.11559] is the
+  combination itself (policy-self reflector → turn-level diagnoses → EMA self-teacher; defined
+  at G=1; Qwen3-4B on τ-bench), and GRSD [2607.28076] adds the sign-preserving
+  advantage-modulation form; what stays open is the 4B/LoRA/partial-credit/25-turn replication
+  and the two constraint rulings (privileged-context self-teaching; a stronger-model judge
+  scoring reflections during training).*
 - *(2026-12-25 midday pass, new)* Transfer unknowns on this pass's entries: SELF is 8B
   full-parameter with binary success metrics; HI-OPD's teacher is a 30B; AEM, AutoTool, and
   Tailor leave LoRA compatibility unstated; CD-OPD and EpiC are single-turn math/code;
@@ -1575,7 +1684,10 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   seven turns, AP metrics, single-author, with the RL-vs-SFT tool-benefit gap unstable
   across replicate runs; SCOUT-OPD [2612.21617] adds a Qwen3-4B student datapoint but
   single-turn math with an 8B teacher; 4B/LoRA/partial-credit at 25 turns remains
-  measured nowhere.*
+  measured nowhere.* *One-line update (2026-12-26 overnight pass): HINT [2606.11559] adds the
+  missing Qwen3-4B multi-turn self-distillation datapoint — full-parameter, binary rewards,
+  ~10-15 turns, small self-flagged GRPO margin, mean@4 eval — and GRSD [2607.28076] covers
+  1.7B-7B full-parameter; 4B/LoRA/partial-credit at 25 turns remains measured nowhere.*
 - *(2026-12-25 midday pass, new)* AutoTool's warm-up-vs-no-warm-up ablation is absent from
   its abstract — whether its difficulty-perception warm-up genuinely aids the RL stage or is
   removable scaffolding is unverified; flagged before any #E077/#E080 design cites it.
@@ -1591,7 +1703,17 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   harm datapoint: answer-turn privileged self-distillation "curtailed search and reversed
   the tool benefit" in a 4B multi-turn tool agent [2612.19153] — hint-induced reflection
   must not curtail search, so #E081's breadth readout is now literature-warned, not just
-  locally prudent.
+  locally prudent. *One-line update (2026-12-26 overnight pass): a second in-agent harm
+  mechanism is now published — demonstration-conditioned self-teaching trained below base at
+  both 4B and 30B [2606.11559] — so #E081's no-action-content rule is literature-warned from
+  both sides (search curtailment [2612.19153]; demonstration copying).*
+- *(2026-12-26 overnight pass, new)* Reference-mined via HINT/GRSD but unfetched, candidates
+  for the next pass: ReSD [2605.12741] (reflection-enhanced self-distillation for
+  rare-success-rich-feedback settings — names our never-pass shape), OPID [2606.26790]
+  (on-policy skill distillation with a stronger-model hindsight analyzer — the arm GRSD's
+  ablation beats), Skill-SD [2604.10674], SD-Zero [2604.12002] (self-revision turning binary
+  rewards into dense supervision), RLSD [2604.03128] (self-distilled RLVR, a GRSD baseline).
+  Fetch before citing.
 
 ## Verification notes
 
@@ -1678,3 +1800,23 @@ teacher-simulated worlds [2612.33946], SCOUT-OPD's outcome-corrected teacher tar
   [2601.22607], Group-Turn PO [2511.14846], PATH-GRPO [2612.32529] (agentic-rl /
   synthetic-data), and the Limit-of-RLVR project page (Q&A claim already logged in the
   midday block).
+- Overnight pass 2026-12-26: both new entries verified this pass. The routed lead 2606.11559
+  via its abstract page plus full arXiv HTML (v2) — all numbers quoted in its entry (the SD
+  (demo) degradations, Table 1 cells, the GPU-hour split, the G=1 and tight-budget claims,
+  2.2% → 37.6%, the hint-quality rubric, the corrected-action −5.8) are from that fetched
+  text; 2607.28076 via its abstract page plus full arXiv HTML (v3) — the judge's scalar-only
+  role, λ/Ĝ/α values, the unmixed-group fallback, and the aggregate deltas are from that
+  text. Neither page lists a venue. Nickname collision checked: this HINT [2606.11559] is
+  unrelated to the curriculum note's HINT/Affinity [2510.09388]; disambiguated inline.
+  Surfaced via search: 2610.22236 (training-free OPD) was fetched and excluded —
+  least-squares layer-wise consolidation of separately tuned math/code specialists sharing a
+  base is specialist fusion, not same-run RLVR/LoRA-checkpoint averaging, so the
+  adapter-averaging ask stays untested; 2611.07722 (teacher-guided OPD) was not fetched —
+  the teacher-based pole this note already covers via HI-OPD/SCOUT-OPD/CD-OPD. Surfaced via
+  HINT/GRSD reference lists, not fetched, therefore not cited: 2605.12741, 2606.26790,
+  2604.10674, 2604.12002, 2604.03128 (see the new gap above). Checked and excluded as
+  already registered or off-topic: SDAR [2605.15155] and OPSD [2601.18734] (GRSD baselines,
+  full entries here), the OPD survey [2604.00626], PASS@(k,T) [2604.14877], BRIDGE
+  [2509.06948], Limit-of-RLVR [2504.13837], GiGPO (agentic-rl-methods), and Agent2 RL-Bench
+  [2604.10547] (agent-driven RL pipeline engineering with an incidental SFT warm-up;
+  snippet-seen only, synthetic-data territory).
