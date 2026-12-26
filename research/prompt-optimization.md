@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -743,6 +743,36 @@ budgets), real 100-task set held out as the transfer test throughout.
   frozen models, no agents, no partial credit; registered for the mechanism
   and protocol, not the numbers.
 
+### Reflective Prompt Tuning through Language Model Function-Calling — RPT (arXiv:2605.21781, 2026)
+
+- **Takeaway:** Structures the optimizer itself as a tool-using loop, on the
+  diagnosis that existing methods "search over prompt candidates or use fixed
+  critique-refine pipelines driven by individual examples or small batches,
+  limiting their ability to capture systematic error patterns." An LLM
+  optimizer "calls a diagnostic function that evaluates the target model over
+  an entire optimization set, summarizes recurring failure modes, and returns
+  a structured diagnostic report," then revises the prompt using that report
+  "together with an accumulated memory of prior reports." RPT "further
+  supports confidence-aware optimization by using calibration signals in
+  diagnostic feedback and final prompt selection." Across three reasoning
+  tasks it "improves over initial prompts by up to 12.9 points, remains
+  competitive with state of the art, and improves confidence calibration,"
+  with revisions "especially effective on multi-hop and mathematical
+  reasoning."
+- **Applies to us?** Partially — the fourth set-level-diagnosis optimizer
+  (with 2610.12601's per-dimension feedback, ProPO's composite rewards, and
+  UPO's pattern clusters): recurring-failure-mode summaries over the whole
+  optimization set are the MEMO-style noise gate with the reflection unit
+  made a structured function-call report — adjacent mechanism evidence for
+  the decomposed-feedback gap, not a second held-out-transfer source (three
+  single-turn reasoning tasks, in-distribution accounting, no agentic
+  rollouts). Its calibration-aware final selection is a new selection-signal
+  datapoint beside the selection-null audits (arXiv:2611.40858): confidence
+  calibration is a channel our ±5-10-pt accuracy noise does not directly
+  corrupt. And its design echoes the routed template paper below — structure
+  beats free-form generation where output must parse, here applied to the
+  optimizer's own revision workflow rather than the task agent's calls.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -850,8 +880,19 @@ budgets), real 100-task set held out as the transfer test throughout.
   empirically and should run first in any reopened line. Still single-turn
   and non-agentic; the decomposed-feedback transfer evidence stays
   single-source, and the turn-cap and 4B/25-turn residues are unchanged.
+- **Sixth pass (2026-12-26): the routed prompt-template lead closed as
+  cross-registered; set-level diagnosis gained a fourth optimizer.** The
+  tools pass's routed lead (arXiv:2509.18076) lands here only as a compact
+  pointer: structure-beats-free-form for function-call generation is a
+  design rule our benchmark-pinned call format already satisfies, not a
+  prompt-search lever. RPT (arXiv:2605.21781, full entry above) extends the
+  set-level-diagnosis family (MEMO's error-frequency memory, UPO's pattern
+  clusters) with a function-call-returned diagnostic report and
+  calibration-aware selection — still in-distribution evidence, so all
+  three dated residues hold: decomposed-feedback transfer single-source,
+  turn-cap null, 4B/25-turn null.
 
-## Open questions / gaps (updated 2026-12-25)
+## Open questions / gaps (updated 2026-12-26)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -885,6 +926,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     rewards only polish and overfitting — and its invariance-oracle pre-check
     belongs at the front of any reopened per-assertion ablation. The local
     ablation on the real set remains the reopener.
+  - *2026-12-26 sixth pass:* re-searched (two further query shapes) — still
+    single-source for held-out transfer. New adjacent mechanism only: RPT
+    (arXiv:2605.21781, full entry above) makes the reflection unit a
+    set-level recurring-failure-mode report returned by an optimizer-side
+    diagnostic function call, with accumulated report memory — the
+    decomposed-feedback family's fourth member, in-distribution evidence
+    only. The local per-assertion ablation on the real set remains the
+    reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -922,6 +971,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     batches (turn-cap/budget, decomposed-feedback transfer, 4B multi-turn
     agent) surfaced only already-ingested papers (PS-Harness, the
     deep-research transfer study) and off-topic hits; prompt optimization
+    under a hard turn cap and any 4B/25-turn prompt-optimization evidence
+    remain unstudied.
+  - *2026-12-26 sixth pass:* dated null on both again — fresh searches
+    surfaced only already-ingested turn/budget papers (adaptive thinking
+    budgets, arXiv:2604.05164, already a full entry in
+    [reasoning-models-and-rl.md](reasoning-models-and-rl.md)) and an RL
+    training paper routed elsewhere (arXiv:2610.35013); prompt optimization
     under a hard turn cap and any 4B/25-turn prompt-optimization evidence
     remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
@@ -1012,6 +1068,17 @@ budgets), real 100-task set held out as the transfer test throughout.
   [distillation-and-warm-start.md](distillation-and-warm-start.md)),
   single-turn classification, no held-out-transfer test; registered for the
   sequencing axis only.
+- Compact pointer added 2026-12-26 (sixth pass, closing the tools pass's
+  routing): Guided-Structured Templates (arXiv:2509.18076, EMNLP 2025 Main)
+  — cross-registered in [tool-use-training.md](tool-use-training.md) as a
+  generation-side format datapoint; this note keeps only the prompt-lens
+  residue, a design rule rather than a lever: "free-form CoT is insufficient
+  and sometimes counterproductive for structured function-calling tasks,"
+  and curriculum-inspired structured reasoning templates buy 3-12% relative
+  tool-use error reduction at zero training — where output must parse,
+  scaffold structure beats free-form reasoning. Our call format is
+  benchmark-pinned, so it informs any future harness/middleware ablation
+  (the PRISM/AnchorOpt surface), not prompt search.
 
 ## Verification notes
 
@@ -1052,3 +1119,18 @@ budgets), real 100-task set held out as the transfer test throughout.
   verified and judged out of scope — no evidence content, human-collaboration
   framing; not registered. Three further query batches surfaced only
   already-ingested papers for the turn-cap and 4B/25-turn residues.
+- Sixth pass (2026-12-26): one new full entry verified against its arXiv
+  abstract page (arXiv:2605.21781; all quotes from that page, submitted
+  2026-05-20, cs.CL, v1). The routed lead (arXiv:2509.18076) was re-verified
+  against its abstract page (EMNLP 2025 Main, submitted 2025-09-22) and
+  found already registered compact in tool-use-training.md by the
+  2026-12-26 morning tools pass; closed here as a cross-reference pointer.
+  Three search batches (six queries) surfaced only already-ingested papers
+  for the dated residues. Judged out and not registered: MASS
+  (arXiv:2502.02533, ICLR 2026; abstract-verified — multi-agent
+  prompt+topology search, single-agent project, angle already carried by
+  the MAS-PromptBench entry), a WACV scaffold-decomposition paper
+  (arXiv:2502.14211; VLM prompting, off-lens), and a multiscale RL
+  policy-optimization paper (arXiv:2610.35013; not prompt optimization).
+  Adaptive thinking budgets (arXiv:2604.05164) is already a full entry in
+  reasoning-models-and-rl.md.
