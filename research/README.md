@@ -39,8 +39,9 @@ distillation-and-warm-start in the 2026-12-25
 overnight, midday, and evening passes and the 2026-12-26 overnight and midday passes; benchmarks-and-eval-methodology in the 2026-12-25 morning,
 landscape, midday, and evening passes, in the midday and evening landscape
 re-checks, and in the 2026-12-26 methodology and landscape passes and the
-midday methodology re-check (null); glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
-passes and the 2026-12-26 early-morning pass;
+midday methodology and landscape re-checks (null); glm-qwen-recipes in the
+2026-12-25 early-morning, midday, and evening passes and the 2026-12-26
+early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes and the
 2026-12-26 morning architectures pass; tool-use-training in the
