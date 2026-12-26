@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: private loop literature note
 ---
 
@@ -355,6 +355,45 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   where we bet on RL-only — the mirror-image decision, worth tracking as the
   counterfactual arm. Muon is a pretraining-side optimizer choice (not our stage).
   V4-Flash at 284B-A13B is the lineage's smallest tier; again nothing near 4B.
+
+### DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (arXiv:2609.19969, 2026)
+
+- **Takeaway:** The DeepSeek lineage's post-V4 report (Sep 2026): a 552B-backbone
+  multimodal MoE that activates 8B parameters at prefill and 16B at decode via a
+  Causal Encoder-Decoder (CED) architecture, with CSA2 cross-layer KV reuse plus
+  FP4 KV caching cutting the global KV cache to "890 bytes per token, roughly
+  1/4 of the corresponding footprint of DeepSeek-V4-Flash" and SWA Bounded
+  Replay cutting the persistent footprint to ~1/8. The load-bearing recipe
+  statement: "our post-training introduces no algorithmic innovation: the
+  recipe follows the standard paradigm of supervised fine-tuning (SFT)
+  followed by reinforcement learning (RL) and on-policy distillation (OPD),
+  without any modification beyond well-established practice used in DeepSeek-V4
+  development... All substantive changes lie instead in the data pipeline" —
+  "large-scale automated pipelines for data synthesis and environment
+  construction, and progressively scale the data, tasks, and rollouts employed
+  during RL." Agent claims: "performance on par with closed-source frontier
+  models across standard agentic benchmarks like Terminal-Bench 2.1, DeepSWE
+  v1.1, and AutomationBench," with a stated remaining gap "on science-oriented
+  agentic tasks, such as Terminal-Bench 4.0." RL mechanics detail (Appendix C):
+  the reward carries an effort-conditioned exponential token penalty,
+  k(b) = k₀·exp(−(b−b_min)/τ), so lower effort levels apply stronger length
+  penalties during training and the effort dial moves the deployed
+  cost-accuracy point predictably.
+- **Applies to us?** Medium-high. A second AutomationBench-scoring lineage puts
+  its recipe statement in print: post-training gains are attributed entirely to
+  data synthesis, environment construction, and progressive rollout scaling —
+  never to new RL algorithms — the strongest primary-source backing yet for
+  the data bet over algorithm swaps (and the lineage-level confirmation of the
+  synthesis below). OPD inside the standard stack is now primary-sourced: what
+  our constraint forgoes is stock practice, not an exotic choice. The
+  effort-conditioned penalty is a published conditional-shaping datapoint for
+  the #E077 design space (penalty scaled by an effort dial) and the mechanism
+  behind the multi-effort-level RL knob the Kimi K3 entry flags us as lacking.
+  Caveats: 552B multimodal scale; SFT+OPD off-limits; its "par with
+  closed-source frontier" claims read against the grader-error audit of this
+  exact family (official 68% vs 12% oracle at n=1 on DeepSWE 1.1 under
+  Best-of-n scaling; registered in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)).
 
 ### Nemotron 3 Super: Open, Efficient MoE Hybrid Mamba-Transformer for Agentic Reasoning (arXiv:2604.12374, 2026)
 
@@ -727,6 +766,15 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   capability-control lever. Caveats: 3T-class scale; blog-level recipe detail
   (no optimizer/reward specifics, no arXiv TR); post-trained from K3, so
   SFT-stage questions inherit K3's report.
+- **Cross-reference (2026-12-26 early-morning pass):** the headline numbers
+  above are blog-reported, and this family now carries the largest measured
+  legacy-suite lift among the lineages this note tracks — BenchAudit's
+  per-family private-vs-public divergence (standings 25 Dec 2026) puts K3.1 Pro
+  at +18.8p, against +10.6p for DeepSeek V4.1 Flash and +6.0p for GLM-5.3 — so
+  read its vendor-reported benchmarks with that family-level inflation
+  signature in mind (registration and caveats in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md));
+  a family-level signal, not a per-benchmark audit.
 
 ### Nemotron-Labs Cascade-3 (NVIDIA research page, 2026; no arXiv ID yet)
 
@@ -991,6 +1039,18 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   persisted), and the 8B operational-agent recipe (arXiv:2612.38017) adds the
   diagnostic-first precedent for the reward-vs-imitation instrument choice plus
   the dynamic-state boundary finding that mirrors our carrier-task structure.
+- **(2026-12-26 early-morning pass) A second tracked lineage puts its recipe
+  statement in print: the gains are all data.** DeepSeek-V4.1-Flash's report
+  (arXiv:2609.19969) states its post-training "introduces no algorithmic
+  innovation" — stock SFT → RL → OPD, with "all substantive changes" in
+  automated data synthesis, environment construction, and progressive rollout
+  scaling — so the environment-first synthesis is now primary-sourced from
+  both AutomationBench-scoring lineages we track (GLM-5.3's verifier-triad
+  environment scaling and DeepSeek's explicit statement). Its
+  effort-conditioned exponential token penalty is the published mechanism
+  behind the multi-effort-level RL knob the Kimi K3 entry flagged us as
+  lacking, and the first tracked-lineage datapoint for conditional length
+  shaping (#E077's design space).
 
 ## Open questions / gaps
 
@@ -1026,6 +1086,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   exists; no text-model TR. The lineage now runs 3.5 → 3.6 → 3.7 → 3.8
   (Qwen3.8-27B is PRIME's released base, arXiv:2612.33800) → Qwen4. Watch stays
   at minimal.
+  **Still absent as of 2026-12-26 (early-morning pass; the one quick re-check
+  this watch allows):** arXiv API query "Qwen3.5", newest-first (1,050 hits
+  through 2026-12-26) — the newest matches are all third-party papers using
+  the models; only Qwen3.5-Omni (arXiv:2604.15804) is first-party. Watch stays
+  at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1037,6 +1102,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   explicitly pending ("will be released soon") and Cascade RL's details — and
   the earlier Nemotron-Cascade / Cascade-2 work it builds on — are
   unpublished/unread; the full-text read now has a dated target.
+  **Re-checked (2026-12-26 early-morning pass; official page):** still "A
+  technical report with full details on our data curation and model training
+  will be released soon" — pending; the watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1056,6 +1124,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   or reward specifics, no arXiv TR), so the full-text RL-recipe read stays
   open, now with a concrete artifact to mine for environment quality-check
   infrastructure.
+  **Update (2026-12-26 early-morning pass):** the DeepSeek lineage moved too —
+  the V4.1-Flash TR (arXiv:2609.19969, full entry above) states at
+  primary-source level that its post-training is stock SFT → RL → OPD with all
+  substantive changes in the data pipeline, anchoring the lineage's
+  recipe-level reading (the V4-Pro consolidation-swap claim itself stays
+  survey-reported; no V4.1-Pro report exists on arXiv — API re-check, 139
+  "DeepSeek-V4.1" hits, newest all third-party).
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
