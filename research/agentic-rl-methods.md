@@ -40,7 +40,11 @@ FocalRL), counterfactual credit-assignment validation (CreditBench), and the lea
 redistribution baseline (SPA-RL). A sixth pass (2026-12-26 overnight) added the entry marked
 **(new, 2026-12-26)** — same standard; its priority was the routed clipping/entropy lead
 (arXiv:2512.16912, registered in reward-design.md, which owns the spurious-reward cluster)
-plus a fresh credit-assignment sweep that surfaced GCA.
+plus a fresh credit-assignment sweep that surfaced GCA. A seventh pass (2026-12-26 midday)
+read the GCA full text (closing its queue item — mechanics folded into its entry) and added
+the two entries marked **(new, midday)**, same standard; its searches were the GCA queue, the
+step-credit composition residual, and fresh credit-assignment postings (ARG, iStar; DRACO
+cross-registered to reward-design.md, which owns the rubric cluster it extends).
 
 ## Papers
 
@@ -407,6 +411,76 @@ plus a fresh credit-assignment sweep that surfaced GCA.
   leading hack readout our per-task logs already support. Caveats: search-agent
   domain (retrieval ≈ our reads), 3B/30B-A3B arms, two binary sub-outcomes rather
   than a pc composite, full text unread (estimator equations).
+- **Midday follow-up (2026-12-26; supersedes the unread-full-text caveat above).** The full
+  text specifies the correction as a signed residual routed by a rollout diagnosis:
+  ToolHit (gold alias contained in a tool response) × answer correctness yields four types
+  (AA/BB/CC/DD), and each token belongs to a functional segment — valid search up to the
+  first hit (vSearch), later search (rSearch), or the answer turn — receiving
+  `A_token = Â + e·η·|Â|·P_{T,S}·λ_{T,S}·c_t` with η=0.2, λ≤1, c≤0.5, so κ=0.1: no token
+  changes the sign of its advantage or its PPO clipping branch (Proposition 2), and
+  zero-variance groups receive nothing. The routing table is fixed and beats a learned
+  router at the same budget (AA: +0.5/−0.1/+1.0; B1 hit-wrong: +0.5/−0.2/−1.0; B2
+  hit-timeout: +0.5/−0.1/0; CC: no residual — "a residual there would only add negative
+  pressure on the largest token mass"; DD-retrievable: −0.2/−0.1; DD-non-retrievable:
+  masked from the policy loss but kept in the group statistics). Proposition 1 (grounding-
+  gap identity) is the sub-outcome form of the group-std identity: the aggregate advantage
+  of evidence-finding rollouts equals `n·p_H(1−p_H)·Δ/σ` — read-acquisition credit vanishes
+  exactly when guessing closes the accuracy gap, which is the mechanism our pc must beat (a
+  carrier read earns aggregate credit only in proportion to its pass-rate advantage over
+  state-guessing). The unbounded variant collapses (actor entropy 0.67 → 6.6 within 145
+  steps); margin–entropy salience concentrates positive residuals on "uncertain but useful"
+  tokens and negative ones on "confident but harmful" tokens; the residual plugs into
+  GRPO's clipped surrogate or GSPO's sequence-level objective unchanged. Two-way sub-outcome
+  correction under a many-check pc composite stays the open transplant question.
+
+### ARG — Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR ([arXiv:2612.11646](https://arxiv.org/abs/2612.11646), 2026) (new, midday)
+
+- **Takeaway:** In grounded generation (tool-log reporting, API function calling,
+  retrieval-grounded summarization), "most failures are mixed: one unsupported value or
+  distractor-row copy invalidates an otherwise accurate response, so uniform negative
+  updates penalize supported facts and valid syntax alongside the error span." ARG
+  (Asymmetric-Reread-GRPO) leaves successes (A_i > 0), homogeneous zero-advantage groups,
+  and parse failures uniform, invoking "a frozen single-pass reread span tagger (zero
+  generated tokens, zero new trainable parameters)" solely on syntactically valid
+  mixed-group failures; with token unsupported probabilities p_it it applies centered
+  weights `w_it = 1 + p_it − p̄_i`, "preserving exact mean-one conservation, strict bounds
+  [1/T_i, 2 − 1/T_i], and flat invariance" (p_it ≡ c ⇒ w_it ≡ 1). Across "252 isolated
+  runs and 102,224 verified predictions" (Qwen2.5-1.5B/3B, Llama-3.2-3B, unseen-API
+  calling, zero-shot RAGTruth), ARG raises accuracy +7.42 pp (p_Holm=0.039) and cuts
+  commissions −8.58 pp on 12/12 seeds (p_Holm=0.0024) over Uniform, beating Circular-Shift
+  (−11.10 pp), Value-Span-Only (−10.77 pp), and StringMismatch (−13.31 pp) baselines "at
+  1.39% online overhead and zero collapses."
+- **Applies to us?** Strongly — the published, constraint-clean shape of our refuted
+  culprit-span penalty: outcome-gated (failure-only) and mean-one preserving, so it
+  redistributes a failed rollout's negative advantage onto unsupported tokens without
+  creating variance where there is none — exactly the repair TACA's diagnosis calls for,
+  and the token-level kin of #E077's failing-only condition. Flat invariance means it
+  cannot become an all-fail group's only gradient (the phantom-advantage collapse is
+  excluded by construction), the bounds keep every weight positive, and there is nothing
+  to tune. The frozen tagger trains nothing and generates no tokens (cleaner than TRACE's
+  frozen reference); our executable assertions could mark unsupported values directly.
+  Caveats: single-author; grounded single-response generation rather than 25-turn episodes
+  (the tagger scores one response, not a trajectory); sub-3B arms; LoRA unstated.
+
+### iStar — Agentic Reinforcement Learning with Implicit Step Rewards ([arXiv:2509.19199](https://arxiv.org/abs/2509.19199), 2025; ICLR 2026) (new, midday)
+
+- **Takeaway:** Motivated by process-supervision failures — "biased annotation, reward
+  hacking, high-variance from overly fine-grained rewards or failures when state overlap
+  is rare" — iStar "alternatively optimize[s] an implicit process reward model (PRM) with
+  the policy model to generate implicit step rewards via a trajectory-based DPO objective,"
+  then combines step-level with trajectory/episode-level advantages for the policy update,
+  "without relying on additional rollouts or explicit step labels," creating "a
+  self-reinforcing training loop." State-of-the-art over frontier LLMs and RL baselines on
+  WebShop, VisualSokoban, and unverifiable SOTOPIA social interactions, "with higher
+  sample-efficiency and training stability" and fewer steps to success.
+- **Applies to us?** Partially — its design target is our exact #E078 failure mode
+  ("state overlap is rare" is the anchor-state scarcity GiGPO/HGPO need and our traces
+  lack), and the step+episode advantage combination is the same composition DARS's
+  anchor-free token interface implements. But the core is constraint-banned twice over: a
+  DPO objective (preference tuning) and a trained implicit PRM in the reward path (the
+  Math-Shepherd ruling family). Registered as the implicit-PRM pole of the step-credit
+  design space, not a candidate; the DPO-free routes over the same failure mode are SCPO
+  (sibling matching) and DARS (predicate marking) in reward-design.md.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -995,6 +1069,14 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   grounding-gap measurement (Search-R1's accuracy rising on all seven QA benchmarks while
   Bamboogle's evidence-supported share of correct answers falls 84.0% → 42.9%): a carrier-read
   hack signal that pc and pass alone cannot see, computable from our own logs.
+  *(Midday pass additions, 2026-12-26:)* the GCA full text firms the family's design rules
+  (fixed routing beats a learned router; the unbounded residual collapses), ARG
+  (arXiv:2612.11646) completes its failure-only pole — zero-hyperparameter, mean-one-
+  preserving token reweighting inside mixed-group failures, the published shape the
+  refuted culprit-span penalty lacked — and iStar (arXiv:2509.19199) registers the
+  implicit-PRM pole built for the anchor-scarcity regime our #E078 pre-check measured
+  (DPO core, constraint-banned); DRACO (arXiv:2609.04094, reward-design.md) carries the
+  redistribute-don't-train rule to outcome-blind rubric rewards.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -1076,7 +1158,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the full derivation and the residual (rule-based marking, LoRA, pc anchor) live in
   reward-design.md's loop-question section. FOLIA and FocalRL are the full-text reads to do
   before any estimator-side build; CreditBench's replay protocol is the local validation to run
-  first (free in our deterministic world).
+  first (free in our deterministic world). *(Midday 2026-12-26: iStar
+  (arXiv:2509.19199, entry above) is designed for exactly this anchor-scarcity regime — but
+  routes through a DPO-PRM core that is constraint-banned twice over, so it names the pole we
+  cannot use while confirming the failure mode is field-visible; the DPO-free routes stay
+  SCPO/DARS/RLPgR.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
 - **Constraint rulings needed before building:** whether a frozen reference model used only as a
@@ -1129,6 +1215,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   equations, and whether two-way sub-outcome correction survives a many-check partial-credit
   composite, need the full text; its grounding-gap readout (evidence-supported share of correct
   answers) is computable from our per-task logs now and belongs in the stage-8/9 readouts.
+  *(Midday 2026-12-26: GCA's full text is read — residual equation, routing table, and
+  grounding-gap identity folded into its entry; only the many-check pc-composite transplant
+  stays open, and the fixed routing table means the transplant needs no learned component.
+  ARG's reread tagger (what model, trained on what) is the new full-text read its entry
+  needs before any build; iStar needs none — its core is unusable under the constraint.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
