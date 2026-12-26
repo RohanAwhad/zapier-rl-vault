@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 seed: private loop literature note
 ---
 
@@ -31,13 +31,16 @@ curriculum note. A fourth pass (2026-12-25 midday) added the entries marked
 **(new, midday)** — same standard, abstract pages fetched directly; its priorities were the
 overnight pass's three dated opens (retention-coupled breadth measurement, UGCS-style
 checkpoint selection under partial credit, filter-metric semantics) plus fresh
-credit-assignment and verifier-error postings. A fifth pass (2026-12-25 evening, this one) added
+credit-assignment and verifier-error postings. A fifth pass (2026-12-25 evening) added
 the entries marked **(new, evening)** — same standard; its priority was the routed loop question
 on SCPO/DARS-style step credit (answered in reward-design.md), and its entries are the
 credit-assignment cluster that question surfaced: hindsight credit (HCAPO — the survey lead,
 now fetched), context-consistent step grouping (HGPO), early-turn credit repair (FOLIA,
 FocalRL), counterfactual credit-assignment validation (CreditBench), and the learned-estimator
-redistribution baseline (SPA-RL).
+redistribution baseline (SPA-RL). A sixth pass (2026-12-26 overnight) added the entry marked
+**(new, 2026-12-26)** — same standard; its priority was the routed clipping/entropy lead
+(arXiv:2512.16912, registered in reward-design.md, which owns the spurious-reward cluster)
+plus a fresh credit-assignment sweep that surfaced GCA.
 
 ## Papers
 
@@ -374,6 +377,36 @@ redistribution baseline (SPA-RL).
   should be conditioned on executable action validity, which our mock world already emits.
   Useful as the baseline arm in any step-credit A/B and for its VirtualHome datapoint; 2025
   evidence, models unstated in the abstract.
+
+### GCA — Grounded Credit Assignment in Reinforcement Learning for Multi-Turn Search Agents ([arXiv:2610.23148](https://arxiv.org/abs/2610.23148), 2026) (new, 2026-12-26)
+
+- **Takeaway:** "Outcome-reward reinforcement learning such as GRPO gives every token
+  of a search-agent rollout the same advantage, although the rollout exercises two
+  capabilities: finding evidence and using it." Accuracy alone hides the damage:
+  "Search-R1 raises accuracy on all seven QA benchmarks, yet on Bamboogle the
+  evidence-supported share of correct answers falls from 84.0% to 42.9%" — rollouts
+  that retrieve answer-bearing evidence are favoured "only in proportion to their
+  accuracy gain over the rest, a grounding gap that answering from memory or misusing
+  evidence shrinks or reverses." GCA uses "verifiable sub-outcomes (evidence retrieval
+  and answer correctness) to correct search and answer credit separately: a wrong
+  answer is blamed more than the search that found the evidence, and a correct answer
+  that bypasses retrievable evidence is credited less." The correction is "never
+  negative on evidence-finding search" and "capped at 10% of each token's advantage,"
+  so it "never overrides the outcome signal"; "without extra models, rollouts, or
+  training stages" it improves average EM over Search-R1 by 5.7 (Qwen2.5-3B) and 6.3
+  points (Qwen3-30B-A3B) and raises the evidence-supported share from 76.9% to 93.4%.
+- **Applies to us?** Strongly — the misattribution repair in our own instrument
+  vocabulary: the assertion suite already scores both sub-outcomes (carrier-read
+  checks vs final-state checks), and the two correction rules are the carrier-task
+  credit policy verbatim — a failed rollout's deciding read earns credit instead of
+  episode-level blame, while a pass that skips the deciding read is discounted (the
+  state-guessing hack arXiv:2604.15149 isolates verifier-side). The 10% cap and
+  never-negative-on-search constraint put it in RLPgR's bounded, sign-preserving
+  family (reward-design.md), composable with the stage-9 estimator arm; and the
+  grounding-gap metric (evidence-supported share of correct answers) is a cheap
+  leading hack readout our per-task logs already support. Caveats: search-agent
+  domain (retrieval ≈ our reads), 3B/30B-A3B arms, two binary sub-outcomes rather
+  than a pc composite, full text unread (estimator equations).
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -955,7 +988,13 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   groups at the deciding turn, Qwen3.5-9B), CreditBench (counterfactual ground-truth validation —
   judges recover signs at 77-79% but no magnitudes; executable marking is the sound path), and
   SPA-RL (the learned-estimator redistribution baseline). The reward-side answer and this
-  estimator-side menu compose into a concrete stage-9 design.
+  estimator-side menu compose into a concrete stage-9 design. *(Overnight pass addition,
+  2026-12-26:)* GCA (arXiv:2610.23148) adds the sub-outcome-corrected form — bounded
+  (10%-of-advantage) credit corrections that blame a wrong answer more than the search
+  that found its evidence and discount passes that bypass retrievable evidence — plus the
+  grounding-gap measurement (Search-R1's accuracy rising on all seven QA benchmarks while
+  Bamboogle's evidence-supported share of correct answers falls 84.0% → 42.9%): a carrier-read
+  hack signal that pc and pass alone cannot see, computable from our own logs.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -1086,6 +1125,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   (reward-design.md). Midday-pass papers joining the queue: VETTA's turn/token advantage
   combination, GTPO's return-based advantage estimator, Depth Before Breadth's paired-advantage
   decomposition and its distinct-prefix-endpoints readout (body-level detail, abstract is silent).
+  *(Overnight 2026-12-26 addition:)* GCA (arXiv:2610.23148) joins the queue — its correction
+  equations, and whether two-way sub-outcome correction survives a many-check partial-credit
+  composite, need the full text; its grounding-gap readout (evidence-supported share of correct
+  answers) is computable from our per-task logs now and belongs in the stage-8/9 readouts.
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
