@@ -65,6 +65,16 @@ hindsight), then fresh self-distillation postings. The note's sharpest dated ope
 way: hindsight credit + feedback-only conditioning is now published as one package [2606.11559],
 with the sign-preserving advantage-modulation form [2607.28076] beside it.*
 
+*Midday pass 2026-12-26 (seventh pass on this note): eight further entries appended below the
+overnight set, each marked (midday) — same verification standard, abstract pages fetched this
+pass. Search priorities: the five queued reference-mined leads first (ReSD, OPID, Skill-SD,
+SD-Zero, RLSD — all five verified real and all five land in the constraint-legal middle-path
+cluster), then fresh self-distillation postings, which added three December papers: the
+thinking-collapse automatisation mechanism, the self-distillation-initialization study, and
+Jupiter's pattern-matched hard-band self-teacher. Guided-OPD [2606.15912] surfaced in search
+but is already registered in curriculum-and-staged-rl.md — cross-referenced here, not
+re-entered.*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -1256,6 +1266,200 @@ with the sign-preserving advantage-modulation form [2607.28076] beside it.*
   horizons (≤50 steps ALFWorld, ≤15 WebShop); no LoRA, no partial-credit, no user-simulated
   interaction.
 
+### Learning with Rare Success but Rich Feedback via Reflection-Enhanced Self-Distillation (ReSD) (arXiv:2605.12741, 2026) (midday)
+
+- **Takeaway:** Names the exact regime the residue probe isolated: on-policy self-distillation
+  methods "predominantly treat environmental feedback as a passive conditioning signal," so they
+  "heavily rel[y] on successful demonstrations and struggle to learn in rare-success regimes."
+  ReSD "transforms raw failure feedback into an active source of corrective supervision":
+  "retrospective reflections... diagnose local errors" on failed trajectories, and "a persistent
+  global playbook... preserve[s] reusable lessons across training steps," so "the self-teacher
+  [can] provide actionable token-level supervision even in the absence of successful rollouts."
+  Result: "substantially outperforms standard self-distillation baselines" and "achieves
+  significantly faster early-stage improvement than GRPO with 8× samples using only a single
+  rollout per prompt."
+- **Applies to us?** Yes — the cluster's missing regime made concrete: supervision defined where
+  success never arrives (our information-bound cells, 0-3/34 at pass@34; deterministic all-fail
+  groups), i.e. HINT's G=1 property [2606.11559] plus the piece none of SELF/TriGRPO/HINT/GRSD
+  carries — a cross-trajectory lesson memory that composes with re-banding. Its supervision is
+  failure-feedback-derived and diagnosis-shaped, the content rule the granted hint arm requires.
+  Constraint status sits in the OPSD/SELF ruling class (token-level self-teacher loss over own
+  experience). Caveats: "work in progress"; continual-learning tasks with domains, scales, and
+  who generates the reflections all unstated in the abstract; the efficiency claim is
+  early-stage only; no agentic or partial-credit evidence.
+
+### OPID: On-Policy Skill Distillation for Agentic Reinforcement Learning (arXiv:2606.26790, 2026) (midday)
+
+- **Takeaway:** Skill supervision "extract[ed] directly from completed on-policy trajectories" —
+  no external skill memory: "episode-level skills capture global workflows or failure-avoidance
+  rules, while step-level skills capture local decision knowledge at critical timesteps," routed
+  "critical-first" (step-level when a critical decision is identified, episode-level otherwise).
+  "The selected skill is injected into the interaction history, allowing the old policy to
+  re-score the same sampled response under both original and skill-augmented contexts," and "the
+  resulting log-probability shift yields a token-level self-distillation advantage, which is
+  combined with the outcome advantage for policy optimization" — "OPID thus preserves RL as the
+  primary training objective while introducing dense, distribution-matched hindsight
+  supervision." On ALFWorld, WebShop, and Search-based QA it "generally improves agent
+  performance, sample efficiency, and robustness over outcome-only RL and existing
+  skill-distillation baselines."
+- **Applies to us?** Yes — the skill-extraction pole of the cluster, and the arm GRSD's ablation
+  beats [2607.28076]: the old-policy re-scoring construction is a teacher-free densification
+  that leaves the outcome advantage's direction untouched — the same sign-preservation property
+  GRSD enforces, built from the other side. Its critique of external skill memories ("costly to
+  maintain and... mismatched with the state distribution induced by the current policy in
+  multi-turn interaction") is GRSD's own argument stated independently. Caveats: who extracts
+  the skills is unstated in the abstract (GRSD's full text reads this family as stronger-model
+  extraction — flagged there, not asserted here); "generally improves" is hedged; short-horizon
+  benchmarks; scales, LoRA, and reward shape unstated; per GRSD's entry, this arm loses to
+  policy-native reflection.
+
+### Skill-SD: Skill-Conditioned Self-Distillation for Multi-turn LLM Agents (arXiv:2604.10674, 2026) (midday)
+
+- **Takeaway:** Two OPSD-in-agents limits fixed: "fixed privileged information cannot capture
+  the diverse valid strategies in agent tasks," and "naively combining OPSD with RL often leads
+  to training collapse." Skill-SD "turns the agent's own trajectories into dynamic training-only
+  supervision": completed trajectories are "summarized into compact natural language skills that
+  describe successful behaviors, mistakes, and workflows," which "serve as dynamic privileged
+  information conditioning only the teacher, while the student always acts under the plain task
+  prompt and learns to internalize the guidance through distillation"; stabilization via "an
+  importance-weighted reverse-KL loss" for "gradient-correct token-level distillation" and
+  dynamic teacher synchronization with the improving student. Beats "vanilla GRPO (+14.0%/+10.9%
+  on AppWorld/Sokoban) and vanilla OPD (+42.1%/+40.6%)."
+- **Applies to us?** Yes — the multi-turn instantiation of the skill-conditioned family with the
+  AppWorld datapoint (adjacent to our domain), and, with HINT [2606.11559], the second entry to
+  name the collapse risk of naive OPSD+RL mixing; its stabilizers — training-only privileged
+  context, student never conditioned on skills, importance weighting, teacher sync — are the
+  published design constraints any local middle-path trial must carry. Per GRSD's ablation
+  [2607.28076], this skill-extraction form loses to policy-native reflection. Caveats: who
+  summarizes trajectories into skills is unstated in the abstract (the queued lead's
+  stronger-model reading stays a flag); AppWorld/Sokoban are short-horizon and Sokoban is not
+  an interactive-agent domain; scales, LoRA, and reward shape unstated; +42% over vanilla OPD
+  signals a weak baseline, not absolute strength.
+
+### Self-Distillation Zero: Self-Revision Turns Binary Rewards into Dense Supervision (SD-Zero) (arXiv:2604.12002, 2026) (midday)
+
+- **Takeaway:** The survey-nested SD-ZERO [2604.00626] primary, now fetched. A single model
+  plays two roles: "a Generator, which produces an initial response, and a Reviser, which
+  conditions on that response and its binary reward to produce an improved response"; training
+  performs "on-policy self-distillation to distill the reviser into the generator, using the
+  reviser's token distributions conditioned on the generator's response and its reward as
+  supervision" — "SD-Zero trains the model to transform binary rewards into dense token-level
+  self-supervision," requiring "no external teacher or high-quality demonstrations." On math/code
+  with Qwen3-4B-Instruct and Olmo-3-7B-Instruct it "improves performance by at least 10% over
+  the base models and outperforms strong baselines, including Rejection Fine-Tuning (RFT),
+  GRPO, and Self-Distillation Fine-Tuning (SDFT), under the same question set and training
+  sample budget." Two ablated mechanisms: "token-level self-localization" (the reviser
+  "identify[s] the key tokens that need to be revised... based on reward") and "iterative
+  self-evolution" via "regular teacher synchronization."
+- **Applies to us?** Yes — the cluster's cleanest primitive at our exact student scale
+  (Qwen3-4B): dense supervision manufactured from a binary reward plus the model's own failed
+  response — SDPO's feedback-conditioning idea [2601.20802] re-derived from self-revision, with
+  HINT's turn-level self-localization [2606.11559] present at token level. Direct mapping to our
+  stack: Reviser = the policy conditioned on its own trajectory plus per-assertion failure text;
+  the reward channel is our environment's. Caveats: single-turn math/code — the reviser
+  conditions on one response, not a 25-turn history; binary rewards; the teacher-sync copy needs
+  the same ruling scrutiny as SDAR's EMA branch; the abstract reports no pass@k or breadth
+  readout, and the automatisation paper below warns precisely about self-conditioned
+  shortening.
+
+### Self-Distilled RLVR (RLSD) (arXiv:2604.03128, 2026) (midday)
+
+- **Takeaway:** The GRSD baseline, verified. Shows "learning signals solely derived from the
+  privileged teacher result in severe information leakage and unstable long-term training," and
+  "identif[ies] the optimal niche for self-distillation": "we leverage self-distillation to
+  obtain token-level policy differences for determining fine-grained update magnitudes, while
+  continuing to use RLVR to derive reliable update directions from environmental feedback
+  (e.g., response correctness)." The combination "enables RLSD to simultaneously harness the
+  strengths of both RLVR and OPSD, achieving a higher convergence ceiling and superior training
+  stability."
+- **Applies to us?** Yes — the cluster's third division-of-labor rule: GRSD bounds self-distilled
+  modulation so it "cannot reverse the sign" of the verifier-determined advantage [2607.28076];
+  RLSD assigns self-distillation the update magnitude only and gives RLVR the direction — the
+  same conservation law from a different construction — while its leakage/unstable-training
+  finding adds another mechanism datapoint against pure-OPSD training and for RL-as-backbone.
+  Already the comparison baseline in EvoHint's hint-generator evaluation (registered in
+  synthetic-data-and-environments.md), so this entry resolves that cross-reference. Caveats:
+  "work in progress"; no numbers, domains, or scales in the abstract; privileged-information
+  type unstated.
+
+### On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models (arXiv:2612.17319, 2026) (midday)
+
+- **Takeaway:** Mechanism paper for OPSD's reasoning collapse: OPSD "match[es] or outperform[s]
+  reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter
+  reasoning," but "on some tasks OPSD cuts reasoning so aggressively that accuracy drops
+  sharply — thinking collapse." Via usable-information analysis: "the longer and more relevant
+  to the answer the privileged context is, the more the student shortens its reasoning. Yet
+  this shortening turns into collapse when the privileged context is a model-generated rollout
+  for the task, most strongly the model's own." Reading OPSD as practice-driven automatisation
+  ("the model gains little usable information about the correct answer from its reasoning"), it
+  "cuts most where the model reasoned longest before training, leading to performance
+  degradation as task difficulty increases, even outside the training domain." Plus a new
+  failure mode: "students inherit the teacher's trust in context, which makes them easier to
+  misalign when that context is malicious."
+- **Applies to us?** Yes, twice. (a) The sharpest published caution for the constraint-legal
+  middle-path cluster: every self-conditioned member (SD-Zero's reviser over its own response;
+  ReSD's reflections on its own failures; HINT's policy-self reflector; GRSD's policy-native
+  reflections) feeds the teacher exactly the context class identified as the strongest collapse
+  trigger — "a model-generated rollout for the task, most strongly the model's own" — so any
+  local trial pre-registers an effort-matching readout on the hard band (collapse "cuts most
+  where the model reasoned longest"). (b) Amplification debate: OPSD's GRPO-competitive gains
+  are re-read as practice/automatisation — sharpening behavior already sampled, not acquiring
+  new capability — the self-distillation-side mirror of the spurious-reward mechanism
+  [2506.10947]. Caveats: reasoning models, single-turn; no agentic or partial-credit evidence;
+  full text (40 pages) unread beyond the abstract.
+
+### Stronger, Yet Not Better: Demystifying Self-Distillation Initialization (arXiv:2612.31820, 2026) (midday)
+
+- **Takeaway:** "OPSD is highly sensitive to its initial checkpoint and the type of privilege
+  information, which we jointly call initialization," and — across "hundreds of experiments
+  across model scales, SFT checkpoints, and types of privilege information" — the paper
+  "challenge[s] the common assumption that stronger students or teachers can lead to better
+  distillation." Two selection proxies: "problem-level complementarity, which measures how much
+  teacher outer performs the student," and per-token teacher-student divergence, whose role
+  flips with stage: "within a short SFT, low divergence reflects learnable supervision, but
+  once the model overfits, it instead indicates that little new to learn." Intervention:
+  "Low-Divergence SFT (LD-SFT)... upweights the tokens with relatively lower student-teacher
+  divergence," yielding "better OPSD than vanilla SFT, indicating that OPSD initializations
+  should be chosen or shaped for downstream distillation rather than for accuracy."
+- **Applies to us?** Yes — the warm-start axis gains its initialization-shaping rule: any future
+  relaxation stops asking "which checkpoint is strongest" and starts asking "which
+  initialization leaves learnable supervision" — PEAR's state-alignment logic [2602.01058]
+  measured pre-training, and the direct anti-thesis of the stronger-start assumption behind
+  exp048's warm start. The stage-flip (short-SFT low divergence = learnable; overfit low
+  divergence = nothing left to learn) is the pre-registration dial for a warm-start dose.
+  Caveats: single-turn reasoning; the privileged-information axis is teacher-side machinery we
+  do not have; "outer performs" reproduces a typo in the fetched abstract ("outperforms"); no
+  agentic or LoRA evidence.
+
+### Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks (Jupiter) (arXiv:2612.35406, 2026) (midday)
+
+- **Takeaway:** On hard problems — "where RLVR rarely receives positive reward... (e.g.,
+  problems the model cannot get correct in 64 attempts)" — a privileged self-teacher provides
+  dense supervision, "but on-policy self-distillation (on-policy SD) often fails on long
+  chain-of-thought tasks": "privileged information induces a distribution gap — the teacher
+  reasons very differently than the student, causing the student's reasoning to collapse," and
+  prior fixes (token-level similarity rewards) "are easily reward-hacked." Jupiter uses "the
+  frozen base model as a judge to reward traces that reason faithfully and match the student's
+  own thinking pattern"; "students trained from Jupiter surpass GRPO" on the hard-problem band,
+  "whereas on-policy SD and existing pedagogical-teacher methods cause reasoning collapse."
+  Two further findings: "once the self-teacher is trained in the right way, on-policy SD is not
+  required to learn from this teacher — supervised fine-tuning (SFT) on teacher traces becomes
+  a strong default," and "on-policy distillation from the SFT student back into the original
+  model mitigates the slight distribution shift SFT introduces and can outperform SFT alone on
+  out-of-distribution benchmarks."
+- **Applies to us?** Yes — the sharpest q≈0-band datapoint yet for what a (constraint-illegal)
+  self-teacher would buy: on problems the model cannot solve in 64 attempts — the
+  information-bound class — pattern-matched teacher traces beat GRPO where OPSD-style
+  conditioning collapses. It operationalizes EpiC's Epistemic Contrast Law [2612.40749] as a
+  frozen-base-model judge reward on thinking-pattern fidelity — the mechanism readout EpiC only
+  predicts. Its SFT-stronger-than-OPSD finding is a boundary condition on PASS@(k,T)'s SFT
+  regression [2604.14877], not a contradiction: the teacher here is pattern-matched to the
+  student and the claim is hard-band-specific. Recipe is illegal (teacher traces + SFT); the
+  transferable halves are the pattern-fidelity judge (computable from our own rollouts without
+  teacher tokens) and the hard-band gate — the same q≈0 trigger as NuRL's [2509.25666], and
+  the same 64-attempt logic as our pass@34 probe. Caveats: math reasoning; no agentic
+  evidence; single-author group.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1495,6 +1699,25 @@ with the sign-preserving advantage-modulation form [2607.28076] beside it.*
   the pending rulings on the table (privileged-context self-teaching; GRSD's stronger-model
   reflection judge re-raising rubric-scoring), and neither is tested at
   LoRA/partial-credit/25-turn scale.
+- **(2026-12-26 midday pass) The middle-path cluster is now complete enough to design against —
+  and it carries one shared, published risk.** All five queued leads verified and landed inside
+  the cluster: ReSD [2605.12741] supplies the rare-success regime (supervision defined with no
+  successful rollouts — HINT's G=1 property plus a persistent cross-trajectory lesson memory
+  that composes with re-banding), SD-Zero [2604.12002] the binary-reward → dense-supervision
+  primitive at Qwen3-4B, Skill-SD [2604.10674] and OPID [2606.26790] the skill-extraction pole
+  (both beaten by GRSD's policy-native reflection [2607.28076]), and RLSD [2604.03128] the
+  magnitude/direction division of labor (self-distillation sets update magnitudes, RLVR keeps
+  directions — GRSD's sign preservation from another construction). Jupiter [2612.35406] prices
+  the illegal pole on the q≈0 band (pattern-matched teacher traces beat GRPO where OPSD
+  collapses) and contributes the pattern-fidelity judge as its legal half. The shared risk,
+  published in the same month: self-conditioned privileged context — "a model-generated rollout
+  for the task, most strongly the model's own" — is the strongest thinking-collapse trigger
+  [2612.17319], so every self-conditioned member (SD-Zero, ReSD, HINT, GRSD) inherits a
+  pre-registration duty: effort must keep matching difficulty on the hard band. And the
+  warm-start rules gain their initialization-shaping corollary [2612.31820]: initializations
+  are chosen for downstream learnability, not accuracy — the anti-thesis of exp048's
+  stronger-start assumption. None of the eight is tested at 4B/LoRA/partial-credit/25-turn;
+  the local replication gap is unchanged.
 
 ## Open questions / gaps
 
@@ -1621,7 +1844,11 @@ with the sign-preserving advantage-modulation form [2607.28076] beside it.*
   privileged context (reference solutions or environment feedback) "does not reliably improve
   reasoning," and reflection contrast, not solution content, predicts benefit; a granted hint
   arm should pre-register a reflection-contrast readout alongside NuRL's gating hygiene. The
-  rubric-scoring ruling stays pending with no new evidence.*
+  rubric-scoring ruling stays pending with no new evidence.* *One-line update (2026-12-26
+  midday pass): Jupiter [2612.35406] supplies the rubric-scoring ruling's first self-family
+  judge datapoint — a frozen base model rewarding traces for thinking-pattern fidelity during
+  teacher training — but trace-level rewards during training remain trajectory supervision;
+  both rulings stay pending.*
 - *(2026-12-24 evening pass, unresolved)* No published analog of exp048's
   erasure-with-identical-re-convergence; the closest bracket is 2606.09932 (plasticity loss)
   + 2610.02781 (OPD init built upon, not erased). State locality [2605.22731] is the
@@ -1713,7 +1940,19 @@ with the sign-preserving advantage-modulation form [2607.28076] beside it.*
   (on-policy skill distillation with a stronger-model hindsight analyzer — the arm GRSD's
   ablation beats), Skill-SD [2604.10674], SD-Zero [2604.12002] (self-revision turning binary
   rewards into dense supervision), RLSD [2604.03128] (self-distilled RLVR, a GRSD baseline).
-  Fetch before citing.
+  Fetch before citing. *Update (2026-12-26 midday pass): all five fetched and verified —
+  registered as full entries above; the stronger-model-analyzer reading of OPID/Skill-SD
+  stayed an abstract-level flag (neither abstract states who extracts the skills). The
+  queued-leads queue is empty.*
+- *(2026-12-26 midday pass, new)* Transfer unknowns on this pass's eight entries: ReSD and
+  RLSD are "work in progress" with domains/scales unstated; SD-Zero is single-turn math/code
+  at binary rewards; Skill-SD, OPID, and ReSD leave who generates reflections/skills and LoRA
+  compatibility unstated; Jupiter and the initialization study are math reasoning only; none
+  of the eight touches 4B/LoRA/partial-credit/25-turn — the local replication gap is
+  unchanged. The thinking-collapse finding [2612.17319] converts into a pre-registration duty
+  for any middle-path trial: an effort-matching readout on the hard band (collapse "cuts most
+  where the model reasoned longest before training"), beside the breadth and cross-input
+  readouts already registered [2604.06268, 2612.19153].
 
 ## Verification notes
 
@@ -1820,3 +2059,20 @@ with the sign-preserving advantage-modulation form [2607.28076] beside it.*
   [2509.06948], Limit-of-RLVR [2504.13837], GiGPO (agentic-rl-methods), and Agent2 RL-Bench
   [2604.10547] (agent-driven RL pipeline engineering with an incidental SFT warm-up;
   snippet-seen only, synthetic-data territory).
+- Midday pass 2026-12-26: all eight new entries verified against arXiv abstract pages fetched
+  this pass (2605.12741, 2606.26790, 2604.10674, 2604.12002 v2, 2604.03128 v2, 2612.17319,
+  2612.31820, 2612.35406); quotes are taken directly from those pages. ReSD [2605.12741] and
+  RLSD [2604.03128] carry "Work in progress" comments fields; no venue is listed for any of
+  the eight; the "teacher outer performs the student" quote is reproduced from 2612.31820's
+  abstract with its typo intact (it means "outperforms"). The survey-nested SD-ZERO
+  [2604.00626] is now primary-verified; its teacher-free-cluster sibling SOD [2605.07725]
+  surfaced in search but was not fetched (stays survey-nested; teacher-based). Guided-OPD [2606.15912] surfaced in search and was
+  fetched: already registered in [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md)
+  with an excluded-as-recipe verdict and two transferable designs, so it is cross-referenced
+  here rather than re-entered; its compounding-drift warning is the multi-turn mechanism
+  behind PEAR's state-alignment axis [2602.01058]. Claims about GRSD-vs-Skill-SD/OPID and the
+  stronger-model skill-extraction reading are quoted from the already-registered GRSD entry
+  [2607.28076, full text fetched in the overnight pass], not from this pass's fetches. Checked
+  and excluded as already registered or cross-registered: none of the eight duplicates an
+  existing entry; RLSD resolves the EvoHint baseline cross-reference
+  (synthetic-data-and-environments.md).
