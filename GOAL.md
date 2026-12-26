@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-25
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
+last_edited: 2026-12-26
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-26 (midnight sync; #E077 decided — cost fix; stage-8 three parallel arms launched)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -12,7 +12,7 @@ rate** on the real AutomationBench Finance-100 benchmark under the locked eval p
 a checkpoint whose all-100 nine-block pass is **> 59.0% on a primary AND a fresh
 confirmation nine-block** (independent eval runs of the same checkpoint).
 
-## Baseline (as of 2026-12-25)
+## Baseline (as of 2026-12-26)
 
 - Current best: **exp083 s650** (stage 6, "K-v2" construct mix, from exp081 s520):
   two-run **42.7% / 0.787** (dev-50 44.2%, held-out-50 41.2%). SUPPORTED: +5.9 pass vs
@@ -50,28 +50,52 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   a breadth re-dose) and **information-bound** (vendor_1099 1/34, wave_client 3/34,
   xero_quote 0/34, financial_ratio 0/34, weekly_expense 0/34 — hint/stepping-stone
   candidates).
-- **Registered next (2026-12-25 afternoon):** the #E080+#E081 stage-8 build is
-  COMPLETE (739 rows: 426 hint-pair rows — 213 pairs across the five
-  information-bound families, hint-lift gold 0.96-1.00, fact-not-answer gate — plus
-  313 breadth rows — discovery enum_ids 129, pipe-table totals 109, fragment ladders
-  75; 135.8M generated tokens; 147/147 build tests pass; leak gates ≤ 0.45/0.18); a
-  routing probe of the pooled stage-8 rows on exp083 s650 is running (measurement
-  class). #E080's registered bars stand: two-run pass +3.0 [+1, +6] predicted;
-  adoption requires breadth R3 ≥ 0.9x in both runs. #E077 — soft-cap arm LAUNCHED ~15:50 UTC when the human's answer released
-  the bounded hold (exp085 = the stage-7 design + a pc soft-cap on failing rollouts
-  only, θ 0.65 / β 0.12, steps 651-780); early training signal at step 710:
-  turn-cap share 0.0% over 15 steps (the stage-7 arm: 18-21%), turns 10.5 vs 16-19,
-  reward 0.90 — the paired s780 read decides (guards: reads/R1 ≥ 0.9x, cap ≤ 12%
-  both runs, random-reward control). #E078 (GiGPO-style credit) stays dead per its
-  free pre-check.
+- **Stage-8 build COMPLETE and probe-routed (2026-12-25):** 739 rows — 426
+  hint-pair rows (213 pairs across the five information-bound families;
+  hint-lift gold 0.96-1.00; fact-not-answer gate) + 313 breadth rows (discovery
+  enum_ids 129, pipe-table totals 109, fragment ladders 75); 135.8M generated
+  tokens; 147/147 build tests; leak gates ≤ 0.45/0.18. The routing probe on
+  exp083 s650 cut the totals/ladder doses (mostly already probe-solved: 109 → 9
+  and 75 → 8 rows kept) — that hypothesis rests on the kept rows plus the twin
+  carry; hints are the main new-information lever. #E080's registered bars stand:
+  two-run pass +3.0 [+1, +6] predicted; adoption requires breadth R3 ≥ 19.2
+  (0.9x of s650's 21.28) in BOTH nine-blocks.
+- **#E077 decided (2026-12-25 evening) — the soft cap is a cost fix, not a pass
+  fix.** Paired s780 read vs the stage-7 arm: r9f **43.2% / 0.779 / 117.6
+  failed** (pass +0.8 n.s., pc +0.017 rl*, failed −10.9 rl*), r9c **44.8% /
+  0.779 / 114.4** (pass +2.3 n.s., pc +0.018 rl*, failed −14.0 rl*) → two-run
+  **44.0%** with the stage-7 data — at/above the base's 42.7, but n.s., and the
+  freed turn budget did not convert to passes: cap-hitting rollouts fail on
+  content, they just fail faster/cleaner. Cap goal MET: turn-cap share **2.9% /
+  ~3% vs the paired arm's 22% (7.6x crush)**. Guards: reads held barely (R3
+  0.93x); the enumeration guard **breached** (R1 quotes 2.33 vs 4.50 = 0.52x —
+  the pre-registered suppression warning); recipient restraint recovered (R6
+  51.9% vs 29.6%). **NOT adopted into stage 8** (its R1 suppression risks
+  exactly the breadth stage 8 restores); parked as a stage-9 flank candidate
+  once breadth is back. exp083 s650 stays the best confirmed; #E078
+  (GiGPO-style credit) stays dead per its free pre-check.
+- **Stage 8 RUNNING as three parallel arms (launched 2026-12-25 ~23:15 UTC under
+  the human's max-parallelism + parallel-experiments authorization):**
+  **exp086 = #E080+#E081 composed** — hints 12% (310 rows: 71 frontier + 84
+  stuck primaries + 155 hinted twins) over the breadth re-dose (anchor8 40%,
+  knever 10%, twin 9%, replay 8%, discovery 8%, totals 6%, ladders 4%, stuck 3%),
+  from exp083 s650, steps 651-780, dedicated lane, lr 4e-5 / 8192 / GDN r16 /
+  pc; **exp087 = #E082 no-hints control** (exp086 minus the hints source — any
+  exp086 − exp087 gap on the hint families' dev analogs is the hint effect);
+  **exp088 = #E083 soft-cap stack** (exp086 + the #E077 soft cap on the two
+  cap-heavy sources — tests stacking the cost fix without the R1 suppression).
+  Both nine-block eval watchers armed for the composed arm.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
-  standing reward — dense per-assertion partial credit, episode-level — is confirmed
-  load-bearing against the vault's literature (sparse terminal rewards predict
-  exactly the observed breadth collapse). Not yet pre-registered: a breadth-tied
-  step-credit arm (SCPO sibling-referenced new-progress credit / DARS
-  dependency-discounted step credit) as a stage-9 or stage-8 flank = #E080 data +
-  rule-based step credit anchored to pc, under the R3 guard; implementation evidence
-  at 4B pc-GRPO requested from the literature (loop question routed 2026-12-25).
+  standing reward — dense per-assertion partial credit, episode-level — is
+  confirmed load-bearing against the vault's literature (sparse terminal rewards
+  predict exactly the observed breadth collapse). The follow-up loop question
+  (SCPO/DARS step-credit implementation at 4B pc-GRPO) was answered by the
+  vault's evening RL pass: mechanics now implementation-grade, and the
+  budget-aware sigmoid-overspend finding validates #E077's ramp shape. Not yet
+  pre-registered: a stage-9 flank = stage-8 winner + rule-based SCPO
+  new-progress step credit anchored to pc (+ expanded hint pairs, which install
+  the successful siblings SCPO needs), under the R3 guard — logged for the
+  cycle-5 strategy.
 
 ## Constraints
 
@@ -147,3 +171,12 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   churn cut without suppressing passing rollouts so far); the stage-8 build completed
   (739 rows, all hint-lift gates pass) and its routing probe runs. No new best —
   exp083 s650 (42.7%) holds; bar and gap unchanged (+16.3).
+- **2026-12-26 (midnight):** #E077's paired s780 read landed — the soft cap
+  crushed churn (cap 22% → 2.9%/~3%, failed −10.9/−14.0 rl*, pc +0.017/+0.018
+  rl*) at flat pass (two-run 44.0%, +0.8/+2.3 n.s.): a cost fix, not a pass fix,
+  with the R1 enumeration guard breached (0.52x) → NOT adopted into stage 8;
+  parked as a stage-9 flank candidate. Stage 8 launched ~23:15 UTC as THREE
+  parallel arms — exp086 (composed #E080+#E081), exp087 (#E082 no-hints
+  control), exp088 (#E083 soft-cap stack) — under the human's
+  parallel-experiments authorization; the R3 ≥ 19.2 adoption gate is live. No
+  new best — exp083 s650 (42.7%) holds; bar and gap unchanged (+16.3).

@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-25
+last_edited: 2026-12-26
 ---
 
 # Research — literature index
@@ -821,6 +821,14 @@ sync).
    arXiv:2602.03143) — so the hint share (10-15%, composed odds 0.15-0.25) is a
    schedulable dial, with hint reliance (arXiv:2604.00698) as the no-hint-twin
    readout. None measures reads-style breadth in a composed mix; R3 still gates.
+   *Update (2026-12-26 midnight sync — local read):* the R3 gate is now live on
+   a running arm — stage 8 launched ~23:15 UTC as exp086 (hints 12% + breadth
+   re-dose) with the exp087 no-hints control (#E082) and exp088 soft-cap stack
+   (#E083) as registered flanks; adoption requires R3 ≥ 19.2 in both
+   nine-blocks. The build-time routing probe was AOVO's attribution-gated
+   reallocation in miniature: rows the s650 policy already solved were cut
+   before funding (totals 109 → 9, ladders 75 → 8 kept), concentrating the mix
+   on the information-bound hint rows.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -981,6 +989,11 @@ sync).
    supplies the authoring-time gate (counterfactual lift over an unguided
    continuation); placement, conditioning, and gating are design splits #E081
    can adopt without new machinery classes (synthetic-data-and-environments.md).
+   *Update (2026-12-26 midnight sync):* #E081 is live — the granted hint arm
+   runs as 12% of exp086's mix with the exp087 (#E082) no-hints control
+   isolating its effect on the hint families' dev analogs; the PATH-GRPO
+   prompt-placed vs teacher-chosen-restart-turn placement split is now the
+   named follow-up readout for the post-launch cycle.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -1267,6 +1280,14 @@ sync).
     rollout groups), improving accuracy while cutting calls at
     Qwen2.5-3B/7B/Llama3.1-8B — the condition-by-difficulty rule #E077 needs,
     on the tool axis; the failing-only turn condition stays novel.
+    *Update (2026-12-26 midnight sync — local read):* #E077's paired s780
+    result confirms the risk side on our own stack: the failing-only soft cap
+    crushed cap-share 22% → 2.9% and failed −10.9/−14.0* at flat pass (two-run
+    44.0%, n.s.) — the cost-fix outcome — while the R1 enumeration guard
+    breached (0.52x), exactly the search suppression the collapse-signature
+    and difficulty-conditioning papers predict; the stage-9 flank candidate
+    should adopt EAPO-style difficulty conditioning / ALP's solve-rate gate
+    before re-testing.
 14. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).

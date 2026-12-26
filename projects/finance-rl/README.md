@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-25
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
+last_edited: 2026-12-26
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-26 (midnight sync; #E077 decided — cost fix; stage-8 three parallel arms launched)
 ---
 
 # finance-rl — current status
@@ -21,7 +21,7 @@ into training prompts for probe-confirmed never-pass families (never eval prompt
 every hint row ships a no-hint twin). Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-25)
+## Status (2026-12-26)
 
 - **Current best — exp083 s650** (stage 6, "K-v2" construct mix; 130 steps from
   exp081 s520; LoRA r16, lr 4e-5, pc reward; fully RL): **two-run 42.7% pass / 0.787
@@ -67,23 +67,40 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   financial_ratio 0/34 (embargo form) — the #E081 hint candidates. Branch pricing:
   continue alone recovers the optimization-bound class (~+1.5-2 dev task-eq); hints
   target the information-bound class (~4 tasks).
-- **In flight (2026-12-25 afternoon):** the #E080+#E081 stage-8 build is COMPLETE —
-  739 rows: 426 hint-pair rows (213 pairs across the five information-bound
-  families — exemption / search-strategy / bump-rule / embargo / table-totals;
-  hint-lift gold 0.96-1.00 on all five; fact-not-answer gate enforced) + 313
-  breadth rows (discovery enum_ids 129, pipe-table computed-aggregate totals 109,
-  fragment ladders 75); 135.8M generated tokens, 147/147 build tests, leak gates
-  ≤ 0.45/0.18; a routing probe of the pooled rows on exp083 s650 is running.
-  #E077 soft-cap arm LAUNCHED ~15:50 UTC (the ruling released its bounded hold):
-  exp085 = the stage-7 design + a pc soft-cap on failing rollouts only
-  (θ 0.65 / β 0.12), steps 651-780; early signal at step 710 — training turn-cap
-  share 0.0% over 15 steps (the stage-7 arm: 18-21%), turns 10.5 vs 16-19, reward
-  0.90; the paired s780 read decides (guards: reads/R1 ≥ 0.9x, cap ≤ 12% both
-  runs, random-reward control). #E078 (GiGPO-style anchor-state credit) stays dead
-  per its free pre-check. A human-prompted reward-avenue audit (~18:45 UTC)
-  confirmed the dense per-assertion pc reward as load-bearing and named the
-  not-yet-registered next lever: #E080 data + a rule-based SCPO/DARS step-credit
-  component anchored to pc, under the R3 guard.
+- **#E077 decided (2026-12-25 evening) — the soft cap is a cost fix, not a pass
+  fix.** Paired s780 read vs the stage-7 arm (both exp084-lineage, steps 651-780):
+  r9f **43.2% / 0.779 / 117.6 failed** (pass +0.8 n.s., pc +0.017 rl*, failed
+  −10.9 rl*), r9c **44.8% / 0.779 / 114.4** (pass +2.3 n.s., pc +0.018 rl*,
+  failed −14.0 rl*) → two-run **44.0%** with the stage-7 data — at/above the
+  base's 42.7 but n.s.; the freed turn budget did not convert to passes
+  (cap-hitting rollouts fail on content, they just fail faster/cleaner). The cap
+  goal MET: turn-cap share **2.9% / ~3% vs the paired arm's 22% (7.6x crush)**.
+  Guards: the reads guard held barely (R3 0.93x ≥ 0.9x); the enumeration guard
+  **breached** (R1 quotes 2.33 vs 4.50 = 0.52x — the pre-registered suppression
+  warning); recipient restraint recovered (R6 51.9% vs 29.6%). **NOT adopted
+  into stage 8** (the R1 suppression risks exactly the breadth stage 8 restores);
+  parked as a stage-9 flank candidate once breadth is back. #E078 (GiGPO-style
+  anchor-state credit) stays dead per its free pre-check.
+- **In flight (2026-12-25 evening): stage 8 RUNNING as three parallel arms**
+  (launched ~23:15 UTC under the human's max-parallelism +
+  parallel-experiments authorization): **exp086 = #E080+#E081 composed** —
+  hints 12% (310 rows: 71 frontier + 84 stuck primaries + 155 hinted twins) over
+  the routed breadth re-dose (anchor8 40%, knever 10%, twin 9%, replay 8%,
+  discovery 8%, totals 6%, ladders 4%, stuck 3%), from exp083 s650, steps
+  651-780, dedicated lane, lr 4e-5 / 8192 / GDN r16 / pc; adoption requires
+  breadth R3 ≥ 19.2 (0.9x of s650's 21.28) in BOTH nine-blocks; predicted +3.0
+  [+1, +6] two-run. **exp087 = #E082 no-hints control** (exp086 minus the hints
+  source; isolates the hint effect on the hint families' dev analogs) and
+  **exp088 = #E083 soft-cap stack** (exp086 + the #E077 soft cap on the two
+  cap-heavy sources — stacks the cost fix without the R1 suppression if the
+  stage-8 data restores breadth). The build's routing probe cut the totals/ladder
+  doses (109 → 9 and 75 → 8 kept — mostly already solved by s650), so hints are
+  the main new-information lever; both nine-block eval watchers are armed. A
+  human-prompted reward-avenue audit (~18:45 UTC) confirmed the dense
+  per-assertion pc reward as load-bearing; the vault's evening RL pass answered
+  the SCPO/DARS implementation question, and the stage-9 flank (stage-8 winner +
+  SCPO new-progress step credit + expanded hint pairs, under the R3 guard) is
+  logged for the cycle-5 strategy.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -139,6 +156,12 @@ Per-experiment evidence and detail: [findings.md](findings.md).
   static all-100 ceiling 58% < the 59.0% bar; 6 of 26 dev never-pass tasks are
   unpassable as specified (no send tool granted, serializer hides a needed field,
   unnamed channel + exact-match lookup) — dev ceiling ~44/50.
+- **Turn-cap waste is a cost problem, not a capability lever.** The #E077
+  failing-only soft cap crushed cap-share 7.6x (22% → ~3%) and failed-counts
+  (−10.9/−14.0 rl*) at flat pass (two-run 44.0%, n.s.): freed turn budget does
+  not convert to passes — cap-hitters fail on content, faster. The ride-along
+  cost is search suppression (enumeration 0.52x), so adoption needs
+  difficulty-aware conditioning.
 - **DATE failures are decode + source priority.** Written-date rungs solve 79-84% vs
   3-8% for epoch-timestamp rows; fixing decode alone moved no pass — decode + narrative
   anchors did (decode 31% → 84%; host-clock reverts 26% → 8%).
@@ -198,13 +221,13 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 
 ## Next steps
 
-- **Stage 8 (#E080+#E081) is unblocked and built:** the human granted the composed
-  continue+hints path; the 739-row build passed all gates and its routing probe on
-  exp083 s650 is in flight — training launches from the probe's routing.
-- **#E077 soft-cap arm is RUNNING** (launched ~15:50 UTC when the ruling released
-  the bounded hold): the paired s780 read decides against the pre-registered guards
-  (reads/R1 ≥ 0.9x, cap ≤ 12% both runs, random-reward control); early training
-  signal is favorable — churn cut without suppressing passing rollouts so far.
+- **Stage 8 (#E080+#E081) is RUNNING** as exp086 (dedicated lane), with the #E082
+  no-hints control (exp087) and #E083 soft-cap stack (exp088) as registered
+  flanks; the paired nine-block reads decide against the pre-registered bars
+  (adoption: breadth R3 ≥ 19.2 in both runs; predicted +3.0 [+1, +6] two-run).
+- **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
+  not adopted into stage 8; stage-9 flank candidate once breadth is restored
+  (its 44.0% two-run noted, R1 suppression to fix first).
 - **Pending human rulings** (updated 2026-12-25): the bar — 59.0% flat vs GLM-5.3's
   nine-block mean (56.9%); averaging two RL-trained adapters (default until ruled:
   no); the model-serving budget (unstated). Hint authoring is GRANTED (see Status).
@@ -212,5 +235,6 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   composed continue+hints path is priced ~0.15-0.25 to clear the bar by Dec 28
   (continue alone ~0.02-0.05) — the hints/decoupling tails are now the live branch.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
-  pre-registered trigger — r16 stays unless stage gains stall);
+  pre-registered trigger — r16 stays unless stage gains stall); the #E077 soft cap
+  (stage-9 flank once breadth is restored; needs an R1-safe conditioning rule);
   between-training-seed variance (never measured; largest unquantified uncertainty).

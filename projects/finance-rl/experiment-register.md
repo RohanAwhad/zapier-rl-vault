@@ -1,14 +1,14 @@
 ---
-last_edited: 2026-12-25
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-25 (afternoon sync; hint ruling granted, #E077 launched, stage-8 build complete)
+last_edited: 2026-12-26
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (midnight sync; #E077 decided, stage-8 arms #E080-#E083 running)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E081 span 2026-10-03 → 2026-12-25
+from the private append-only register. Ids #E001–#E083 span 2026-10-03 → 2026-12-25
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 79 recorded entries. Run ids (exp002–exp087) are the training/eval arms;
+there are 81 recorded entries. Run ids (exp002–exp088) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -118,11 +118,13 @@ E required content, F required record. Eval protocol and decision rules:
 | #E074 | — | KILLED (not funded) | Visible-twin attribution arm (hidden facts named in the prompt; planned exp084) — the share-rule probe read negative, so it was not funded | — |
 | #E075 | s7 build | RUNNING | Stage-7 construct build — table-totals, unstated exemptions, authorized twins + date-scope, search-quality, date-window holds; B5 folded (GLM itself solves 1-day-boundary lapsed holds at ~5%) | — (build in progress) |
 | #E076 | exp084 | RUNNING | Stage 7 from exp083 s650 (9-source mix, 130 steps; pre-registered +7 [+3, +11] two-run): HARM-C cap-share trigger fired ~s677 → forced s672 eval in flight; decision reads at s780 | — (pending) |
-| #E077 | exp085 | PLANNED | Soft-cap shaping (pc − β·ramp(turns) on failing rollouts only; eval untouched), paired vs #E076 — patches ready, awaiting a free training lane | — |
+| #E077 | exp085 | DONE | Soft-cap shaping (pc − β·ramp(turns) on failing rollouts only; eval untouched), paired vs #E076: r9f 43.2% / 0.779 / 117.6, r9c 44.8% / 0.779 / 114.4 → two-run 44.0%; cap 22% → 2.9%/~3% (7.6x), failed −10.9/−14.0 rl*, pc +0.017/+0.018 rl*, pass flat (+0.8/+2.3 n.s.); R1 enumeration guard breached (0.52x) — a cost fix, not a pass fix | Cap goal MET; NOT adopted into stage 8 — stage-9 flank candidate |
 | #E078 | exp086 | KILLED (not funded) | GiGPO anchor-state credit: a free pre-check on existing traces failed the shared-anchor bar (the policy is high-entropy from turn 1) — not funded, recorded dead | — (killed by pre-check) |
 | #E079 | s650 probe | DONE | pass@k residue probe (7 tasks × 16 fresh rollouts, pooled with the nine-blocks → pass@34): optimization-bound — payroll_variance 33/34 (solved at k=16), contract_billing 22/34; information-bound — vendor_1099 1/34, wave_client 3/34, xero_quote 0/34, weekly_expense 0/34, financial_ratio 0/34 | EXPLORATORY (measurement; the pre-registered mapping is the verdict) |
-| #E080 | exp087 | PLANNED (blocked) | Stage-8 breadth re-dose from exp083 s650: discovery rows 15-20% (the only measured breadth-payer), anchor share below 50%, stage-7 twin winners kept, pipe-table computed-aggregate totals dose, fragment-ladder sweeps, profiles dropped per their falsifier; prediction +3.0 [+1, +6]; adoption requires breadth R3 ≥ 0.9x in BOTH runs | — (launch gate: the human's "continue") |
-| #E081 | — | PLANNED (dormant) | Hint-bearing training-prompt variants for the probe-confirmed information-bound residue (vendor_1099, wave_client, xero_quote); every variant ships a no-hint twin; leak gates; default NO until the ruling — SOAR stepping stones are the compliant fallback | — (dormant behind the ruling) |
+| #E080 | exp086 | RUNNING (composed with #E081) | Stage-8 breadth re-dose from exp083 s650 (launched ~23:15 UTC under the human's authorization): hints 12% + discovery/anchor/twin/replay mix (anchor8 40%), steps 651-780, dedicated lane; probe routing kept totals 9 / ladders 8 rows; prediction +3.0 [+1, +6]; adoption requires breadth R3 ≥ 19.2 (0.9x) in BOTH runs | — (pending) |
+| #E081 | exp086 | RUNNING (composed with #E080) | Hint-bearing training-prompt variants for the probe-confirmed information-bound residue — GRANTED 2026-12-25: 310 hint rows at 12% of the stage-8 mix (71 frontier + 84 stuck primaries + 155 hinted twins); every hint row ships a no-hint twin; leak gates; hint-lift gold 0.96-1.00; isolated by the #E082 no-hints control | — (pending) |
+| #E082 | exp087 | RUNNING | No-hints control (exp086 minus the hints source; hint share → anchor8), spot lane — any exp086 − exp087 gap on the hint families' dev analogs is the hint effect; registered at launch per the parallel-experiments authorization | — (pending) |
+| #E083 | exp088 | RUNNING | Stage-8 + soft-cap stack (exp086 + the #E077 pc soft-cap on the two cap-heavy sources, θ 0.65 / β 0.12) — tests whether the cost fix stacks with the breadth re-dose without the R1 suppression; registered at launch | — (pending) |
 
 ## Experiment families
 
@@ -184,8 +186,10 @@ E required content, F required record. Eval protocol and decision rules:
   the active goal is beating GLM-5.3's 59.0% single-run pass (its nine-block
   mean is 56.9%), with stage 7 (#E076) refuted on the primary (a zero-sum
   reallocation: never-pass gains offset by breadth/completion costs), stage 8
-  (#E080) blocked behind the human's gate, soft-cap shaping (#E077) held under a
-  bounded-courtesy ruling, and GiGPO credit (#E078) killed by a free pre-check.
+  (#E080+#E081) running as three parallel arms with its flanks (#E082 no-hints
+  control, #E083 soft-cap stack), soft-cap shaping (#E077) decided as a cost
+  fix (stage-9 flank candidate), and GiGPO credit (#E078) killed by a free
+  pre-check.
 
 ## Notes
 
@@ -194,7 +198,9 @@ E required content, F required record. Eval protocol and decision rules:
   shown here as DONE).
 - Run ids are chronological within eras but were amended (#E038 exp050→exp051;
   #E039 rank-128→lr-4e-5 before running) and occasionally shared (#E022/#E024
-  under exp036; #E033/#E036 under exp046); the entry id is canonical.
+  under exp036; #E033/#E036 under exp046); the entry id is canonical. The #E083
+  entry id (exp088, the stage-8 soft-cap stack) collides with the exp083 run id
+  (the stage-6 best checkpoint) — the entry id is canonical here too.
 - October-era single-run numbers and December-era nine-block means are not
   comparable: the same checkpoint (exp07 s210) moved pc 0.621 → 0.592 between
   single runs, and two nine-blocks of one checkpoint differ up to ~5 pts pass.
@@ -261,3 +267,23 @@ E required content, F required record. Eval protocol and decision rules:
   named a not-yet-registered stage-9/flank candidate: #E080 data + rule-based
   SCPO/DARS step credit anchored to pc, under the R3 guard (implementation evidence
   requested from the vault's literature, 2026-12-25).
+- **2026-12-26 (midnight):** #E077 decided on its paired s780 read — cap goal MET
+  (turn-cap share 2.9% r9f / ~3% r9c vs the stage-7 arm's 22%, a 7.6x crush;
+  failed −10.9/−14.0 rl*; pc +0.017/+0.018 rl*), pass flat (+0.8/+2.3 n.s.;
+  two-run 44.0% / r9f 43.2 / r9c 44.8 — at/above the base s650's 42.7 with the
+  stage-7 data): a cost fix, not a pass fix. The reads guard held barely (R3 0.93x)
+  and the enumeration guard BREACHED (R1 quotes 2.33 vs 4.50 = 0.52x — the
+  pre-registered suppression warning); recipient restraint recovered (R6 51.9% vs
+  29.6%). NOT adopted into stage 8; parked as a stage-9 flank candidate.
+- **2026-12-26 (midnight):** run-id corrections at launch — #E080's
+  pre-registration named exp087; the launched composed arm is **exp086** (hints
+  12% + breadth re-dose, dedicated lane, ~23:15 UTC, steps 651-780 from exp083
+  s650), **exp087** became the #E082 no-hints control, and **exp088** the #E083
+  soft-cap stack; all three registered at launch per the human's
+  parallel-experiments authorization. Probe routing cut the stage-8 totals/ladder
+  doses (109 → 9 and 75 → 8 rows kept — mostly already solved by s650), leaving
+  hints as the main new-information lever. The vault's evening RL pass answered
+  the SCPO/DARS loop question (mechanics implementation-grade); the loop logged
+  the stage-9 candidate — stage-8 winner + SCPO new-progress step credit +
+  expanded hint pairs — for cycle-5 strategy. Entry count 79 → 81 (#E082, #E083);
+  run ids now exp002–exp088.
