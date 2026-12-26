@@ -498,6 +498,38 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   parameterization is unstated in the abstract (LoRA-vs-full in the RL arm unverified —
   flagged); workshop paper.
 
+### On-Policy Attention Linearization (OPAL) ([arXiv:2609.31947](https://arxiv.org/abs/2609.31947), 2026) (new, evening)
+
+- **Takeaway:** Distilled hybrid models — most softmax layers replaced by linear
+  attention; their students retain 9 of 36 full-attention layers and use "Gated
+  DeltaNet (GDN) as the linear attention layer" (paper HTML, Table 5; flagged —
+  abstract says only "linear attention") — "often collapse on long-context
+  retrieval and reasoning tasks, particularly when operating in thinking mode,"
+  because "linear attention layers must compress context into a fixed-size
+  state, their errors compound over long sequences. As off-policy distillation
+  never teaches the student model to recover from this drift, tasks that
+  necessitate longer sequence lengths become especially challenging." OPAL has
+  "the hybrid attention student sample its own long-context trajectories and
+  receive[] dense supervision from the frozen full-attention teacher"; applied
+  to Qwen3-4B and MiMo-7B-RL-0530 it recovers "87-94% of full-attention
+  performance on commonsense reasoning, 100% on needle-in-a-haystack (NIAH)
+  retrieval, and 83-93% on mathematical reasoning with only 3B training tokens,"
+  without SFT or RLVR.
+- **Applies to us?** Yes — mechanism and warning, not recipe. (a) Independent
+  confirmation that recurrent-state drift compounds over long sequences and that
+  recovery from it is an *on-policy learning problem*: "the student is never
+  explicitly trained to recover from states induced by its own mistakes" under
+  off-policy supervision. Our online GRPO rollouts are the only constraint-legal
+  channel through which our GDN-hybrid policy learns to operate under its own
+  drift — which short probes and static evals never exercise. (b) Their fix
+  (frozen full-attention teacher) is banned under FULLY-RL, so the paper prices
+  the risk instead: a hybrid never trained on its own long-horizon drift fails
+  late-episode retrieval in ways brief evaluations miss. (c) Provenance flag:
+  their students are *converted* hybrids (full-attention Qwen3-4B/MiMo-7B with
+  attention layers replaced by GDN), not the shipped GDN-hybrid base we train;
+  no LoRA, no RL, no partial credit — the distillation-side complement to the
+  alphaXiv study's RL-side account of the same drift.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -582,6 +614,19 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   math RLVR but beats it in tool-calling post-training by preserving pretrained
   agentic behavior — so for our staged curriculum on a post-trained base, the adapter
   is now the evidence-backed choice, not the storage compromise.
+- **(Evening pass) The GDN-drift picture now has all three training-type views — and
+  one shared lesson.** Pretraining-side state growth (GDN-2/KDA+), RL-side
+  recurrent-state drift under unstable GRPO (the alphaXiv study), and now
+  distillation-side compounding drift with on-policy recovery (OPAL, 2609.31947
+  above) all point the same direction: hybrid long-context failure is a *state-drift*
+  phenomenon whose repair must be exercised on-policy, not architected — off-policy
+  supervision never demonstrates recovery from self-induced drift. For our stack that
+  is an argument that online GRPO over full 25-turn episodes is not just the training
+  method but the *protective* mechanism for the hybrid base, and that any curriculum
+  or eval change shortening effective episode length silently removes the only channel
+  that teaches drift recovery. OPAL's teacher-supervised fix is banned for us, so the
+  residual risk is quantified, not repaired: watch late-episode recall in our traces
+  before attributing failures to capacity or reward.
 
 ## Open questions / gaps
 
@@ -616,6 +661,13 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   null; no new postings beyond the alphaXiv study and the architecture-context papers
   already ingested. Recurrent-layer-target rank/LR guidance and partial-credit
   multi-turn evidence on hybrid bases both remain missing.)*
+  *(Evening pass 2026-12-25: the cluster gained its distillation-side anchor —
+  OPAL (arXiv:2609.31947, full entry above) shows linear-attention long-context
+  collapse is an on-policy-recovery problem ("off-policy distillation never teaches
+  the student model to recover from this drift"), on students whose GDN layers are
+  converted from full-attention teachers rather than our shipped hybrid. RL-side
+  long-run dynamics under partial-credit multi-turn rewards remain unstudied — the
+  25-turn/712-assertion readout stays ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -673,3 +725,12 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   come from the paper body (Appendix D), not the abstract — verified against the HTML
   this pass. Same-run LoRA-checkpoint averaging under verifiable rewards and intruder
   dimensions under RL remain open from prior passes.
+- **Evening-pass leftovers (2026-12-25):** HALO
+  ([arXiv:2612.33231](https://arxiv.org/abs/2612.33231); abstract fetched) —
+  block-diffusion adaptation of GDN hybrids; notes GDN "suffers from state
+  degradation across heavily masked tokens," a third independent instance of
+  GDN state-degradation sensitivity (pretraining-side GDN-2/KDA+, RL-side
+  alphaXiv, decoding-side HALO), but its fix is lightweight SFT for parallel
+  decoding — architecture context only, not ingested as a full entry. A
+  "harness adapters" result (small LoRAs over a frozen base, async GRPO) surfaced
+  via a secondary weekly-roundup blog with no locatable primary — not ingested.

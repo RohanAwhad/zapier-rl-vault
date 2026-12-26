@@ -40,7 +40,7 @@ landscape, midday, and evening passes and in the midday and evening landscape
 re-checks; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
 passes;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
-2026-12-25 morning and midday architectures passes; tool-use-training in the
+2026-12-25 morning, midday, and evening architectures passes; tool-use-training in the
 2026-12-25 morning and afternoon tools passes; prompt-optimization in the
 2026-12-25 morning and afternoon passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
@@ -54,15 +54,15 @@ morning, and afternoon passes; synthetic-data-and-environments in the
 | [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) | Difficulty banding and re-banding mechanics, stage-boundary data refresh, the ~50%-pass-rate informative regime, sequencing nulls, partial-credit traps in filters, zero-variance group repairs, q≈0 stepping-stone scaffolds, prompt-side hint curricula for q≈0 families (privileged-sampler hints, adaptive scaffold revision, self-hint adaptive curricula, hint-reliance and affinity instrumentation, minimal-sufficient hint content, fading/withdrawal schedules), capability-retention repairs for staged curricula (correct-set turnover, prompt replay, retention terms, entrance narrowing), re-banding cadence estimators (difficulty-conditioned staleness budgets, policy-improvement bandit curators, two-timescale scheduling, manifold-structured Bayesian sampling), retention measurement (sample-wise forgetting transitions, capability-level forgetting, useful-diversity directions, multi-stage agent continual learning), staged reward-component ladders, difficulty-conditioned entropy regularization | 2026-12-25 | 58 |
 | [distillation-and-warm-start.md](distillation-and-warm-start.md) | What SFT/distillation would add and what RL erases (plasticity, endogenous forgetting, state-locality, Stage-1 entropy regime, parameter-update sparsity and identical-convergence mechanics, OOD forgetting-and-recovery, linear-dynamics init-insensitivity); the RLVR-as-amplifier debate and its agentic counter-evidence (PASS@(k,T) full-text; hindsight-credentialed OPD beating RL at Qwen3-4B); constraint-legal middle paths (feedback-conditioned self-distillation incl. agentic feedback modeling, teacher-free on-policy distillation incl. epistemic-contrast variants, replay-as-RL-efficiency vs replay-as-supervision, teacher-free hindsight credit over rollout trees, hindsight-relabeled self-trace supervision, teacher-simulated worlds as an environment-channel warm-start axis, outcome-corrected teacher targets at student-uncertainty prefixes); pass@k residue-probe interpretation (optimization-bound vs information-bound); published shapes for the pending rulings (self-generated hints + reflection-contrast precondition, self-trace replay, RLVR merging fragility, SFT-vs-RL regime routing, a replicated 4B/LoRA tool-agent ablation cautioning single-run RL gains, the OPSD primary) | 2026-12-25 | 54 |
 | [glm-qwen-recipes.md](glm-qwen-recipes.md) | Frontier training recipes (Qwen, GLM, Nemotron lineages): the reference model's environment-scaling mechanism, verifier triads, optimizer knobs (CISPO/IcePop origins, ENTR, DPPO, a no-trust-region arm), AutomationBench-scoring lineages (Kimi K3 / K3.1 Pro, DeepSeek-V4), small-scale calibration points, the fully-RL Qwen3.5 recipe family (DR-Tulu2, FrogNano, OpenFrogNano, Tmax with 2B-27B brackets, plus a no-SFT test-time-scaling recipe), a fully-RL Qwen3.8-27B robot-agent recipe with the first environment-diversity-at-fixed-compute ablation (PRIME), Nemotron-Labs Cascade-3, a GLM-base serial-recipe reproduction (Rufus-Air), and expert-vs-generalist recipe shapes | 2026-12-25 | 34 |
-| [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR (incl. recurrent-state instability mechanisms and SFT-vs-RL fine-tuning-type fragility); PEFT-method evaluations under RLVR, effective-rank maximization, spectral preconditioning, rank×LR scaling; first controlled LoRA-r16 multi-turn partial-credit agent study (coverage-vs-targeting credit geometry) and tool-domain LoRA-vs-full evidence | 2026-12-25 | 26 |
+| [lora-peft-for-rl.md](lora-peft-for-rl.md) | LoRA rank capacity under policy-gradient RL, GRPO-baseline spectral concentration, module coverage, sequential-stage failure modes, merge limits; GatedDeltaNet/linear-attention hybrids under RLVR (incl. recurrent-state instability mechanisms, SFT-vs-RL fine-tuning-type fragility, and distillation-side on-policy-recovery evidence); PEFT-method evaluations under RLVR, effective-rank maximization, spectral preconditioning, rank×LR scaling; first controlled LoRA-r16 multi-turn partial-credit agent study (coverage-vs-targeting credit geometry) and tool-domain LoRA-vs-full evidence | 2026-12-25 | 27 |
 | [prompt-optimization.md](prompt-optimization.md) | GEPA/DSPy-style prompt search, system-prompt design for tool agents, prompt search vs RL (incl. joint/interleaved and after-RL sequencing), the conditions under which optimized prompts transfer vs overfit, selection-statistics audits of reported gains, evaluation-budget spending under noise, and agent-loop flailing/termination mechanics | 2026-12-25 | 37 |
-| [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL, multi-turn trace reliability, per-turn interleaved deliberation in tool loops, information-theoretic view of zero-variance groups | 2026-12-25 | 27 |
+| [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects, overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL (incl. cross-turn reasoning-persistence allocation in multi-turn agents), multi-turn trace reliability, per-turn interleaved deliberation in tool loops, information-theoretic view of zero-variance groups | 2026-12-25 | 28 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline | 2026-12-25 | 37 |
-| [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence, RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 25 |
+| [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split, diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure), RL plumbing failure modes; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-25 | 26 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-25 | 37 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; the breadth-unrewarded gap | 2026-12-25 | 44 |
 
-Counting rule: "papers" is the number of full template entries per note (508 total).
+Counting rule: "papers" is the number of full template entries per note (511 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~66 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -843,6 +843,18 @@ sync).
    synthetic-only training (arXiv:2610.03792); and RLVR reduces intermediate
    calculation errors only above an initial-competence threshold (arXiv:2512.20760)
    — the gate for interpreting the 3-8% rows. None is date arithmetic.
+   *Update (2026-12-25 evening architectures pass):* re-searched — the direct
+   epoch-timestamp-decoding literature is still absent (dated null), but the
+   nearest evidence firmed into a decision rule: fine-tuning on
+   temporal-arithmetic-labelled subsets yields dataset-specific gains
+   (+6.8 to +23.1 pp) while within-mode transfer to a different dataset is
+   −3.2 to +1.1 pp, with knowledge — not quantitative or logical reasoning —
+   the primary driver of temporal-benchmark performance
+   (arXiv:2610.29507, full entry in
+   [small-model-capacity.md](small-model-capacity.md)). Consequence: written-date
+   training should not be expected to reach epoch rows; the repair frame is
+   epoch-surface exposure in task data, and any date-reasoning reward must clear
+   the base-competence gate first.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -1056,6 +1068,16 @@ sync).
    parameterization is unstated). Still missing: intruder dimensions under RL,
    same-run LoRA-checkpoint averaging under verifiable rewards, and both new
    results on GDN-hybrid bases (2609.02417 is softmax-attention Qwen3).
+   *Update (2026-12-25 evening pass):* the hybrid cluster gained its
+   distillation-side anchor — OPAL (arXiv:2609.31947, full entry in
+   [lora-peft-for-rl.md](lora-peft-for-rl.md)) shows linear-attention
+   long-context collapse is an on-policy-recovery problem ("off-policy
+   distillation never teaches the student model to recover from this drift"),
+   with students converted from full-attention Qwen3-4B/MiMo-7B rather than our
+   shipped hybrid; teacher supervision is constraint-banned, so it prices the
+   late-episode-drift risk and names online rollouts as the only legal recovery
+   channel. RL-side long-run dynamics on shipped GDN hybrids remain unstudied —
+   the 25-turn/712-assertion readout stays ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -1198,6 +1220,15 @@ sync).
     solve rate so never-pass tasks explore unhindered. The failing-only condition
     stays novel; its pre-registered checks now include the collapse signature
     (reward rising while lenient accuracy falls) and the solve-rate gate.
+    *Update (2026-12-25 evening architectures pass):* the thinking-token angle
+    gained its first published per-turn trainer inside GRPO — RACE
+    (arXiv:2610.12061, full entry in
+    [reasoning-models-and-rl.md](reasoning-models-and-rl.md)) masks SKIP-turn
+    reasoning tokens from the GRPO objective and adds a reasoning-closure term
+    on successful on-policy rollouts, driven by a teacher-free self-likelihood
+    signal (32-80% reasoning-token cuts at maintained success, 9B,
+    success-graded). #E077's failing-only condition stays novel, now with a
+    published mechanism to compose against.
 14. **Environment-composition scaling under pure RL** (gates #E076's DB-profile
     sub-readout and the stage-8 data mix; routed to the
     [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass).
