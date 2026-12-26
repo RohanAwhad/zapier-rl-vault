@@ -773,6 +773,34 @@ budgets), real 100-task set held out as the transfer test throughout.
   beats free-form generation where output must parse, here applied to the
   optimizer's own revision workflow rather than the task agent's calls.
 
+### GEPA-Curator: Curated Learning for Self Improving Agents (arXiv:2610.37651, 2026)
+
+- **Takeaway:** Curates the optimizer's inputs for multi-turn agentic workloads:
+  "agentic failures can also come from prompt weaknesses, harness limitations,
+  stochastic execution, or noisy judges," and such failures "may not provide
+  useful learning signal, and may even be harmful; and thus it is essential to
+  curate which tasks are provided to the prompt optimizer for better
+  performance." Task curation "filters out tasks that are likely to provide
+  noisy or unreliable learning signals," and prior success retrieval
+  "selectively retrieves past successful trajectories for a task and provides
+  them as additional context to the prompt optimizer." On GoBrowse, ALFWorld,
+  AppWorld, and τ-bench (Gemini 3.1 Pro and Claude Opus 5 as optimizer models)
+  it "matches or exceeds the mean performance of both baselines, with gains of
+  up to 20.7% over GEPA and 21.2% over ACE."
+- **Applies to us?** Yes — the published form of era-06's reflection-channel
+  failure: reflection over 64/200 zero-pc screened tasks accumulated guardrails
+  from failures that carried no task signal, exactly the "harmful learning
+  signal" this filters upstream of optimization. Its failure-source taxonomy
+  (prompt weakness vs harness limits vs stochastic execution vs noisy judge) is
+  a reusable pre-optimization triage, AppWorld and τ-bench put the evidence in
+  our benchmark family, and the curation/noise-control stack is now complete
+  end-to-end (which tasks: GEPA-Curator, p1; which errors: MEMO's frequency
+  threshold; which evaluation slice: BudgetAPO; which selection statistic: the
+  selection audits). Caveats: in-distribution accounting with no
+  held-out-transfer claim, frontier optimizer models with no 4B subject, and
+  curation is orthogonal to feedback decomposition — the decomposed-feedback
+  transfer residue stays single-source.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -891,6 +919,18 @@ budgets), real 100-task set held out as the transfer test throughout.
   calibration-aware selection — still in-distribution evidence, so all
   three dated residues hold: decomposed-feedback transfer single-source,
   turn-cap null, 4B/25-turn null.
+- **Seventh pass (2026-12-26 afternoon): reflective optimization gained its
+  input-curation layer, evaluated on multi-turn agents.** GEPA-Curator
+  (arXiv:2610.37651, full entry above) publishes the filter for the exact
+  failure mode era-06 measured in its reflection channel — failures from
+  stochastic execution, noisy judges, or harness limits are harmful learning
+  signal — with gains up to 20.7% over GEPA on AppWorld/τ-bench-family agents,
+  the closest optimizer-evidence setting to ours after RLMOpt's BFCL arm. The
+  guardrail family now spans the full noise-control stack: which tasks
+  (GEPA-Curator, p1), which errors (MEMO), which evaluation slice (BudgetAPO),
+  which selection statistic (the selection audits). Boundary: in-distribution
+  accounting, frontier optimizer models, no 4B subject, and curation is
+  orthogonal to feedback decomposition — all three dated residues hold.
 
 ## Open questions / gaps (updated 2026-12-26)
 
@@ -934,6 +974,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     decomposed-feedback family's fourth member, in-distribution evidence
     only. The local per-assertion ablation on the real set remains the
     reopener.
+  - *2026-12-26 afternoon (seventh pass):* re-searched — still single-source
+    for held-out transfer. The new input-curation layer (GEPA-Curator,
+    arXiv:2610.37651, full entry above) filters which tasks and failures
+    enter optimization but leaves feedback granularity untouched, so it is
+    adjacent mechanism evidence, not a second transfer source. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -980,6 +1026,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     training paper routed elsewhere (arXiv:2610.35013); prompt optimization
     under a hard turn cap and any 4B/25-turn prompt-optimization evidence
     remain unstudied.
+  - *2026-12-26 afternoon (seventh pass):* dated null on both again —
+    turn/budget queries resolve only to RL training papers already
+    registered elsewhere (BudgetMix arXiv:2611.06483,
+    small-model-capacity.md; the budget-overspend taxonomy arXiv:2610.28409,
+    reward-design.md), and GEPA-Curator moves the multi-turn optimizer
+    evidence closer (AppWorld, τ-bench) but with frontier optimizer models
+    and no 4B subject; prompt optimization under a hard turn cap and any
+    4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1134,3 +1188,24 @@ budgets), real 100-task set held out as the transfer test throughout.
   policy-optimization paper (arXiv:2610.35013; not prompt optimization).
   Adaptive thinking budgets (arXiv:2604.05164) is already a full entry in
   reasoning-models-and-rl.md.
+- Seventh pass (2026-12-26 afternoon): one new full entry verified against
+  its arXiv abstract page (arXiv:2610.37651; all quotes from that page —
+  submitted 2026-10-27, v2 2026-11-24, cs.CL). Five search rounds: two
+  web-search batches (fresh December-2026 postings; transfer/overfitting;
+  turn-budget; 4B multi-turn agent) and three arXiv API queries
+  (all:"prompt optimization" sorted by submitted date; abs:"prompt
+  optimization" AND abs:"multi-turn"; ti:"system prompt") surfaced only
+  already-ingested papers for the dated residues. Judged out and not
+  registered: STextGrad (arXiv:2612.16044 — TextGrad length-stability
+  mechanics on medical open-ended generation; the length axis is already
+  covered by TextReg/MOPrompt/PS-Harness), the System Prompt Illusion
+  (arXiv:2609.38205 — safety-instruction mechanism study, no optimization
+  methodology), SEPO (arXiv:2611.34760 — creative-generation prompt
+  ensembles), and APO applied to safety-policy maintenance (arXiv:2612.35764
+  — domain off-lens). Routed, not registered here: the system-prompt-date
+  evaluation-confound pair (arXiv:2611.31254 "The Date You Didn't Set",
+  arXiv:2609.36931 "Dating the Model" — two plausible system-prompt dates
+  switch a median 6.6% of test items between correct and incorrect; primary
+  home benchmarks-and-eval-methodology.md) and PROOF-Gen (arXiv:2608.23911 —
+  per-scenario reflective prompt optimization that recovers failed teacher
+  trajectories for distillation data; distillation/curriculum territory).
