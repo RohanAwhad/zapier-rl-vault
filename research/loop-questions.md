@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-25
+last_edited: 2026-12-26
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -50,7 +50,13 @@ usernames, or credentials. Sanitize before writing.
   families (eval prompts verbatim; every hint row ships a no-hint twin; no teacher
   tokens as targets), so the prompt-side arm is live as #E081; the RL-only-scaffold
   question stays open for whatever hints do not reach, and SOAR-style stepping stones
-  remain the complement, not just the fallback.
+  remain the complement, not just the fallback. *Update (2026-12-26 afternoon sync):*
+  the prompt-side arm was refuted locally — exp086 (hints 12%) regressed to 36.9%
+  with a 33.8% eval turn-cap blowout, the no-hints control read flat (40.6%), and
+  the hint families did not transfer to dev in any variant (vendor_1099 0/9
+  everywhere); hints are RETIRED from stage 9 (hinted twins 77% vs primaries 24%).
+  The RL-only-scaffold question is now the live route to the information-bound
+  residue, and SOAR-style stepping stones regain priority over the fallback role.
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?
@@ -93,6 +99,13 @@ usernames, or credentials. Sanitize before writing.
   risk analysis for #E077's failing-only form; and ALP (arXiv:2506.05256) supplies the safeguard:
   gate β by per-prompt solve rate so never-pass tasks explore unhindered. Pre-registered checks
   now include the collapse signature (reward rising while lenient accuracy falls).
+  *Update (2026-12-26 afternoon sync):* both local reads are in — #E077's
+  failing-only soft cap is a confirmed cost fix (cap 22% → ~3% at flat pass) with
+  the R1 enumeration breach (0.52x) matching the predicted suppression, and the
+  stage-8 stack (#E083/exp088) halved the hint-driven blowout (33.8% → 18.1%) at
+  flat pass; the soft cap now enters #E086 as a designed anchor9-only component,
+  with EAPO-style difficulty conditioning / ALP's solve-rate gate as the
+  pre-registered R1-safe rule to verify.
 
 ## 2026-12-24 — Success-conditional resampling: does replacing zero-advantage groups mid-batch beat post-hoc filtering?
 - **Question:** DAPO's dynamic sampling resamples until the batch holds enough informative groups. Has anyone measured this at small scale with GRPO where zero-advantage share is 20-35%? What's the gain over our current post-hoc filter?
@@ -224,4 +237,10 @@ usernames, or credentials. Sanitize before writing.
   RLVMR), LoRA, a partial-credit outcome anchor, composition without anchor states, and any
   step-credit × retention (R3) measurement. The stage-8/9 reward-design fork can now be
   pre-registered against published components; the stage-9 flank would be first-of-kind on
-  exactly the composition.
+  exactly the composition. *Update (2026-12-26 afternoon sync):* pre-registered as
+  #E087 (cycle 5) — SCPO-style new-progress step credit on failed rollouts with
+  rule-based sibling marking, behind a five-readout offline pre-crediting gate over
+  the persisted 3-arm rollouts; wrappers per the published cautions:
+  binary-pass-keyed filter, ordering invariant, uniform-spread control, ALP
+  solve-rate gate, R3 ≥ 0.9x. The composition (pc outcome anchor + LoRA +
+  rule-based marking) remains first-of-kind.

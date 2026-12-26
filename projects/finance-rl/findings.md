@@ -1,8 +1,8 @@
 ---
-last_edited: 2026-12-25
+last_edited: 2026-12-26
 title: Established findings
 project: finance-rl
-source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24; stage-7 lines corrected 2026-12-25
+source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24; stage-7 lines corrected 2026-12-25; stage-8 lines added 2026-12-26 (afternoon sync)
 ---
 
 # Established findings — finance RL
@@ -16,8 +16,9 @@ prime-rl on synthetic data, fully RL from the base model.
 eras 09+ use the paired nine-block protocol (9 rollouts/task, 900 per arm). Absolute
 numbers across that boundary are not directly comparable. At last edit the active goal —
 beat GLM-5.3's 59.0% pass fully-RL at 4B — stood at 42.7% two-run (exp083 s650), gap
-≥ 16.3 pts; stage 7 was read and refuted on the primary (two-run 41.9% vs 42.7), so
-exp083 s650 still holds and stage 8 is gated on the human's decision.
+≥ 16.3 pts; stage 7 was refuted on the primary (two-run 41.9% vs 42.7) and stage 8
+read flat/refuted in all three arms (plateau ~42-43%); cycle 5 (consolidation,
+retention, step credit) runs under the human's standing directive.
 
 ## Strong evidence
 
@@ -450,6 +451,16 @@ These are as valuable as the positives; each closed a line with a documented rea
   forbidden effects fell; the harm was invisible in training reward.
 - #E060 (continue control) — continuing lr-4e-5 training on an unchanged pool collapsed
   (22.6% / 0.522; 39% of eval rollouts at the turn cap).
+- #E080+#E081 (stage-8 composed hints+breadth, exp086) — REFUTED on the primary:
+  two-run 36.9% vs the base's 42.7 (pass −4.8/−6.8 rl*), the eval turn-cap share
+  exploded to 33.8%, the hint families did not transfer to dev (vendor_1099 0/9),
+  and previously-reliable tasks collapsed (intercompany_transfer 9/9→1/9). The
+  #E082 no-hints control (exp087, 40.6% flat, cap ~3%) completed the attribution:
+  the blowout was hint-driven, and prompted hints as built (hinted twins as extra
+  rows) taught search behavior, not eval-transferable knowledge — the PSP precedent
+  (13.2→21.8 at 4B) did not survive a hint-free eval. The #E083 soft-cap stack
+  (exp088, 42.1% flat) contained the blowout (cap 18.1%) at no gain; hints are
+  retired from stage 9 (hinted twins 77% vs primaries 24%).
 
 **Prompt optimization**
 - exp10 → exp021 (GEPA line) — optimized proxy-val noise (seed re-run SE 0.056) and

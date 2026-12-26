@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-26
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-26 (morning sync; stage-8 read — exp086 REFUTED, exp088 FLAT, exp087 in flight)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-26 (afternoon sync; stage-8 attribution complete — exp087 FLAT; standing directive; cycle 5 open)
 ---
 
 # finance-rl — current status
@@ -34,10 +34,11 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+16.3 pts to
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
-  the gap must close through never-pass conversion, not near-miss polishing. Honest
-  internal odds of clearing the bar within the ~4-day horizon set 2026-12-22:
-  ~0.15-0.25 on the granted composed continue+hints path (was ~5% for continue
-  alone).
+  the gap must close through never-pass conversion, not near-miss polishing. The
+  composed continue+hints path — priced ~0.15-0.25 to clear the bar within the
+  ~4-day horizon set 2026-12-22 — did not pay (stage 8 refuted); under the
+  2026-12-26 standing directive the loop runs until the goal is met, with no
+  deadline gate.
 - **Stage 7 decided — REFUTED on the primary (2026-12-25):** #E076 (exp084 from
   exp083 s650, steps 651-780, 9-source construct mix): s736 exploratory read
   **42.6% / 0.776** — flat at ~86% of the stage; s780 primary **42.4% / 0.762 /
@@ -101,13 +102,48 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   facts; R1 quotes +1.67* (enumeration up), R3 −1.41*, DATE decode/revert
   held. **exp088 FLAT: r9f 42.1% / 0.786 / 115.1, all deltas n.s., with the
   cap halved to 18.1%** — budget discipline contains the blowout but installs
-  no gain. **exp087 still trains (~s710, slower lane)**; its read completes
-  the attribution (hint-driven vs mix-driven blowout), and three consecutive
-  non-paying stages (stage 7 −0.8, stage 8 −5.9/flat) re-trigger the
-  registered blocking gate unless it surprises. The human-prompted
-  reward-avenue audit stands: dense per-assertion pc is load-bearing; the
-  stage-9 flank candidate (stage-8 winner + rule-based SCPO/DARS step credit
-  anchored to pc, under the R3 guard) stays logged for the cycle-5 strategy.
+  no gain. **exp087 read (afternoon): r9f 41.0% / 0.794 / 111.6 (pass −1.9
+  n.s.), r9c 40.2% / 0.783 / 117.4 (pass −2.3 n.s.) → two-run 40.6%, eval
+  cap ~3% — FLAT**. The three-arm attribution completes: the cap blowout was
+  **hint-driven** (composed 36.9% with cap 33.8% vs the control's 40.6% with
+  cap ~3%; the soft-cap stack 42.1% with cap 18.1%), the hint families did
+  not transfer to dev in ANY variant (vendor_1099 0/9 everywhere), and the
+  breadth re-dose alone neither helped nor hurt — the routed dose (39 rows)
+  was too small to restore breadth. Prompted hints as built taught search
+  behavior, not eval-transferable knowledge; the PSP precedent did not
+  survive a hint-free eval. Three consecutive non-paying stages (stage 7
+  −0.8, stage 8 −5.9/flat/flat) close stage 8; the registered blocking gate
+  stands (best 42.7 < 46) and the plateau is real at ~42-43% under the
+  locked protocol.
+- **Standing directive + cycle 5 (2026-12-26 evening UTC).** The human ruled
+  the loop runs until the goal is met — no approval gates; the registered
+  blocking/pace gates are amended to decision points the lead resolves
+  autonomously. Newly authorized: validation-time observability (log
+  probs/activations/gradients, reward-flow analysis), trajectory mining for
+  data generation, staged domain curricula (small-scale pilots first), and
+  new reward/loss mechanisms; the serving budget is unlimited; adapter
+  averaging stays technically unruled. Cycle 5 opened on the plateau with
+  the consolidation fork: the per-task best-checkpoint **oracle is 60.1%
+  raw / 59.3% Jeffreys-shrunk — AT the 59.0% bar** — while the best single
+  checkpoint reads 44.0% (the soft-cap arm's n.s. two-run), so the gap is
+  discrete policy choices and retention, not conversion. Running/registered:
+  **#E084** adapter-averaging consolidation pilot (uniform 0.5/0.5 average
+  of exp083 s650 + exp088 s780, the most complementary pair; parity gates
+  first; SUPPORTED if a nine-block ≥ 46; launched under the directive with
+  the default-NO lifted and logged for veto); **#E085** eval-logprob
+  arbiter nine-blocks running first (pre-registered ρ = S_fail/S_pass rule
+  routes CONFIDENT-WRONG vs NEVER-COMMITS vs MIXED); **#E086** stage-9
+  retention/consolidation arm from exp085 s780 (flip9 construct replay with
+  per-task hold bars, previous-prompt replay, mastered-prompt review,
+  scheduled doses; bar two-run ≥ +5 vs 44.0); **#E087** SCPO new-progress
+  step credit behind a five-readout offline gate (rule-based sibling
+  marking; binary-pass-keyed filter, ordering invariant, ALP gate, R3 ≥
+  0.9x wrappers). Standing decisions: hints RETIRED from stage 9 (hinted
+  twins 77% vs primaries 24%); the bar stays 59.0% flat (composite
+  arithmetic: reachable at 64%); own-policy trajectory replay ruled legal
+  as the stage-10 escalation. The human-prompted reward-avenue audit stands:
+  dense per-assertion pc is load-bearing; the step-credit flank is now
+  pre-registered as #E087.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -228,23 +264,34 @@ check `last_edited` / `synced_from` dates before relying on anything here.
 
 ## Next steps
 
-- **Stage-8 decision pending the control arm:** exp086 (#E080+#E081) is
-  REFUTED (two-run 36.9% vs 42.7; cap 33.8%; hints did not transfer to dev)
-  and exp088 (#E083 soft-cap stack) is FLAT (42.1 / 115.1 r9f, all n.s.; cap
-  18.1%); exp087 (#E082 no-hints control, ~s710) still trains — its read
-  completes the hint-vs-mix attribution, and the registered blocking gate
-  (three consecutive non-paying stages) re-triggers unless it surprises.
+- **Stage 8 closed (2026-12-26):** exp086 (#E080+#E081) REFUTED (two-run
+  36.9% vs 42.7; cap 33.8%; hints did not transfer to dev), exp087 (#E082
+  no-hints control) FLAT (40.6%; cap ~3%), exp088 (#E083 soft-cap stack)
+  FLAT (42.1 / 115.1 r9f; cap 18.1%). Attribution: the blowout was
+  hint-driven; the breadth re-dose was too small (39 routed rows) to
+  restore R3. Three consecutive non-paying stages; the plateau is real at
+  ~42-43%.
+- **Cycle 5 running (under the standing directive):** #E084
+  adapter-averaging pilot reads first (its result conditions #E086), then
+  the #E085 logprob arbiter routes the retention-vs-step-credit fork;
+  #E086 (stage-9 retention arm) and #E087 (SCPO step credit, behind its
+  offline gate) are pre-registered. The per-task oracle (60.1% / 59.3%
+  shrunk) sits at the bar — the fork is consolidation, not conversion.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
-  not adopted into stage 8; stage-9 flank candidate once breadth is restored
-  (its 44.0% two-run noted, R1 suppression to fix first).
-- **Pending human rulings** (updated 2026-12-25): the bar — 59.0% flat vs GLM-5.3's
-  nine-block mean (56.9%); averaging two RL-trained adapters (default until ruled:
-  no); the model-serving budget (unstated). Hint authoring is GRANTED (see Status).
-- **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 / −5.9
-  (mean ≈ +0.4); the composed continue+hints path — priced ~0.15-0.25 to clear
-  the bar by Dec 28 — did not pay, and the blocking gate (best two-run 42.7%
-  vs the 46% pace bar) re-triggers pending the exp087 read.
+  not adopted into stage 8; its soft cap is now a designed component of
+  #E086 (anchor9 only) with the R1-safe conditioning rule to verify.
+- **Rulings status** (updated 2026-12-26): the standing directive removed the
+  approval gates — decision points are resolved autonomously by the lead;
+  the serving budget is unlimited; the bar is discharged at 59.0% flat;
+  adapter averaging stays technically unruled but #E084 runs under the
+  directive (logged for veto). Hint authoring remains GRANTED but hints are
+  RETIRED from stage 9.
+- **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 /
+  −5.9/flat/flat (mean ≈ +0.4); the blocking gate (best two-run 42.7% vs
+  the 46% pace bar) fired and was discharged by the standing directive —
+  cycle 5 pivots to consolidation/retention.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
-  pre-registered trigger — r16 stays unless stage gains stall); the #E077 soft cap
-  (stage-9 flank once breadth is restored; needs an R1-safe conditioning rule);
+  pre-registered trigger — r16 stays unless stage gains stall); an R1-safe
+  conditioning rule for the soft cap beyond #E086's anchor9-only dose
+  (EAPO-style difficulty conditioning / ALP solve-rate gate);
   between-training-seed variance (never measured; largest unquantified uncertainty).

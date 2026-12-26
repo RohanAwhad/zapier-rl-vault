@@ -1446,6 +1446,18 @@ sync).
     routed-LoRA-expert repair recipe — but it compares integration paradigms (OPD,
     self-distilled fine-tuning, merging), not stage-vs-no-stage at fixed data; the
     restart-control arm stays decisive.
+    *Update (2026-12-26 afternoon sync — triage fold from the morning curriculum
+    pass):* the staged-vs-mixed half now has its cleanest controlled ablation —
+    ResearchTree (arXiv:2612.39702, full entry in
+    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md)): Curriculum RL
+    (atomic steps first, then decomposition heights 1/2/3) beats matched-budget
+    mixed-batch RL at LoRA+GRPO on Qwen3.5-9B (+0.046 [0.037, 0.056] held-out;
+    mixed batches "stop improving after about 160 updates" because batch-wide
+    normalization down-weights the hard rows the stage boundaries exist to reach)
+    — published same-family support for #E086's scheduled-doses design. Boundary:
+    single-turn, tool-free, judge-scored (the lead halves under an independent
+    judge), one seed — the multi-turn partial-credit restart-control arm stays
+    ours.
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL

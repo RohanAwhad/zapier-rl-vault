@@ -1,14 +1,14 @@
 ---
 last_edited: 2026-12-26
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (morning sync; stage-8 read — exp086 REFUTED, exp088 FLAT, exp087 in flight)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (afternoon sync; stage-8 attribution complete — exp087 FLAT; standing directive; cycle-5 entries #E084–#E087)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E083 span 2026-10-03 → 2026-12-25
+from the private append-only register. Ids #E001–#E087 span 2026-10-03 → 2026-12-26
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 81 recorded entries. Run ids (exp002–exp088) are the training/eval arms;
+there are 85 recorded entries. Run ids (exp002–exp090) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -125,6 +125,10 @@ E required content, F required record. Eval protocol and decision rules:
 | #E081 | exp086 | RUNNING (composed with #E080) | Hint-bearing training-prompt variants for the probe-confirmed information-bound residue — GRANTED 2026-12-25: 310 hint rows at 12% of the stage-8 mix (71 frontier + 84 stuck primaries + 155 hinted twins); every hint row ships a no-hint twin; leak gates; hint-lift gold 0.96-1.00; isolated by the #E082 no-hints control | — (pending) |
 | #E082 | exp087 | RUNNING | No-hints control (exp086 minus the hints source; hint share → anchor8), spot lane — any exp086 − exp087 gap on the hint families' dev analogs is the hint effect; registered at launch per the parallel-experiments authorization | — (pending) |
 | #E083 | exp088 | RUNNING | Stage-8 + soft-cap stack (exp086 + the #E077 pc soft-cap on the two cap-heavy sources, θ 0.65 / β 0.12) — tests whether the cost fix stacks with the breadth re-dose without the R1 suppression; registered at launch | — (pending) |
+| #E084 | s650+s780 merge | RUNNING | Adapter-averaging consolidation pilot — the per-task best-checkpoint oracle reads 60.1% raw / 59.3% Jeffreys-shrunk (AT the 59.0% bar) vs the best single checkpoint's 44.0%, so the gap is consolidation/retention, not conversion: uniform 0.5/0.5 average of the two most complementary adapters (exp083 s650 + exp088 s780 — the latter unlocks 10 tasks s650 never passes while keeping DATE + restraint), parity gates first (logprob retention ~0.5, serving parity, correct base); SUPPORTED if a nine-block ≥ 46, WEAK 43-46, REFUTED if ≤ max(parent)+2; launched under the 2026-12-26 standing directive with the default-NO lifted and logged for veto | — (pending) |
+| #E085 | measurement | RUNNING (first) | Eval-logprob arbiter nine-blocks (exp085 s780 + exp083 s650 + exp088 s780; the stage-9 base decision is on the critical path): serving-side logprobs + a small trace patch, three primary nine-blocks; pre-registered rule ρ = S_fail/S_pass on named dev segments — ρ < 1.5 on ≥ 2/3 segments → CONFIDENT-WRONG (retention arm leads), ρ > 2.5 → NEVER-COMMITS (step-credit arm leads), else MIXED (both arms launch, per-family routing) | — (measurement) |
+| #E086 | exp089 | PLANNED | Stage-9 retention/consolidation arm (from exp085 s780, steps 781-910; conditional on #E084's read): flip9 construct replay 25-35% with per-task hold bars, previous-prompt replay 8-10%, mastered-prompt review ~2%, anchor9 50-60% with the soft cap on anchor9 only, scheduled doses (order matters); bars: two-run ≥ +5 vs exp085's 44.0 (or failed ≤ −15), noise-core ≥ +2 dev task-eq; guards R3 ≥ 12.7, R1 ≥ 2.1 floor, cap ≤ 12-16% | — (pending) |
+| #E087 | exp090 | PLANNED (behind offline gate) | SCPO-style new-progress step credit (same base/mix/steps as #E086): bounded additive credit on FAILED rollouts' per-token streams, rule-based sibling marking (no LLM in the reward path), episode channel stays pc; offline pre-crediting gate over the persisted 3-arm rollouts first (five readouts: sign-flip share ≥ 25%, zero ordering violations, re-credited read-step advantage ≥ 0, phantom census ≤ 5%, marking fidelity ≥ 90%); wrappers: binary-pass-keyed filter, ordering invariant, uniform-spread control, ALP solve-rate gate, R3 ≥ 0.9x | — (pending) |
 
 ## Experiment families
 
@@ -200,7 +204,10 @@ E required content, F required record. Eval protocol and decision rules:
   #E039 rank-128→lr-4e-5 before running) and occasionally shared (#E022/#E024
   under exp036; #E033/#E036 under exp046); the entry id is canonical. The #E083
   entry id (exp088, the stage-8 soft-cap stack) collides with the exp083 run id
-  (the stage-6 best checkpoint) — the entry id is canonical here too.
+  (the stage-6 best checkpoint) — the entry id is canonical here too. The
+  cycle-5 ids #E084–#E087 likewise reuse exp-series run names from stages 7-8
+  (their runs are exp089/exp090 and measurement merges) — the entry id stays
+  canonical.
 - October-era single-run numbers and December-era nine-block means are not
   comparable: the same checkpoint (exp07 s210) moved pc 0.621 → 0.592 between
   single runs, and two nine-blocks of one checkpoint differ up to ~5 pts pass.
@@ -300,3 +307,28 @@ E required content, F required record. Eval protocol and decision rules:
   slower lane); rows above stay pending until its read completes the
   hint-vs-mix attribution and the re-triggered blocking gate (stage 7 −0.8,
   stage 8 −5.9/flat) is decided. Entry count stays 81; devlogs unchanged.
+- **2026-12-26 (afternoon):** #E082 read — the no-hints control exp087 s780 is
+  FLAT: r9f 41.0% / 0.794 / 111.6 (pass −1.9 n.s., pc +0.006, failed −3.4
+  n.s.), r9c 40.2% / 0.783 / 117.4 (pass −2.3 n.s., pc −0.001) → two-run
+  40.6%, eval turn-cap ~3%. The three-arm attribution completes: the stage-8
+  blowout was HINT-DRIVEN (hints 36.9% with cap 33.8%; no-hints 40.6% with cap
+  ~3%; hints+soft-cap 42.1% with cap 18.1%), the hint families did not transfer
+  to dev in ANY variant (vendor_1099 0/9 everywhere), and the breadth re-dose
+  alone neither helped nor hurt (39 routed rows). Rows above resolve: #E080+#E081
+  (exp086) REFUTED on the primary; #E082 (exp087) flat; #E083 (exp088) flat.
+  Three consecutive non-paying stages (7: −0.8; 8: −5.9/flat/flat); the
+  registered blocking gate stands (best 42.7 < 46) — the plateau is real at
+  ~42-43% under the locked protocol.
+- **2026-12-26 (afternoon):** the human issued a standing directive (~18:05 UTC):
+  the loop runs until the goal is met — no approval gates; blocking/pace gates
+  amended to decision points resolved autonomously by the lead; observability,
+  trajectory mining, curriculum pilots, and new reward/loss mechanisms
+  authorized; serving budget unlimited; adapter averaging technically unruled.
+  Cycle 5 opened: entry count 81 → 85 (#E084 adapter-averaging pilot RUNNING —
+  default-NO lifted under the directive, logged for veto; #E085 eval-logprob
+  arbiter; #E086 stage-9 retention arm; #E087 SCPO step credit). Standing
+  decisions: hints RETIRED from stage 9 (hinted twins 77% vs primaries 24%);
+  the bar stays 59.0% flat (composite arithmetic: reachable at 64%); own-policy
+  trajectory replay ruled legal as the stage-10 escalation if #E086 is refuted;
+  the dev-ceiling membership list is verified correct (note-text + held-out list
+  updates pending). Run ids now exp002–exp090.
