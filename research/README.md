@@ -38,7 +38,7 @@ and the 2026-12-26 overnight RL pass;
 distillation-and-warm-start in the 2026-12-25
 overnight, midday, and evening passes and the 2026-12-26 overnight pass; benchmarks-and-eval-methodology in the 2026-12-25 morning,
 landscape, midday, and evening passes, in the midday and evening landscape
-re-checks, and in the 2026-12-26 methodology pass; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
+re-checks, and in the 2026-12-26 methodology and landscape passes; glm-qwen-recipes in the 2026-12-25 early-morning, midday, and evening
 passes;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes; tool-use-training in the
@@ -71,8 +71,8 @@ carries ~68 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight pass),
 [prompt-optimization.md](prompt-optimization.md) carries 8 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
-registers 22 compact (2026-12-24 evening and landscape passes; 2026-12-25
-morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology pass). Entries
+registers 26 compact (2026-12-24 evening and landscape passes; 2026-12-25
+morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology and landscape passes). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (14 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
