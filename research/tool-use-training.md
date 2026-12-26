@@ -70,6 +70,17 @@ items were verified against their arXiv abstract pages on 2026-12-26. The dated
 opens — channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
 training of allusion-reading — returned nothing again; dated nulls in the gaps.
 
+Ingestion pass 8 (2026-12-26, afternoon): +1 entry marked **(new)** — TAO-RL
+(tool-aware online data curation: a tool-success filter on failing rollouts
+ahead of zero-advantage query filtering, plus advantage amplification on
+high-entropy tokens after successful tool calls; v1 June 2026, v2 revised
+2026-12-20). One compact breadth-objective registration (Randomized
+Objectives) added in the gaps and routed to the reward-design pass. The
+dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
+breadth-retention coupling, recovery-at-our-scale — returned nothing again;
+dated nulls in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -762,6 +773,44 @@ training of allusion-reading — returned nothing again; dated nulls in the gaps
   Caveats: math/knowledge reasoning, not multi-turn partial-credit agents;
   full text unread.
 
+### Which Trajectories Should an Agent Learn From? Tool-Aware Online Data Curation for Agentic RL (TAO-RL) (arXiv:2606.03762, 2026; rev. v2 2026-12-20) (new)
+
+- **Takeaway:** Agentic RL "equips large language models (LLMs) with
+  tool-use capabilities," but integrating tools "often destabilizes training:
+  the agent learns from rollout agentic trajectories, whose quality varies
+  widely." TAO-RL filters at the data level: it "discards incorrect
+  trajectories without any successful tool call, since such failures
+  confound reasoning errors with failed tool execution," then "removes
+  queries whose remaining trajectories are all correct or all incorrect,
+  since they yield zero advantage and no learning signal." At the algorithm
+  level it "amplifies the advantage of high-entropy tokens after successful
+  tool calls, where the agent is uncertain how to use the returned results"
+  — "Filtering thus decides which trajectories to learn from, and reshaping
+  decides where to learn within them." Across "11 challenging benchmarks in
+  math reasoning, web search, and code generation across 3 model scales,"
+  TAO-RL demonstrates "the superiority ... over existing methods." Retitled
+  across versions (v1's HTML page circulated as "Tool-Aware Optimization
+  with Entropy Guidance for Efficient Agentic Reinforcement Learning").
+- **Applies to us?** Directly, on both halves. (a) The zero-advantage query
+  filter is our zero-GRPO-variance repair with a new, tool-aware filter
+  metric: drop tool-dead failures (no successful call anywhere in the
+  rollout) because they confound reasoning error with execution failure,
+  keeping successes contrasted against failures that received valid tool
+  feedback — a refinement of the filter-metric rule (filtering must be
+  online, arXiv:2606.00135; the metric is safety-critical under shaped
+  rewards, arXiv:2609.13866), priced as per-rollout bookkeeping rather than
+  resampling. (b) Advantage amplification at post-successful-call
+  high-entropy tokens is a where-to-learn rule keyed to observation-use
+  uncertainty — the published location of our empty-success misread (the
+  policy is most uncertain, and most graded, immediately after a tool
+  returns), and a local counterweight to entropy decay at exactly the
+  decision points our carrier tasks fail at. Constraint-legal (data curation
+  plus advantage reshaping inside GRPO; no teacher, no SFT). Caveats:
+  math/web-search/code domains, not finance multi-turn; correctness is
+  binary in the filter, partial credit unstated; model scales and
+  LoRA-vs-full unstated in the abstract; full text unread — how the entropy
+  amplification interacts with group normalization is abstract-level only.
+
 ### Exploring Agentic Tool-Calling Decisions via Uncertainty-Aligned Reinforcement Learning (TRUST) (arXiv:2606.06976, 2026) (new)
 
 - **Takeaway:** Agents make "suboptimal tool-use decisions, including
@@ -1225,6 +1274,13 @@ training of allusion-reading — returned nothing again; dated nulls in the gaps
   solve-internally vs solve-with-tools contrast, manufacturing within-group
   variance on the tool axis itself; untested under partial-credit multi-turn
   rewards.
+  *Update (pass 8):* TAO-RL (arXiv:2606.03762, full entry above) adds the
+  filter-metric variant and a where-to-learn rule — drop failing rollouts
+  with zero successful tool calls before zero-advantage query filtering
+  (tool-dead failures confound reasoning with execution error), and amplify
+  advantage on high-entropy tokens after successful calls, where
+  observation-use uncertainty concentrates. Both constraint-legal; neither
+  is priced at 4B/LoRA/partial-credit.
 - **The pipeline around the policy (schemas, parsers, prompts, eval config) is as
   load-bearing as the policy.** TSCG, Notation Matters, IFEval-FC, and the
   smuggling paper all manipulate non-policy components and move results by tens
@@ -1545,6 +1601,23 @@ training of allusion-reading — returned nothing again; dated nulls in the gaps
   zero-training, so constraint-legal if ever ablated). The prompt-template
   authoring angle routes to [prompt-optimization.md](prompt-optimization.md)'s
   system-prompt cluster.
+- **Randomized Objectives registered compact (2026-12-26, pass 8), routed to
+  the reward-design pass:** Using Reward Uncertainty to Induce Diverse
+  Behaviour in Reinforcement Learning (arXiv:2606.03962, 2026; v2 2026-09) —
+  diversity as "the rational response to uncertainty in the reward": replace
+  the scalar reward with "a distribution over reward functions" under a
+  non-linear objective over sets of actions, and "calibrated behavioural
+  diversity emerges naturally, remains controllable through the reward
+  function distribution, and is obtained without sacrificing expected
+  reward"; entropy regularization and diversity bonuses are the named
+  fragile alternatives ("heuristic metrics that can misalign policy
+  rankings" — SPaRK's judge-scored rarity bonus sits in exactly that class).
+  Instantiated in the "contextual bandit setting as commonly used in large
+  language model (LLM) post-training" with LLM-reasoning experiments; no
+  multi-turn, no tools, no partial credit. It is the objective-side theory
+  for #E080-style breadth — diversity from reward uncertainty rather than a
+  bolted-on bonus — so it belongs with the breadth-tied process-reward
+  cluster in [reward-design.md](reward-design.md), not here.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -1590,3 +1663,20 @@ training of allusion-reading — returned nothing again; dated nulls in the gaps
   surfaced again in search and are already cross-registered in
   [agentic-rl-methods.md](agentic-rl-methods.md) and
   [reward-design.md](reward-design.md) — not re-added.
+- **Pass-8 remainder (2026-12-26, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 7: AOVO/SPaRK/DoF; TAO-RL's post-tool-call
+  entropy amplification is token-level credit shaping, not a breadth
+  objective; Randomized Objectives, compact above, is the objective-side
+  theory but bandit/reasoning-only); RL training of pointer-following
+  allusion-reading (TTExplore remains nearest — feedback-inference, not
+  pointer-following); any breadth mechanism tied to retention across stage
+  transitions; interruption- or execution-error recovery inside a
+  partial-credit multi-turn agent at small scale (Fission-GRPO remains the
+  nearest published instance; TRIAL's model scales still unread). Searched
+  and left unregistered: ToolVerse (arXiv:2607.15660 — ~4,500-tool
+  environment suite built from ~400 real-world MCPs, a graph-unlocking
+  long-horizon task sampler, and a turn-aware relative-advantage credit
+  algorithm; the environment suite routes to the synthetic-data pass and
+  the credit algorithm to the agentic-rl pass — neither is a
+  formats/parsers/schema/reward-granularity item for this note).

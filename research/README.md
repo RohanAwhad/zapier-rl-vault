@@ -46,7 +46,7 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes and the
 2026-12-26 morning and midday architectures passes; tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes and the
-2026-12-26 morning tools pass; prompt-optimization in the
+2026-12-26 morning and afternoon tools passes; prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes and the
 2026-12-26 morning pass;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
@@ -67,14 +67,15 @@ passes, and the 2026-12-26 overnight and morning passes.
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), dynamic-rubric advantage redistribution (DRACO), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline, spurious-reward clipping-bias entropy mechanism (2512.16912), verifier-gap phenotypes under an exact process oracle, token-level entropy-flow balancing, clipping-free trust regions | 2026-12-26 | 42 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs, budget-distribution erosion countermeasures), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split (incl. 0.8-4B capacity-substitute pricing), diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure, date-artifact tokenization fragmentation), RL plumbing failure modes, headroom-gated GRPO nulls; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-26 | 30 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, fully-LLM-simulated environments (stateful-tool collapse, simulated-vs-rule-based verifier cross-checks) and stateful-DB rollout isolation, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-26 | 40 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-26 | 47 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets, tool-aware trajectory curation incl. post-tool-call entropy-guided advantage reshaping); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-26 | 48 |
 
-Counting rule: "papers" is the number of full template entries per note (555 total;
+Counting rule: "papers" is the number of full template entries per note (556 total;
 the 2026-12-26 synthetic-data morning pass also reconciles a one-entry undercount the
 2026-12-25 afternoon pass introduced into this note's row; the 2026-12-26 distillation
 midday pass raises it from 543 with eight entries, the 2026-12-26 frontier-recipes
-midday pass raises it from 551 with two entries, and the 2026-12-26 architectures
-midday pass raises it from 553 with two entries).
+midday pass raises it from 551 with two entries, the 2026-12-26 architectures
+midday pass raises it from 553 with two entries, and the 2026-12-26 tools
+afternoon pass raises it from 555 with one entry).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~71 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -361,7 +362,14 @@ release posts / repository documentation in
   trains under the unchanged terminal reward, so hints "only increase within-group
   outcome diversity under finite sampling", then deploys the no-hint policy at test
   (+1.3 Qwen3-4B-Instruct) — a zero-extra-rollout variance source for all-fail
-  groups, untested under partial-credit rewards. Carried by
+  groups, untested under partial-credit rewards.
+  *Update (2026-12-26 afternoon tools pass, tools note):* the filter metric now
+  has a tool-aware variant — TAO-RL (arXiv:2606.03762) discards failing rollouts
+  with zero successful tool calls before zero-advantage query filtering (failures
+  that received valid tool feedback are the retained contrast set), and reshapes
+  where learning happens by amplifying advantage on high-entropy tokens after
+  successful calls; both constraint-legal, unpriced at 4B/LoRA/partial-credit.
+  Carried by
   [agentic-rl-methods.md](agentic-rl-methods.md),
   [reward-design.md](reward-design.md),
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md),
