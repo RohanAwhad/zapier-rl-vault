@@ -713,6 +713,36 @@ budgets), real 100-task set held out as the transfer test throughout.
   25-turn agents), budget = metric calls (not agent turn caps), and
   in-distribution accounting only — no held-out-distribution transfer test.
 
+### Prompt-Space Meta-Learning Does Not Transfer Across Users: A Frozen-LLM Negative Result (arXiv:2609.01615, 2026)
+
+- **Takeaway:** Muse "evolves a single shared adaptation prompt over a
+  meta-train user population by reflective prompt evolution, freezes it, and
+  applies it zero-shot to held-out users; matched controls isolate learning
+  from confounds of phrasing and selection." On LaMP-2/LaMP-3 (200 held-out
+  users each) it "does not significantly improve on its own un-evolved seed
+  prompt or on a structure-broken control that meta-trains on mismatched
+  user-support pairs," and is "dominated by plain few-shot retrieval on the
+  rating task." Mechanism: "meta-objective collapse: the meta-validation
+  objective is statistically invariant to whether the user-support
+  correspondence is genuine (p=0.555 on LaMP-2, p=0.622 on LaMP-3), so it
+  cannot be optimized into transferable adaptation and instead rewards
+  instruction polish and validation overfitting." The seed-prompt,
+  wrong-support, and invariance-oracle controls "form a reusable protocol."
+- **Applies to us?** Yes — the sharpest mechanism-level statement of era-06's
+  selection failure, and the terminal case of the selection-audit cluster
+  (2612.18423, 2611.40858): when the validation objective cannot
+  statistically distinguish genuine task-solution correspondence from broken
+  correspondence, prompt search can only buy instruction polish and
+  validation overfitting. Our synthetic val had exactly that blindness (val
+  gain inside the SE 0.056 noise floor; v6's entity overlap invisible to the
+  metric), so the +15.9%-rel val gain was polish, not transferable signal.
+  Its invariance-oracle pre-check — verify the val metric separates genuine
+  from structure-broken pairing *before* optimizing — is the cheapest first
+  step of any reopened prompt line, upstream of the >2-SE noise-floor gate.
+  Caveats: single-turn personalization benchmarks (categorization/rating),
+  frozen models, no agents, no partial credit; registered for the mechanism
+  and protocol, not the numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -806,6 +836,20 @@ budgets), real 100-task set held out as the transfer test throughout.
   held-out regression. Gap residues all hold: decomposed-feedback transfer
   evidence remains single-source, and nothing new on turn caps or 4B/25-turn
   agents.
+- **Night pass (2026-12-25): the selection-audit cluster gained its terminal
+  mechanism — objective invariance.** Meta-objective collapse
+  (arXiv:2609.01615, full entry above) completes the diagnosis chain the last
+  two passes built: benchmark-guided search overfits with as little as one bit
+  of feedback per round (2612.18423), best-prompt gains can sit below the
+  selection null (2611.40858), and now the terminal case — where the
+  validation objective is statistically invariant to the correspondence being
+  learned, evolved prompts beat neither their seed nor a structure-broken
+  control and buy only "instruction polish and validation overfitting." Its
+  invariance-oracle pre-check (can the val metric separate genuine from
+  broken pairing?) is cheaper than the noise-floor measurement we derived
+  empirically and should run first in any reopened line. Still single-turn
+  and non-agentic; the decomposed-feedback transfer evidence stays
+  single-source, and the turn-cap and 4B/25-turn residues are unchanged.
 
 ## Open questions / gaps (updated 2026-12-25)
 
@@ -833,6 +877,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     (per-dimension feedback × held-out generalization; overfitting/negative
     transfer × agent) — still single-source: only 2610.12601 and its mirrors
     surface. Dated null; the local per-assertion ablation remains the reopener.
+  - *2026-12-25 night:* re-searched a third time (transfer × meta-learning
+    and held-out-user shapes) — still single-source for decomposed-feedback
+    held-out transfer. New adjacent mechanism only: meta-objective collapse
+    (arXiv:2609.01615, full entry above) names the terminal selection
+    failure — a validation objective invariant to the learned correspondence
+    rewards only polish and overfitting — and its invariance-oracle pre-check
+    belongs at the front of any reopened per-assertion ablation. The local
+    ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -866,6 +918,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     RL-training papers already registered elsewhere (e.g., MT-GRPO
     arXiv:2604.02869, agentic-rl-methods.md), not prompt-optimization
     evidence. Dated null on both.
+  - *2026-12-25 night:* dated null on both again — three fresh query
+    batches (turn-cap/budget, decomposed-feedback transfer, 4B multi-turn
+    agent) surfaced only already-ingested papers (PS-Harness, the
+    deep-research transfer study) and off-topic hits; prompt optimization
+    under a hard turn cap and any 4B/25-turn prompt-optimization evidence
+    remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -987,3 +1045,10 @@ budgets), real 100-task set held out as the transfer test throughout.
   no second source for decomposed-feedback transfer, no turn-cap paper, and no
   4B/25-turn prompt-optimization evidence; the December-2026 fresh-posting
   queries surfaced only already-ingested papers.
+- Night pass (2026-12-25): one new full entry verified against its arXiv
+  abstract page (arXiv:2609.01615; all quotes from that page, submitted
+  2026-06-25, cs.LG). A second surfaced candidate (arXiv:2612.34681, a 4-page
+  position paper on developer-workflow prompt portability) was abstract-
+  verified and judged out of scope — no evidence content, human-collaboration
+  framing; not registered. Three further query batches surfaced only
+  already-ingested papers for the turn-cap and 4B/25-turn residues.
