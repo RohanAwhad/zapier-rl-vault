@@ -75,6 +75,17 @@ Jupiter's pattern-matched hard-band self-teacher. Guided-OPD [2606.15912] surfac
 but is already registered in curriculum-and-staged-rl.md — cross-referenced here, not
 re-entered.*
 
+*Evening pass 2026-12-26 (eighth pass on this note): four further entries appended below the
+midday set, each marked (evening) — same verification standard, abstract pages fetched this
+pass. Search priorities: the routed lead first (PROOF-Gen — per-scenario teacher-prompt
+optimization recovering distillation data, routed here by the prompt-optimization note's
+seventh pass), then fresh self-distillation and warm-start/erasure searches. The routed lead
+lands in the teacher-side-warning cluster; the searches added the middle-path cluster's first
+common-basis audit [2610.19789], the multi-turn tool-calling self-distillation form with a
+diversity-preservation mechanism [2608.18524], and the form-vs-function decomposition that
+gives the exp048 erasure null its mechanism-level account [2611.26756]. A third
+fresh-postings search surfaced only already-registered papers.*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -1460,6 +1471,123 @@ re-entered.*
   the same 64-attempt logic as our pass@34 probe. Caveats: math reasoning; no agentic
   evidence; single-author group.
 
+### PROOF-Gen: From Optimized Data to Better Distillation (arXiv:2608.23911, 2026) (evening)
+
+- **Takeaway:** The routed lead (via the prompt-optimization note's seventh pass). The
+  standard first stage for distilling tool-calling is "supervised fine-tuning on
+  teacher-generated trajectories," built by generate-and-filter — "keep the teacher's passing
+  trajectories, discard the rest" — and "each cycle leaves behind the same hard scenarios
+  because failures supply no signal. On τ2-bench, 57% of teacher trials fail, two-thirds of
+  them near-misses (most tool calls correct, undone by one decisive error)." PROOF-Gen
+  recovers golden trajectories from these failures via per-scenario prompt optimization:
+  "a reflector analyzes the execution trace and evaluation feedback, then writes corrective
+  guidance that steers the teacher to a passing trajectory. The guidance is stripped before
+  training, so the student learns from clean demonstrations with no task-specific scaffold."
+  It "recovers 93% of failed scenarios" on τ²-bench; fine-tuned on the combined data,
+  "Qwen3-4B-Instruct-2507 improves from Pass^1=0.132 to 0.529" and "Gemma 4 E4B-it gains
+  +7.2pp on BFCL v4 multi-turn," with transfer to "a deployed on-device model (+1.5pp goal
+  completion; +1.7 to +5.0pp across response-quality metrics)."
+- **Applies to us?** Partially — teacher-token SFT stays constraint-illegal as a recipe, but
+  it lands in the teacher-side-warning cluster with three imports. (a) The scenario-level
+  teacher-failure taxonomy: a frontier teacher fails 57% of τ²-bench trials, two-thirds as
+  one-decisive-error near-misses — the carrier-task structure measured on the teacher side,
+  so hard-scenario near-misses are not a small-student artifact, and 93% recovery is what
+  per-scenario signal repair buys when failures are near-misses. (b) Reflector-then-strip is
+  the data-side form of this note's diagnosis-shaped guidance law: corrective guidance
+  conditions the generator and never reaches the student — the same hygiene as NuRL's
+  abstract hints [2509.25666], PSP's sampler-only privilege (arXiv:2609.29051,
+  curriculum-and-staged-rl.md), and HINT's no-action-content rule [2606.11559] — and it
+  refines HINT's demonstration harm: demonstrations damage when they enter the training
+  context (copying reward), not when they serve as clean post-hoc data. (c) It prices
+  recovered-teacher-data SFT at our student's exact scale and benchmark class (Qwen3-4B,
+  τ²-bench) — with no RL arm in the abstract, so it prices the banned pole's data quality,
+  not SFT-vs-RL. Caveats: industry single-paper claim set; recovery is on teacher-failed
+  scenarios, not student-never-pass scenarios; deployed-pipeline metrics are a different
+  benchmark family; no partial-credit or 25-turn evidence.
+
+### More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic Reinforcement Learning (arXiv:2610.19789, 2026) (evening)
+
+- **Takeaway:** Common-basis audit of agentic self-distillation: existing evaluations
+  "often reuse published baseline scores under differing experimental conditions, provide
+  few direct comparisons among contemporaneous methods, and give limited attention to
+  training stability and computational cost." So "we compare ten representative methods
+  against GRPO on ALFWorld, ScienceWorld, Search-QA, and WebShop across three model sizes,"
+  comprising "132 training runs totaling 12,124.4 recorded H800 GPU-hours, with repeated
+  evaluations over eight rollout seeds." Three findings: "gains over GRPO remain limited in
+  scope, with no method consistently outperforming it across settings"; "strong final
+  performance can mask unstable training"; "additional training cost does not consistently
+  translate into better performance."
+- **Applies to us?** Yes — the selection-statistics discipline applied to this note's whole
+  middle-path cluster: the methods registered piecewise above (SDAR, Skill-SD, OPID, GRSD
+  and kin) claim GRPO-beating margins on exactly these benchmarks; under matched conditions
+  with seed-repeated evaluation, none consistently beats GRPO, unstable training hides
+  behind strong finals, and cost does not buy performance. Two consequences. (a) Adoption
+  discipline: any middle-path citation here must clear the common-basis bar (consistent
+  out-performance, stability, measured cost) rather than single-benchmark deltas — the same
+  upgrade the 4B replication caution [2612.19153] gave RL-vs-SFT reads. (b) The constraint's
+  cheapest published defense to date: plain GRPO is not leaving proven gains on the table at
+  short-horizon agentic scale. Caveats: the ten-method list, three model sizes, and LoRA
+  status are unnamed in the abstract — which entries above were re-graded requires the full
+  text (queued as a gap below); short-horizon benchmarks, binary rewards, no partial credit.
+
+### DART-SD: Diamond-topology Aware Retrieval and Tuning for Self-Distillation of Multi-Turn Tool-Calling Agents (arXiv:2608.18524, 2026) (evening)
+
+- **Takeaway:** Diagnoses "topological collapse" in multi-turn tool-calling
+  self-distillation: progress is "fundamentally limited by the reliance on full-length
+  trajectory imitation," and "for tasks involving multiple order-independent sub-goals, the
+  optimal solution space forms a vast combinatorial diamond lattice" — forcing "this rich
+  topology into monolithic trajectories" "indiscriminately penaliz[es] valid alternative
+  explorations and severely degrad[es] policy diversity." DART-SD instead models "the
+  execution process as a converging Interaction-State Transition Graph (ISTG)" capturing
+  successful and failed exploratory paths, identifies the "Critical Topological Breakpoint
+  (CTB)," retrieves "success-supported recovery references," and trains with "the training
+  loss ... calculated exclusively on the generated recovery steps while strictly protecting
+  the valid reasoning prefix from destructive gradient updates." On "complex multi-turn
+  tool-calling benchmarks" it "significantly outperforms traditional full-trajectory
+  baselines."
+- **Applies to us?** Yes, twice. (a) A breadth-collapse mechanism: whole-trajectory
+  supervised losses punish valid alternative orderings — a published route by which
+  full-trajectory supervision (self-imitation buffers, reviser losses, reflection targets)
+  can *cause* the 3.19 → 1.56 collapse; tasks with order-independent sub-goals (our parallel
+  channel probes) are the exposed class, and assertion-based partial credit is the
+  reward-side immunity our GRPO already carries (assertions are order-independent). (b) The
+  localization law: loss only at the critical breakpoint while protecting the valid prefix
+  is the same supervision-localization rule as CD-OPD's causal-step supervision [2612.08461]
+  and HINT's turn-level diagnosis [2606.11559], here in self-distillation form over the
+  agent's own success/failure graph — middle-path territory, with no external teacher named.
+  Caveats: no numbers in the abstract; benchmarks, scales, LoRA, and reward shape unstated;
+  who builds the ISTG and retrieves references (policy vs stronger model) is unstated — the
+  same flag OPID/Skill-SD carry [2606.26790, 2604.10674].
+
+### Reinforcement Learning Restores Reasoning after Corrupted SFT (arXiv:2611.26756, 2026) (evening)
+
+- **Takeaway:** Systematic corruption study of the SFT→RL handoff on GSM8K: "we
+  systematically corrupt training trajectories across 361 configurations by injecting
+  realistic error types, varying error locations, trace-answer consistency, and corruption
+  ratios up to 100%." SFT-only accuracy "steadily deteriorates under corruption (dropping
+  from 43.61% to 13.80%)," but "GRPO post-training consistently restores model accuracy back
+  to gold-baseline levels (approximately 60%)." Crucially, "initializing RL with as few as
+  N = 8 minimal, incorrect, three-line 'form-only' traces boosts post-RL performance to
+  69.30%, outperforming standard gold SFT initialization (60.71%) and GRPO without SFT
+  (35.00%)," and "SFT accuracy is largely uncorrelated with post-RL accuracy (r approximately
+  0)" — so "SFT primarily establishes structural layout (form), while RL independently
+  discovers functional reasoning (function)."
+- **Applies to us?** Yes — the mechanism-level account the erasure bracket was missing. If
+  post-RL accuracy is uncorrelated with SFT accuracy, warm-start *content* is discarded by
+  RL and only *form* survives — which predicts exp048's exact null (a content-rich
+  distillation warm start erased, re-converging to the from-scratch optimum) rather than
+  merely bracketing it, and extends the recovery-operator reading [2509.12235] into a
+  dose-response curve (corruption-insensitive to 100%). It also sharpens the constraint's
+  price accounting: the 35.00% no-SFT arm prices what warm-starting buys a *format-less*
+  base, and our post-trained Qwen3.5-4B already carries the form — exp048 paid the content
+  cost for a good the base already had (the Tmax hinge's mechanism-level cousin,
+  arXiv:2606.23321, glm-qwen-recipes.md). Any hypothetical relaxation inherits the design
+  rule: minimal and format-shaped, never teacher-content-shaped — 2501.17161's
+  format-stabilization claim with N=8 evidence. Caveats: GSM8K single-turn math; model
+  family and scale unstated in the abstract; three-author paper, no venue listed; the
+  form-beats-gold init gap (69.30 vs 60.71) needs the full text before becoming
+  load-bearing.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1719,6 +1847,28 @@ re-entered.*
   stronger-start assumption. None of the eight is tested at 4B/LoRA/partial-credit/25-turn;
   the local replication gap is unchanged.
 
+- **(2026-12-26 evening pass) The middle path met its first common-basis audit — and the
+  erasure null met its mechanism.** The reality check [2610.19789] runs the
+  selection-statistics discipline over the whole cluster: ten self-distillation methods vs
+  GRPO on this note's exact benchmark set (132 runs, 12,124.4 H800 GPU-hours, eight rollout
+  seeds) — no method consistently outperforms GRPO, strong finals mask unstable training,
+  and cost does not buy performance; every GRPO-margin claim in the entries above now
+  carries the single-benchmark caveat until the audit's method list is read in full, and
+  plain GRPO gains the cluster's strongest published defense. The form-vs-function
+  decomposition [2611.26756] gives exp048's null its mechanism: post-RL accuracy is
+  uncorrelated with SFT accuracy (r ≈ 0) across 361 corruption configurations, restored to
+  gold-baseline at up to 100% corruption, with minimal form-only traces beating gold-SFT as
+  init — RL discards warm-start content and keeps only form, which our post-trained base
+  already carries. PROOF-Gen [2608.23911] completes the teacher-side warning cluster: 57% of
+  frontier-teacher τ²-bench trials fail and two-thirds are one-decisive-error near-misses,
+  recoverable at 93% by per-scenario reflective prompt optimization with the guidance
+  stripped before training — the diagnosis-shaped guidance law on the data side, and a
+  generate-and-filter blind spot our own legal authoring pipeline shares. DART-SD
+  [2608.18524] names whole-trajectory supervision's diversity cost (topological collapse on
+  order-independent sub-goals) and its breakpoint-localized repair — a pre-registration
+  warning for every middle-path member that trains on full trajectories. None of the four is
+  tested at 4B/LoRA/partial-credit/25-turn; the local replication gap is unchanged.
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -1741,6 +1891,10 @@ re-entered.*
   the RL-over-SFT gap shrank to noise across replicate runs) and the
   imitation/lift/discovery regime router at 120B [2609.22194] — the exact 25-turn
   partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-26 evening pass): PROOF-Gen [2608.23911] adds a Qwen3-4B
+  τ²-bench SFT datapoint (Pass^1 0.132 → 0.529 on per-scenario-recovered teacher data) but
+  reports no RL arm, so the exact 25-turn partial-credit SFT-vs-RL ablation stays
+  unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -1869,6 +2023,13 @@ re-entered.*
   act as a low-pass filter [2601.04537, full entry in lora-peft-for-rl.md], predicting
   init-insensitivity of the RL endpoint; the warm-start-vs-cold-start identical
   re-convergence itself stays unreported.*
+  *One-line update (2026-12-26 evening pass): the bracket now has a content-insensitivity
+  measurement — post-RL accuracy uncorrelated with SFT accuracy (r ≈ 0) across 361
+  corruption configurations, GRPO restoring gold-baseline accuracy at up to 100% corruption
+  and minimal form-only traces beating gold-SFT as init [2611.26756]; RL discards warm-start
+  content and keeps only form, making exp048's identical re-convergence the predicted
+  behavior of content-discarding RL — the warm-start-vs-cold-start identical re-convergence
+  itself stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -1953,6 +2114,24 @@ re-entered.*
   for any middle-path trial: an effort-matching readout on the hard band (collapse "cuts most
   where the model reasoned longest before training"), beside the breadth and cross-input
   readouts already registered [2604.06268, 2612.19153].
+
+- *(2026-12-26 evening pass, new)* Transfer unknowns on this pass's four entries: the
+  reality check [2610.19789] leaves its ten-method list, three model sizes, and LoRA status
+  unstated in the abstract — which of this note's entries were re-graded must come from the
+  full text before any GRPO-margin claim above is discounted (full-text read queued for the
+  next pass); DART-SD [2608.18524] reports no numbers and leaves benchmarks, scales, LoRA,
+  and reward shape unstated; PROOF-Gen [2608.23911] has no RL arm; RL-restores [2611.26756]
+  is GSM8K single-turn math with model family/scale unstated. None of the four touches
+  4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged.
+- *(2026-12-26 evening pass, new)* PROOF-Gen's legal half is authoring-side: per-scenario
+  reflection on generation failures, with corrective guidance stripped before use,
+  transposes to synthetic task authoring (a stronger model reflecting on why its authored
+  task failed validation, then revising) — author/validate/filter territory that routes to
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md) next pass; the
+  distillation-side reading registered here stays teacher-token SFT.
+- *(2026-12-26 evening pass, new)* Fresh-postings search (third batch) surfaced only
+  already-registered papers (WorldOPD [2612.33946], PASS@(k,T) [2604.14877]) — dated null
+  for December-fresh postings beyond the four registered.
 
 ## Verification notes
 
@@ -2076,3 +2255,15 @@ re-entered.*
   and excluded as already registered or cross-registered: none of the eight duplicates an
   existing entry; RLSD resolves the EvoHint baseline cross-reference
   (synthetic-data-and-environments.md).
+- Evening pass 2026-12-26: all four new entries verified against arXiv abstract pages
+  fetched this pass (2608.23911 v1, 2610.19789 v1, 2608.18524 v1, 2611.26756 v3); quotes
+  are taken directly from those pages; none lists a venue. PROOF-Gen's routing provenance is
+  prompt-optimization.md's seventh-pass pointer ("distillation/curriculum territory"); its
+  abstract reports τ2-bench and deployed-pipeline numbers without naming the deployment
+  target. The reality check's "ten representative methods" are unnamed in its abstract — no
+  entry here is re-graded until its full text is read (queued as a gap). Secondary sources
+  (an on-policy-distillation paper list, a GitHub research digest, paper-directory sites)
+  were used only to locate candidates; every registered quote is from the fetched arXiv
+  pages. Checked and excluded as already registered: WorldOPD [2612.33946] and PASS@(k,T)
+  [2604.14877] (full entries here; the only relevant hits of the third fresh-postings
+  search — a dated null beyond the four registered).
