@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-25
+last_ingested: 2026-12-26
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -59,6 +59,16 @@ under an outcome-only reward). Two observation/environment-supervision neighbors
 (ActObs, EnvRL) registered compact in the gaps and routed to the architectures
 pass. All new items were verified against their arXiv abstract pages on
 2026-12-25.
+
+Ingestion pass 7 (2026-12-26, morning): +1 entry marked **(new)** — Fission-GRPO
+(on-policy recovery training for execution errors: failed trajectories fissioned
+into new training instances carrying error-simulator diagnostics, recovery
+rollouts resampled on-policy; ACL 2026). One compact format-side registration
+(Guided-Structured Templates) added in the gaps; MSFC (arXiv:2612.20687) found
+and left unregistered with the reason recorded in the pass-7 remainder. All new
+items were verified against their arXiv abstract pages on 2026-12-26. The dated
+opens — channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of allusion-reading — returned nothing again; dated nulls in the gaps.
 
 ## Papers
 
@@ -399,6 +409,44 @@ pass. All new items were verified against their arXiv abstract pages on
   without the SFT stage means giving exploratory/probing calls their own
   reward credit or a curriculum stage in pure RL — still our design work, but
   the mechanism is now named.
+
+### Robust Tool Use via Fission-GRPO: Learning to Recover from Execution Errors (arXiv:2601.15625, 2026; rev. v2 2026-04; ACL 2026) (new)
+
+- **Takeaway:** In multi-turn execution, "after a tool-call error, smaller
+  models often fall into repetitive invalid re-invocations instead of
+  interpreting the feedback and recovering," and current training never
+  targets this: standard RL "collapses rich failure experience into sparse
+  negative rewards," while pre-collected error-correction datasets "become
+  mismatched to the policy's evolving failure modes." Fission-GRPO converts
+  execution errors "into on-policy corrective supervision within the RL
+  training loop": each failed trajectory is fissioned "into a new training
+  instance by augmenting it with diagnostic feedback from a fine-tuned Error
+  Simulator," then multiple recovery rollouts are "resampl[ed] ... on-policy,"
+  so the model learns "from the precise errors it makes during exploration."
+  On BFCL v4 Multi-Turn it improves Qwen3-8B error recovery by 5.7% absolute
+  and overall accuracy by 4.0% (42.75% → 46.75%), generalizing to TAU-Bench
+  and TAU2-Bench "with gains up to +17.4%."
+- **Applies to us?** Directly on the failure mode, partially on mechanism.
+  Repetitive invalid re-invocation after an unsuccessful call is our
+  empty-success misread and repeat-after-failure flailing published as a
+  named, trainable class — the fourth recovery-training member (TRIAL's
+  injected interruptions, Bench2Robust's controlled failures, FC-SWE's
+  attempt chains), with named multi-turn tool-calling numbers (BFCL v4
+  Multi-Turn, TAU-Bench, TAU2-Bench) where FC-SWE's are SWE-domain. Two
+  fragments transfer: (a) fissioning all-fail trajectories into standalone
+  recovery instances manufactures a second chance at a mixed group from
+  zero-reward failures — a group-composition repair complementary to
+  FC-SWE's active sets, priced only for errors the current policy actually
+  makes; (b) error diagnostics entering the recovery instance are
+  context-conditioning in the same ruling class as the granted hint arm
+  *if* they steer rather than supervise — the abstract's "corrective
+  supervision" leaves that open — and the Error Simulator is a fine-tuned
+  model either way, so its training data needs the constraint scrutiny
+  ICRL's demonstrations already carry. Caveats: Qwen3-8B, not 4B/LoRA;
+  execution-error recovery under binary execution checking, not
+  per-assertion partial credit; full text unread — where the simulator's
+  feedback enters the instance and the fission→resample rollout economics
+  are abstract-level only.
 
 ### CM2: Reinforcement Learning with Checklist Rewards for Multi-Turn and Multi-Step Agentic Tool Use (arXiv:2602.12268, 2026) (new)
 
@@ -1284,6 +1332,16 @@ pass. All new items were verified against their arXiv abstract pages on
   concentrates in error recovery and long-horizon resilience") says
   recovery is where multi-turn RL pays, which is why this cluster is
   load-bearing for the never-pass pool.
+  *Update (pass 7):* Fission-GRPO (arXiv:2601.15625, full entry above) adds
+  the fourth member and a new failure feed — recovery trained on the policy's
+  *own* on-policy execution errors, with failed trajectories fissioned into
+  standalone training instances (error-simulator diagnostics attached,
+  recovery rollouts resampled on-policy; +4.0 overall on BFCL v4 Multi-Turn at
+  Qwen3-8B, up to +17.4 on τ-bench). Where FC-SWE chains attempts on the same
+  issue, fission spawns standalone recovery instances — a second
+  group-manufacturing shape for zero-reward failures. Still unpublished:
+  recovery inside a 25-turn partial-credit agent at 4B/LoRA; the fine-tuned
+  Error Simulator needs the ICRL-class constraint ruling.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -1474,6 +1532,19 @@ pass. All new items were verified against their arXiv abstract pages on
   "lifting Qwen-2.5-1.5B-Instruct from 72.8% to 77.4% on ALFWorld, and from
   56.8% to 67.0% on WebShop" — constraint-legal by construction (no teacher,
   no SFT). Both belong with the auxiliary-loss cluster there, not this note.
+- **Guided-Structured Templates registered compact (2026-12-26, pass 7):**
+  Structured reasoning templates for function-call generation (arXiv:2509.18076,
+  2025; EMNLP 2025 Main) — analysis finding "free-form CoT is insufficient and
+  sometimes counterproductive for structured function-calling tasks," plus
+  curriculum-inspired structured templates guiding step-by-step call generation
+  for "3-12% relative improvements" in tool-use error reduction across model
+  series, with interpretability gains. A generation-side datapoint for the
+  format cluster (TSCG/NLT/Notation Matters): structure beats free-form
+  reasoning where output must parse, reinforcing the parser/format-pinning
+  rule rather than adding a lever (our call format is fixed by the benchmark;
+  zero-training, so constraint-legal if ever ablated). The prompt-template
+  authoring angle routes to [prompt-optimization.md](prompt-optimization.md)'s
+  system-prompt cluster.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -1501,3 +1572,21 @@ pass. All new items were verified against their arXiv abstract pages on
   mechanism tied to retention across stage transitions; interruption-recovery
   inside a partial-credit multi-turn agent at small scale (TRIAL's model
   scales still unread).
+- **Pass-7 remainder (2026-12-26, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (nearest
+  unchanged from pass 6: AOVO/SPaRK/DoF); RL training of pointer-following
+  allusion-reading (TTExplore remains nearest); any breadth mechanism tied to
+  retention across stage transitions; interruption- or execution-error
+  recovery inside a partial-credit multi-turn agent at small scale —
+  Fission-GRPO (arXiv:2601.15625, full entry above) is now the nearest
+  published instance (Qwen3-8B, BFCL v4 Multi-Turn / τ-bench, execution
+  errors, binary checking), and TRIAL's model scales remain unread. Searched
+  and left unregistered: MSFC (arXiv:2612.20687 — inference-time
+  utility-aware reranking of retrieved in-context demonstrations for
+  single-turn function calling; no demonstration-retrieval component exists
+  in our pipeline, and its utility-vs-similarity selection fragment is noted
+  for ICRL's pending demonstration ruling rather than adopted). MT-GRPO
+  (arXiv:2604.02869) and the outcome-reward checking theory (arXiv:2612.40924)
+  surfaced again in search and are already cross-registered in
+  [agentic-rl-methods.md](agentic-rl-methods.md) and
+  [reward-design.md](reward-design.md) — not re-added.

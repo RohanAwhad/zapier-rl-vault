@@ -43,7 +43,8 @@ passes and the 2026-12-26 early-morning pass;
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes and the
 2026-12-26 morning architectures pass; tool-use-training in the
-2026-12-25 morning, afternoon, and night tools passes; prompt-optimization in the
+2026-12-25 morning, afternoon, and night tools passes and the
+2026-12-26 morning tools pass; prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes; synthetic-data-and-environments in the
@@ -63,9 +64,9 @@ passes, and the 2026-12-26 overnight pass.
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline, spurious-reward clipping-bias entropy mechanism (2512.16912), verifier-gap phenotypes under an exact process oracle, token-level entropy-flow balancing, clipping-free trust regions | 2026-12-26 | 41 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split (incl. 0.8-4B capacity-substitute pricing), diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure), RL plumbing failure modes, headroom-gated GRPO nulls; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-26 | 28 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-26 | 38 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-25 | 46 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-26 | 47 |
 
-Counting rule: "papers" is the number of full template entries per note (533 total).
+Counting rule: "papers" is the number of full template entries per note (534 total).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line, [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
 carries ~68 further papers as compact entries (seed + 2026-12-24 evening pass +
@@ -601,7 +602,13 @@ release posts / repository documentation in
   pairs degrade under tool failures, up to 46.7pp; RL + runtime recovery memory
   +20.7pp at preserved clean performance), and a single execution-grounded tool
   that cuts the branching factor beat multi-tool pipelines under pure GRPO
-  (RepoNavigator, arXiv:2512.20957). Carried by [tool-use-training.md](tool-use-training.md) and
+  (RepoNavigator, arXiv:2512.20957). *Update (2026-12-26 morning tools pass,
+  tools note):* the failure-semantics axis gained its first on-policy member —
+  Fission-GRPO (arXiv:2601.15625) trains recovery from the policy's own
+  execution errors by fissioning failed trajectories into diagnostic-feedback
+  recovery instances (Qwen3-8B: BFCL v4 Multi-Turn +4.0 overall, up to +17.4
+  on τ-bench); recovery training inside a partial-credit multi-turn agent at
+  small scale stays unpublished. Carried by [tool-use-training.md](tool-use-training.md) and
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 - **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
   and transfer to a held-out real benchmark fails unless the protocol meets named
