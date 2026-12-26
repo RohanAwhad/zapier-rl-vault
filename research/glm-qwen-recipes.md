@@ -798,6 +798,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   our constraint forgoes. Caveats: release-page detail only; the SWE-bench
   figure and release date are secondary-sourced and unverified against the
   official page.
+- **Re-verified (2026-12-26 midday pass; official page + arXiv API):** the
+  page still reads "A technical report with full details on our data curation
+  and model training will be released soon" — pending. Correction to the line
+  above: Cascade RL is not detail-free — its origin papers are published
+  (Nemotron-Cascade, arXiv:2512.13607; Nemotron-Cascade 2, arXiv:2603.19220;
+  full entry below), so what stays pending is Cascade-3's own data-curation
+  and training detail.
 
 ### Learning to Scale at Test Time: RL from LLM Feedback Loops (arXiv:2612.32382, 2026)
 
@@ -903,6 +910,80 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   Caveats: single-shot planning role (not multi-turn tool execution),
   judge-based reward rather than executable assertions, base model not named
   in the abstract.
+
+### Nemotron-Cascade and Nemotron-Cascade 2: the Cascade RL origin recipes (arXiv:2512.13607, 2025; arXiv:2603.19220, 2026)
+
+- **Takeaway:** The published origins of the recipe Cascade-3 runs, both with
+  open data. Nemotron-Cascade (14B, instruct + deep-thinking modes "without
+  any performance gap relative to a thinking-only counterpart") introduces
+  "cascaded domain-wise reinforcement learning (Cascade RL)": cross-domain
+  heterogeneity in response lengths and verification latency "complicates the
+  RL infrastructure, slows training, and makes training curriculum... and
+  hyperparameter selection challenging," so instead of "conventional
+  approaches that blend heterogeneous prompts from different domains,"
+  Cascade RL "orchestrates sequential, domain-wise RL." Two load-bearing
+  findings: "RLHF for alignment, when used as a pre-step, boosts the model's
+  reasoning ability far beyond mere preference optimization," and "subsequent
+  domain-wise RLVR stages rarely degrade the benchmark performance attained in
+  earlier domains and may even improve it"; the 14B post-RL model "outperforms
+  its SFT teacher" (DeepSeek-R1-0528) on LiveCodeBench and reaches IOI
+  silver-medal level, and the authors "transparently share our training and
+  data recipes." Nemotron-Cascade 2 (30B-A3B MoE) expands Cascade RL "to
+  cover a much broader spectrum of reasoning and agentic domains" after
+  curated SFT and adds multi-domain on-policy distillation from "the
+  strongest intermediate teacher models for each domain throughout the
+  Cascade RL process, allowing us to efficiently recover benchmark
+  regressions and sustain strong performance gains along the way" — "the
+  second open-weight LLM, after DeepSeekV3.2-Speciale-671B-A37B," at
+  Gold-medal level on IMO/IOI/ICPC 2025; checkpoints and training data
+  released.
+- **Applies to us?** Medium-high. This pass located the papers behind the
+  "Cascade RL" name — the 2026-12-25 gap entry called the origins
+  "unpublished," which was wrong. Two claims transfer: (a) sequential
+  domain-wise RL stages that "rarely degrade" earlier domains — a
+  frontier-scale staged-curriculum datapoint claiming retention for free, to
+  read against the staged-vs-mixed ablation gap in
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md); our stage-7
+  zero-sum is the small-scale counterpoint. (b) MOPD-during-RL as the
+  published benchmark-regression-recovery lever — constraint-illegal for us,
+  but it prices exactly what our retention terms must buy. Caveats: 14B/30B
+  scales, SFT-first pipelines with an RLHF pre-step, reasoning-heavy domains
+  rather than multi-turn tool agents; full-text reads of the domain-ordering
+  and regression-recovery mechanics stay open (gap below).
+
+### INTELLECT-4: Technical Report (arXiv:2612.35428, 2026)
+
+- **Takeaway:** A 284B-parameter MoE post-trained from DeepSeek-V4-Flash-Base
+  by Prime Intellect "on a single unified stack spanning data generation,
+  supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200
+  GPUs), and evaluation," with weights and "the core stack: prime-rl,
+  verifiers, and prime-agent" open-sourced. The opening claim is the
+  co-design bet in one line: long-running agentic work "depends on
+  co-designing post-training data, environments, agent harnesses, and
+  reinforcement learning (RL) infrastructure." Trained inside its own agent
+  harness, the model "operates natively as a recursive language model (RLM):
+  writing Python in a persistent kernel, calling tools from code, compacting
+  context beyond the context window, and delegating subtasks to sub-agents."
+  Across 14 agentic benchmarks it "outperforms DeepSeek-V4-Flash-0731
+  (post-trained from the same base model) on 13 of 14 suites" and "defines
+  the overall score-versus-inference-cost Pareto frontier" among six
+  open-weight models; in cross-harness evaluations "holding INTELLECT-4
+  weights fixed, model-harness co-training pays off directly: running
+  natively as an RLM inside prime-agent places INTELLECT-4 at the top of the
+  pass-rate versus cost frontier over external harnesses."
+- **Applies to us?** Medium-high. The first full independent tech report of
+  an open post-training recipe on the DeepSeek-V4-Flash backbone — the
+  AutomationBench-scoring lineage's smallest tier — and it documents and
+  open-sources the same training-framework family our own stack runs on
+  (prime-rl), turning async-RL mechanics, the verifier library, and a
+  reference agent harness into readable source instead of report prose. The
+  cross-harness finding gives the harness-is-first-order theme (FrogNano:
+  identical weights 8.3% → 37.2% under a harness swap) its co-training
+  complement: fixed weights co-trained with their harness beat the same
+  weights in external harnesses — a caution for any cross-harness eval claim
+  we read or make. Caveats: 284B scale (13B active via the V4-Flash
+  backbone), SFT + RL (not fully-RL), single-team report whose benchmark
+  claims carry this family's grader-error caveats unread.
 
 ## Synthesis for the project
 
@@ -1052,6 +1133,20 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   lacking, and the first tracked-lineage datapoint for conditional length
   shaping (#E077's design space).
 
+- **(2026-12-26 midday pass) The Cascade RL name resolves to published
+  recipes, and the DeepSeek base gains its first independent full-TR
+  recipe.** The 2026-12-25 gap entry called the Nemotron-Cascade /
+  Cascade-2 origins "unpublished" — the arXiv API shows both are public with
+  shared training and data recipes (entry above): sequential domain-wise RL
+  claiming earlier-domain performance is "rarely" degraded (a frontier
+  staged-RL retention datapoint against our stage-7 zero-sum), and
+  MOPD-during-RL as benchmark-regression recovery. INTELLECT-4
+  (arXiv:2612.35428) is the first independent full TR on a DeepSeek-V4-Flash
+  base and open-sources the prime-rl stack, with a model-harness co-training
+  finding that extends the harness-first-order line (FrogNano) from
+  weight-preserving harness swaps to co-training. Re-checks both null:
+  Qwen3.5 text TR and Cascade-3 TR remain absent/pending.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1091,6 +1186,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   through 2026-12-26) — the newest matches are all third-party papers using
   the models; only Qwen3.5-Omni (arXiv:2604.15804) is first-party. Watch stays
   at minimal.
+  **Still absent as of 2026-12-26 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits) — newest matches still all
+  third-party; a "Qwen4" query likewise returns no first-party report (only
+  third-party uses of Qwen4-35B-A3B / Qwen4-Max). Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1105,6 +1204,14 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Re-checked (2026-12-26 early-morning pass; official page):** still "A
   technical report with full details on our data curation and model training
   will be released soon" — pending; the watch re-dates.
+  **Re-checked (2026-12-26 midday pass; official page):** still pending, same
+  sentence verbatim. Located meanwhile via arXiv API: the Cascade RL origin
+  papers are published — Nemotron-Cascade (arXiv:2512.13607) and
+  Nemotron-Cascade 2 (arXiv:2603.19220), both sharing training and data
+  recipes (full entry above) — so the 2026-12-25 "unpublished" read was
+  wrong, and the open reads narrow to Cascade-3's own curation/training
+  detail plus full-text reads of the origin recipes' domain-ordering and
+  regression-recovery mechanics.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1131,6 +1238,15 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   recipe-level reading (the V4-Pro consolidation-swap claim itself stays
   survey-reported; no V4.1-Pro report exists on arXiv — API re-check, 139
   "DeepSeek-V4.1" hits, newest all third-party).
+  **Update (2026-12-26 midday pass):** the K3.1 Pro "sandbox infrastructure"
+  claim now has a published concrete artifact — AgentENV
+  (arXiv:2612.35218, cross-registered in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md)):
+  the lineage's microVM sandbox platform, "serving tens of millions of
+  rollouts for the training of Kimi K3 and K3.1, with sub-second sandbox
+  startup and over 6× memory overcommit in production." Still no K3.1 arXiv
+  TR (API re-check; newest "Kimi K3" / "Moonshot AI" matches all
+  third-party).
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
