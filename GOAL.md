@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-26
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-26 (midnight sync; #E077 decided — cost fix; stage-8 three parallel arms launched)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-26 (morning sync; stage-8 read — exp086 REFUTED, exp088 FLAT, exp087 in flight)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -74,17 +74,28 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   exactly the breadth stage 8 restores); parked as a stage-9 flank candidate
   once breadth is back. exp083 s650 stays the best confirmed; #E078
   (GiGPO-style credit) stays dead per its free pre-check.
-- **Stage 8 RUNNING as three parallel arms (launched 2026-12-25 ~23:15 UTC under
-  the human's max-parallelism + parallel-experiments authorization):**
-  **exp086 = #E080+#E081 composed** — hints 12% (310 rows: 71 frontier + 84
-  stuck primaries + 155 hinted twins) over the breadth re-dose (anchor8 40%,
-  knever 10%, twin 9%, replay 8%, discovery 8%, totals 6%, ladders 4%, stuck 3%),
-  from exp083 s650, steps 651-780, dedicated lane, lr 4e-5 / 8192 / GDN r16 /
-  pc; **exp087 = #E082 no-hints control** (exp086 minus the hints source — any
-  exp086 − exp087 gap on the hint families' dev analogs is the hint effect);
-  **exp088 = #E083 soft-cap stack** (exp086 + the #E077 soft cap on the two
-  cap-heavy sources — tests stacking the cost fix without the R1 suppression).
-  Both nine-block eval watchers armed for the composed arm.
+- **Stage 8 read (2026-12-26 morning) — the composed arm is REFUTED, the
+  soft-cap stack FLAT, the no-hints control still training.** Three arms
+  launched 2026-12-25 ~23:15 UTC from exp083 s650 under the human's
+  max-parallelism + parallel-experiments authorization: exp086 (#E080+#E081
+  composed — hints 12%, 310 rows, over the breadth re-dose at anchor8 40%),
+  exp087 (#E082 no-hints control), exp088 (#E083 soft-cap stack). Reads:
+  **exp086 r9f 38.1% / 0.764 / 132.8 failed** (pass −4.8 [rl −7.6, −2.0]*,
+  pc −0.024*, failed +17.8*), **r9c 35.8% / 0.763 / 132.1** (pass −6.8
+  [rl −9.6, −3.9]*) → two-run **36.9% vs the base's 42.7 — a regression**,
+  with the eval turn-cap share exploding to **33.8%** (304/900 in both runs).
+  The hint families did NOT transfer to dev (vendor_1099 0/9, xero_quote
+  0/9, wave_client 2→1/9) and the cap explosion destroyed
+  previously-reliable tasks (intercompany_transfer 9/9→1/9, qb_estimate
+  8/9→3/9): the hint rows changed SEARCH behavior (broad, long episodes on
+  ambiguous tasks) without installing the specific facts. R1 quotes +1.67*
+  (enumeration up), R3 −1.41*; the DATE gains held. **exp088: r9f 42.1% /
+  0.786 / 115.1 — FLAT (all deltas n.s.) with the cap halved to 18.1%** —
+  budget discipline contains the damage but installs no gain. **exp087 still
+  trains (~s710, slower lane)**; its read completes the attribution
+  (hint-driven vs mix-driven blowout). Three consecutive non-paying stages
+  (stage 7 −0.8, stage 8 −5.9/flat) re-trigger the registered blocking gate
+  unless exp087 surprises.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -180,3 +191,14 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   control), exp088 (#E083 soft-cap stack) — under the human's
   parallel-experiments authorization; the R3 ≥ 19.2 adoption gate is live. No
   new best — exp083 s650 (42.7%) holds; bar and gap unchanged (+16.3).
+- **2026-12-26 (morning):** stage-8 arms read — exp086 (#E080+#E081 composed
+  hints+breadth) REFUTED on the primary: two-run 36.9% vs the base's 42.7
+  (pass −4.8/−6.8 rl*), the eval turn-cap share exploded to 33.8%, and the
+  hint families did not transfer to dev (vendor_1099 0/9) while the blowout
+  destroyed reliable tasks; exp088 (#E083 soft-cap stack) FLAT (r9f 42.1% /
+  0.786 / 115.1, all n.s.) with the cap halved to 18.1% — cost discipline
+  contains the damage, installs no gain. exp087 (#E082 no-hints control)
+  still trains (~s710); its read completes the hint-vs-mix attribution, and
+  the registered blocking gate re-triggers (stage 7 −0.8, stage 8 −5.9/flat)
+  unless it surprises. No new best — exp083 s650 (42.7%) holds; bar and gap
+  unchanged (+16.3).

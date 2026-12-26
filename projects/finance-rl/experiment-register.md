@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-26
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (midnight sync; #E077 decided, stage-8 arms #E080-#E083 running)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (morning sync; stage-8 read — exp086 REFUTED, exp088 FLAT, exp087 in flight)
 ---
 
 # finance-rl — experiment register
@@ -287,3 +287,16 @@ E required content, F required record. Eval protocol and decision rules:
   the stage-9 candidate — stage-8 winner + SCPO new-progress step credit +
   expanded hint pairs — for cycle-5 strategy. Entry count 79 → 81 (#E082, #E083);
   run ids now exp002–exp088.
+- **2026-12-26 (morning):** stage-8 partial reads — exp086 (#E080+#E081
+  composed) REFUTED on the primary: two-run 36.9% vs the base's 42.7 (r9f
+  38.1 / 0.764 / 132.8, pass −4.8 [rl −7.6, −2.0]*, failed +17.8*; r9c 35.8 /
+  0.763 / 132.1, pass −6.8 [rl −9.6, −3.9]*, failed +15.6*); eval turn-cap
+  share 33.8% (304/900 both runs); the hint families did not transfer to dev
+  (vendor_1099 0/9, xero_quote 0/9, wave_client 2→1/9) and the blowout
+  destroyed previously-reliable tasks (intercompany_transfer 9/9→1/9,
+  qb_estimate 8/9→3/9); R1 quotes +1.67*, R3 −1.41*, DATE decode/revert held.
+  exp088 (#E083 soft-cap stack) FLAT (r9f 42.1 / 0.786 / 115.1, all n.s.; cap
+  halved to 18.1%). exp087 (#E082 no-hints control) still training (~s710,
+  slower lane); rows above stay pending until its read completes the
+  hint-vs-mix attribution and the re-triggered blocking gate (stage 7 −0.8,
+  stage 8 −5.9/flat) is decided. Entry count stays 81; devlogs unchanged.

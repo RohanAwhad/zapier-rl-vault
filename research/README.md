@@ -868,6 +868,13 @@ sync).
    reallocation in miniature: rows the s650 policy already solved were cut
    before funding (totals 109 → 9, ladders 75 → 8 kept), concentrating the mix
    on the information-bound hint rows.
+   *Update (2026-12-26 morning sync — local read):* the composed stage-8
+   result landed — exp086 REFUTED (two-run 36.9% vs 42.7) with breadth only
+   slightly down (R3 −1.41*) but the eval turn-cap share exploded to 33.8%
+   and previously-reliable tasks collapsed (intercompany_transfer 9/9→1/9):
+   the damage is a search-budget blowout, not the stage-7 reallocation
+   signature; the exp087 no-hints control read decides hint-driven vs
+   mix-driven.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1041,6 +1048,34 @@ sync).
    isolating its effect on the hint families' dev analogs; the PATH-GRPO
    prompt-placed vs teacher-chosen-restart-turn placement split is now the
    named follow-up readout for the post-launch cycle.
+   *Update (2026-12-26 morning sync — triage fold from the morning
+   architectures and overnight distillation passes):* four connective wins
+   for the never-pass machinery. (a) The pending base-model pass@k probe now
+   has an operational form — an 18-run 4B-8B grid found GRPO gains (+22 pts)
+   exactly where sampled success exceeded greedy success and nowhere else
+   (arXiv:2607.12640, [small-model-capacity.md](small-model-capacity.md)) —
+   run it as a per-task GRPO-eligibility screen before funding any
+   never-pass-targeted arm. (b) The carrier failure now has a published
+   mechanism candidate: content interference — the deciding rule is written
+   into the GDN recurrent state early and later tool outputs overwrite it
+   before the turn that needs it (Kwen, arXiv:2612.28848,
+   [lora-peft-for-rl.md](lora-peft-for-rl.md)) — the repair frame is paying
+   for retrieval, not capacity. (c) Relevance-gated state writing is
+   LoRA-trainable on our model family, but our requests only allude to the
+   deciding rule, so a question-relevance gate can overshoot and discard
+   exactly the alluded-to content (arXiv:2612.25687,
+   [lora-peft-for-rl.md](lora-peft-for-rl.md)) — also a candidate reading of
+   the exp086 transfer failure (hint-primed state writes never fire under
+   hint-free allusive eval prompts); any hint-arm redesign must prime
+   retention of un-requested-looking decisive messages, not narrow it. (d)
+   Hint content must stay rule/diagnosis-shaped, never demonstration-shaped:
+   demonstration-conditioned privileged context actively harms (the teacher
+   rewards copying: τ-bench-Retail 27.2 → 22.5 at Qwen3-4B) while
+   feedback-shaped context helps, and the reflector bans exposing future
+   actions or observations verbatim (HINT, arXiv:2606.11559,
+   [distillation-and-warm-start.md](distillation-and-warm-start.md)) — the
+   published form of #E081's fact-not-answer gate. None is RL at 4B
+   LoRA multi-turn partial credit; the replication gap stands.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -1183,6 +1218,20 @@ sync).
    late-episode-drift risk and names online rollouts as the only legal recovery
    channel. RL-side long-run dynamics on shipped GDN hybrids remain unstudied —
    the 25-turn/712-assertion readout stays ours.
+   *Update (2026-12-26 morning architectures pass):* three same-family legs
+   landed (lora-peft-for-rl.md) — Kwen (arXiv:2612.28848) names the
+   overwrite-before-query content-interference mechanism and shows state
+   capacity at the former attention layers buys recovery; Selective Memory
+   (arXiv:2612.25687) is the first Qwen3.5-hybrid LoRA study
+   (relevance-gated state writing/erasing/decay is adapter-trainable — a
+   piece of the zero-literature GDN-targets gap, at 0.8B); Recall Capacity
+   (arXiv:2611.32969) shows the recall capacity is latent, not absent.
+   Composed claim for the carrier pool: the deciding rule is plausibly
+   written into the recurrent state and then lost — by overwrite, weak
+   write, or an unprimed relevance gate — so the repair is a training-signal
+   problem, not adapter capacity. Still missing: RL-side long-run dynamics
+   on a shipped hybrid under multi-turn partial-credit RL — the
+   25-turn/712-assertion readout stays ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
