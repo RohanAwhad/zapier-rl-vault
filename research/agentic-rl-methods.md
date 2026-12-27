@@ -60,6 +60,12 @@ its privileged self-teacher for a constraint ruling). Its searches prioritized e
 training-time readouts; the reward-side find (a Qwen3-4B monitor-intervention study) is
 registered in reward-design.md, and a BetaPRM pointer for the replay-bank sizing question is
 recorded in the gaps below.
+A tenth pass (2026-12-27 morning) evaluated the routed async-RL lead Hydra
+(arXiv:2612.35149 — fetched and verified at abstract level; its methods half is registered
+compact below, its GLM-lineage datapoint routed to glm-qwen-recipes.md) and added the entry
+marked **(new, morning 2026-12-27)**: NPO, the optimizer-side companion to the async
+collapse diagnostics. Its searches prioritized the step-credit × retention isolation that
+exp090 tests and closed with a dated null (gaps below).
 
 ## Papers
 
@@ -907,6 +913,45 @@ recorded in the gaps below.
   ours, the agentic arm is systems-level only (no eval), staleness conventions documented in
   the paper's appendices.
 
+### Nesterov Policy Optimization (NPO) — High-Reward, Low-Forgetting Off-Policy LLM RL ([arXiv:2612.41057](https://arxiv.org/abs/2612.41057), 2026) (new, morning 2026-12-27)
+
+- **Takeaway:** "Realistic off-policy training, characterized by asynchronous rollouts,
+  policy staleness, and training-inference mismatch, exposes a sharp trade-off between
+  advancing task-specific capability and preserving general capability (measured by
+  perplexity on general pre-training text). In this regime, widely used algorithms such as
+  GRPO and Score Centering variants suffer severe instability: task accuracy collapses
+  while general-text perplexity drifts substantially." NPO is "an off-policy RL algorithm
+  derived from Policy Mirror Descent with a Nesterov-updated anchor policy" — "this
+  anchor uses slow parameter averaging to damp short-term drift and lookahead to track
+  the current policy" — and "by regularizing updates toward this moving anchor, our
+  ratio-free mirror-descent objective stabilizes learning from stale, mismatched
+  rollouts." "Across reasoning and multi-environment agentic RL benchmarks under FP4
+  asynchronous training, NPO prevents collapse, substantially improves task accuracy over
+  strong off-policy baselines, and keeps general-text perplexity close to the base model,
+  offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic
+  off-policy settings."
+- **Applies to us?** Yes — the optimizer-side companion to the async-systems entry above:
+  the failure regime it names (async rollouts + staleness + train–rollout mismatch → task
+  collapse with capability drift) is the one the collapse monitor watches and the exp089
+  sibling instantiated late and reward-silently. Three transfers. (a) The trade-off metric
+  — general-text perplexity drift beside task accuracy — is a cheap training-side
+  capability-retention readout to add beside the logprob-mismatch monitor (a fixed
+  held-out general sample scored under the current policy), giving the s910 watch a drift
+  observable that does not wait for eval. (b) The repair shape — a slow-averaged,
+  lookahead-tracked anchor replacing the importance ratio — is the same family as our
+  divergence-based trust region but anchored to a moving average rather than a snapshot,
+  and is the named optimizer-side candidate arm if exp090's endpoint read lands on a
+  capability-drift signature rather than the epoch-over-exposure channel (which would
+  stay a data-side fix; NPO composes with, not replaces, it). (c) Its instability claim
+  covers Score Centering — the async-lag mitigation a tracked fully-RL recipe already
+  uses (PRIME, glm-qwen-recipes.md) — so any arm that loosens async caps has a published
+  warning and a published alternative. Caveats: FP4 quantized training, scale and
+  parameterization unstated in the abstract, no LoRA/partial-credit evidence, general
+  capability measured as pre-training-text perplexity rather than task-level retention
+  (the R3 analogue stays ours), and the abstract carries no agentic headline numbers.
+  ⚠️ Acronym collision: this NPO is unrelated to Naive Prompt Optimization
+  (arXiv:2608.27266, prompt-optimization.md) — cite by arXiv ID, never by acronym alone.
+
 ### Kimi line — K2 / K2.5 (PARL) / K3 / Kimi-Researcher (arXiv:2507.20534, 2602.02276, 2607.24653; Kimi-Researcher project page, 2025–2026) (seed)
 
 - **Takeaway:** K2: open agentic model with a joint RL stage. K2.5: Parallel-Agent RL (PARL) and
@@ -1287,6 +1332,32 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   0.5/0.5) — in the multi-objective setting rather than same-run consolidation. Full
   entry belongs to [lora-peft-for-rl.md](lora-peft-for-rl.md).
 
+### Also ingested this pass (2026-12-27 morning, compact — routed async-RL lead)
+
+- **Hydra — Scaling Multi-Agent Reinforcement Learning for Research**
+  (arXiv:[2612.35149](https://arxiv.org/abs/2612.35149), 2026) — Routed by the tools
+  pass; fetched and verified. "A scalable asynchronous multi-agent reinforcement
+  learning (RL) system for research" in which "teams of agents run web searches and
+  parse pages in a code-execution sandbox and coordinate through direct peer
+  messaging," trained "from a 321B-parameter GLM-5.3-Flash base model ... on a web
+  curriculum of open-ended tasks verified directly against retrieved web sources, with
+  large-scale asynchronous RL." The fragment that transfers is its reward-design
+  insight: "pricing web tools and model tokens on one scale while filtering tied
+  rollout groups keeps deep research from being cut short by cost penalties." Read
+  against our filter-metric semantics (mechanistic gloss ours; full text unread): once a
+  joint latency-and-tool-cost penalty enters the reward (their companion insight), tied
+  groups must be filtered or the cost dimension becomes the within-group variance the
+  policy minimizes — the #E077 collapse mechanism (arXiv:2612.23441, reward-design.md)
+  and the phantom-advantage channel (arXiv:2609.13866) stated as one design rule, with
+  one-scale pricing closing the cross-resource gaming route. Off-lens: multi-agent
+  peer-messaging coordination, live-web verification, 321B scale (our regime is one
+  policy, 25 turns, 4B); its budget findings ("a trained low-effort model can outperform
+  the untrained base model at max effort"; "at larger total token budgets, one policy
+  trained across reasoning efforts outperforms a separate policy for each effort") are
+  reasoning-effort datapoints beside arXiv:2610.28409, not step credit. The
+  GLM-5.3-Flash 321B async multi-agent RL lineage datapoint belongs to
+  [glm-qwen-recipes.md](glm-qwen-recipes.md) — routed, not duplicated here.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -1452,6 +1523,17 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   likelihood — candidate statistics for pricing continuations-per-arm before an ordering
   readout is claimed; its PRM core is the constraint-gated family, so adopt the likelihood,
   not the model.)*
+  *(Morning 2026-12-27: re-searched the exact isolation exp090 tests — step credit's
+  effect on retained capability across a stage transition or data mix — dated null:
+  nothing published measures the interaction; the nearest hit is a VLA continual-RFT
+  study (arXiv:2602.10503) whose "process reward" components include trajectory
+  alignment with reference trajectories (imitation-adjacent) in a robotics chunking
+  domain — off-lens and constraint-banned as published, so it is not registered. The
+  isolation stays first-of-kind and exp090's endpoint read stays the decisive datapoint.
+  The collapse watch gained its optimizer-side candidate: NPO (arXiv:2612.41057, entry
+  above) holds general-capability perplexity under async off-policy training — relevant
+  if the s910 read lands on a capability-drift signature rather than epoch
+  over-exposure.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
