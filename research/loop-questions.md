@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-26
+last_edited: 2026-12-27
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -57,6 +57,15 @@ usernames, or credentials. Sanitize before writing.
   everywhere); hints are RETIRED from stage 9 (hinted twins 77% vs primaries 24%).
   The RL-only-scaffold question is now the live route to the information-bound
   residue, and SOAR-style stepping stones regain priority over the fallback role.
+  *Update (2026-12-27 midnight sync):* the cycle-5 arbiter read (#E085) sharpened
+  the routing — three instrumented nine-blocks show the never-pass noise core
+  fails low-entropy (the fail side is at-or-above the passing anchor's confidence
+  in 21/22 cells; ρ = S_fail/S_pass never exceeds 1.5 on any arm): committed
+  wrong priors, not exploration deficits. Stage 9 therefore routes retention
+  doses (#E086, with full enumeration doses) + SCPO step credit (#E087, offline
+  gate passed) as the live arms; the curriculum pilot stays parked and entropy
+  management stays off the watch list. SOAR-style stepping stones remain the
+  complement for information-bound rows the doses don't reach.
 
 ## 2026-12-24 — Authorized-twin training for restraint-vs-completion balance: any published ablation?
 - **Question:** Is there direct evidence that training on paired restricted/authorized task twins (same world, hold present vs removed) prevents the restraint→omission conversion, at small scale, under partial-credit rewards?
@@ -211,6 +220,15 @@ usernames, or credentials. Sanitize before writing.
   phrasing, label/ID visibility); (c) TraceGym-style failure-contract re-instantiation — minimal task
   change, verifier intact, pool disjoint — is the cheapest multiplier for surface variants of a bound
   family (arXiv:2612.23755).
+  *Update (2026-12-27 midnight sync):* the stage-9 build localized the depreciation
+  gap's training form — the supplement probe kept 39/40 no-hint totals primaries
+  (exp085 s780 almost never solves the convention-stated-NOWHERE form) while
+  solving 95% of fresh harder-profile stated-convention rows: the failure is
+  coverage-shaped — capability present on stated forms, absent where the
+  convention is stated nowhere. The combined f9tot dose (~126 routed rows pairing
+  stated-convention frontier rows with the unstated hard form) rides exp089
+  (#E086), so the decisive depreciation readout now gates the stage-9 retention
+  arm rather than sitting unanswered.
 
 ## 2026-12-25 — SCPO/DARS-style step credit at 4B under pc-GRPO with LoRA: any implementation evidence?
 - **Question:** Has anyone implemented sibling-referenced new-progress credit (SCPO) or dependency-discounted step rewards (DARS) with rule-based (non-LLM) predicate marking, at small scale, under GRPO with a partial-credit outcome anchor? Specifically: how are per-step rewards computed from executable assertions, what anchors them against the inaction trap, and what were the failure modes?
@@ -244,3 +262,14 @@ usernames, or credentials. Sanitize before writing.
   binary-pass-keyed filter, ordering invariant, uniform-spread control, ALP
   solve-rate gate, R3 ≥ 0.9x. The composition (pc outcome anchor + LoRA +
   rule-based marking) remains first-of-kind.
+  *Update (2026-12-27 midnight sync):* the offline gate PASSED and the local
+  implementation is validated — 62.7% sign-flip share, 0 ordering violations,
+  re-credited read-step advantage +0.0073 vs the −0.185 baseline, phantom census
+  0% with the binary-pass wrapper load-bearing (un-gated: 98% of all-fail groups
+  admitted), marking fidelity 98.2% vs assertion-verified state diffs; the ported
+  credit functions replay the gate's 5,701 mixed-group failures exactly (1e-12),
+  and a zero-GPU pair smoke landed credit on exactly the read turn's 7/16
+  trainable tokens. exp090 is staged at α 0.9 / θ 0.6 / λ 0.4 as an exact sibling
+  of the exp089 mix — the first-of-kind composition now has its local test, with
+  the published failure modes (inaction-trap anchoring, allocation order, α's
+  thin passing window) pre-registered as its readouts.

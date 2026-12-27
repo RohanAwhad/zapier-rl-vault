@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-26
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log, 2026-12-26 (afternoon sync; stage-8 attribution complete — exp087 FLAT; standing directive; cycle 5 open)
+last_edited: 2026-12-27
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK 45.7%, #E085 arbiter CONFIDENT-WRONG, #E087 gate PASSED, #E086 build in flight)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -12,11 +12,13 @@ rate** on the real AutomationBench Finance-100 benchmark under the locked eval p
 a checkpoint whose all-100 nine-block pass is **> 59.0% on a primary AND a fresh
 confirmation nine-block** (independent eval runs of the same checkpoint).
 
-## Baseline (as of 2026-12-26)
+## Baseline (as of 2026-12-27)
 
 - Current best: **exp083 s650** (stage 6, "K-v2" construct mix, from exp081 s520):
   two-run **42.7% / 0.787** (dev-50 44.2%, held-out-50 41.2%). SUPPORTED: +5.9 pass vs
-  its base; mechanism bars met; never-pass conversions +1.56/+1.33 per block.
+  its base; mechanism bars met; never-pass conversions +1.56/+1.33 per block. (The
+  #E084 averaged adapter read 45.7% on a single nine-block — the best single-read on
+  record, unconfirmed; see the cycle-5 reads below.)
 - Previous best exp080 s455: 37.8% / 0.727. Untrained base: 12.7% / 0.411.
 - References (same protocol): GLM-5.3 nine-block 56.9% / 0.839 (its single run was
   59.0% / 0.835); Claude Sonnet 5 (1 rollout) 30.0% / 0.713.
@@ -152,6 +154,71 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   primaries 24%); the bar stays 59.0 flat (composite arithmetic says the
   double-clear point is ~64%); own-policy trajectory replay ruled legal as
   the stage-10 escalation if #E086 is refuted.
+- **#E084 read (2026-12-26 evening UTC) — WEAK: 45.7% / 0.791 / 113.8 failed** (one
+  nine-block on the uniform 0.5/0.5 average of exp083 s650 + exp088 s780; 3/900
+  rollouts errored): pass **+2.8 [rl −0.0, +5.6]** vs parent exp083 s650 (42.9 /
+  0.789) — the rollout-level CI touches 0; dev-50 47.6 (+4.0), held-out 43.8
+  (+1.6); eval cap 12.6%. **The best single-checkpoint read on record** (above
+  exp085's 44.0 single and s650's 42.9) but inside the pre-registered WEAK band
+  (43-46, below the ≥46 SUPPORT bar). The blend is a **mixture, not a union**: it
+  captures exp088's wins (qb_customer_onboard 7/9 vs s650's 2, qb_bill 4/9 > either
+  parent's 1, vendor_1099 1/9 — first nonzero anywhere) and loses some of s650's
+  (qb_estimate 4/9 vs 8/9, intercompany 7/9 vs 9/9). Averaging recovered ~half the
+  oracle gap it could in principle (+2.8 of ~+17) — consistent with the ingested
+  literature that training-based consolidation beats merging. The merge becomes a
+  **composable rider** (a candidate checkpoint; its confirmation replicate is
+  queued), and **#E086's adoption bar rises**: exp089 must additionally clear 45.7
+  task-level resampled, or capture strictly more.
+- **#E085 arbiter DONE (2026-12-26/27 UTC) — CONFIDENT-WRONG on all three arms;
+  exp085 s780 confirmed as the stage-9 base.** The instrument (per-token logprobs
+  persisted on eval traces) read through: three instrumented nine-blocks read
+  exp085 45.9 / exp083 s650 43.1 / exp088 43.9 — all within the ±5-pt band of their
+  records. Pre-registered rule ρ = S_fail/S_pass on named dev segments: exp085 5/6
+  measured segments below 1.5, s650 6/8, exp088 8/8 — **zero segments above 1.5 on
+  any arm**; mode-share concurs (fail-side mean P(argmax) 0.75-0.92, at-or-above
+  the passing anchor in 21/22 cells). The noise core fails **low-entropy —
+  committed wrong priors, not never-commits**. The enumeration contrast read
+  low-surprisal on exp085 (ρ 0.90 vs s650's 0.93), so the collapsed-entry branch
+  did not fire → **exp085 s780 is the stage-9 base** (best single-read 44.0,
+  restraint-cleanest, eval cap 2.9% in hand). Routing per the registered decision
+  tree: the retention arm (#E086) leads with the FULL enumeration doses; SCPO
+  (#E087) keeps its lane (a low-entropy residual is an efficient gradient target);
+  the curriculum pilot stays parked; entropy management does NOT join the watch
+  list. weekly_expense "2,690" is a low-surprisal wrong write → data-fix candidate,
+  ceiling-listed.
+- **#E087 offline gate PASSED (2026-12-26 ~21:30 UTC); implementation validated and
+  exp090 staged.** Five readouts over the persisted 3-arm rollouts (10,196
+  branch-from-turn replays; 0 GPU, 0 tokens): sign-flip share **62.7%** (bar 25%;
+  flips concentrate in near-misses pc~0.8 at 81%; the never-pass band is
+  SCPO-eligible at 72.7%), **0 ordering violations** (α = 1.0 rejected on 633 exact
+  ties), re-credited read-step mean advantage **+0.0073** vs the −0.185 baseline
+  (~95% removed), phantom census **0% GATED** (the un-gated counterfactual would
+  admit 98% of all-fail groups — the binary-pass wrapper is load-bearing), marking
+  fidelity **98.2%** vs assertion-verified state diffs. Operating point: α 0.9 /
+  θ 0.6 / λ 0.4, credit gated on MIXED groups. Pinned caveats: processing order
+  decides the gate (the failure-turn-order frontier destroys 55% of credit mass and
+  fails — reference-order single-use is the faithful transplant) and α's passing
+  window is thin ([0.9, 1.0)). The patch pair (algorithm + env mirror) passed 17+9
+  unit tests, replays the gate's own corpus exactly (5,701/5,701 mixed-group
+  failures to 1e-12), and a zero-GPU pair smoke landed credit on exactly the read
+  turn's 7/16 trainable tokens (δ = 0.125). **exp090 is staged** as an exact
+  sibling of the exp089 mix (same base exp085 s780, steps 781-910) plus the scpo
+  block, with watchers (mid-stage read ~s832; final readout + primary +
+  confirmation at s910).
+- **#E086 build in flight (exp089 data assembly).** Anchor9 re-band done on
+  exp085's own rollouts (3,635-row pool; mastered rows out per the registration,
+  the easy band reserved as the mastered-review queue). Probe reads shaped the
+  flip9 doses: the enumeration family bites (52 kept of 129, 40% survival), the
+  subject-line construct bites (34 kept, 29%), the old totals pool is mostly solved
+  (10 kept of 109), the fresh harder-profile totals rows did NOT bite (exp085
+  solves 174/183 = 95%), and the supplement probe found the dev-matched form:
+  **no-hint totals primaries kept 39/40 — exp085 almost never solves the
+  convention-stated-NOWHERE totals form** (the depreciation gap). Combined f9tot
+  projection ~126 routed rows — the ≥100 floor CLEARED. Mix locked: anchor9 55%
+  (soft cap on anchor9 only) / prev9 9% / rev9 2% / flip9 34% across six named
+  sources, scheduled doses (order matters); flip9/prev9/rev9 unshaped so the soft
+  cap cannot suppress the enumeration being reinstalled. exp089 and exp090 launch
+  as same-base siblings from exp085 s780 once the data build completes.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -173,7 +240,8 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   as references — the 4B never sees their tokens. Amended 2026-12-25: GLM-5.3 may also
   write short hints into training prompts for probe-confirmed never-pass families
   (never into eval prompts; every hint row ships a no-hint twin; hints are never
-  training targets).
+  training targets). Hints were RETIRED from stage 9 on 2026-12-26 (hinted twins
+  77% vs primaries 24% — search behavior, not transferable knowledge).
 - Eval contract locked: upstream real-100, `limited_zapier` per-task named tools,
   verbatim system prompt, 25 turns, single trajectory per rollout, no test-time
   ensembling or retries.
@@ -285,3 +353,21 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   (twins 77% vs primaries 24%); the bar stays 59.0 flat; own-policy
   trajectory replay ruled legal as the stage-10 escalation. No new best —
   exp083 s650 (42.7%) holds; bar and gap unchanged (+16.3).
+- **2026-12-27 (midnight):** cycle-5 arm reads all landed. #E084
+  adapter-averaging pilot WEAK: 45.7% / 0.791 on a single nine-block
+  (+2.8 vs s650, rollout-level CI touching 0) — the best single-checkpoint
+  read on record but below the ≥46 bar; the merge becomes a composable
+  rider (confirmation replicate queued) and #E086's adoption bar rises to
+  > 45.7 task-level resampled. #E085 arbiter DONE: CONFIDENT-WRONG on all
+  three arms (ρ = S_fail/S_pass never exceeds 1.5; the noise core fails
+  low-entropy committed wrong priors) → exp085 s780 confirmed as the
+  stage-9 base; retention leads with full enumeration doses, SCPO keeps
+  its lane, entropy management stays off the watch list. #E087 offline
+  gate PASSED at α 0.9 (62.7% sign-flip, 0 ordering violations, +0.0073
+  re-credited read-step advantage, 0% phantom gated, 98.2% marking
+  fidelity), implementation validated, exp090 staged. #E086 build in
+  flight: anchor9 re-banded, probe-routed doses (the no-hint totals
+  primaries supply the dev-matched depreciation form, 39/40 kept), f9tot
+  floor cleared (~126 rows); exp089/exp090 launch as same-base siblings
+  from exp085 s780. No new confirmed best — exp083 s650 (42.7%) holds;
+  bar and gap unchanged (+16.3).

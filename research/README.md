@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-26
+last_edited: 2026-12-27
 ---
 
 # Research — literature index
@@ -808,6 +808,15 @@ sync).
    ordering at 16 continuations per arm — an ordering readout needs a second seeded
    replay pass), and TACE (arXiv:2610.40250: the two-stage baselining/credit
    factorization with mean-one, sign-anchored token redistribution).
+    *Update (2026-12-27 midnight sync — local read):* the replay-bank ordering rule
+    now has a local validation: #E087's offline gate read the association-vs-ordering
+    caution as a hard failure mode — re-crediting in failure-turn order destroys 55%
+    of the credit mass and fails the gate, while single-use reference-order crediting
+    replays the gate's own corpus exactly (5,701/5,701 mixed-group failures to
+    1e-12). The gate PASSED at α 0.9 (62.7% sign-flip share, 0 ordering violations,
+    +0.0073 re-credited read-step advantage vs the −0.185 baseline, 0% phantom
+    census with the binary-pass wrapper load-bearing, 98.2% marking fidelity);
+    exp090 is staged as the exp089-mix sibling carrying the mechanism.
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -997,6 +1006,15 @@ sync).
     synthetic-data-and-environments.md) — an instrument upgrade for the
     binding-vs-knowledge pre-check at the tool-call-format level, not content
     surfaces. Depreciation 0/9 stays decisive.
+    *Update (2026-12-27 midnight sync — local read):* the decisive readout gained its
+    matched dose: the stage-9 supplement probe shows exp085 s780 solves 95% of fresh
+    stated-convention totals rows but keeps 39/40 no-hint primaries (the
+    convention-stated-nowhere form) — the failure is coverage-shaped, the
+    binding-not-knowledge signature at content-surface level ("training repairs a
+    variant only when it appears in the training data"). The combined f9tot dose
+    (~126 routed rows pairing stated-convention frontier rows with the unstated hard
+    form) rides exp089 (#E086), so depreciation's read now gates the stage-9
+    retention arm.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -1204,6 +1222,16 @@ sync).
    diagnosis (reward-design.md); the routed mechanism paper (arXiv:2512.16912) adds
    what the diagnosis must decide: whether local entropy movement tracks
    clipping-bias amplification rather than reward informativeness.
+    *Update (2026-12-27 midnight sync — local read):* the local validity-aware
+    diagnosis now exists eval-side: #E085's instrumented nine-blocks (per-token
+    logprobs persisted on eval traces) show the noise core fails LOW-entropy —
+    ρ = S_fail/S_pass never exceeds 1.5 on any arm and the fail side is
+    at-or-above the passing anchor's confidence in 21/22 cells — so the decay at
+    failing turns is committed wrong priors, not pathological exploration.
+    Entropy management therefore stays off the watch list: CANOPY's
+    signal-starvation frame (arXiv:2609.01245, glm-qwen-recipes.md) remains a
+    training-side zero-variance argument, and the eval-side residual routes to
+    retention doses (#E086) and step credit (#E087) instead.
 8. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
    calibrates the reference gap). Watch for a Qwen3.5 text-model technical report —
    named the highest-value single ingestion in
@@ -1370,6 +1398,15 @@ sync).
     a base+LoRA serving contract cannot deploy). Same-run LoRA-checkpoint averaging
     under verifiable rewards stays untested in print; #E084's readout pairs
     nine-block pass-rate parity with per-assertion partial-credit deltas.
+     *Update (2026-12-27 midnight sync — local read):* #E084's read landed and
+     matches the merge-vs-joint rule's shape: the 0.5/0.5 blend read 45.7% / 0.791
+     vs parent s650's 42.9 / 0.789 — pass +2.8 with the rollout-level CI touching
+     0 while partial credit stayed flat (+0.002), i.e. completions moved and
+     diffuse partial progress did not; per-task reads confirm the
+     mixture-not-union geometry (captures one parent's wins, loses some of the
+     other's). WEAK per the pre-registered bands (43-46); the merge becomes a
+     composable rider with its confirmation replicate queued, and the retention
+     arm's adoption bar rises to > 45.7 task-level resampled.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -1529,6 +1566,16 @@ sync).
     single-turn, tool-free, judge-scored (the lead halves under an independent
     judge), one seed — the multi-turn partial-credit restart-control arm stays
     ours.
+     *Update (2026-12-27 midnight sync — local read):* the scheduled-doses design now
+     has its build-time allocation rule instantiated: #E086's flip9 doses are
+     probe-band-routed on the stage-9 base's own rollouts (solved rows dropped —
+     enumeration 40% survival, old totals pool 9%, fresh harder-profile rows 5%;
+     frontier and stuck rows kept), the variance-prioritized allocation MemRetain
+     (arXiv:2612.30181, curriculum-and-staged-rl.md) prescribes for retention
+     replay, and the ≥100-row f9tot floor was cleared by supplement probing
+     (no-hint primaries: 39/40 kept — the dev-matched
+     convention-stated-nowhere totals form) rather than more same-form
+     authoring.
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL

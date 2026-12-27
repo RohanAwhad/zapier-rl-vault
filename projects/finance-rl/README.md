@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-26
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-26 (afternoon sync; stage-8 attribution complete — exp087 FLAT; standing directive; cycle 5 open)
+last_edited: 2026-12-27
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK 45.7%, #E085 arbiter CONFIDENT-WRONG, #E087 gate PASSED, #E086 build in flight)
 ---
 
 # finance-rl — current status
@@ -21,7 +21,7 @@ into training prompts for probe-confirmed never-pass families (never eval prompt
 every hint row ships a no-hint twin). Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-26)
+## Status (2026-12-27)
 
 - **Current best — exp083 s650** (stage 6, "K-v2" construct mix; 130 steps from
   exp081 s520; LoRA r16, lr 4e-5, pc reward; fully RL): **two-run 42.7% pass / 0.787
@@ -144,6 +144,58 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   as the stage-10 escalation. The human-prompted reward-avenue audit stands:
   dense per-assertion pc is load-bearing; the step-credit flank is now
   pre-registered as #E087.
+- **Cycle-5 arm reads (2026-12-26/27, midnight sync) — all four arms moved.**
+  **#E084 adapter-averaging pilot: WEAK** — the uniform 0.5/0.5 average of
+  exp083 s650 + exp088 s780 read **45.7% ±2.1 / 0.791 / 113.8** (one
+  nine-block; pass +2.8 [rl −0.0, +5.6] vs s650, the rollout-level CI touching
+  0; dev-50 47.6 (+4.0), held-out 43.8 (+1.6); eval cap 12.6%): the **best
+  single-checkpoint read on record** but inside the pre-registered WEAK band
+  (43-46; the SUPPORT bar was ≥46). The blend is a mixture, not a union — it
+  captures exp088's task wins (qb_customer_onboard 7/9, qb_bill 4/9,
+  vendor_1099 1/9 first nonzero anywhere) while losing some of s650's
+  (qb_estimate 4/9 vs 8/9, intercompany 7/9 vs 9/9), recovering ~half the
+  oracle gap it could in principle (+2.8 of ~+17) — consistent with the
+  ingested literature that training-based consolidation beats merging. The
+  merge becomes a **composable rider** (confirmation replicate queued) and
+  **#E086's adoption bar rises**: exp089 must additionally clear 45.7
+  task-level resampled, or capture strictly more.
+  **#E085 eval-logprob arbiter: DONE — CONFIDENT-WRONG on all three arms;
+  exp085 s780 confirmed as the stage-9 base.** Three instrumented nine-blocks
+  (exp085 45.9 / s650 43.1 / exp088 43.9 — all within the ±5-pt band of their
+  records; per-token logprobs persisted on eval traces): the pre-registered
+  ρ = S_fail/S_pass never exceeds 1.5 on any arm (exp085 5/6 segments, s650
+  6/8, exp088 8/8 below it) and the fail side is at-or-above the passing
+  anchor's confidence in 21/22 cells (mean P(argmax) 0.75-0.92) — **the noise
+  core fails low-entropy: committed wrong priors, not never-commits**. The
+  enumeration contrast read low-surprisal on exp085 → exp085 s780 is the
+  stage-9 base (best single-read 44.0, restraint-cleanest, cap 2.9% in hand).
+  Routing: the retention arm leads with the full enumeration doses; SCPO keeps
+  its lane; the curriculum pilot stays parked; entropy management does not
+  join the watch list; weekly_expense's "2,690" wrong write is a low-surprisal
+  data-fix candidate (ceiling-listed).
+  **#E087 offline gate: PASSED** — re-crediting the persisted 3-arm rollouts
+  (10,196 branch-from-turn replays, 0 GPU) at the pinned operating point
+  α 0.9 / θ 0.6 / λ 0.4, mixed-groups-only: sign-flip share 62.7% (bar 25),
+  0 ordering violations (α = 1.0 rejected on 633 exact ties), re-credited
+  read-step advantage +0.0073 vs the −0.185 baseline (~95% removed), phantom
+  census 0% with the binary-pass wrapper load-bearing (un-gated it would admit
+  98% of all-fail groups), marking fidelity 98.2%. Pinned caveats: processing
+  order decides the gate (the failure-turn-order frontier destroys 55% of
+  credit mass) and α's passing window is [0.9, 1.0). The patch pair is
+  validated (17+9 unit tests; replay parity with the gate corpus exact to
+  1e-12 over 5,701 mixed-group failures; a zero-GPU pair smoke landed credit
+  on exactly the read turn's 7/16 trainable tokens) and **exp090 is staged**
+  as an exact sibling of the exp089 mix plus the scpo block, watchers
+  included. **#E086 build in flight:** exp089's data assembly — anchor9
+  re-banded on exp085's own rollouts (3,635 rows), probe-routed flip9 doses
+  (enumeration 40% survival; subject-line construct 29%; the old totals pool
+  mostly solved; fresh harder-profile totals rows did NOT bite at 95% solved),
+  and the supplement probe found the dev-matched depreciation form — **no-hint
+  totals primaries kept 39/40 (the convention-stated-nowhere totals gap)**;
+  the combined f9tot dose ~126 routed rows clears its ≥100 floor. Mix locked:
+  anchor9 55% (soft cap on anchor9 only) / prev9 9% / rev9 2% / flip9 34%,
+  scheduled doses. exp089 + exp090 launch as same-base siblings from
+  exp085 s780.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -163,13 +215,15 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp071 s325 | staged RL, policy-aware data refresh | 34.9% / 33.3% | 0.738 / 0.730 | 147.6 / 150.7 |
 | exp080 s455 | stage 4: +K construct rows | 37.8% (37.3 / 38.3) | 0.727 | — |
 | **exp083 s650** | **stage 6: K-v2 — current best** | **42.7% (42.9 / 42.6)** | **0.787** | 115.0 / 116.6 |
+| exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 consolidation pilot — best single-read; WEAK, unconfirmed | 45.7% ±2.1 | 0.791 | 113.8 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
 | claude-sonnet-5 | reference (1 rollout per task) | 30.0% | 0.713 | 149 |
 
 Two nine-blocks of one checkpoint differ up to ~5 pts; single n=100 runs swing ±5-10
 pts and are never treated as signal. GLM-5.3's 59.0% headline is a
 single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 56.9% /
-0.839). The 12.7% → 42.7% arc spans 2026-12-18 → 12-24.
+0.839). The 45.7% merge read is a single pilot nine-block awaiting its confirmation
+replicate. The 12.7% → 42.7% arc spans 2026-12-18 → 12-24.
 
 ## Established findings
 
@@ -271,21 +325,25 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   hint-driven; the breadth re-dose was too small (39 routed rows) to
   restore R3. Three consecutive non-paying stages; the plateau is real at
   ~42-43%.
-- **Cycle 5 running (under the standing directive):** #E084
-  adapter-averaging pilot reads first (its result conditions #E086), then
-  the #E085 logprob arbiter routes the retention-vs-step-credit fork;
-  #E086 (stage-9 retention arm) and #E087 (SCPO step credit, behind its
-  offline gate) are pre-registered. The per-task oracle (60.1% / 59.3%
-  shrunk) sits at the bar — the fork is consolidation, not conversion.
+- **Cycle 5 (under the standing directive): all four arms read.** #E084 WEAK
+  at 45.7% (the merge is a composable rider; #E086's adoption bar rises to
+  > 45.7 task-level resampled); #E085 arbiter CONFIDENT-WRONG (exp085 s780 =
+  the stage-9 base; retention leads with full enumeration doses, SCPO keeps
+  its lane, entropy management stays off the watch list); #E087 gate PASSED
+  with exp090 staged; #E086 build in flight (f9tot floor cleared ~126 rows;
+  the no-hint totals primaries supply the dev-matched depreciation form).
+  exp089 (retention) + exp090 (SCPO) launch as same-base siblings from
+  exp085 s780, steps 781-910; the per-task oracle (60.1% / 59.3% shrunk) sits
+  at the bar — the fork is consolidation, not conversion.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.
 - **Rulings status** (updated 2026-12-26): the standing directive removed the
   approval gates — decision points are resolved autonomously by the lead;
   the serving budget is unlimited; the bar is discharged at 59.0% flat;
-  adapter averaging stays technically unruled but #E084 runs under the
-  directive (logged for veto). Hint authoring remains GRANTED but hints are
-  RETIRED from stage 9.
+  adapter averaging stays technically unruled but #E084 ran under the
+  directive (logged for veto; its WEAK read makes the merge a composable
+  rider). Hint authoring remains GRANTED but hints are RETIRED from stage 9.
 - **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 /
   −5.9/flat/flat (mean ≈ +0.4); the blocking gate (best two-run 42.7% vs
   the 46% pace bar) fired and was discharged by the standing directive —

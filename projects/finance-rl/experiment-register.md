@@ -1,12 +1,12 @@
 ---
-last_edited: 2026-12-26
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-26 (afternoon sync; stage-8 attribution complete — exp087 FLAT; standing directive; cycle-5 entries #E084–#E087)
+last_edited: 2026-12-27
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK, #E085 arbiter verdict, #E087 gate PASSED + implementation, #E086 build in flight)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E087 span 2026-10-03 → 2026-12-26
+from the private append-only register. Ids #E001–#E087 span 2026-10-03 → 2026-12-27
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
 there are 85 recorded entries. Run ids (exp002–exp090) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
@@ -332,3 +332,79 @@ E required content, F required record. Eval protocol and decision rules:
   trajectory replay ruled legal as the stage-10 escalation if #E086 is refuted;
   the dev-ceiling membership list is verified correct (note-text + held-out list
   updates pending). Run ids now exp002–exp090.
+- **2026-12-27 (midnight):** #E084 read — **WEAK**: the 0.5/0.5 adapter average
+  (exp083 s650 + exp088 s780) read **45.7% ±2.1 / 0.791 / 113.8** (3/900 errored
+  — startup burst, 0.3% << the 2% re-run bar) vs parent exp083 s650's 42.9 /
+  0.789: pass +2.8 [rl −0.0, +5.6], the rollout-level CI touching 0; dev 47.6
+  (+4.0), held-out 43.8 (+1.6); eval cap 113/900 = 12.6%. Best single-checkpoint
+  read on record; lands in the pre-registered WEAK band (43-46). The blend
+  CAPTURES exp088's wins (qb_customer_onboard 7/9, qb_void 5/9, credit_limit 5/9,
+  qb_bill 4/9, vendor_1099 1/9 — first nonzero anywhere) and LOSES some of
+  s650's (qb_estimate 4/9 vs 8/9, wave_client 0/9 vs 2/9, intercompany 7/9 vs
+  9/9): a MIXTURE, not a union — averaging recovered ~half the oracle gap it
+  could in principle (+2.8 of ~+17). The confirmation replicate is NOT run
+  (routing: WEAK ≥45 → the retention bar rises); the merge becomes a COMPOSABLE
+  RIDER and #E086's adoption bar rises: exp089 must additionally clear 45.7
+  task-level resampled, or capture strictly more.
+- **2026-12-27 (midnight):** #E085 read — the arbiter completes: **CONFIDENT-WRONG
+  on all three arms; exp085 s780 CONFIRMED as the stage-9 base.** Three
+  instrumented nine-blocks (serialized exp085 → s650 → exp088; 0 errored; 0
+  training tokens): pass 45.9 / 43.1 / 43.9 — all within the ±5-pt band of their
+  records, so the logprob instrument reads through. ρ = S_fail/S_pass per the
+  pre-registered segments: exp085 5/6 measured < 1.5, s650 6/8, exp088 8/8 — NO
+  segment on ANY arm > 1.5. Mode-share concurs: fail-side mean P(argmax)
+  0.75-0.92, ≥ the passing anchor in 21/22 cells (only weekly_expense@exp085
+  MIXED, gap 0.054 vs the 0.05 materiality threshold). The noise core fails at
+  its own passing-turn surprisal (failing-rollout compose steps 57-74% below the
+  arm's own passing-turn mean; ≤1% above 2x) — committed wrong priors, not
+  never-commits. Enumeration contrast LOW-surprisal on exp085 (ρ 0.90 vs s650's
+  0.93) → the collapsed-entry branch did NOT fire. Routing: #E086 retention
+  leads with the FULL enumeration doses; #E087 SCPO keeps its lane (low-entropy
+  residual = efficient gradient target); curriculum pilot stays PARKED; entropy
+  management does NOT join the watch list; weekly_expense "2,690" flagged as a
+  data-fix candidate (ceiling-listed); bad_debt legal@ read as a committed
+  omission.
+- **2026-12-27 (midnight):** #E087 gate read + implementation — **the offline
+  pre-crediting gate PASSES; exp090 gets a lane.** Operating point: single-use
+  REFERENCE-ORDER monotonic crediting, α 0.9 (the only point passing all five
+  readouts with strict ordering; α 1.0 REJECTED on 633 exact ties), θ 0.6, λ 0.4,
+  credit GATED ON MIXED GROUPS (the binary-pass-keyed wrapper). Readouts (10,196
+  branch-from-turn replays over the persisted 3-arm rollouts; 0 GPU / 0 tokens):
+  sign-flip share 62.7% of the eligible target mass (bar 25%; flips concentrate
+  in near-misses pc~0.8 at 81%; the never-pass band 72.7% — SCPO-eligible);
+  0 ordering violations; re-credited read-step mean advantage +0.0073
+  token-weighted (baseline −0.185; ~95% removed); phantom census 0% GATED (the
+  un-gated counterfactual admits 98% of all-fail groups — the wrapper is
+  LOAD-BEARING); marking fidelity 98.2% vs assertion-verified state diffs.
+  CAVEATS PINNED: processing order decides the gate (the failure-turn-order
+  frontier DESTROYS 55% of credit mass and FAILS — reference-order single-use is
+  the faithful transplant) and α's passing window is [0.9, 1.0). Implementation
+  validated: 17 + 9 unit tests green (ordering × 8 seeds, all-fail zero-stream,
+  single-use monotonicity, replay parity vs the gate harness, config bounds,
+  span movement, fallbacks; turn enumeration / LCS alignment / end-to-end);
+  **real-data parity 5,701/5,701 mixed-group failures (exp086/087/088) match the
+  gate's r_singleuse AND r_pure to 1e-12**; zero-GPU pair smoke through the real
+  toolset → finalize → algorithm (r = 1/6 case: δ = 0.125 on exactly the read
+  turn's 7/16 trainable tokens); full config resolution through the real loader.
+  exp090 staged as an EXACT sibling of the exp089 mix (base exp085 s780, steps
+  781-910, soft cap anchor9-only) + the scpo block; watchers staged (mid-stage
+  read ~s832 + an exploratory nine-block; s910 final readout + primary +
+  confirmation). Launch waits on the stage-9 data build.
+- **2026-12-27 (midnight):** #E086 build in flight — exp089 data assembly:
+  anchor9 re-band DONE (exp085's own s651-780 rollouts; 3,635-row pool = frontier
+  476 + unseen 3,065 + replay 95 + stuck-share 48; mastered rows OUT, the easy
+  band reserved as the mastered-review queue). Probe bands routed the flip9
+  doses: k6e enumeration 52 kept (40% survival), s8l ladder 8, the OLD s8t
+  totals pool 10 kept of 109 (9% — exp085 solves them at 91%), fresh
+  harder-profile s9t rows did NOT bite (174/183 solved = 95%; 9 kept), s9s
+  subject-line 34 kept (29% — the construct bites), supplement probe: s7totals
+  raws 58 kept + **no-hint h8t primaries kept 39/40 (97.5% — exp085 almost never
+  solves the convention-stated-NOWHERE totals form: the dev-matched depreciation
+  gap)**. Combined f9tot ~126 routed rows — the ≥100 floor CLEARED with a
+  construct-honest mix (stated-convention frontier rows + the unstated hard
+  form). Mix LOCKED: anchor9 55% (pc_softcap-only) / prev9 9% / rev9 2% / flip9
+  34% across six named sources; flip9/prev9/rev9 UNSHAPED (plain pc) so the soft
+  cap cannot suppress the enumeration being reinstalled. Entry count stays 85;
+  rows above resolve: #E084 WEAK (composable rider), #E085 DONE (measurement —
+  verdict CONFIDENT-WRONG), #E086 building, #E087 gate PASSED (implementation
+  staged).
