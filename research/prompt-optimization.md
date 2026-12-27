@@ -854,6 +854,36 @@ budgets), real 100-task set held out as the transfer test throughout.
   open-weight models, no agents; registered for the mechanism, not the
   numbers.
 
+### StateGate: A Behavioral-Fidelity Prompt Optimization Method for Long-Chain LLM Agents (arXiv:2611.01585, 2026)
+
+- **Takeaway:** Names the long-chain failure shape as behavioral
+  degradation: "long-chain LLM agents commonly suffer from behavioral
+  degradation in complex tasks, where prompts are written in full but steps
+  are not executed in full," because "constraints are strongly bound to
+  their textual carriers; once natural-language constraint sentences are
+  removed, their binding force vanishes." The fix is prompt symbolization:
+  it "transforms semantic constraints into symbolic gates enforced by an
+  external deterministic runtime," via four compression strategies
+  (deduplication, generalization, externalization, text-to-gating), a
+  state-file/validator/orchestrator architecture that "thoroughly separates
+  judgment authority from execution authority," and a formal proof "that
+  the compliance of symbolic constraints is independent of context size."
+  Validated on one vulnerability-discovery task: "100% execution closure
+  and accurate vulnerability detection."
+- **Applies to us?** Partially — the general form of exp10's dominant
+  failure (constraint text present in the prompt, behavior absent at the
+  25-turn cap) and the third independent statement that prompt-carried
+  constraints do not bind in long chains, after Feedback-That-Backfires'
+  measured "do not repeat" null and CAPO's constraint encoding. The
+  externalization recipe is the formal face of the PRISM/AnchorOpt
+  middleware surface — constraint efficacy should live in the harness, not
+  the prompt — and its context-size-independence claim is a mechanism
+  hypothesis for why flailing worsens late in long episodes. Caveats:
+  cs.CR preprint with single-task validation and an absolute closure
+  claim — an existence proof, not a benchmark; no 4B subject, no
+  partial-credit multi-tool agents, no transfer accounting. Registered for
+  the mechanism vocabulary, not the numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1001,6 +1031,20 @@ budgets), real 100-task set held out as the transfer test throughout.
   single-turn tasks, no agents, same-distribution test splits — all three
   dated residues hold.
 
+- **Tenth pass (2026-12-27 afternoon): the constraint axis acquired its
+  externalization pole.** StateGate (arXiv:2611.01585, full entry above) is
+  the third independent statement that prompt-carried constraints do not
+  bind in long chains (Feedback-That-Backfires measured it for repetition;
+  CAPO encoded constraints in the optimizer's objective), and contributes
+  the formal version: decouple constraint content from its textual carrier
+  and enforce it via deterministic runtime gates, with compliance provably
+  context-size independent. For any reopened line this sharpens the CAPO
+  reopener into a design rule — constraints that must hold (turn budget,
+  restraint) belong in the harness, the same boundary PRISM/AnchorOpt draw
+  from the optimization side. Evidence is a single security-domain task,
+  so all three dated residues hold: decomposed-feedback transfer
+  single-source, prompt-opt-under-cap unstudied, 4B/25-turn unstated.
+
 ## Open questions / gaps (updated 2026-12-27)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1059,6 +1103,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     or already-ingested optimizers, so held-out-transfer evidence remains
     single-source (2610.12601). The local per-assertion ablation on the real
     set remains the reopener.
+  - *2026-12-27 afternoon (tenth pass):* re-searched (API sweeps:
+    prompt-optimization recency; × overfitting/generalization/held-out/
+    transfer) — still single-source; the sweep's fresh December postings
+    resolve to already-ingested optimizers and off-lens domains. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1124,6 +1173,15 @@ budgets), real 100-task set held out as the transfer test throughout.
     generalization surface only already-ingested optimizers, security and
     off-domain hits; prompt optimization under a hard turn cap and any
     4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-27 afternoon (tenth pass):* dated null on both again, with
+    one new adjacent mechanism — StateGate (arXiv:2611.01585, full entry
+    above; surfaced via an agents-vocabulary sweep after nine passes of
+    "multi-turn" queries missed its "long-chain" phrasing) names the exact
+    degradation shape ("prompts are written in full but steps are not
+    executed in full") and externalizes constraint enforcement into
+    deterministic runtime gates, but studies neither turn caps nor prompt
+    optimizers under them; prompt optimization under a hard turn cap and
+    any 4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1338,3 +1396,26 @@ budgets), real 100-task set held out as the transfer test throughout.
   test-time experiences for self-distillation; OPSD family,
   distillation-and-warm-start territory, not this note). A second
   web-search batch rate-limited (429) and was replaced by the API sweeps.
+- Tenth pass (2026-12-27 afternoon): one new full entry verified against
+  its arXiv abstract page (arXiv:2611.01585; all quotes from that page —
+  submitted 2026-11-01, cs.CR, v1, 13-page preprint, no venue listed). The
+  first web-search batch rate-limited (429), so the pass ran three arXiv
+  API sweeps instead: abs:"prompt optimization" sorted by
+  submission date (30 results); × "multi-turn"/"tool agent"/"agentic"; and
+  × "overfitting"/"generalization"/"held-out"/"transfer". Judged out and
+  not registered: Model Specializer (arXiv:2612.25603 — agentic
+  auto-adaptation tooling that routes between SFT and APO; system-level
+  held-out accounting, no optimizer methodology), the CoT-controllability
+  underelicitation study (arXiv:2612.35873 — GEPA and parameter-constrained
+  LoRA finetuning as elicitation instruments for safety evaluations;
+  monitorability domain, not transfer methodology), the production
+  prompt-compression case study (arXiv:2610.31972 — single frozen
+  production agent, workshop paper, length axis already carried by
+  TextReg/MOPrompt/PS-Harness), negotiation/attack benchmarks
+  (arXiv:2612.29325, arXiv:2612.29306 — security/negotiation domains), and
+  the multi-agent cluster (CEPO arXiv:2610.34722, PACO arXiv:2610.18069,
+  IF-MAP arXiv:2610.24383 — same ruling as MASS/UniMASO/MASPO:
+  single-agent project, the MAS configuration angle already carried by the
+  MAS-PromptBench entry). Surfaced and already ingested or owned
+  elsewhere: AnchorOpt, PS-Harness, Decision Models, ProPO, UPO, IPD,
+  DualBO, Copula, STextGrad, E2L, GEPA-Curator.
