@@ -66,6 +66,12 @@ compact below, its GLM-lineage datapoint routed to glm-qwen-recipes.md) and adde
 marked **(new, morning 2026-12-27)**: NPO, the optimizer-side companion to the async
 collapse diagnostics. Its searches prioritized the step-credit × retention isolation that
 exp090 tests and closed with a dated null (gaps below).
+An eleventh pass (2026-12-27 evening) closed the ARG tagger queue item (full text read;
+the tagger mechanics, the LoRA-r16 RL arms, and the KL boundary condition are folded into
+the ARG entry) and added the entry marked **(new, evening 2026-12-27)**: STAMP, a second
+published first-hit-marking step-credit instance whose redistribution preserves
+within-group ranking. Its searches re-ran the step-credit × data-mix interaction that
+exp090's live state motivates — a dated null again, recorded in the gaps below.
 
 ## Papers
 
@@ -482,6 +488,29 @@ exp090 tests and closed with a dated null (gaps below).
   frozen reference); our executable assertions could mark unsupported values directly.
   Caveats: single-author; grounded single-response generation rather than 25-turn episodes
   (the tagger scores one response, not a trajectory); sub-3B arms; LoRA unstated.
+- **Evening follow-up (2026-12-27; full text read — closes the tagger queue item and
+  supersedes two caveats above).** The reread tagger is a *separate frozen copy of the
+  same base backbone* (Qwen2.5-1.5B/3B or Llama-3.2-3B) with a linear token-classification
+  head, fine-tuned once offline (3.6–8.8 minutes of one-time fitting) on a strictly
+  source-disjoint `tagger_fit` split — "zero overlap in schemas, entities, API names, or
+  templates with RL training or evaluation" — built from synthetic single-field corruptions
+  plus base on-policy rollouts, after which LoRA adapters are merged and all tagger
+  parameters permanently frozen; a pre-RL gate audits it on unseen on-policy mixed
+  failures (0.971–1.000 known-value AUROC, +0.41–+0.51 circular-shift ΔAUROC, flat on
+  pure omissions with |w−1| ≤ 0.0053). Scoring is one concatenated forward pass
+  [x ∥ y ∥ "\nReread:\n" ∥ y] aligned 1-to-1 on raw completion token IDs — zero decoding
+  latency, zero re-tokenization drift. Corrections: **the RL arms are rank-16 LoRA**
+  (α=32 on q,k,v,o projections) under Dr.GRPO at group size four with un-normalized
+  advantages — "LoRA unstated" is superseded, making ARG a LoRA-scale datapoint for
+  token-level credit reweighting — and the gain carries a published boundary condition:
+  coherent token-level credit amplifies effective gradient norm by 1.2–1.8× and on-policy
+  reference KL up to 3.31× Uniform, with Llama-3.2-3B at lr 7e-5 *trailing* Uniform by
+  −2.5 pp (n.s., 4 wins/4 losses) — the authors' named repair is "pairing ARG with a
+  matched trust-region learning rate or stronger β", which our divergence-based trust
+  region already provides. Overhead: 0.22–2.46% online wall-clock plus a frozen backbone
+  held in memory (+2.9 GB at 1.5B). Honest scale framing: the unseen-API function-calling
+  gains are small in absolute terms (base greedy 7.2%, ARG 6.9% vs Uniform 6.2%), and
+  zero-shot RAGTruth transfer moves only ~1–2 pp.
 
 ### iStar — Agentic Reinforcement Learning with Implicit Step Rewards ([arXiv:2509.19199](https://arxiv.org/abs/2509.19199), 2025; ICLR 2026) (new, midday)
 
@@ -674,6 +703,37 @@ exp090 tests and closed with a dated null (gaps below).
   our executable marking recovers sign *and* magnitude, the paper is another argument that
   the constraint-clean path is also the empirically stronger one. Caveats: the self-teacher
   core needs the standing ruling; parameterization unstated in the abstract.
+
+### STAMP — Provenance-Guided Credit Assignment for Deep Search Agents ([arXiv:2607.11172](https://arxiv.org/abs/2607.11172), 2026) (new, evening 2026-12-27)
+
+- **Takeaway:** Names deep-search RL's "reward-credit mismatch": under trajectory-level
+  scoring "the actions that expose supporting documents receive no targeted credit."
+  STAMP has "a reference-based verifier [judge] whether each cited document supports an
+  entity or relation in a training-time evidence graph, and first-exposure attribution
+  traces each supported citation back to the action that first surfaced it. This step
+  credit is injected through sign-preserving advantage modulation, which redistributes
+  advantage across steps without changing the trajectory-level reward or the relative
+  ranking of trajectories within each group." On BrowseComp, BrowseComp-ZH, and xbench-DS
+  it "improves the GRPO baseline by +2.0/+5.5/+3.0 points under matched SFT
+  initialization, training data, and search tools, and composes with both outcome-only and
+  citation-rubric base rewards"; component ablations confirm the provenance signal and the
+  modulation each contribute.
+- **Applies to us?** Applies — a second published instance of exactly the composition
+  exp090 tests live (first-hit marking inside a group-relative update), with the two
+  rules our derivation already follows now published as a pair: credit is
+  attribution-keyed to the first action that surfaced a supported item (the same
+  single-use monotonic logic as SCPO's frontier and our assertion state-diff first-hit
+  marking, where EG-GRPO conditions on the accumulated evidence state instead), and the
+  redistribution is ranking-preserving (within-group trajectory order unchanged —
+  Prism-GRPO's ordering invariant as the wrapper, RLPgR's bounded-rescaling family), so
+  it cannot promote a failure above a success. Its graded-base-reward arm (citation
+  rubric ≈ our pc composite) is the published shape of the step-channel ×
+  graded-outcome composition. Caveats: the marking verifier is an LLM judging citations
+  against a training-time evidence graph (the DARS-annotator constraint-ruling family;
+  our executable state-diff replaces it), deep-search citations rather than stateful
+  workflow assertions, SFT-initialized policies (pipeline off-constraint; the credit
+  mechanism itself does not require it), and scale/parameterization unstated in the
+  abstract.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -1534,6 +1594,17 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   above) holds general-capability perplexity under async off-policy training — relevant
   if the s910 read lands on a capability-drift signature rather than epoch
   over-exposure.)*
+  *(Evening 2026-12-27: re-ran the credit-mix interaction under exp090's live state —
+  arXiv full-text queries for step-level credit × data mix and for process reward ×
+  data mixture both return zero hits, so the dated null stands and the s910 endpoint
+  read stays the only incoming datapoint on the interaction. The pass's additions
+  around the residual: STAMP (arXiv:2607.11172, entry above) is a second published
+  first-hit-marking instance composed with graded base rewards — corroborating the
+  step-channel × graded-outcome composition without touching the LoRA × pc-anchor
+  residual — and the ARG full text is read (see the entry's evening follow-up: LoRA-r16
+  RL arms, and coherent token-level credit amplifying reference KL 1.2–1.8× with a
+  matched trust-region pairing named — the boundary condition any token/step-credit
+  arm on our stack inherits).)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -1603,6 +1674,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   needs before any build; iStar needs none — its core is unusable under the constraint.)*
   *(Evening 2026-12-26: TARA's equations are read and folded into its entry; CRR's
   decision-point selection rule joins the queue.)*
+  *(Evening 2026-12-27: ARG's tagger read is done — folded into its entry above; the
+  tagger is a frozen same-backbone copy with a linear token head, LoRA-fitted offline
+  on a source-disjoint split, and the RL arms are LoRA r16. CRR's decision-point
+  selection rule is now this section's only open full-text queue item.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -1631,3 +1706,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   family); graph-based credit assignment beyond trajectory-level attribution
   (arXiv:2605.26684); a first-principles GRPO derivation naming an output-only-reward
   credit-assignment failure (arXiv:2606.29238).
+  *(Evening pass additions, 2026-12-27: from ARG's bibliography and this pass's
+  searches — in-context value learning for token-level credit (arXiv:2611.35388; the
+  learned token-value pole ARG positions itself against, VinePPO lineage); FARCA —
+  fact-aligned reliability-aware credit assignment (arXiv:2608.24350); and StepOPSD
+  (arXiv:2605.27140, EMNLP 2026 Findings) evaluated and passed over — its step-level
+  credit redistribution routes through preference self-distillation (the iStar
+  constraint-banned pole), though its two-knob finding (local clip as a stabilizer,
+  optimal step-signal mixing strength task-dependent) is a design caution for any fixed
+  step-channel weight.)*
