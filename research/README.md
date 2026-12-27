@@ -45,8 +45,9 @@ landscape, midday, and evening passes, in the midday and evening landscape
 re-checks, and in the 2026-12-26 methodology and landscape passes, the
 midday methodology and landscape re-checks (null), the 2026-12-26
 evening methodology pass, the 2026-12-26 evening landscape pass, the
-2026-12-27 early-morning methodology pass, the 2026-12-27 landscape pass, and
-the 2026-12-27 midday methodology re-check (null);
+2026-12-27 early-morning methodology pass, the 2026-12-27 landscape pass, the
+2026-12-27 midday methodology re-check (null), and the 2026-12-27 midday
+landscape pass;
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, and the 2026-12-27
@@ -118,8 +119,8 @@ morning, and evening passes + the 2026-12-27 overnight and morning passes),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
-registers 30 compact (2026-12-24 evening and landscape passes; 2026-12-25
-morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology and landscape passes, the 2026-12-26 evening methodology pass, and the 2026-12-27 landscape pass). Entries
+registers 32 compact (2026-12-24 evening and landscape passes; 2026-12-25
+morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology and landscape passes, the 2026-12-26 evening methodology pass, the 2026-12-27 landscape pass, and the 2026-12-27 midday landscape pass). Entries
 counted above include non-arXiv sources where a note cites them as primary evidence:
 industry blogs and tech reports in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
 (21 arXiv papers + 9 reports) and [lora-peft-for-rl.md](lora-peft-for-rl.md)
