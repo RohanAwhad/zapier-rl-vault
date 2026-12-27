@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: none
 ---
 
@@ -85,6 +85,19 @@ common-basis audit [2610.19789], the multi-turn tool-calling self-distillation f
 diversity-preservation mechanism [2608.18524], and the form-vs-function decomposition that
 gives the exp048 erasure null its mechanism-level account [2611.26756]. A third
 fresh-postings search surfaced only already-registered papers.*
+
+*Overnight pass 2026-12-27 (ninth pass on this note): three further entries appended below
+the evening set, each marked (overnight) — same verification standard, abstract pages fetched
+this pass. Search priorities: the evening pass's three dated opens (the 25-turn
+partial-credit ablation; erasure-with-identical-re-convergence; the effort-matching
+pre-registration duty), then fresh self-distillation and warm-start/erasure postings. Three
+landed: the teacher-free pole's first analytic teacher (TreeOPSD — tree-branching credit
+mapped to a closed-form bounded posterior), the OPSD-in-agents mechanism isolated by
+counterfactual rollback probes (PIVOT — gains concentrate at the pivot step), and the
+erasure bracket's first controlled init-swap (final-window pretraining — post-SFT-equivalent
+inits diverge under identical post-training). The opens themselves stay open: no ablation, no
+identical-re-convergence report, and the effort-matching duty extends to PIVOT's
+self-trajectory context. Most remaining hits were already-registered papers.*
 
 ## Papers
 
@@ -1588,6 +1601,102 @@ fresh-postings search surfaced only already-registered papers.*
   form-beats-gold init gap (69.30 vs 60.71) needs the full text before becoming
   load-bearing.
 
+### Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning (TreeOPSD) (arXiv:2610.23181, 2026; ICLR 2027) (overnight)
+
+- **Takeaway:** Names long-horizon agent RL's two ills — "using only terminal rewards makes
+  turn-level credit assignment sparse and high-variance," and "sequential mini-batch updates
+  on a fixed rollout batch introduce policy staleness" — while existing densification
+  "rel[ies] on a value network, step-level annotations, or a stronger external teacher."
+  TreeOPSD is "critic-free, tree-aware posterior self-distillation": "treating each
+  interaction turn as a tree node," it "branches alternative continuations from shared
+  prefixes and recursively backs up terminal rewards into implicit turn-level credit," then
+  "maps each credit to a closed-form, bounded teacher distribution parameterized by the
+  likelihood ratio relative to the frozen behavior policy" — minimizing divergence to it
+  "recovers the policy-gradient direction as the tangent at the behavior policy while
+  bounding updates toward a finite target across sequential mini-batches." Headline:
+  "raising the average accuracy of Qwen3-30B-A3B-Thinking-2507 by 4.97 points over GRPO on
+  the Deep Research setting," with gains "especially for long-horizon tasks."
+- **Applies to us?** Yes — the middle-path cluster's teacher-free pole gains its first
+  *analytic* teacher: the posterior is closed-form from the policy's own rollout tree and
+  the environment's terminal rewards, with no learned teacher branch, no reflection
+  generation, and no reflection-quality judge — removing, by construction, the two risk axes
+  the cluster carries (GRSD's stronger-model judge [2607.28076]; self-generated privileged
+  context as the thinking-collapse trigger [2612.17319] — this teacher is a formula, not a
+  conditioned generation). Under the survey's objective-semantics ruling [2604.00626] the
+  signal is self- and environment-derived, so it reads constraint-clean on the teacher axis;
+  it is TriGRPO's tree hindsight credit [2611.02706] expressed as a distillation loss, and
+  it *derives* the cluster's conservation law (GRSD's sign preservation [2607.28076], RLSD's
+  magnitude-only division [2604.03128]) as the tangent property instead of enforcing it with
+  a guard. The staleness bound is a second, free contribution our fixed-batch trainer shares.
+  Caveats: 30B-A3B-Thinking scale, far above 4B; the GRPO margin is single-benchmark, so the
+  reality check's common-basis bar [2610.19789] applies before any margin is load-bearing;
+  no LoRA, partial-credit, or tool-agent evidence; ICLR 2027 accepted per the fetched page's
+  comments field.
+
+### PIVOT: Pivot-Aware On-Policy Self-Distillation for Multi-Turn VLM Agents (arXiv:2609.35303, 2026) (overnight)
+
+- **Takeaway:** GRPO for multi-turn VLM agents "suffers from zero-gradient silence on
+  uniform failures and coarse episode-level credit assignment"; OPD/OPSD mitigate via
+  hindsight information, "yet their underlying mechanisms remain poorly understood."
+  Controlled "counterfactual rollback probes across five multi-turn VLM agent benchmarks"
+  show OPSD/OPD gains "are largely driven by physical state rollback at the pivot step,
+  defined as the first unrecoverable action without remaining step budget" — and physical
+  rollbacks are "computationally prohibitive and infeasible in real-world environments."
+  PIVOT therefore "internalizes pivot localization and state restoration directly into
+  token-level parameter updates": a failure Analyzer "localizes the pivot step and diagnoses
+  failure modes from visual trajectory collages and action logs"; "a detached Teacher
+  re-scores failed tokens under this privileged diagnostic context"; the Student "optimizes
+  joint GRPO and confidence-gated OPD objectives"; both extra branches are stripped at test
+  time. Qwen2.5-VL-3B reaches "0.90 overall accuracy" (+8% over SFT+GRPO, +5% over previous
+  SOTA), "scal[ing] to 0.92 on Qwen3-VL-2B" (+12%).
+- **Applies to us?** Yes — the first mechanism-level isolation of *why* hindsight
+  self-distillation helps in multi-turn agents: the benefit concentrates at the first
+  unrecoverable action, located by counterfactual rollback rather than ablation. That is the
+  note's supervision-localization law (CD-OPD's causal step [2612.08461], HINT's
+  turn-diagnosis concentration [2606.11559], DART-SD's critical topological breakpoint
+  [2608.18524]) now with mechanism-grade evidence behind it, and it is defined on failed
+  trajectories — "zero-gradient silence on uniform failures" is our deterministic all-fail
+  regime verbatim, so pivot-localized supervision is a candidate for the information-bound
+  cells. The internalization move (pivot localization in weights; no environment rollbacks;
+  branches stripped at test) is the published answer to the rollback cost that
+  tree/branching credit machinery pays [2611.02706]. Caveats: VLM domain at 2B-3B over
+  embodied/puzzle benchmarks, not partial-credit tool agents; the SFT+GRPO baseline embeds
+  an SFT stage; the detached Teacher's privileged context is self-trajectory diagnostics —
+  OPSD's pending ruling class, and squarely the self-generated-rollout collapse-trigger
+  class [2612.17319], so any derived trial inherits the effort-matching pre-registration
+  duty; no venue listed on the fetched page.
+
+### Similar Models Learn Differently: Final-Window Pretraining Shapes Post-Training Beyond SFT (arXiv:2607.25063, 2026) (overnight)
+
+- **Takeaway:** Controlled init-swap at the pretraining level: six branches "fork from one
+  partially pretrained checkpoint" differing only in the final window of pretraining ("500
+  million tokens, 0.1% to 1% of the tokens that precede it"), each trained on a single data
+  source (generic web, filtered web, normative discourse, safety, mathematical, or synthetic
+  educational text). "SFT and post-training are then identical. After SFT the branches
+  behave near-identically, within about one point on instruction following, refusal, and
+  capability, yet the same post-training carries them to very different endpoints, under
+  both a direct preference optimization update and a reinforcement learning update with a
+  verifiable reward" — measured on refusal of harmful requests, the safety-window branch
+  "refuses no more than the web text branch" when post-training begins "yet by the end it
+  has lost far less of its refusal"; the effect "is selective to what the window contained,"
+  "requires the safety text to arrive last," and "reproduces on a second model family."
+  Conclusion: "what a model is pretrained on last shapes how it reacts to alignment," and a
+  checkpoint "should not be evaluated by its post-SFT behavior alone."
+- **Applies to us?** Partially — the erasure bracket gains its cleanest controlled
+  experiment: post-SFT-equivalent initializations under identical post-training diverge by
+  pretraining-window content, so the imprint that survives post-training is
+  pretraining-grade and recency-dependent. Composed with the form-vs-function account
+  [2611.26756] (RL discards SFT-stage content), it yields a hierarchy: what persists through
+  RL originates upstream of the warm start — predicting exp048's erasure direction (an
+  SFT-level warm start carries no pretraining-grade imprints) while qualifying the
+  endpoint-insensitivity readings [2601.04537, 2606.09059]: the RL endpoint does depend on
+  init content when that content is pretraining-grade. In exp048 both arms shared the
+  identical base, so identical re-convergence remains the predicted case — the
+  warm-start-vs-cold-start version itself stays unreported. Caveats: refusal/safety
+  alignment is the measured axis (DPO + RLVR on refusal), not capability or agentic
+  behavior; model scale and both families unnamed in the abstract; no LoRA, distillation, or
+  agentic evidence.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1869,6 +1978,26 @@ fresh-postings search surfaced only already-registered papers.*
   warning for every middle-path member that trains on full trajectories. None of the four is
   tested at 4B/LoRA/partial-credit/25-turn; the local replication gap is unchanged.
 
+- **(2026-12-27 overnight pass) The teacher-free pole gained an analytic teacher, the family
+  gained its mechanism probe, and the erasure bracket its controlled init-swap.** TreeOPSD
+  [2610.23181] *derives* the dense teacher instead of generating it — tree-branching credit
+  mapped to a closed-form bounded posterior, tangent to the policy gradient at the behavior
+  policy — so both live risk axes of the self-conditioned cluster (a stronger-model judge;
+  model-generated privileged context as a collapse trigger) are absent by construction, and
+  the GRSD/RLSD conservation law [2607.28076, 2604.03128] becomes a derivation rather than a
+  guard. PIVOT [2609.35303] isolates *why* the family works in multi-turn agents: gains
+  concentrate at the first unrecoverable action, located by counterfactual rollback probes —
+  the localization law [2612.08461, 2606.11559, 2608.18524] now with mechanism-grade
+  evidence, defined on failed trajectories (our all-fail regime). The final-window
+  pretraining study [2607.25063] is the first init-swap with post-SFT equivalence: identical
+  SFT and identical post-training, yet endpoints diverge by pretraining-window content —
+  persistence through RL is pretraining-grade and recency-dependent, which composes with
+  form-vs-function [2611.26756] into "RL preserves what pretraining put there, discards what
+  SFT adds, and keeps form" — the sharpest reading yet of exp048's
+  erasure-with-identical-re-convergence (both arms shared the base). Standard caveats: none
+  of the three is at 4B/LoRA/partial-credit/25-turn, and both method margins face the
+  reality check's common-basis bar [2610.19789].
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -1895,6 +2024,11 @@ fresh-postings search surfaced only already-registered papers.*
   τ²-bench SFT datapoint (Pass^1 0.132 → 0.529 on per-scenario-recovered teacher data) but
   reports no RL arm, so the exact 25-turn partial-credit SFT-vs-RL ablation stays
   unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-27 overnight pass): two nearer-setting method papers surfaced —
+  TreeOPSD [2610.23181] (GRPO vs posterior self-distillation on a long-horizon Deep Research
+  setting at 30B-A3B) and PIVOT [2609.35303] (multi-turn VLM agents at 2B-3B vs an SFT+GRPO
+  baseline) — but neither runs the SFT-warm-start-vs-pure-RL ablation; the exact 25-turn
+  partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2030,6 +2164,12 @@ fresh-postings search surfaced only already-registered papers.*
   content and keeps only form, making exp048's identical re-convergence the predicted
   behavior of content-discarding RL — the warm-start-vs-cold-start identical re-convergence
   itself stays unreported anywhere.*
+  *One-line update (2026-12-27 overnight pass): the bracket gains its first controlled
+  init-swap — six pretraining-window branches with identical SFT and identical post-training
+  end post-SFT-equivalent yet reach different post-training endpoints, with persistence
+  selective to final-window content and recency-dependent [2607.25063]; persistence through
+  RL is pretraining-grade, so warm-start-vs-cold-start identical re-convergence itself stays
+  unreported.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -2132,6 +2272,16 @@ fresh-postings search surfaced only already-registered papers.*
 - *(2026-12-26 evening pass, new)* Fresh-postings search (third batch) surfaced only
   already-registered papers (WorldOPD [2612.33946], PASS@(k,T) [2604.14877]) — dated null
   for December-fresh postings beyond the four registered.
+
+- *(2026-12-27 overnight pass, new)* Transfer unknowns on this pass's three entries:
+  TreeOPSD [2610.23181] is full-parameter at 30B-A3B with a single-benchmark GRPO margin
+  (the common-basis bar [2610.19789] applies); PIVOT [2609.35303] is VLM 2B-3B over
+  embodied/puzzle benchmarks with an SFT+GRPO baseline, and its detached-teacher privileged
+  context is self-trajectory diagnostics — the collapse-trigger class [2612.17319] — so any
+  derived trial inherits the effort-matching pre-registration duty; the final-window study
+  [2607.25063] measures refusal alignment with model scale unstated. None of the three
+  touches 4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged, and the
+  reality check's [2610.19789] full-text method list stays queued.
 
 ## Verification notes
 
@@ -2267,3 +2417,16 @@ fresh-postings search surfaced only already-registered papers.*
   pages. Checked and excluded as already registered: WorldOPD [2612.33946] and PASS@(k,T)
   [2604.14877] (full entries here; the only relevant hits of the third fresh-postings
   search — a dated null beyond the four registered).
+
+- Overnight pass 2026-12-27: all three new entries verified against arXiv abstract pages
+  fetched this pass (2610.23181 v2, 2609.35303 v1, 2607.25063 v1); quotes are taken directly
+  from those pages. TreeOPSD's "ICLR 2027 accepted paper" is from the fetched page's
+  comments field, not proceedings; PIVOT and the final-window study list no venue. Numbers
+  quoted (the +4.97 Deep Research margin; PIVOT's 0.90/+8% and 0.92/+12%; the 500M-token
+  window and near-identical post-SFT branches) are abstract-reported. Checked and excluded
+  as already registered: Stage-1 entropy [2606.09059], GRSD [2607.28076], HINT [2606.11559],
+  and PEAR [2602.01058] (full entries here); the credit-assignment survey [2604.09459],
+  fine-grained reward structure [2505.11821], and the practitioner's guide [2510.01132]
+  (agentic-rl-methods / reward-design / curriculum); EigenData [2601.22607] (previously
+  excluded as registered). Beyond the three registered, the fresh-postings searches
+  surfaced only already-registered papers.
