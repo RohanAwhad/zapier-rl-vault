@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: private loop literature note
 ---
 
@@ -1327,6 +1327,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-26 (evening pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits) — the newest matches
   remain all third-party uses of the models; watch stays at minimal.
+  **Still absent as of 2026-12-27 (early-morning pass):** re-checked once
+  more (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match
+  2026-12-24) — still all third-party uses, and the official Qwen4
+  repository still carries only the Qwen3.8-Next architecture report as
+  its tech_report.pdf (citation block unchanged, last commit Dec 4). Watch
+  stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1352,6 +1358,8 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Re-checked (2026-12-26 evening pass; official page):** still pending —
   the page still reads "A technical report with full details on our data
   curation and model training will be released soon," verbatim.
+  **Re-checked (2026-12-27 early-morning pass; official page):** still
+  pending — the same sentence verbatim; the watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1391,6 +1399,15 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   first-party report beyond the registered set (Kimi K3 TR + K3.1 Pro blog,
   DeepSeek V4 / V4.1-Flash TRs, GLM-5, and the Qwen4 repository's
   Qwen3.8-Next architecture report); the K3.1 full TR stays the open read.
+  **Re-checked (2026-12-27 early-morning pass):** re-search null on
+  first-party TRs (no Kimi K4 or DeepSeek V5 announcement found; the Qwen4
+  repo still carries only the Qwen3.8-Next architecture report). One new
+  model-card-level artifact: DeepSeek-V4.1-Flash-1214, a mid-December
+  checkpoint refresh over the 1017 snapshot, recipe content inference-side
+  only — parallel tool calling cuts "tool-call round trips and wait time"
+  at comparable output length (Terminal-Bench 4.1 61.1 vs 39.2 for 1017 on
+  their card), no post-training detail, citation still the V4.1-Flash TR.
+  The K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
