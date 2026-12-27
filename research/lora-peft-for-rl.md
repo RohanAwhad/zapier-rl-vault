@@ -752,6 +752,117 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   adapter-merging mechanics; tool calling appears only as an auxiliary
   experiment; model sizes unstated in the abstract (flagged); preprint.
 
+### The Surprising Effectiveness of Deleting Weights in LLM Post-Training ([arXiv:2611.10866](https://arxiv.org/abs/2611.10866), 2026; NeurIPS 2026) (new, 2026-12-27 midday)
+
+- **Takeaway:** "Zeroing fewer than 0.05% of its weights, with no other
+  modification, matches full fine-tuning (FFT) at scale across three LLM
+  post-training regimes: reinforcement learning with verifiable rewards,
+  supervised fine-tuning, and on-policy distillation." Deletion Tuning "learns
+  a binary mask over the gate projection of transformer blocks"; "the trained
+  mask is hundreds to thousands of times smaller than the corresponding FFT
+  checkpoint, and Deletion Tuning forgets far less." Under RL specifically, "its
+  prior-task accuracy stays near the base level while FFT, LoRA, and random
+  sparse fine-tuning lose up to 5.4 points." Geometry: analyzed "using stable
+  rank, spectrum drift, and principal-weight overlap... Deletion Tuning is
+  closest to FFT across the three measures."
+- **Applies to us?** **Yes — the PEFT-under-RLVR axis gains a non-low-rank
+  member whose retention claim lands on the staged curriculum.** (a) Under RL,
+  deletion keeps prior-task accuracy near base while LoRA loses up to 5.4
+  points — beside the tool-calling LoRA-beats-full result (2609.17848) this
+  frames plain LoRA as the retention-weak member of the RL-PEFT family in
+  sequential settings, the mirror image of the intruder-dimension story (LoRA
+  adds directions; deletion removes them). (b) The geometry triad (stable rank,
+  spectrum drift, principal-weight overlap) is a ready-made instrument set for
+  our accumulated-adapter SVD logging at stage boundaries. (c) Not adoptable
+  as-is: a gate-projection mask changes the serving contract, and the RL
+  evidence is not multi-turn/partial-credit; model sizes unstated in the
+  abstract (flagged).
+
+### LiT: Towards Efficient Training for Continual Learning Intelligence ([arXiv:2611.41224](https://arxiv.org/abs/2611.41224), 2026) (new, 2026-12-27 midday)
+
+- **Takeaway:** Asks whether parameter-efficient training needs low-rank
+  parameterization at all: LiT "directly optimizes a uniformly random subset of
+  model weight coordinates without imposing low-rank constraints." "Under
+  matched trainable parameter budgets, LiT outperforms LoRA in both continual
+  learning and reinforcement learning settings. On TRACE, LiT outperforms LoRA
+  by up to 18.95 points in sequential learning, while reducing performance
+  degradation relative to single-task training by up to 58.2% when merging
+  independently trained updates." "In reinforcement learning, LiT outperforms
+  both LoRA and full fine-tuning across all six evaluated settings," with
+  "substantially less degradation to general capabilities and safety alignment"
+  across both settings.
+- **Applies to us?** **Partially — the second sparse-subset datapoint against
+  LoRA under RL, in the sequential framing that matches our staged
+  curriculum.** The load-bearing comparative claim: at matched parameter
+  budgets, unstructured random sparse updates beat low-rank ones under RL — so
+  beyond the registered math-domain (2512.23165) and tool-calling (2609.17848)
+  datapoints, "which adapter geometry under RL?" is a three-way question
+  (low-rank vs structured vs unstructured-sparse), and our all-module r16 sits
+  in it by assumption, not by evidence. Caveats: model sizes and RL tasks
+  unstated in the abstract (flagged); preprint; no GDN-hybrid bases, no
+  multi-turn partial-credit agents.
+
+### Steepest Paths First: The Initial Fisher Geometry of Reasoning RL ([arXiv:2611.39758](https://arxiv.org/abs/2611.39758), 2026) (new, 2026-12-27 midday)
+
+- **Takeaway:** Decomposes RLVR weight displacements "using the pre-RL
+  trajectory Fisher information matrix into a six-dimensional leading subspace
+  D6 and its orthogonal complement E⊥" (Qwen3-0.6B primary). A single BF16
+  weight shift along the top Fisher direction u0 — "roughly 10^-5 of all
+  parameters carry half its energy" — "raises Qwen3-0.6B's held-out MATH
+  accuracy by 13.77 percentage points and increases mean response length by a
+  factor of 4.2." Splitting 40-step GRPO displacements: "restoring only the D6
+  component reproduces about 60% of the held-out accuracy gain, while adding
+  E⊥ recovers nearly all of the remainder." Dynamics: "Early in training,
+  cross-problem reproducible reward gradients concentrate in D6 to release
+  latent thinking or formatting habits in the base model (base-model mode
+  arbitrage). Near step 20, these shared gradients weaken sharply alongside
+  rising 4k truncation, and learning shifts toward diffuse updates in E⊥ that
+  improve accuracy and error recovery from corrupted prefixes (orthogonal
+  refinement)."
+- **Applies to us?** **Yes — the sharpest geometry-level account of the split
+  this note carries between low-rank deltas and what RL learns.** (a) It is the
+  weight-space mechanism for the amplification line (2504.13837;
+  sparse-policy-selection 2605.06241; thinking leakage 2610.14270): mode release
+  concentrates in a ~10^-5-parameter subspace, while accuracy and
+  error-recovery gains arrive as diffuse orthogonal updates — so rank-1
+  trajectory evidence (RELEX) plausibly measures the mode-release half, and
+  low-rank adapter capacity is the wrong shape for the refinement half,
+  sharpening the storage-vs-optimization distinction. (b) The two-phase
+  timeline (mode arbitrage → orthogonal refinement) is a stage-health readout
+  our SVD logging can watch: deltas still highly concentrated late in a stage
+  may mean the run is releasing modes, not refining. (c) 0.6B math single-turn;
+  preprint; parameterization of the GRPO runs unstated in the abstract
+  (flagged).
+
+### Cannot Forget, Cannot Stop: Rounding to Nearest Stalls the Recurrent State of Hybrid Reasoning Models ([arXiv:2612.29580](https://arxiv.org/abs/2612.29580), 2026) (new, 2026-12-27 midday)
+
+- **Takeaway:** "Serving engines such as vLLM often store the recurrent state
+  of hybrid language models in bf16 to save memory. On problems from recent
+  math competitions, all ten reasoning models we test hit the token limit more
+  often with bf16 than with fp32. At budgets up to 32K tokens, accuracy drops
+  by up to 9.2 points where vLLM defaults to bf16 and 20 points when bf16 is
+  chosen manually or via deployment recipes." Cause: "rounding to nearest...
+  stalls updates smaller than half a unit in the last place (0.5 ULP). The
+  Gated DeltaNet models we study lose state decay in their slowest heads,
+  while Nemotron's Mamba-2 models lose small writes." Repairs: "bf16 with
+  stochastic rounding matches fp32, as does our deterministic fp32-scale
+  format on Gated DeltaNet." In practice "heavy load can mask the failure
+  because vLLM rebuilds the state from tokens after preemption."
+- **Applies to us?** **Yes — an eval-infrastructure confound for exactly our
+  architecture class, and the GDN state-degradation cluster's first
+  serving-side member.** (a) If our eval server stores the GDN recurrent state
+  in bf16 (the vLLM default), slow-decay heads silently lose state decay,
+  rollouts hit token limits more often, and accuracy can drop by up to 9.2
+  points — a config-level bias that masquerades as policy behavior and lands
+  directly on our per-turn-cap pathologies; the preemption-masking clause means
+  it bites hardest on quiet, low-load eval runs. Action: audit
+  recurrent-state precision in the serving stack before reading any
+  cap-hitting or late-episode failure as capability. (b) Mechanism-wise it
+  joins pretraining-side state growth (GDN-2/KDA+), RL-side drift (the alphaXiv
+  study), and decoding-side degradation (HALO) as the numerics leg of the same
+  story. (c) Math-competition evals, not tool agents; ten models, sizes
+  unstated in the abstract (flagged); preprint.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -883,6 +994,24 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   beside pass-rate parity, and expect averaging to be a competence-averaging
   operation (tracks the mean, not the max).
 
+- **(2026-12-27 midday pass) The PEFT-alternative axis moved twice, the update
+  geometry gained its sharpest split, and the GDN cluster gained a numerics
+  leg.** Two non-low-rank PEFT results land on the RL side: deleting <0.05% of
+  weights matches full FT under RLVR while beating LoRA on prior-task retention
+  (2611.10866), and random sparse subsets beat both LoRA and full FT at matched
+  budgets (2611.41224) — together they unsettle "LoRA is the right geometry
+  under RL" beyond the registered math and tool-calling datapoints and name
+  unstructured sparsity as the retention-strong geometry for sequential RL.
+  The Fisher-geometry split (2611.39758) explains how rank-1 evidence and
+  LoRA-vs-full disagreements can both hold: mode release concentrates in a
+  ~10^-5-parameter subspace (carrying ~60% of the gain) while orthogonal
+  refinement is diffuse — the two halves favor different adapter geometries,
+  so "what r16 stores" and "what r16 lets the search reach" now have a measured
+  decomposition. And the bf16 recurrent-state stall (2612.29580) is the
+  serving-side member of the state-degradation cluster — a pre-flight check on
+  every eval read of our hybrid base, not a training result. None of the four
+  is RL on a GDN-hybrid LoRA at 4B; the standing opens stay ours.
+
 ## Open questions / gaps
 
 - **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
@@ -953,6 +1082,17 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Kimi Linear, Structure Over Scale). The pass's yield landed on the
   small-model side (three entries in small-model-capacity.md);
   recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
+  RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
+  readout — all stay ours.)*
+  *(Midday pass 2026-12-27: re-searched hybrid linear-attention under RLVR —
+  the RL-training literature is unchanged (dated null on that axis), but the
+  cluster gained a serving-side member: bf16 recurrent-state storage (the vLLM
+  default) stalls sub-ULP decay updates in GDN heads, raising token-limit hits
+  and costing up to 9.2 points at eval (arXiv:2612.29580, full entry above) —
+  a numerics confound, not a training result, and now the first pre-flight
+  check on any hybrid-base eval read. Three architecture-context one-liners
+  left below (Delta-Softmax, Memory Kernel Attention, Beyond Loop Escape).
+  Recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
   RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
   readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
@@ -1042,3 +1182,25 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   cross-task mode-sharpening collapse in continual LLM self-improvement — a
   retention/curriculum axis that belongs to curriculum-and-staged-rl.md, not the
   adapter lens.
+
+- **Midday-pass leftovers (2026-12-27):** Delta-Softmax Attention
+  ([arXiv:2612.20844](https://arxiv.org/abs/2612.20844); abstract fetched, v3
+  2026-12-24) — next-generation architecture context: makes full attention
+  key-selectively erasable and claims fixed-size recurrences "hit a strict rank
+  ceiling" (a counterpoint to the latent-capacity reading of 2611.32969), with
+  matched GDN-2 hybrid baselines at 125M/345M and a Zero-LoRA +
+  RL-for-selective-erasure arm on frozen Qwen3.5-9B; left out as a full entry
+  because it is an architecture proposal whose LoRA/RL arm manages memory
+  pools, not post-training. Memory Kernel Attention
+  ([arXiv:2612.32150](https://arxiv.org/abs/2612.32150); abstract fetched) —
+  pretraining-side delta-rule overwrite protection: attending to past write
+  keys and values during training raises retention under repeated edits
+  (88.57% → 92.92% strict recall across 30 matched seeds) in the top recurrent
+  layer of a GDN variant; mechanism-adjacent to Kwen's overwrite-before-query
+  interference, but synthetic-scale with no RL or LoRA. Beyond Loop Escape
+  ([arXiv:2612.19633](https://arxiv.org/abs/2612.19633); abstract fetched) —
+  weight-space editing on our model family: truncating the decay horizon of
+  four recurrent GDN heads (selected by a base-model-only rule) ends thinking
+  repetition loops and raises MATH-500 ~14 points at 2B/4B/9B, but the gain
+  survives forced termination in only one of four settings — mostly
+  loop-ending, the truncation rule (2612.02436) once more; no RL, no LoRA.
