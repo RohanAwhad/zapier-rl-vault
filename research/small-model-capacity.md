@@ -1,6 +1,6 @@
 ---
 topic: Small-model capacity under RL: what 3B-7B models can and cannot learn
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: none — built from scratch in this pass
 ---
 
@@ -43,6 +43,12 @@ were spent on the #E084 adapter-averaging axis (four new entries in
 lora-peft-for-rl.md); one stale leftover corrected in the gaps below (Datum's
 primary source located and registered in glm-qwen-recipes.md), and the standing
 opens re-dated.
+
+Early-morning architectures pass (2026-12-27): +3 papers (a token-level mechanism
+for the RL-as-selection line; a same-base Qwen3.5-4B tool-agent RLVR proof of
+concept; a small-models-as-explorers pass@k claim with a flagged off-policy
+method), same verification rule; the epoch-timestamp and scale-curve searches
+re-ran null (gaps below).
 
 ## Papers
 
@@ -496,6 +502,99 @@ opens re-dated.
   and no Unix-epoch format is among the tested variants — nearest evidence,
   not direct.
 
+### Rethinking RL for LLM Reasoning: It's Sparse Policy Selection, Not Capability Learning (arXiv:2605.06241, 2026; v3 Sep 2026) (new, 2026-12-27)
+
+- **Takeaway:** Against capability-acquisition readings of RLVR: "evidence
+  increasingly suggests that RL does not teach new strategies; it redistributes
+  probability mass over solutions the base model already contains." Token-level
+  analysis across multiple model families and RL algorithms finds "RL's
+  beneficial footprint is a sparse, predictable correction concentrated at
+  high-entropy decision points where the model is uncertain which branch to
+  take. Only 1-3% of token positions are affected, the promoted token always
+  lies within the base model's top-5 alternatives, and targeted corrections at
+  those few positions causally recover a large fraction of RL's accuracy gain,
+  while random corrections fail." "The base model's own entropy identifies
+  these positions without any RL-trained model, and the entire correction is
+  low-dimensional, representable in a tiny fraction of model parameters."
+  ReasonMaxxer operationalizes the finding: "a minimal RL-free method that
+  applies contrastive loss only at entropy-gated decision points, using a few
+  hundred base-model rollouts and no online generation," matching or exceeding
+  full RL across "three model families, six scales, and six math reasoning
+  benchmarks" at "roughly three orders of magnitude" less training cost.
+- **Applies to us?** Yes — the sharpest token-level mechanism yet for the
+  amplification line this note anchors (2504.13837), and it converts the
+  pending base-model pass@k probe into a cheaper readout: at the turns that
+  decide carrier tasks, check whether correct behavior ever appears among the
+  base's top-5 alternatives at its high-entropy positions — if it never does,
+  no advantage re-weighting can promote it (the information-bound reading); if
+  it does, selection suffices and the headroom gate (2607.12640) predicts where
+  GRPO pays. The low-dimensional-correction finding also explains why rank-1
+  trajectories carry RLVR (RELEX, lora-peft-for-rl.md). ReasonMaxxer itself is
+  a contrastive loss on self-rollouts — supervised-style, outside FULLY-RL
+  without a ruling; the analysis transfers, the method does not. Caveats: math
+  reasoning, single-turn; six scales with sizes unstated in the abstract
+  (flagged).
+
+### Beyond Next-Token Prediction: An RLVR Proof of Concept for Tool-Use Agents on Atlassian Workflows (arXiv:2607.01465, 2026) (new, 2026-12-27)
+
+- **Takeaway:** Asks whether RLVR "applied directly in the target environment"
+  closes the gap between next-token training and niche enterprise SaaS
+  workflows "where success means hitting the right endpoint with the right
+  nested arguments in the right order." A suite of "five synthetic environments
+  emulating the Jira REST v3 and Confluence v2 APIs at schema fidelity" is
+  built, with "rewards... computed entirely from the tool-call trace, with no
+  live API, no learned judge, and no human label in the loop." Scoring prompted
+  Qwen3-1.7B and Qwen3.5-4B "on the same checkers that drive GRPO training,"
+  "on the four scenarios whose rewards are non-degenerate the RL-trained policy
+  lifts average reward from a 4B-baseline range of 0.35-0.92 to 0.95-1.00, with
+  the largest single gain on Confluence page creation (0.35 → 1.00)." The
+  authors foreground two limits: "hand-crafting verifiable rewards does not
+  scale beyond the handful of endpoints reported here," and one scenario
+  (ticket-transition) "has a saturating reward shape that the prompted 4B
+  already maxes out."
+- **Applies to us?** Yes — a same-base (Qwen3.5-4B, plus Qwen3-1.7B) tool-agent
+  RLVR datapoint with our reward family: trace-computed verifiable rewards, no
+  judge, no live API, synthetic environments. The split result is a
+  five-scenario instance of the two gates this note already carries: where
+  rewards are non-degenerate, RL lifts the prompted base to near-ceiling
+  (headroom + contrast); where the reward saturates, there is nothing to lift
+  (the zero-variance rule). It is a workshop-scale proof of concept, not a
+  capacity curve — the identical-GRPO 3B/4B/7B tool-agent scale readout stays
+  absent. Parameterization unstated in the abstract (flagged); their
+  reward-scaling limit is exactly the bottleneck our synthetic authoring
+  pipeline exists to remove.
+
+### Smaller Models are Natural Explorers for Policy-Level Diversity in GRPO (arXiv:2605.30789, 2026; v3 Jul 2026) (new, 2026-12-27)
+
+- **Takeaway:** Identifies "a new dimension for enhancing rollout diversity in
+  GRPO": prevailing strategies "primarily increase diversity by injecting more
+  token-level randomness, which may introduce step-wise noise and lead to
+  incoherent trajectories," whereas "smaller models within the same model
+  family inherently exhibit higher policy-level diversity, indicated by their
+  superior pass@k relative to larger counterparts as sample counts increase."
+  This diversity "is temporally correlated, preserves logical consistency, and
+  provides structured exploration signals for gradient estimation." S2L-PO
+  (Small-to-Large Policy Optimization) "leverages fixed small models as
+  natural explorers to train larger models," with "a progressive annealing
+  strategy that transitions from offline small-model rollouts to the large
+  learner's own sampling" that "avoids mid-training performance drops caused by
+  the small model's capacity limits" — "+8.8% on AIME 24 using a 1.7B explorer
+  to guide the 8B model while reducing rollout compute."
+- **Applies to us?** Partially — calibration plus a flagged non-adoptable
+  method. (a) The same-family pass@k claim says the small end of a family
+  carries the richest exploration tail: our 4B base starts with more
+  policy-level diversity than its larger siblings, so the breadth collapse
+  (3.19 → 1.56) is training-induced narrowing of an endowment, not a capacity
+  wall — consistent with the over-sharpening account (βBPO, 2612.38168) — and
+  it predicts the base-model probe should find a non-trivial tail on near-miss
+  never-pass tasks. (b) S2L-PO trains the learner on a smaller sibling's
+  rollouts — off-policy exploration augmentation, a new category under
+  FULLY-RL (not SFT/distillation/preference tuning, but not the policy's own
+  sampling either); needs an explicit ruling before any use, and the annealing
+  schedule (explorer → own sampling) is the transferable design piece if one
+  ever comes. Caveats: math reasoning; 1.7B→8B explorer/learner pairs; not
+  tool agents.
+
 ## Synthesis for the project
 
 - **The 42 never-pass carrier tasks sit on the field's live fault line.** One line (arXiv:2504.13837) says verifiable-reward RL cannot install behaviors the base model never samples; the counter-line (arXiv:2505.24864, 2507.12507) says prolonged, KL-controlled, reset-anchored RL can expand boundaries, gated on base competence and training duration. Small-scale tool-use evidence (arXiv:2612.28037, 2612.11854) lands in between: tasks the model cannot already solve need *information* — answer exposure through fine-tuning in their settings, or informative reward/rollout structure in ours. Decisive cheap experiment: run a base-model pass@k probe on the never-pass tasks. Occasional high-k passes → bet on ProRL-style prolonged training with reference resets. Never passes → the deciding rules must enter through the environment (rules-in-context à la arXiv:2611.15268, prefix-replay exposure à la arXiv:2605.05112, or ECHO-style observation supervision à la arXiv:2605.24517).
@@ -511,11 +610,12 @@ opens re-dated.
 - **(Evening pass) The temporal gap's shape is now diagnosable: knowledge, not arithmetic.** 2610.29507's within-mode transfer failure (−3.2 to +1.1 pp) plus its knowledge-driver finding predict our DATE-rung ladder is not one skill failing at two difficulty levels but two competences — written-date convention knowledge (79-84%) vs epoch-format convention knowledge (3-8%) — with gains in one not reaching the other. Under the fully-RL constraint the practical consequence: epoch-row conversion must come through environment exposure (epoch surfaces in synthetic tasks), not through arithmetic-side rewards or written-date training, and any date-reasoning reward term should pass the base-competence gate (2512.20760) before a null is read as a capacity wall.
 - **(Morning pass 2026-12-26) The headroom gate is now a controlled result, and the harness side of the split is priced.** 2607.12640 gives the base-competence gate its operational form — across an 18-run grid at 4B-8B, GRPO gains (+22 pts) appeared exactly where sampled success exceeded greedy success and nowhere else — turning the pending base-model pass@k probe into a per-task GRPO-eligibility screen, and supplying the null-plus-positive-control design every local null should copy. KEEL (2612.27703) prices the harness as a capacity substitute (16-17 points at 3-4B, shrinking with scale) and shows deterministic temporal grounding absorbs relative-date questions entirely — so the epoch-row repair stays a data-design problem (exposure), not an arithmetic-reward problem. Neither studies RL on a LoRA'd 4B tool agent; that question remains ours.
 - **(Midday pass 2026-12-26) Erosion is objective-dependent, and the epoch rows have their first mechanism candidate.** BDRL (2612.18022 above) shows GRPO's pass@1-vs-coverage trade is a choice, not a law: a budget-distribution objective matches the pass@1 gain while *raising* pass@4096 on Qwen3-4B (65.0% base → 55.0% under GRPO → 83.0% under BDRL-K8) — the first training-side counter to the pass@k-erosion line (2607.20543, curriculum-and-staged-rl.md), and a config-level dial for steering learning signal toward hard prompts that our re-banding could adopt objective-side. MultiTempBench (2603.19017 above) locates temporal failure in the tokenization of the date artifact — fragmentation that destroys Year/Month/Day separation collapses accuracy where it bites — which reads the 3-8% epoch rows as a token-surface failure (epoch integers carry no Y/M/D structure) and prices the repair as data-side exposure, now with a free pre-check (fragmentation ratio on our own surfaces). Neither is RL on a LoRA'd 4B tool agent; BDRL's dial and MultiTempBench's pre-check are both consumable from existing traces and configs.
+- **(Early-morning pass 2026-12-27) The amplification line gained its token-level footprint — and a cheaper probe readout.** RL's beneficial effect localizes to 1-3% of token positions, high-entropy decision points where the promoted token always sits in the base's top-5 (2605.06241) — so GRPO can only re-rank near-base alternatives at the carrier-deciding turns, and the pending base-model probe gains a top-5-alternatives readout cheaper than a full pass@k sweep. The same-base Atlassian PoC (2607.01465) is the positive control: prompted Qwen3.5-4B lifts to 0.95-1.00 average reward on tool workflows exactly where rewards are non-degenerate — selection suffices when behavior is in-support and the reward carries contrast. The small-models-as-explorers claim (2605.30789) says the small end starts with the richest exploration tail, so our breadth collapse narrows an endowment rather than hitting a wall. None of the three is a 4B/LoRA/partial-credit multi-turn study; the probe stays decisive.
 
 ## Open questions / gaps
 
-- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)* *(Midday pass 2026-12-25: re-searched; the direct literature is still absent — dated null. Nearest new evidence: Memory-T1 (arXiv:2512.20092, full entry above) trains a dense temporal-consistency reward at 7B, and the VLM-time grid (arXiv:2610.03792, full entry above) shows GRPO teaching temporal-order sensitivity at 4B/8B but failing to transfer from synthetic-only training (−26.7/−25.2). Neither is date arithmetic; 2512.20760's calculation-subskill result (RLVR reduces intermediate probability-calculation errors when base competence suffices) is the new gate for interpreting the 3-8% rows.)* *(Evening pass 2026-12-25: re-searched — the direct epoch-timestamp-decoding literature is still absent (dated null). The nearest evidence strengthened decisively: 2610.29507 (full entry above) shows within-mode temporal-arithmetic transfer near zero (−3.2 to +1.1 pp), so written-date training gains should not be expected to reach epoch rows — the repair frame shifts to epoch-surface exposure in task data. Two fresh adjacent reports surfaced and left as one-liners below.)* *(Morning pass 2026-12-26: re-searched — the direct epoch-timestamp-decoding-under-RL literature is still absent (dated null). Nearest new evidence is harness-side: KEEL (2612.27703, full entry above) lifts relative-date questions to 100% with a deterministic temporal-grounding layer — date computation is fully spec-able and harness-absorbable, which alongside 2610.29507 re-reads the 3-8% rows as a computation-placement problem; since our eval harness is locked, the repair frame stays epoch-surface exposure in task data.)* *(Midday pass 2026-12-26: re-searched — the direct epoch-timestamp-decoding-under-RL literature is still absent (dated null). Nearest new evidence is mechanism-side: MultiTempBench (arXiv:2603.19017, full entry above) shows date-artifact tokenization fragmentation disrupting Year/Month/Day separation collapses date-arithmetic accuracy where it bites, while high-resource settings stay robust to digit-level splitting — the first mechanism candidate for the 3-8% rows (epoch integers carry no Y/M/D token structure at all) and a free pre-check via a fragmentation ratio on our epoch vs written-date surfaces; the repair frame stays epoch-surface exposure in task data.)* *(Night pass 2026-12-26: re-searched — dated null; nothing new on epoch-timestamp decoding under RL. The pass's searches were spent on the #E084 adapter-averaging axis (four new entries in lora-peft-for-rl.md); MultiTempBench's fragmentation pre-check and the epoch-surface exposure frame stand unchanged.)*
-- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)* *(Midday pass 2026-12-25: the bracket tightened but the curve stays absent — 2512.20760 runs one RLVR recipe across Qwen2.5 3B-32B (causal reasoning, single-turn), 2610.03792 runs a four-model 4B-12B GRPO grid (video temporal), 2609.17848 (full entry in lora-peft-for-rl.md) runs six Qwen3 models 0.6B-32B in tool calling (SFT-LoRA vs GRPO), and 2609.02417 adds Qwen3 4B/8B/14B arms under identical GRPO + LoRA r16 on τ²-style tasks. An identical-GRPO 3B/4B/7B curve on multi-turn tool agents with capacity as the readout remains unpublished.)* *(Evening pass 2026-12-25: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Fresh 4B postings are banned-pipeline scientific reasoning (Sumeru-4B, one-liner below) or already-registered single-point recipes (2612.38017 in glm-qwen-recipes.md); none is a scale readout for tool agents.)* *(Morning pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Nearest new neighbor: 2607.12640 (full entry above) runs one GRPO recipe across a 4B-8B web-agent control grid with paired testing and 6 training seeds, but its readout is a null-with-positive-control, not a capacity curve across 3B/4B/7B tool agents.)* *(Midday pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). BDRL (arXiv:2612.18022, full entry above) adds same-family pass@k-coverage datapoints at Qwen3-1.7B/4B and Qwen3.5-9B, but single-turn math/code under a new objective — not a tool-agent scale readout.)* *(Night pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). The #E084 searches surfaced one adjacent configuration — merge-vs-joint at Qwen3-8B LoRA-r16 on AppWorld (arXiv:2607.16062, full entry in lora-peft-for-rl.md) — but its readout is merge-vs-joint geometry, not a scale curve.)*
+- **Epoch-timestamp decoding:** nothing found this pass on date/timestamp arithmetic or format-generalization failures in small models. Next pass: targeted queries on temporal reasoning, date arithmetic, and string/format generalization under RL. *(Morning pass 2026-12-25: the targeted queries ran; nearest new evidence is In Search of Lost Time (arXiv:2611.10536, full entry above) — the read-vs-live split and wording-sensitivity of temporal judgments, on frontier models, no RL. Direct epoch-timestamp-decoding-under-RL literature stays absent; Time-R1, PRIMETIME, and the temporal-benchmark diagnosis remain registered in agentic-rl-methods.md.)* *(Midday pass 2026-12-25: re-searched; the direct literature is still absent — dated null. Nearest new evidence: Memory-T1 (arXiv:2512.20092, full entry above) trains a dense temporal-consistency reward at 7B, and the VLM-time grid (arXiv:2610.03792, full entry above) shows GRPO teaching temporal-order sensitivity at 4B/8B but failing to transfer from synthetic-only training (−26.7/−25.2). Neither is date arithmetic; 2512.20760's calculation-subskill result (RLVR reduces intermediate probability-calculation errors when base competence suffices) is the new gate for interpreting the 3-8% rows.)* *(Evening pass 2026-12-25: re-searched — the direct epoch-timestamp-decoding literature is still absent (dated null). The nearest evidence strengthened decisively: 2610.29507 (full entry above) shows within-mode temporal-arithmetic transfer near zero (−3.2 to +1.1 pp), so written-date training gains should not be expected to reach epoch rows — the repair frame shifts to epoch-surface exposure in task data. Two fresh adjacent reports surfaced and left as one-liners below.)* *(Morning pass 2026-12-26: re-searched — the direct epoch-timestamp-decoding-under-RL literature is still absent (dated null). Nearest new evidence is harness-side: KEEL (2612.27703, full entry above) lifts relative-date questions to 100% with a deterministic temporal-grounding layer — date computation is fully spec-able and harness-absorbable, which alongside 2610.29507 re-reads the 3-8% rows as a computation-placement problem; since our eval harness is locked, the repair frame stays epoch-surface exposure in task data.)* *(Midday pass 2026-12-26: re-searched — the direct epoch-timestamp-decoding-under-RL literature is still absent (dated null). Nearest new evidence is mechanism-side: MultiTempBench (arXiv:2603.19017, full entry above) shows date-artifact tokenization fragmentation disrupting Year/Month/Day separation collapses date-arithmetic accuracy where it bites, while high-resource settings stay robust to digit-level splitting — the first mechanism candidate for the 3-8% rows (epoch integers carry no Y/M/D token structure at all) and a free pre-check via a fragmentation ratio on our epoch vs written-date surfaces; the repair frame stays epoch-surface exposure in task data.)* *(Night pass 2026-12-26: re-searched — dated null; nothing new on epoch-timestamp decoding under RL. The pass's searches were spent on the #E084 adapter-averaging axis (four new entries in lora-peft-for-rl.md); MultiTempBench's fragmentation pre-check and the epoch-surface exposure frame stand unchanged.)* *(Early-morning pass 2026-12-27: re-searched — dated null; the direct epoch-timestamp-decoding-under-RL literature remains absent, and the only temporal hits (Time-R1) are long-registered in agentic-rl-methods.md. MultiTempBench's fragmentation mechanism and its free pre-check stand unchanged; the repair frame stays epoch-surface exposure in task data.)*
+- **No direct 3B-7B scale curve for tool-agent RL:** current evidence brackets us (1.5B math RL: 2512.16649; 4B tool SFT: 2610.35981; 8B+ RL: 2605.24517, 2611.27148) but no paper runs identical GRPO across 3B/4B/7B on tool-agent tasks. Worth naming explicitly in any writeup. *(Evening pass: still true — new 3B/4B points landed (Nanbeige4.2-3B; Qwen3.5-4B in arXiv:2611.26172, ingested in reasoning-models-and-rl.md) but the identical-GRPO 3B/4B/7B tool-agent curve remains absent.)* *(Morning pass: CacheRL (2606.14179, full entry above) adds a Qwen3-4B multi-step tool-calling datapoint but under an SFT+GRPO pipeline — the identical-GRPO scale curve stays absent.)* *(Midday pass 2026-12-25: the bracket tightened but the curve stays absent — 2512.20760 runs one RLVR recipe across Qwen2.5 3B-32B (causal reasoning, single-turn), 2610.03792 runs a four-model 4B-12B GRPO grid (video temporal), 2609.17848 (full entry in lora-peft-for-rl.md) runs six Qwen3 models 0.6B-32B in tool calling (SFT-LoRA vs GRPO), and 2609.02417 adds Qwen3 4B/8B/14B arms under identical GRPO + LoRA r16 on τ²-style tasks. An identical-GRPO 3B/4B/7B curve on multi-turn tool agents with capacity as the readout remains unpublished.)* *(Evening pass 2026-12-25: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Fresh 4B postings are banned-pipeline scientific reasoning (Sumeru-4B, one-liner below) or already-registered single-point recipes (2612.38017 in glm-qwen-recipes.md); none is a scale readout for tool agents.)* *(Morning pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). Nearest new neighbor: 2607.12640 (full entry above) runs one GRPO recipe across a 4B-8B web-agent control grid with paired testing and 6 training seeds, but its readout is a null-with-positive-control, not a capacity curve across 3B/4B/7B tool agents.)* *(Midday pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). BDRL (arXiv:2612.18022, full entry above) adds same-family pass@k-coverage datapoints at Qwen3-1.7B/4B and Qwen3.5-9B, but single-turn math/code under a new objective — not a tool-agent scale readout.)* *(Night pass 2026-12-26: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). The #E084 searches surfaced one adjacent configuration — merge-vs-joint at Qwen3-8B LoRA-r16 on AppWorld (arXiv:2607.16062, full entry in lora-peft-for-rl.md) — but its readout is merge-vs-joint geometry, not a scale curve.)* *(Early-morning pass 2026-12-27: re-searched — the identical-GRPO 3B/4B/7B tool-agent capacity curve stays unpublished (dated null). The Atlassian PoC (arXiv:2607.01465, full entry above) adds a prompted-vs-RL Qwen3-1.7B/Qwen3.5-4B pair on five synthetic tool workflows — another non-degenerate single-point datapoint, not a scale curve.)*
 - **Verified-but-cut candidates for a follow-up pass** (surfaced and abstract-verified today, left out for slot count): frozen-model scaffolding limits on app-style tasks (arXiv:2604.11465); eval-measurement sensitivity and rubric artifacts (arXiv:2612.16742); the reasoning-action dilemma / overthinking (arXiv:2502.08235); SLM GRPO reward design (arXiv:2509.04518); branching/tree-rollout methods aimed at breadth collapse (arXiv:2607.14171, 2605.05262); LoRA-RL failure modes at tiny scale (arXiv:2607.25091); same-base-model alternative training paths (arXiv:2612.10844); SFT/KD/RL hybrids at 0.5B (arXiv:2506.13404). *(Evening pass: 2607.25091 promoted to a full entry above — it is PPO/preference-training plumbing failures, not RLVR; 2502.08235 is already a full entry in reasoning-models-and-rl.md; the rest remain cut.)*
 - **Unverified details to chase:** model sizes in ProRL (2505.24864), SeTPO student scales (2610.18459), and EPPO (2607.07178) are not stated in their abstracts — fetch full texts before citing scales. *(Morning pass 2026-12-25: ProRL resolved from the paper body — 1.5B full-parameter, see the entry above; SeTPO and EPPO remain unfetched. Ariadne's parameter count (2511.00710) is likewise unstated in its abstract.)*
 - **Harness-rules pattern (2611.15268):** does a validated rules-in-context layer complement or violate our fully-RL constraint? Needs an explicit project decision, not just a citation.

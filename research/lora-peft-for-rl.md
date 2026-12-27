@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -947,6 +947,14 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   LoRA rank/module findings — dated null; nothing new beyond the registered
   cluster. The pass's yield landed on the averaging/merging axis instead: see
   the four new entries above and the merging gap below.)*
+  *(Early-morning pass 2026-12-27: re-searched hybrid linear-attention under
+  RLVR and LoRA rank/module findings — dated null again; the searches
+  surfaced only registered items (the alphaXiv recurrent-state study, GDN-2,
+  Kimi Linear, Structure Over Scale). The pass's yield landed on the
+  small-model side (three entries in small-model-capacity.md);
+  recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
+  RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
+  readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
