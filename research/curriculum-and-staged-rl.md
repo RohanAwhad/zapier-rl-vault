@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: private loop literature note
 ---
 
@@ -29,7 +29,9 @@ morning pass on 2026-12-26 (routed leads — TRUSTEE and ResearchTree, both veri
 full texts — plus a search-found hint-dosage mechanism), and the last two, ingested in the
 evening pass on 2026-12-26 (retention-dose scheduling for the stage-9 retention arm:
 variance-prioritized retention replay and a scheduled solved/unsolved-pool retest design, the
-latter full-text-verified); every
+latter full-text-verified), and the last one, ingested in the overnight pass on 2026-12-27
+(a routed lead: the exploration cost of truthful auxiliary information, full-text-verified);
+every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
 abstract, and inherit the seed's full-text verification. Items flagged inline could not be fully
@@ -1138,6 +1140,46 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   score's symmetry around p = 1/2 (p = 0.25 ranks with p = 0.75) has no partial-credit analogue,
   where mean and variance decouple.
 
+### Feedback Is Not a Free Lunch: The Exploration Cost of Auxiliary Information in Agentic Algorithm Discovery (arXiv:2612.36306, 2026)
+
+- **Takeaway:** Adds truthful diagnostics beyond a score ("auxiliary feedback") to LLM
+  program-discovery agents under matched budgets: across 15 algorithmic and engineering
+  tasks, "adding auxiliary feedback improves the best-found score on some tasks but lowers it
+  on others" (five higher, eight lower, two unchanged). On a data-center control task, "for
+  each of five models, the best run with sustained auxiliary feedback earns a lower score and
+  tries fewer new ways of using information to choose control actions than the best run
+  without the extra feedback" — best-run exploration breadth Q falls (e.g. 110 → 42) as
+  feedback-aligned refinement rises (refinement share vs breadth ρ = −0.82 across auxiliary
+  runs; −0.50 controlling for model). A controlled auxiliary-guided Bayesian-optimization
+  analog isolates the dose law: the same truthful signal "improves search under moderate
+  guidance" (+0.089 [0.038, 0.140]) "but can lead search to miss a better region under strong
+  guidance" (−0.080 [−0.135, −0.026]; better basin discovered 0/41 vs 36/41), and
+  interrupting strong guidance with the history retained restores exploration (0.895 → 1.017;
+  basin 36/41). Fixed-history agentic continuations: "removing auxiliary diagnostics can
+  improve subsequent discovery relative to retaining them" — higher best-found score on 7 of
+  8 tasks (abstract + full text).
+- **Applies to us?** **Direct as a mechanism-level warning for auxiliary-signal dosage — no
+  current-stage change.** Hints were retired from stage 9 locally as a prompt-crutch
+  (hinted-twin reliance), and the stage-9 retention doses are plain probe-routed rows with no
+  auxiliary signals, so this prices *future* auxiliary-signal designs, not the running build.
+  It names a second, distinct cost beside our local hint failure: ours was a transfer failure
+  (hint-conditioned success never carried to hint-free prompts); this one is exploration
+  narrowing that bites even when the feedback is truthful and non-crutch. Three upgrades to
+  the registered cluster: (a) PieceHint's pass@k diversity loss was prompt-side solution
+  content in single-turn math — this extends the exploration-cost evidence to evaluator-side
+  diagnostics in agentic search, matched across five models; (b) the moderate-vs-strong
+  dose-response is the dosage law the withdrawal schedules implement (CGS global fade, SKILL0
+  per-item benefit gates, GATS gap-adaptive retirement), with the interruption result as
+  controlled proof that removal-with-history recovers exploration; (c) its Q metric (distinct
+  new action-information dependencies explored beyond the seed) is a published inference-time
+  analog of the reads-breadth side of the R3 gate — any future arm attaching diagnostics or
+  feedback to flip-style reversal rows to speed re-learning should pre-register a breadth
+  guard, since sustained signals suppress exactly the alternative-seeking R3 protects.
+  Caveats: program-writing discovery agents (no tools, no partial credit), inference-time
+  search behavior rather than RL training, five frontier models, none at 4B/LoRA — the
+  transfer to GRPO training-data design is inference, not replication. (Compact-registered
+  in the tools note's 2026-12-26 night pass; promoted to a full entry here.)
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1431,6 +1473,9 @@ entry stays in the synthetic-data note.)
   pre-registered held-out readout, and a mixed-batch plateau with the batch-normalization
   diagnosis — but single-turn, tool-free, judge-scored; the multi-turn partial-credit
   restart-control arm remains ours.)*
+  *(2026-12-27 overnight: re-searched staged/data-refresh designs — dated null; ResearchTree
+  stays the nearest controlled ablation, and the restart-control arm at multi-turn partial
+  credit remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1451,6 +1496,8 @@ entry stays in the synthetic-data note.)
   strictness* (five levels, ending in no-redundant-trials and efficiency) and ResearchTree
   (arXiv:2612.39702) stages by decomposition height, but both train under LLM-judged or ternary
   rewards; nothing bands by partial-credit statistics.)*
+  *(2026-12-27 overnight: re-searched — dated null; still nothing bands or filters by
+  partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -1549,6 +1596,14 @@ entry stays in the synthetic-data note.)
   pass@k, with difficulty-keyed dosage (zero hints on easy rows, "preserving exploration") and
   least-valuable-first per-row withdrawal as the published repair — dosage-and-withdrawal design
   inputs for the post-exp087 hint arm, still single-turn math at full parameter.)*
+  *(2026-12-27 overnight pass: the routed lead landed as a full entry — Feedback Is Not a Free
+  Lunch (arXiv:2612.36306) is the first matched multi-model evidence that sustained *truthful*
+  auxiliary information narrows exploration breadth and lowers best-found scores, with a
+  controlled dose-response (moderate guidance helps, strong guidance misses the better region)
+  and a removal-recovers-exploration result that is the environment-channel form of the
+  registered withdrawal schedules; with hints retired from stage 9 locally (prompt-crutch), it
+  prices any future auxiliary-signal arm rather than the running build, and extends the
+  PieceHint dosage warning from prompt-side solution content to evaluator-side diagnostics.)*
 - **Retention is now a named optimization target, but no paper measures search breadth the way we
   do.** Correct-set turnover, primacy-bias forgetting, and entrance narrowing are published
   phenomena with published repairs (2026-12-25 midnight pass), yet every retention metric in that
@@ -1581,6 +1636,13 @@ entry stays in the synthetic-data note.)
   stays solved — dose-allocation and conditional-dose templates for the stage-9 scheduled-dose
   design; neither measures reads-style breadth in a multi-turn partial-credit agent, so the R3
   readout stays locally novel.)*
+  *(2026-12-27 overnight: re-searched retention-dose allocation and reversal-row (flip-style)
+  curricula — dated null on both: nothing beyond MemRetain / Prioritized Replay / ReMind; the
+  nearest new finds stayed off-lens (PURL arXiv:2612.39528 — classic continual-RL forgetting
+  certificates; CADRE arXiv:2612.05022 — robotics curriculum-stall reward repair). The routed
+  lead contributes a published *inference-time* breadth instrument (its Q: distinct new
+  action-information dependencies explored beyond the seed) — adjacent to reads, not a
+  stage-transition retention metric; R3 stays locally novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -1621,5 +1683,15 @@ entry stays in the synthetic-data note.)
   decouple); MemRetain's (2612.30181) SilF deltas (1.69/1.33/0.61 points) are abstract-quoted
   against its no-replay MemBuilder baseline in the dialogue-memory domain, and its replay
   groups are answerability checks, not partial-credit rollouts.)*
+  *(2026-12-27 overnight pass: the one new entry (arXiv:2612.36306) is abstract- and
+  full-text-verified; its matched-study numbers (5 higher / 8 lower / 2 unchanged; best-run
+  breadth Q 110 → 42; refinement-vs-breadth ρ = −0.82; BO paired contrasts +0.089 [0.038,
+  0.140] moderate vs −0.080 [−0.135, −0.026] strong; narrow-basin discovery 0/41 vs 36/41;
+  removal beats retention on 7 of 8 fixed-history continuations) are quoted from the paper
+  HTML. Search hygiene: βBPO (2612.38168) and Endogenous Forgetting (2611.35529) surfaced
+  again and are confirmed already registered (small-model-capacity.md,
+  distillation-and-warm-start.md); Refresh or Reweight (2612.02058) left unregistered —
+  trainer-side async/quantized sampler-refresh mechanics, not task-data refresh; PURL
+  (2612.39528) and CADRE (2612.05022) left unregistered as off-lens.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
