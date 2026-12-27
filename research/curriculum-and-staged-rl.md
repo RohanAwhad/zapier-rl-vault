@@ -31,6 +31,9 @@ evening pass on 2026-12-26 (retention-dose scheduling for the stage-9 retention 
 variance-prioritized retention replay and a scheduled solved/unsolved-pool retest design, the
 latter full-text-verified), and the last one, ingested in the overnight pass on 2026-12-27
 (a routed lead: the exploration cost of truthful auxiliary information, full-text-verified);
+and the last one, ingested in the morning pass on 2026-12-27 (a live-priority search find:
+per-sample exposure-balanced data organization, the nearest published form of epoch-exposure
+control, abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1180,6 +1183,37 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   transfer to GRPO training-data design is inference, not replication. (Compact-registered
   in the tools note's 2026-12-26 night pass; promoted to a full entry here.)
 
+### SDO: Structure-Aware Data Organization for Efficient LLM Post-Training (arXiv:2607.27273, 2026)
+
+- **Takeaway:** Treats data organization as a training-time feedback loop rather than static
+  preprocessing: fixed grouping "construct[s] fixed partitions before training and cannot adapt
+  to the evolving sample exposure during optimization. As a result, all samples receive similar
+  exposure despite their different optimization needs, leading to redundant updates for some
+  samples while leaving others under-optimized." SDO "operates epoch by epoch on frozen external
+  embeddings": within each epoch, "locality-aware batching forms coherent mini-batches via KNN
+  neighborhood traversal"; across epochs, "exposure-balanced scheduling records per-sample
+  participation and reduces the sampling probability of over-exposed samples to preserve
+  long-term coverage." "Across SFT, DPO, and GRPO, SDO accelerates convergence, with the largest
+  gains observed in the early-to-mid phase, producing more coherent gradients and more balanced
+  accuracy across question types without permanently excluding training samples" (abstract; the
+  abstract carries no headline numbers).
+- **Applies to us?** **Direct — the nearest published form of epoch-exposure control, found by
+  searching for the stage-9 collapse's design failure.** The retention arm's late-phase collapse
+  (mid-stage +1.1 n.s. → −5.2 at the endpoint, training-side reward silent, with the small flip9
+  families at ~8.7/~16 epochs over the last 78 steps as the mechanism hypothesis) is SDO's
+  diagnosis at family scale: uniform exposure "despite ... different optimization needs" buying
+  "redundant updates" that end in a policy-level regression. The transferable mechanism is the
+  participation ledger — record per-row (per-family) sampling counts across the stage and
+  down-weight over-exposed rows — a bookkeeping change to our mix assembly that needs no
+  embeddings (construct-family labels already do the grouping), and "more balanced accuracy
+  across question types" is the published form of the family-balance readout our
+  per-assertion-type reads already provide. Boundaries that keep the stage-10 design ours: SDO
+  is per-sample, not per-family — nothing keys an exposure budget to family size; it is an
+  efficiency method (convergence acceleration, gains "early-to-mid phase"), not a
+  late-phase-collapse guard; down-weighting is not rotation or removal; and the abstract states
+  no numbers, scale, or benchmarks. Family-size-keyed exposure caps, late-phase data rotation,
+  and tail-of-stage replay-share scheduling remain unpublished (dated nulls below).
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1532,6 +1566,20 @@ entry stays in the synthetic-data note.)
   computed from its own rollout history, with solved/unsolved pools retested round-robin every
   10 steps; single-author binary-reward proof-of-concept at Qwen2.5-7B with self-reported
   late-stage fluctuation, so the partial-credit multi-turn cadence build stays ours.)*
+- **No published curriculum mechanism controls epoch exposure per task family.** Uniform
+  sampling inside a stage lets small families accumulate many epochs while large ones see a
+  fraction of one, and nothing in this literature tracked or capped that until SDO
+  (arXiv:2607.27273, entry above) — which is per-sample, efficiency-framed, and un-numbered.
+  Nothing keys a sampling budget or exposure cap to family size, rotates data in the late phase
+  of a stage, or schedules the replay/dose share across a stage's tail. *(2026-12-27 morning
+  pass, raised by the stage-9 retention arm's late-phase collapse: mid-stage +1.1 n.s. → −5.2
+  endpoint with training-side reward silent, small flip9 families at ~8.7/~16 epochs over the
+  last 78 steps as the mechanism hypothesis, and the same-mix step-credit sibling (exp090) as
+  the running isolation. Searched directly for epoch-exposure caps, per-family sampling
+  budgets, family-size scheduling, late-phase data rotation, and replay-share scheduling —
+  dated null on all but SDO's per-sample form. The family-size-keyed exposure budget a
+  stage-10 redesign needs stays locally novel; per-row/per-family participation counts are the
+  free instrument, loggable from mix assembly.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1693,5 +1741,21 @@ entry stays in the synthetic-data note.)
   distillation-and-warm-start.md); Refresh or Reweight (2612.02058) left unregistered —
   trainer-side async/quantized sampler-refresh mechanics, not task-data refresh; PURL
   (2612.39528) and CADRE (2612.05022) left unregistered as off-lens.)*
+  *(2026-12-27 morning pass: the one new entry (SDO, 2607.27273) is abstract-verified only —
+  no headline numbers, scale, or benchmarks in the abstract, per-sample rather than
+  per-family, and an efficiency method rather than a collapse guard. Search hygiene: CERO
+  (2606.05606) surfaced again and is confirmed already registered above; Backward Hint
+  Annealing (2604.07747) left unregistered — its accuracy-keyed hint-exposure annealing plus
+  per-question hint dropout (keeping no-hint rollouts throughout) is confirmatory to the
+  registered withdrawal cluster (CGS 2612.30147, SKILL0 2604.02268, GATS 2609.37898,
+  PieceHint 2604.15830), and its dropout rule is our no-hint-twin mandate; CGPO (2605.17807)
+  left unregistered — text-to-image variance-keyed curriculum sampling with a
+  proportional-fairness category calibration, off-lens domain and variance-keyed (the pc
+  trap); CurateEvo (2607.06140) left unregistered — epoch-evolved executable curation for
+  SFT+RL agents, same machinery family as the registered ArtRL/A-RSI refresh cluster;
+  off-lens: Spurious Rewards Paradox (2601.11061, contamination mechanism), DIBA
+  (2511.14045, RLVR membership auditing), DisCO (2505.12366, GRPO difficulty bias). Dated
+  nulls: family-size-keyed exposure budgets, late-phase data rotation, tail-of-stage
+  replay-share scheduling.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
