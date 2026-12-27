@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK 45.7%, #E085 arbiter CONFIDENT-WRONG, #E087 gate PASSED, #E086 build in flight)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (morning sync; stage-9 arms live — #E086 exp089 REFUTED 38.8% two-run with a late-phase collapse, #E087 exp090 training with gate-matching readouts, #E084 replicate queued)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -219,6 +219,35 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   sources, scheduled doses (order matters); flip9/prev9/rev9 unshaped so the soft
   cap cannot suppress the enumeration being reinstalled. exp089 and exp090 launch
   as same-base siblings from exp085 s780 once the data build completes.
+- **Stage 9 launched (2026-12-27 ~05:20-05:50 UTC); the retention arm is
+  REFUTED.** exp089 (#E086 retention, dedicated lane) and exp090 (#E087 SCPO,
+  spot lane) launched as same-base siblings from exp085 s780 (steps 781-910,
+  identical 9-source mix; exp090 adds the step-credit block at the gate's
+  pinned α 0.9 / θ 0.6 / λ 0.4 — its first-steps readouts reproduce the
+  offline gate: read-step advantage −0.195 → +0.002, sign-flip 65.8%, 0
+  ordering violations, 0 phantom admissions; the binary-pass gate is
+  load-bearing live). exp089's mid-stage read (s832) was **44.3% / 0.782 /
+  116.1 — +1.1 n.s. vs the base — on track at mid-training**; the s910
+  endpoint read **two-run 38.8%** (r9f 38.6 / 0.764 / 124.8; r9c 39.1 /
+  0.767 / 123.1) vs base exp085 s780 (43.2 / 44.8): pass −4.7 [rl −7.6,
+  −1.8]* and −5.7 [rl −8.4, −2.9]*, pc −0.015*/−0.012, failed +7.2/+8.7,
+  eval cap 3% — a policy regression, not budget. **#E086 REFUTED**: the
+  flip9 replay + retention mix DISRUPTED the union instead of consolidating
+  it, via a **late-phase collapse** (s832 +1.1 → s910 −5.2, a ~6.3-pt slide
+  over the last 78 steps; the second observed late-collapse after stage 4's
+  epoch ladder). Mechanism hypothesis: the small flip9 families over-fit
+  late (f9enum 60 rows at ~8.7 epochs, f9wave 19 at ~16) once the re-banded
+  anchor's diversity could no longer hold the policy on the real-task
+  distribution. Union-capture bars never approached; the adoption bar
+  (≥ 49.0, clearing 45.7 task-level resampled) decisively missed — third
+  consecutive failed stage (7 −0.8; 8 −4.7/flat; 9a −5.2). exp089's read
+  makes **exp090 the pre-registered isolation** (same mix, credit variant):
+  ~−5 again ⇒ the data mix itself is harmful; less regression ⇒ step credit
+  partially protects; flat+ ⇒ the credit channel dominated. exp090 was at
+  ~s819 (slowed spot lane; s910 read ~20:30 UTC) with the next wake-up set
+  to process its read and open cycle 6. #E084's r9c replicate stays queued
+  behind the arms — 45.7% remains the best single read and exp083 s650
+  (42.7%) the best confirmed.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -371,3 +400,16 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   floor cleared (~126 rows); exp089/exp090 launch as same-base siblings
   from exp085 s780. No new confirmed best — exp083 s650 (42.7%) holds;
   bar and gap unchanged (+16.3).
+- **2026-12-27 (morning):** stage 9 launched and the retention arm read.
+  exp089 (#E086) + exp090 (#E087) live from exp085 s780 as same-base
+  siblings (steps 781-910; exp090's first-steps readouts match the offline
+  gate). exp089's mid-stage s832 read was +1.1 n.s. (44.3% / 0.782) — then a
+  late-phase collapse to s910 two-run **38.8%** (−4.7*/−5.7* vs the base's
+  44.0; eval cap 3%, policy-level): **#E086 REFUTED** — the retention mix
+  disrupted rather than consolidated the union; small over-exposed construct
+  families (f9enum ~8.7 epochs, f9wave ~16) are the mechanism hypothesis.
+  Third consecutive failed stage. exp090 (~s819; read ~20:30 UTC) becomes the
+  pre-registered isolation read (does step credit mitigate the harmful
+  mix?), and cycle 6 opens at the next wake-up. No new best — exp083 s650
+  (42.7%) holds; #E084's 45.7% single read stays unconfirmed (replicate
+  queued); bar and gap unchanged (+16.3).

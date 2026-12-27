@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK 45.7%, #E085 arbiter CONFIDENT-WRONG, #E087 gate PASSED, #E086 build in flight)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (morning sync; stage-9 arms live — #E086 exp089 REFUTED 38.8% two-run with a late-phase collapse, #E087 exp090 training with gate-matching readouts, #E084 replicate queued)
 ---
 
 # finance-rl — current status
@@ -196,6 +196,30 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   anchor9 55% (soft cap on anchor9 only) / prev9 9% / rev9 2% / flip9 34%,
   scheduled doses. exp089 + exp090 launch as same-base siblings from
   exp085 s780.
+- **Stage 9 launched; retention arm REFUTED (2026-12-27 morning).** exp089
+  (#E086 retention, dedicated lane) and exp090 (#E087 SCPO, spot lane) went
+  live ~05:20-05:50 UTC as same-base siblings from exp085 s780 (steps
+  781-910, identical 9-source mix; exp090 adds the step-credit block at
+  α 0.9 / θ 0.6 / λ 0.4 — first-steps readouts reproduce the offline gate:
+  read-step advantage −0.195 → +0.002, sign-flip 65.8%, 0 ordering
+  violations, 0 phantom admissions). **exp089 read: REFUTED on both
+  nine-blocks** — the s832 mid-stage read was 44.3% / 0.782 / 116.1 (+1.1
+  n.s., on track), sliding to s910 **two-run 38.8%** (r9f 38.6 / 0.764 /
+  124.8; r9c 39.1 / 0.767 / 123.1) vs the base's 43.2 / 44.8: pass −4.7
+  [rl −7.6, −1.8]* and −5.7 [rl −8.4, −2.9]*, pc −0.015*/−0.012, failed
+  +7.2/+8.7; eval cap 3% — a policy regression, not budget. The mechanism is
+  a **late-phase collapse** (s832 → s910 ≈ −6.3 pts over the last 78 steps;
+  the second observed, after stage 4's epoch ladder): the small flip9
+  families over-fit late (f9enum 60 rows ~8.7 epochs, f9wave 19 ~16) once the
+  re-banded anchor's diversity could no longer hold the policy on the
+  real-task distribution. Union-capture bars never approached; the adoption
+  bar (≥ 49.0, clearing 45.7 task-level resampled) decisively missed — third
+  consecutive failed stage (7 −0.8; 8 −4.7/flat; 9a −5.2). **exp090 is now
+  the pre-registered isolation read** (~s819, slowed spot lane; s910 read
+  ~20:30 UTC): same mix, credit variant — ~−5 again ⇒ the data mix itself is
+  harmful; less regression ⇒ step credit partially protects; flat+ ⇒ the
+  credit channel dominated. #E084's confirmation replicate stays queued
+  behind the arms; cycle 6 opens at the next wake-up.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -332,9 +356,12 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   its lane, entropy management stays off the watch list); #E087 gate PASSED
   with exp090 staged; #E086 build in flight (f9tot floor cleared ~126 rows;
   the no-hint totals primaries supply the dev-matched depreciation form).
-  exp089 (retention) + exp090 (SCPO) launch as same-base siblings from
-  exp085 s780, steps 781-910; the per-task oracle (60.1% / 59.3% shrunk) sits
-  at the bar — the fork is consolidation, not conversion.
+  Stage 9 then launched: exp089 (retention) REFUTED at 38.8% two-run
+  (late-phase collapse; third consecutive failed stage) and exp090 (SCPO)
+  training — its read (~20:30 UTC) is the pre-registered isolation (does
+  step credit mitigate the harmful mix?) and opens cycle 6. The per-task
+  oracle (60.1% / 59.3% shrunk) sits at the bar — the consolidation fork now
+  rides the credit variant and the queued #E084 replicate.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.
@@ -345,9 +372,10 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   directive (logged for veto; its WEAK read makes the merge a composable
   rider). Hint authoring remains GRANTED but hints are RETIRED from stage 9.
 - **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 /
-  −5.9/flat/flat (mean ≈ +0.4); the blocking gate (best two-run 42.7% vs
-  the 46% pace bar) fired and was discharged by the standing directive —
-  cycle 5 pivots to consolidation/retention.
+  −5.9/flat/flat / −5.2 (stage-9 retention vs its 44.0 base; mean now
+  negative); the blocking gate (best two-run 42.7% vs the 46% pace bar)
+  fired and was discharged by the standing directive — cycle 5 pivoted to
+  consolidation/retention, and cycle 6 recomposes after the exp090 read.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
   pre-registered trigger — r16 stays unless stage gains stall); an R1-safe
   conditioning rule for the soft cap beyond #E086's anchor9-only dose

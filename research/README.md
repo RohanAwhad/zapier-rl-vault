@@ -851,6 +851,15 @@ sync).
     mismatch, which fires before training-reward decline) that exp090's mid-stage read
     can watch live beside the entropy trajectory. The LoRA × pc-anchor composition
     residual stays ours, now under live test in exp090.
+    *Update (2026-12-27 morning sync — local read):* exp090 is live with
+    gate-matching readouts, and the async collapse monitor's window is now
+    concrete: the exp089 sibling collapsed LATE (s832 +1.1 n.s. → s910 −5.2)
+    with training-side signal silent (eval cap 3%, a policy-level regression)
+    — exactly the pre-reward-decline signature the monitor (arXiv:2612.39594)
+    fires on. exp090's remaining steps (~s819 → s910) are the live watch
+    beside its mid-stage SCPO read; the endpoint read is also the
+    pre-registered isolation for the refuted retention mix (same data,
+    credit variant).
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -1235,6 +1244,19 @@ sync).
    no signal, so it complements — does not replace — the stepping-stone
    machinery; the base-model pass@k probe stays decisive, and its
    interpretation now includes the objective choice.
+   *Update (2026-12-27 morning sync — triage fold from the overnight
+   architectures and methodology passes):* the base-model probe now has two
+   cheap readouts that shrink its budget — the top-5-alternatives footprint
+   (RL's benefit localizes to 1-3% of high-entropy token positions where the
+   promoted token sits in the base's top-5, arXiv:2605.06241,
+   [small-model-capacity.md](small-model-capacity.md): a per-task
+   amplification-eligibility screen cheaper than a full pass@k sweep) and
+   beta-binomial pass@k-curve extrapolation from small sampling budgets with
+   difficulty-keyed allocation (arXiv:2510.05197,
+   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)).
+   Both assume exchangeable trials — task-level resampling stays the
+   inference unit. The probe remains unrun and decisive for the
+   amplification question.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -1579,6 +1601,12 @@ sync).
     Still ours: ρ/components from our traces, q per stage gate, TOST margins,
     the crossed-seed multi-turn pc run, and UGCS-under-pc (now with the
     Dirichlet-rubric posterior as its nearest published neighbor).
+    *Update (2026-12-27 morning sync — triage fold):* the queued #E084
+    confirmation replicate gets its secondary readout from the same traces —
+    the Dirichlet rubric posterior with credible-interval decisions
+    (arXiv:2510.04265) computes a weighted partial-credit posterior per task
+    alongside the pre-registered task-level-resampled comparison, at zero
+    extra rollouts; exchangeability keeps task-level resampling primary.
 12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment

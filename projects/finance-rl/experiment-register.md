@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (midnight sync; cycle-5 arm reads — #E084 WEAK, #E085 arbiter verdict, #E087 gate PASSED + implementation, #E086 build in flight)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (morning sync; stage-9 launch — #E086 exp089 REFUTED on both nine-blocks with a late-phase collapse, #E087 exp090 running, #E084 replicate queued)
 ---
 
 # finance-rl — experiment register
@@ -408,3 +408,32 @@ E required content, F required record. Eval protocol and decision rules:
   rows above resolve: #E084 WEAK (composable rider), #E085 DONE (measurement —
   verdict CONFIDENT-WRONG), #E086 building, #E087 gate PASSED (implementation
   staged).
+- **2026-12-27 (morning):** stage 9 LAUNCHED (~05:20-05:50 UTC) as same-base
+  siblings from exp085 s780, steps 781-910, on the identical 9-source mix:
+  **exp089** (#E086 retention, dedicated lane) and **exp090** (#E087 SCPO,
+  spot lane; the four-patch in-job sequence at the gate's pinned α 0.9 /
+  θ 0.6 / λ 0.4). exp090's first-steps readouts reproduce the offline gate
+  (read-step advantage −0.195 → +0.002; sign-flip 65.8% vs the gate's 62.7%;
+  0 ordering violations; 0 phantom admissions — the binary-pass wrapper
+  load-bearing live; 0 missing/span).
+- **2026-12-27 (morning):** #E086 read — **REFUTED (both nine-blocks)**:
+  exp089 s910 two-run **38.8%** (r9f 38.6 / 0.764 / 124.8; r9c 39.1 / 0.767 /
+  123.1) vs base exp085 s780 (r9f 43.2 / 0.779 / 117.6; r9c 44.8 / 0.779 /
+  114.4): pass −4.7 [rl −7.6, −1.8]* and −5.7 [rl −8.4, −2.9]*; pc
+  −0.015*/−0.012; failed +7.2/+8.7 (rl CI + on the r9c); eval cap 3% both
+  runs — a POLICY regression, not budget. The mid-stage r9x (s832) read
+  44.3% / 0.782 / 116.1 (+1.1 n.s. — on track at mid-training), so the
+  endpoint is a **LATE-PHASE COLLAPSE**: s832 +1.1 → s910 −5.2 (~6.3 pts over
+  the last 78 steps; the second observed late-collapse after stage 4's epoch
+  ladder). Mechanism hypothesis: small flip9 families over-fit late (f9enum
+  60 rows at ~8.7 epochs, f9wave 19 at ~16). Union-capture bars never
+  approached; the adoption bar (≥ 49.0, additionally clearing #E084's 45.7
+  task-level resampled) decisively missed. Third consecutive failed stage
+  (7 −0.8; 8 −4.7/flat; 9a −5.2).
+- **2026-12-27 (morning):** #E087 running — exp090 at ~s819 (slowed spot
+  lane; s910 read ~20:30 UTC). Its read is the pre-registered isolation
+  (same mix as exp089 — does step-credit mitigate the collapse?): ~−5 again
+  ⇒ the data mix itself is harmful; less regression ⇒ the credit partially
+  protects; flat+ ⇒ the credit channel dominated. #E084's confirmation
+  replicate stays queued behind the arms. Entry count stays 85; rows above
+  resolve: #E086 DONE (REFUTED), #E087 RUNNING.

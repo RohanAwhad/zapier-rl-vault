@@ -194,6 +194,16 @@ usernames, or credentials. Sanitize before writing.
   mirror of the misattribution half of this question. Still unpublished: tying them to retention
   across stage transitions and reads-style breadth measurement in a conversion stage — the R3
   gate stays decisive, now with a reward-side menu to draw from.
+  *Update (2026-12-27 morning sync):* the retention arm's local test landed —
+  exp089 (#E086) REFUTED at two-run 38.8% vs the base's 44.0: the published
+  repair menu (previous-prompt replay + mastered review + scheduled
+  construct doses) did NOT hold the union in our multi-turn partial-credit
+  setting, and the damage is late-phase (s832 +1.1 n.s. → s910 −5.2) with
+  small-family over-exposure the mechanism hypothesis (f9enum 60 rows ~8.7
+  epochs, f9wave 19 ~16) — a retention-dose-scheduling datapoint: dose size ×
+  epoch exposure binds, not just dose composition. The step-credit arm
+  (exp090, same mix) is the remaining decoupling test; its read lands
+  ~20:30 UTC.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
@@ -273,3 +283,13 @@ usernames, or credentials. Sanitize before writing.
   of the exp089 mix — the first-of-kind composition now has its local test, with
   the published failure modes (inaction-trap anchoring, allocation order, α's
   thin passing window) pre-registered as its readouts.
+  *Update (2026-12-27 morning sync):* exp090 is LIVE (launched with the
+  exp089-mix sibling, steps 781-910) and its first-steps readouts reproduce
+  the gate almost exactly — read-step advantage −0.195 → +0.002, sign-flip
+  65.8% (gate 62.7%), 0 ordering violations, 0 phantom admissions (the
+  binary-pass wrapper load-bearing live), 0 missing/span. The exp089
+  sibling's REFUTATION (two-run 38.8% vs the base's 44.0, a late-phase
+  collapse) makes exp090's read the pre-registered isolation: same
+  data/mix/steps, credit variant — does step-credit mitigate a harmful mix?
+  The R3 ≥ 0.9x anti-regression condition reads on its nine-blocks (~20:30
+  UTC).
