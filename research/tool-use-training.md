@@ -81,6 +81,19 @@ dated opens — channel-breadth as an explicit objective at
 breadth-retention coupling, recovery-at-our-scale — returned nothing again;
 dated nulls in the gaps.
 
+Ingestion pass 9 (2026-12-26, night): +1 entry marked **(new)** — ToolRM
+(the learned reward-model pole of tool-reward granularity: preference pairs
+built by rule-based scoring, a BFCL-based RM benchmark, Qwen3-4B/8B reward
+models, and inference-time Best-of-N / self-correction uses). Two compact
+gap registrations — ImpRIF (training-side implicit-reasoning instruction
+following, the carrier-gap neighbor) and Feedback Is Not a Free Lunch (the
+exploration cost of auxiliary information, routed to the curriculum pass).
+All new items were verified against their arXiv abstract pages on
+2026-12-26. The dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
+breadth-retention coupling, recovery-at-our-scale — returned nothing
+again; dated nulls in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -343,6 +356,38 @@ dated nulls in the gaps.
   through a fixed parser), but the schema-side lesson transfers: richer
   natural-language descriptions around a structured call beat bare JSON (see TSCG
   below, which does this deterministically).
+
+### ToolRM: Towards Agentic Tool-Use Reward Modeling (arXiv:2510.26167, 2025; rev. v2 2026-01) (new)
+
+- **Takeaway:** Reward models "play a critical role in aligning large
+  language models (LLMs) with human preferences," yet "in the domain of
+  tool learning, the lack of RMs specifically designed for function-calling
+  tasks has limited progress." ToolRM builds lightweight tool-use RMs via a
+  pipeline that "constructs high-quality pairwise preference data using
+  rule-based scoring and multidimensional sampling" (ToolPref-Pairwise-30K),
+  plus "TRBench_{BFCL}, a benchmark built on the agent evaluation suite
+  BFCL to evaluate RMs on tool calling tasks." Qwen3-4B/8B-series RMs reach
+  "up to 17.94% higher accuracy" in pairwise reward judgments,
+  "substantially outperforming frontier LLMs and RMs"; generative ToolRM
+  generalizes to Best-of-N sampling and self-correction, "enabling
+  inference-time scaling while reducing output token usage by over 66%" on
+  ACEBench, with "support for downstream RL training."
+- **Applies to us?** Partially — the pole this note's reward-granularity
+  cluster was missing: ToolRL, the SLM-GRPO decomposition, CM2, and ToolRLA
+  score trajectories with rules or programmatic checks, while ToolRM trains
+  the judge itself, at our scale class (Qwen3-4B/8B). As a training reward
+  it is banned under FULLY-RL (a preference-tuned RM is preference
+  tuning), and our executable assertions already cover the outcome channel
+  a learned judge would approximate. Two uses survive the constraint:
+  inference-time Best-of-N selection and self-correction critique
+  (test-time only, policy untouched — the same ruling class as
+  ParamBench's probe-guided reranking), and TRBench_BFCL as a ready-made
+  audit instrument for any future judge-based soft-assertion or restraint
+  component (the VerifierBench lesson: judge self-testing hides faults).
+  Caveats: downstream-RL details and venue are unstated in the abstract;
+  the preference pairs are rule-scored — the RM's supervision is a scoring
+  pipeline rather than human preference, a distillation-adjacent
+  construction needing the usual scrutiny.
 
 ### LoopTool: Closing the Data-Training Loop for Robust LLM Tool Calls (arXiv:2511.09148, 2025) (new)
 
@@ -1208,6 +1253,13 @@ dated nulls in the gaps.
   selection, and parameters. Our per-assertion partial credit is a
   granularity-first design; the open question is decomposition (should format,
   selection, and parameter errors carry separable credit?).
+  *Update (pass 9):* the granularity cluster now has its learned-RM pole —
+  ToolRM (arXiv:2510.26167, full entry above) trains Qwen3-4B/8B reward
+  models from rule-scored preference pairs and beats frontier LLMs/RMs on
+  tool-calling judgments; banned as a training reward under FULLY-RL, but
+  its Best-of-N / self-correction uses are inference-time instruments, and
+  its TRBench_BFCL is the audit harness for any future judge-based
+  component.
 - **Format and schema representation are causal variables, not plumbing.** TSCG
   shows representation change (not compression) dominates small-model tool-use
   failure; NLT shows removing format constraints gives +18.4pp and −70% variance
@@ -1618,6 +1670,38 @@ dated nulls in the gaps.
   for #E080-style breadth — diversity from reward uncertainty rather than a
   bolted-on bonus — so it belongs with the breadth-tied process-reward
   cluster in [reward-design.md](reward-design.md), not here.
+- **ImpRIF registered compact (2026-12-26, pass 9):** Stronger Implicit
+  Reasoning Leads to Better Complex Instruction Following
+  (arXiv:2602.21228, 2026; ACL 2026 Main) — complex instructions with
+  "implicit reasoning, intricate logical relations, and multi-constraint
+  dependencies" are formalized as "verifiable reasoning graphs, enabling
+  programmatic verification and graph-driven chain-of-thought reasoning";
+  large-scale single- and multi-turn data is synthesized, fine-tuning uses
+  graph reasoning, and RL is applied "to explicitly train models to reason
+  along the graph," substantially outperforming base models on five
+  complex-instruction benchmarks. A second training-side neighbor for the
+  carrier gap (with TTExplore): implicit structure is trainable in print —
+  but the implicitness is instruction-internal, "the latent reasoning
+  structure embedded between the lines" of the request itself, not
+  environment-side pointer-following, and there are no tools. Transferable
+  fragment for carrier-task authoring: verifiable constraint graphs as the
+  authoring formalism; the SFT stage does not transfer under FULLY-RL.
+- **Feedback Is Not a Free Lunch registered compact (2026-12-26, pass 9),
+  routed to the curriculum pass:** The Exploration Cost of Auxiliary
+  Information in Agentic Algorithm Discovery (arXiv:2612.36306, 2026) — in
+  a matched study of 15 algorithmic and engineering tasks, truthful
+  auxiliary feedback beyond a score "improves the best-found score on some
+  tasks but lowers it on others"; across five models on a data-center
+  control task, the best sustained-feedback run "earns a lower score and
+  tries fewer new ways of using information" than the best no-feedback
+  run, and removing guidance "allows exploration to resume." An
+  exploration cost of auxiliary information — the mechanism-level warning
+  for the granted hint arm's dosage/withdrawal design (#E081) and its
+  coupling with the breadth re-dose (#E080: sustained diagnostics may
+  suppress exactly the alternative-seeking the re-dose pays for). Domain
+  is program-writing agents with no tools or partial credit; belongs with
+  the hint-dosage cluster in
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), not here.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -1680,3 +1764,20 @@ dated nulls in the gaps.
   algorithm; the environment suite routes to the synthetic-data pass and
   the credit algorithm to the agentic-rl pass — neither is a
   formats/parsers/schema/reward-granularity item for this note).
+- **Pass-9 remainder (2026-12-26, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 8: AOVO/SPaRK/DoF; Randomized Objectives
+  remains bandit/reasoning-only); RL training of pointer-following
+  allusion-reading (ImpRIF, compact above, is the new nearest —
+  instruction-internal, not pointer-following; TTExplore stays the
+  environment-side nearest); any breadth mechanism tied to retention
+  across stage transitions; interruption- or execution-error recovery
+  inside a partial-credit multi-turn agent at small scale (Fission-GRPO
+  remains the nearest published instance; TRIAL's model scales still
+  unread). Searched and left unregistered: the agentic-RL landscape survey
+  (arXiv:2509.02547) and the credit-assignment survey (arXiv:2604.09459)
+  surfaced again and are already cross-registered in
+  [agentic-rl-methods.md](agentic-rl-methods.md); an in-context-RL
+  generalization study (arXiv:2612.32402) and a world-model-reading
+  paper (arXiv:2611.34656) are off-lens for formats, parsers, schema
+  conditioning, and reward granularity.
