@@ -1097,6 +1097,66 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   primary source unlocated. Caveats: embodied VLM domain, binary success,
   SFT-first recipe (banned), parameterization not stated in the abstract.
 
+### Hydra: Scaling Multi-Agent Reinforcement Learning for Research (arXiv:2612.35149, 2026)
+
+- **Takeaway:** "A scalable asynchronous multi-agent reinforcement learning
+  (RL) system for research" in which "teams of agents run web searches and
+  parse pages in a code-execution sandbox and coordinate through direct peer
+  messaging." "Starting from a 321B-parameter GLM-5.3-Flash base model, Hydra
+  is trained on a web curriculum of open-ended tasks verified directly against
+  retrieved web sources, with large-scale asynchronous RL," advancing "the
+  quality-cost Pareto frontier" on WANDR, DSQA-300, and BrowseComp-300;
+  independent evaluation (Vals AI) shows "generalization to research tasks in
+  unseen domains such as finance and law," with Hydra "reaching the Pareto
+  frontier on Legal Research Bench v2, ranking first among open-weight
+  models." Code and model weights are available per the abstract page.
+- **Applies to us?** Medium (lineage record; registered here for the
+  recipe/lineage half — the methods compact and the reward-design fragment
+  live in [agentic-rl-methods.md](agentic-rl-methods.md) and
+  [reward-design.md](reward-design.md)). The GLM lineage gains its first
+  registered RL-post-training use of the reference model's flash tier:
+  GLM-5.3-Flash at 321B total (against the release post's 320B-A18B) under
+  large-scale async RL, with a curriculum "verified directly against
+  retrieved web sources" — the verifier-triad discipline extended to
+  live-web verification. Two budget findings price the multi-effort-level
+  knob the Kimi K3 entry flags us as lacking: "a trained low-effort model
+  can outperform the untrained base model at max effort," and "at larger
+  total token budgets, one policy trained across reasoning efforts
+  outperforms a separate policy for each effort." Off-lens: multi-agent
+  peer-messaging coordination, live-web tasks, 321B scale — our regime is
+  one policy, 25 turns, 4B.
+
+### Beam Model Technical Report (arXiv:2611.26358, 2026; Reflection team)
+
+- **Takeaway:** A 501.3B-total / 23.4B-active sparse MoE "specifically built
+  and optimized for coding, reasoning, and agentic workloads," pretrained on
+  23.8T tokens with a 1M-token context achieved through "a novel two-stage
+  midtraining phase, built on verifiable, correctness-anchored data."
+  Post-training "leveraged a large-scale, fully asynchronous reinforcement
+  learning (RL) campaign across 10.5K GB300 GPUs, generating over 100M
+  rollouts over 4 weeks of training" — "one of the largest scale RL runs
+  conducted by any open lab to date" — where "capabilities continued to
+  improve as we increased RL compute, with no sign of a plateau." Restraint
+  readout: averaged across turns and harm categories, Beam "refuses or
+  pivots on 88.9% of harmful requests while complying with 81.5% of harmless
+  requests," "the highest refusal/pivot rate on harmful requests among
+  open-weight models on the Pareto frontier."
+- **Applies to us?** Medium. Two theme anchors: (a) a fourth primary-source
+  datapoint on where post-training gains come from — here raw async
+  RL-compute scaling (100M rollouts) still paying with "no sign of a
+  plateau," beside GLM-5.3's environment scaling, K3.1 Pro's "stable,
+  predictable returns per increment of RL compute," and DeepSeek's
+  all-in-the-data-pipeline statement; (b) restraint measured as one joint
+  property with capability (88.9% refusal/pivot at 81.5% harmless
+  compliance) — the frontier-scale form of the restraint-vs-completion
+  theme. The correctness-anchored midtraining phase echoes Qwen3-Coder-Next's
+  mid-training-before-RL. Caveats: 501B scale is far above ours; no
+  AutomationBench-family numbers in the abstract; post-training detail is
+  abstract-thin (any SFT stage, optimizer, and reward design unstated —
+  flagged unverified); weight release not stated in the abstract (their
+  "open lab" framing implies availability); the lineage ties to none of our
+  tracked families.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1281,6 +1341,27 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   intact. Re-checks both null: the Qwen3.5 text TR and Cascade-3's TR
   remain absent/pending.
 
+- **(2026-12-27 midday pass) The GLM lineage record gains its flash-tier RL
+  datapoint, and the RL-compute-scaling line a fourth anchor.** Hydra
+  (arXiv:2612.35149, routed; methods half already compact in
+  [agentic-rl-methods.md](agentic-rl-methods.md)) post-trains GLM-5.3-Flash
+  at 321B under large-scale async multi-agent RL on a
+  retrieved-web-verified curriculum — the reference model's flash variant now
+  has a published recipe use — and its budget findings price the
+  multi-effort-level knob the Kimi entry flagged: "a trained low-effort model
+  can outperform the untrained base model at max effort," and one
+  cross-effort policy beating per-effort policies at larger token budgets.
+  Beam (arXiv:2611.26358, search-found) registers the largest open-lab async
+  RL campaign we track (10.5K GB300s, 100M rollouts, four weeks) with
+  capability still improving as RL compute scaled — "no sign of a plateau" —
+  beside a restraint-Pareto readout (88.9% refusal/pivot at 81.5% harmless
+  compliance). The routed Apodex 1.1 lead (arXiv:2608.23283) was evaluated
+  and passed over (rationale in the gap below): SFT-first, base model
+  unnamed in the paper, PIVOT-RL's hint-localization mechanics already
+  registered (PATH-GRPO, PSP, FocalRL), and no AutomationBench-family eval.
+  Re-checks both null: the Qwen3.5 text TR and Cascade-3's TR remain
+  absent/pending.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1333,6 +1414,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   repository still carries only the Qwen3.8-Next architecture report as
   its tech_report.pdf (citation block unchanged, last commit Dec 4). Watch
   stays at minimal.
+  **Still absent as of 2026-12-27 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
+  — still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1360,6 +1444,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   curation and model training will be released soon," verbatim.
   **Re-checked (2026-12-27 early-morning pass; official page):** still
   pending — the same sentence verbatim; the watch re-dates.
+  **Re-checked (2026-12-27 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon," verbatim again; the watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1408,6 +1495,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   at comparable output length (Terminal-Bench 4.1 61.1 vs 39.2 for 1017 on
   their card), no post-training detail, citation still the V4.1-Flash TR.
   The K3.1 full TR stays the open read.
+  **Re-checked (2026-12-27 midday pass):** re-search null again — a
+  lineage-TR web search and a newest-first arXiv "technical report" (cs.CL)
+  listing scan surface only already-registered artifacts and off-lens
+  domain TRs; no new first-party lineage report. The K3.1 full TR stays the
+  open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1523,3 +1615,26 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   entropy bonus," score centering for async lag (arXiv:2612.33800) — so the
   local test now has a no-trust-region control arm alongside clip / filter /
   divergence-constraint.
+- **Routed lead evaluated and passed over: Apodex 1.1 (arXiv:2608.23283;
+  routed by the 2026-12-27 synthetic-data pass; evaluated this midday pass).**
+  Abstract and training-section HTML read. The system report pairs
+  Environment Scaling ("expands the diversity and verifiability of
+  executable file, search, and code environments") with Agentic
+  Coordination Scaling (decompose / delegate / integrate / replan) over a
+  shared harness and AgentOS runtime; training is "a unified SFT mixture"
+  (model-soup-merged domain variants) followed by agentic RL with PIVOT-RL —
+  "retrospective analysis identifies consequential decision points—pivots,"
+  each repaired via "a localized continuation task with a short corrective
+  hint" that "is never a prediction target, and is absent at inference
+  time," mixed with unhinted full tasks and optimized asynchronously. Not
+  registered as an entry: the base model/architecture is named nowhere in
+  the text we read (grep-verified across the full HTML; no
+  Qwen/GLM/Nemotron tie verifiable); the recipe is SFT-first (off-limits as
+  a recipe); PIVOT-RL's mechanics are covered by registered shapes
+  (PATH-GRPO's restart-turn hints, PSP's privileged-sampler contract,
+  FocalRL's state-restore local repair groups); its environment-scaling
+  half is the [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
+  axis; and its finance results are on its own Frontier* suites — no
+  AutomationBench-family eval in what we read. The 35B Mini is a
+  performance-band claim, not a recipe artifact. Re-evaluate only if a
+  recipe-detail full text or a tracked-lineage tie appears.
