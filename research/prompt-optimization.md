@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1001,7 +1001,7 @@ budgets), real 100-task set held out as the transfer test throughout.
   single-turn tasks, no agents, same-distribution test splits — all three
   dated residues hold.
 
-## Open questions / gaps (updated 2026-12-26)
+## Open questions / gaps (updated 2026-12-27)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -1054,6 +1054,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     entries above) evaluate robustness on same-distribution test splits, so
     they extend the cost and selection axes, not the transfer evidence. The
     local per-assertion ablation on the real set remains the reopener.
+  - *2026-12-27 morning (ninth pass):* re-searched — dated null; fresh
+    December postings and an arXiv recency sweep resolve to off-lens domains
+    or already-ingested optimizers, so held-out-transfer evidence remains
+    single-source (2610.12601). The local per-assertion ablation on the real
+    set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1114,6 +1119,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     arXiv:2605.30686 — security, not optimization); prompt optimization
     under a hard turn cap and any 4B/25-turn prompt-optimization evidence
     remain unstudied.
+  - *2026-12-27 morning (ninth pass):* dated null on both again — arXiv
+    sweeps of prompt-optimization × multi-turn and × overfitting/
+    generalization surface only already-ingested optimizers, security and
+    off-domain hits; prompt optimization under a hard turn cap and any
+    4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1308,3 +1318,23 @@ budgets), real 100-task set held out as the transfer test throughout.
   — text-feature extraction for classification pipelines, domain
   off-lens), and the turn-budget injection-depth study (arXiv:2605.30686 —
   prompt-injection security, not optimization).
+- Ninth pass (2026-12-27 morning): null — no new entries. One web-search
+  batch (fresh December-2026 postings, transfer/overfitting, 4B agents) and
+  two arXiv API recency sweeps (abs:"prompt optimization" × "multi-turn";
+  × "overfitting"/"generalization", sorted by submission date) surfaced only
+  already-ingested papers for the dated residues. Abstract-verified and
+  judged out: MASPO (arXiv:2605.06623, ICML 2026 — joint prompt
+  optimization for multi-agent systems; same ruling as MASS/UniMASO:
+  single-agent project, the configuration angle is carried by the
+  MAS-PromptBench entry), Ask Precisely, Assume Wisely (arXiv:2611.18905,
+  NeurIPS 2026 workshop — system prompts optimized on clarification
+  dissatisfaction signals; user-interaction setting our task class lacks,
+  in-distribution accounting), and an unrelated second PRISM
+  (arXiv:2605.15665 — continuous enterprise prompt-reliability engineering
+  against provider-side behavioral drift on a commercial conversational-AI
+  platform; ops study, LLM-as-judge, no transfer protocol; no relation to
+  the ingested harness PRISM arXiv:2609.05736). Surfaced but owned
+  elsewhere: E2L (arXiv:2611.32390 — gradient-aligned selection of
+  test-time experiences for self-distillation; OPSD family,
+  distillation-and-warm-start territory, not this note). A second
+  web-search batch rate-limited (429) and was replaced by the API sweeps.
