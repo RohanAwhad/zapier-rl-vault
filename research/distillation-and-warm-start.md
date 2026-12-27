@@ -115,7 +115,23 @@ feedback distillation); the warm-start side gained critique-vs-action content ev
 teacher-side localization confirmation at 27B-35B (FINALE), state-anchor-aligned teacher
 guidance (GAPD), and a stochasticity-vs-knowledge diagnosis instrument (APEX). The ninth
 pass's dated opens stay open: no 25-turn partial-credit ablation, no identical-re-convergence
-report, and the reality-check full text is blocked (no HTML, no extractable PDF text).*
+ report, and the reality-check full text is blocked (no HTML, no extractable PDF text).*
+
+*Evening pass 2026-12-27 (eleventh pass on this note): four further entries appended below
+the midday set, each marked (evening) — same verification standard, abstracts fetched this
+pass (the web-search bridge was rate-limited again; the searches ran as arXiv API sweeps
+over self-distillation, warm-start × RL, and on-policy distillation, whose December 7-15
+stratum sat below the midday sweep's evaluated horizon). One routed lead landed — the
+gradient-concentration analysis [2612.40441], routed here by the tools pass — plus three
+from the sweeps: the SDPO-family supervision-saturation repair (SAFER), the black-box
+teacher as diagnostician with placebo-calibrated frozen-self supervision at Qwen3-4B on
+the all-fail band (MinCPSD), and the continual skill-extraction OPSD+GRPO composition at
+Qwen3-4B-Thinking in a long-horizon finance-agent domain (CoCo-Alpha). Two further leads
+were routed onward rather than entered (SkipStop → the reasoning-budget cluster; Teaching
+through Trajectories → the hint arm's internalization mechanism), and one fetched lead was
+off-lens (an anti-distillation defense). The ninth pass's dated opens stay open: no
+25-turn partial-credit ablation, no identical-re-convergence report, and the reality-check
+full text stays blocked.*
 
 ## Papers
 
@@ -1864,6 +1880,137 @@ report, and the reality-check full text is blocked (no HTML, no extractable PDF 
   pass@k probe. Math-domain, single-turn evidence only; the mixed-objective margins do not
   transfer under the constraint.
 
+### SAFER: Saturation-Aware Supervision Allocation for Feedback-Conditioned Self-Distillation (arXiv:2612.23791, 2026) (evening)
+
+- **Takeaway:** The SDPO-family dense loss is a token-mean, "assigning every supervised
+  position the same coefficient," and it "degrades over training because dense
+  self-distillation saturates its own supervision: as the policy sharpens and solves more
+  rollout groups, the budget drifts onto positions where the teacher has collapsed onto the
+  token the policy already chose." Those positions "dominate the supervised support, yet a
+  forced-continuation probe shows that following the teacher there yields negligible change
+  in verified task outcomes" — and "this lack of continuation gain is not a property of
+  certainty alone: in the small fraction where an equally collapsed teacher overrules the
+  policy, the same intervention produces substantially larger outcome gains." SAFER
+  "reallocates the dense budget via a response-level evidence factor and a token-level
+  factor attenuating only the conjunction of teacher certainty and teacher support for the
+  emitted token, mean-normalized to preserve total coefficient mass exactly," improving
+  "peak and final-checkpoint performance over strong baselines — a margin unreproducible by
+  rescaling the dense weight and largely erased by shuffling its allocation within the
+  support."
+- **Applies to us?** Yes — the feedback-conditioned middle path's third published
+  correction, after CoSD's contrast [2612.35151]: where CoSD subtracts a
+  message-independent score-shift confound, SAFER repairs the allocation axis it leaves
+  open — supervision mass drifts onto teacher-policy-agreement positions as training
+  sharpens, the token-level form of amplification (paying the policy for what it already
+  samples [2504.13837]). Two imports. (a) The forced-continuation probe (follow the teacher
+  at a position, measure the verified outcome change) is a residue-probe-style instrument
+  computable on our own traces — it separates supervision mass that changes outcomes from
+  mass that certifies existing choices, the #E079 optimization-bound/information-bound
+  split at token level. (b) Pre-registration duty for any feedback-conditioned arm: report
+  the agreement-position share of supervised mass, mean-normalize any reallocation, and run
+  the shuffle control as the falsifier. Constraint status sits in the SDPO/SELF ruling
+  class (feedback-conditioned self-teacher; no external model). Caveats: science domains,
+  transfer tasks, and model scales unnamed in the abstract; no agentic, LoRA, or
+  partial-credit evidence.
+
+### MinCPSD: Contrastive On-Policy Self-Distillation for Thinking Models via Black-Box Failure Diagnosis (arXiv:2612.17933, 2026) (evening)
+
+- **Takeaway:** Frontier reasoning models "are served as black boxes that expose neither
+  token probabilities nor their chains of thought," so distilling them "usually means
+  fine-tuning a student on text it did not generate"; off-policy imitation "disrupts its
+  reasoning process," while OPSD "conditions on a full solution that lies far from the
+  student's own failed attempt." MinCPSD "turns the black-box teacher into a
+  trajectory-level diagnostician": reading a failed student chain, the teacher "locates
+  where reasoning derails (the earliest wrong step for a calculation error, or the earliest
+  commitment to a dead-end approach for an approach error) and writes a few sentences of
+  non-spoiling guidance," and "a frozen copy of the student conditioned on this guidance,
+  calibrated against a same-problem placebo note to strip prompt-induced shifts, serves as
+  the self-teacher on unguided rollouts." On AIME and HMMT problems where "Qwen3-4B with
+  thinking fails all four unforced runs," one round "raises pass@4 from 2 (via forced
+  answering) to 13 of 41 (6 to 14 for Qwen3-8B), while SFT collapses and full-solution
+  OPSD reaches 5 and 11 of 41"; further rounds reach 17 and 20 of 41, and MinCPSD "leads in
+  three of four LiveCodeBench settings."
+- **Applies to us?** Yes, three ways. (a) It composes this note's two newest corrections
+  into one recipe at our student's exact family and scale: the teacher output obeys the
+  diagnosis-not-demonstration law [2606.11559, 2509.25666, 2608.23911] (earliest-derail
+  localization, non-spoiling guidance), and the frozen-self teacher is calibrated against
+  a "same-problem placebo note" — CoSD's message-independent confound repair [2612.35151]
+  instantiated for guidance-conditioned context. (b) The hard-band evidence: on problems
+  the 4B fails in all unforced attempts — our information-bound class — guidance-shaped
+  supervision converts pass@4 where SFT collapses and full-solution OPSD underperforms:
+  Jupiter's q≈0 result [2612.35406] reached without trace targets. (c) Constraint status:
+  the teacher contributes diagnosis text only (no solutions, no token targets), but a
+  stronger model writing guidance that conditions training sits squarely in the pending
+  hint-authoring/privileged-context ruling class; the placebo-calibration half transfers
+  either way (any hint-conditioned arm subtracts a placebo-note baseline). Caveats:
+  competition math, single-turn; the black-box teacher's identity and scale unnamed in the
+  abstract; no agentic, LoRA, or partial-credit evidence.
+
+### CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining (arXiv:2612.23219, 2026) (evening)
+
+- **Takeaway:** Alpha mining "formulate[d] ... as a long-horizon agentic task with partially
+  observable Markov decision processes," against two existing poles: frozen-proprietary-LLM
+  multi-agent frameworks that accumulate "experience in external memory rather than in
+  model weights," and single-agent RL "driven solely by sparse trajectory-level rewards,
+  which provide only coarse credit assignment over long-horizon interactions." CoCo-Alpha
+  has the agent "analyze and summarize its own agent-market interaction histories into
+  genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own
+  teacher that provides token-level dense supervision through on-policy self-distillation
+  (OPSD)," "jointly optimized with group relative policy optimization (GRPO)"; "the policy
+  and the alpha-skill researcher share parameters and thus co-evolve, while the deployed
+  agent requires no alpha-skill researcher, or external memory." On unseen CSI500 test
+  seeds, "CoCo-Alpha-4B, trained from Qwen3-4B-Thinking," reaches annualized excess return
+  0.582 in-window and "retains an AER of 0.407 with an information ratio (IR) of 3.657 out
+  of the window, where all single- and multi-agent baselines driven by frontier LLMs such
+  as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR."
+- **Applies to us?** Partially — the skill-extraction pole's [OPID 2606.26790, Skill-SD
+  2604.10674] first continual, deployment-stripped, same-base instance: OPSD's dense
+  supervision composed with GRPO rather than replacing it (the RL-backbone design
+  [2607.28076, 2604.03128]), skills self-summarized from the agent's own interaction
+  histories and absent at deployment (VIVID's eval-stripping hygiene [2612.38171]), in a
+  finance-flavored long-horizon agentic domain at our student's family and scale
+  (Qwen3-4B-Thinking base). The out-of-window retention read (0.582 → 0.407 AER) is a
+  published continual-generalization curve of the shape our stage transitions care about.
+  Constraint status sits in the OPSD ruling class (token-level self-teacher over own
+  experience, self-authored skills — no external teacher named); the reward is market
+  backtest performance, a verifiable-but-noisy signal unlike assertion-based partial
+  credit. Caveats: alpha mining is signal-mining, not tool-agent task completion — no
+  tools, no partial credit, no 25-turn loop; single market; the abstract reports no
+  ablation isolating the OPSD channel from the skill channel; margins face the
+  reality-check bar [2610.19789].
+
+### Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis (arXiv:2612.40441, 2026) (evening)
+
+- **Takeaway:** OPD "provides feedback on every student-generated token, yet recent work
+  shows that a small fraction can suffice." Across "mathematical reasoning, code
+  generation, and function calling" with distinct teacher-student pairs, "the top 5% of
+  tokens by gradient norm account for over 90% of the net projection, which holds across
+  tasks and training stages." NormProxy, "a lightweight scoring method that requires no
+  per-token backpropagation," selects "just 1% of tokens per batch" and "rivals full OPD's
+  final performance across all three tasks"; "effective selection strategies also tend to
+  favor high-norm tokens and better preserve the full OPD gradient direction, suggesting a
+  shared underlying mechanism." Decomposing each method's AdamW update into components
+  parallel and orthogonal to the full OPD update: "training with the parallel component
+  alone preserves most or all gains, whereas the orthogonal component alone is ineffective
+  or even harmful." High-norm tokens "often mark decisions that steer and structure a
+  response."
+- **Applies to us?** Yes — the OPD-conditions cluster's mechanism paper (routed here by
+  the tools pass), extending the noisy-teacher result [2608.31046] from where learning
+  concentrates (low log-probability tokens) to why few tokens suffice (gradient-norm
+  concentration; the parallel component carries the gains). Two imports. (a) The
+  localization law [2612.08461, 2606.11559, 2608.18524, 2609.35303] gains its token-level
+  anchor with a cheap locator: high-norm tokens "mark decisions that steer and structure a
+  response" — a zero-cost readout of which tokens carry update mass, computable on our own
+  GRPO traces without any distillation machinery, i.e. our credit-assignment question seen
+  from the update side. (b) For any middle-path trial: dense supervision budgets can be
+  cut ~100× at parity (1% of tokens), weakening the cost argument against a
+  privileged-context arm, and the parallel/orthogonal decomposition is the falsifier any
+  supervision-allocation claim must clear (SAFER's shuffle control is its cousin).
+  Function calling is in the task set — the nearest task class to ours in this cluster's
+  evidence. Caveats: teacher-based OPD (design intel, not recipe); single-turn
+  math/code/function-calling; scales and training stages unnamed; no agentic, LoRA, or
+  partial-credit evidence.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -2188,6 +2335,30 @@ report, and the reality-check full text is blocked (no HTML, no extractable PDF 
   classes. None of the seven is at 4B/LoRA/partial-credit/25-turn, every margin faces the
   reality-check bar [2610.19789], and the ninth pass's opens stay open.
 
+- **(2026-12-27 evening pass) The middle path's supervision-allocation layer filled in;
+  the all-fail band gained a black-box conversion form; and the family gained a same-scale
+  finance-agent datapoint.** SAFER [2612.23791] finds the SDPO-form dense loss saturates —
+  supervision mass drifts onto teacher-policy-agreement positions that a
+  forced-continuation probe shows cannot change verified outcomes — and repairs
+  allocation, not weight (mean-normalized, shuffle-falsified): the amplification account
+  [2504.13837] now has a token-level budget-drift mechanism inside the constraint-legal
+  family itself, and any feedback-conditioned arm inherits two pre-registered readouts
+  (agreement-mass share; forced-continuation outcome delta). MinCPSD [2612.17933]
+  composes the diagnosis law with CoSD's contrast at Qwen3-4B on the all-fail band: a
+  black-box teacher that only localizes the earliest derail and writes non-spoiling
+  guidance, a frozen-self teacher placebo-calibrated against a same-problem note, SFT
+  collapsing where guidance supervision converts 2→13/41 pass@4 — Jupiter's q≈0 result
+  [2612.35406] without trace targets, and the pending hint ruling's newest shape.
+  CoCo-Alpha [2612.23219] is the skill-extraction pole's first continual,
+  deployment-stripped, same-base instance (Qwen3-4B-Thinking; OPSD composed with GRPO;
+  skills self-summarized and absent at deployment) in a long-horizon finance-agent domain
+  with an out-of-window retention curve. The gradient analysis [2612.40441] prices the
+  family's supervision budget: >90% of the net OPD projection in the top-5% gradient-norm
+  tokens (function calling included), 1% selection at parity via NormProxy, gains carried
+  by the parallel component alone — the localization law's token-level anchor, computable
+  on our own traces. None of the four is at LoRA/partial-credit/25-turn; every margin
+  faces the reality-check bar [2610.19789].
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -2223,6 +2394,10 @@ report, and the reality-check full text is blocked (no HTML, no extractable PDF 
   SFT-side agentic datapoints (web-dev at 27B-35B; τ²-Bench/WebShop students) but neither
   runs the SFT-warm-start-vs-pure-RL ablation — the exact 25-turn partial-credit ablation
   stays unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-27 evening pass): MinCPSD [2612.17933] adds a Qwen3-4B
+  hard-band comparison where SFT collapses and diagnosis-guided frozen-self supervision
+  converts pass@4 2→13/41 (single-turn math, no RL warm-start arm) — the exact 25-turn
+  partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2506,6 +2681,28 @@ report, and the reality-check full text is blocked (no HTML, no extractable PDF 
   read at unstated scale; GAPD is KBQA and APEX math, both with LoRA unstated. None of the
   seven touches 4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged.
 
+- *(2026-12-27 evening pass, new)* Transfer unknowns on this pass's four entries: SAFER's
+  domains, scales, and model family are unnamed in the abstract; MinCPSD's black-box
+  teacher is unnamed and the evidence is competition math read at pass@4; CoCo-Alpha is
+  single-market alpha-mining with no ablation isolating the OPSD channel from the skill
+  channel; the gradient analysis is teacher-based single-turn math/code/function-calling
+  with scales unnamed. MinCPSD and CoCo-Alpha are Qwen3-4B full-parameter, but none of the
+  four is at LoRA/partial-credit/25-turn — the local replication gap is unchanged.
+
+- *(2026-12-27 evening pass, new)* Two swept leads routed onward rather than entered:
+  SkipStop [2612.25461] is a frozen-self, verifier-free stopping-time self-distillation
+  for thinking budgets — EpiC's frozen-self two-context contrast [2612.40749] applied to
+  whether and how long to think ("thinking that leaves its answer distribution unchanged
+  cannot change its expected accuracy"), with >20% thinking-token savings in multi-turn
+  code and tool use within 3 points of thinking mode. Its application angle belongs to the
+  thinking-budget cluster in [reasoning-models-and-rl.md](reasoning-models-and-rl.md)
+  (beside RACE [2610.12061]); its answer-settling criterion is flagged here as an
+  effort-matching readout for any middle-path trial. Teaching through Trajectories
+  [2612.10449] (teacher-based OPD trajectory shaping) shows "cue-conditioned supervision
+  can reinforce student behavior without the cue" — the internalization mechanism the
+  granted hint arm (#E081) needs — flagged for the hint-arm design; not entered
+  (teacher-based, math/visual reasoning).
+
 ## Verification notes
 
 - All quotes are from arXiv pages fetched 2026-12-24: abstracts for every entry; full text
@@ -2677,3 +2874,27 @@ report, and the reality-check full text is blocked (no HTML, no extractable PDF 
   computer-use, moderation tagging, medical world models, reasoning-safety immunity). Checked
   and excluded as already registered or cross-registered: Jupiter [2612.35406], PATH-GRPO
   [2612.32529], OPD Before RL [2610.02781].
+
+- Evening pass 2026-12-27: all four new entries verified against arXiv abstract pages
+  fetched this pass (2612.23791 v1, 2612.17933 v2, 2612.23219 v1, 2612.40441 v1); quotes
+  are taken directly from those pages; none lists a venue. The web-search bridge was
+  rate-limited (429) on the attempt; the searches ran as arXiv API sweeps
+  (self-distillation × cs.CL; warm-start × RL × cs.CL; on-policy distillation × cs.CL),
+  the same fallback as the midday pass — the December 7-15 stratum below the midday
+  sweep's evaluated horizon supplied three of the four entries, and the fourth
+  [2612.40441] was the routed lead from the tools pass. Surfaced via the sweeps, fetched,
+  and evaluated but not registered: SkipStop [2612.25461] and Teaching through
+  Trajectories [2612.10449] (routed onward, see the gap above) and Same Answer, Different
+  Lesson [2612.23878] — an anti-distillation defense decoupling the teacher's prediction
+  decision from the supervision signal exposed to the student (proprietary-model
+  protection; off-lens for this project). Surfaced but not fetched: the multi-teacher OPD
+  benchmark [2612.36522], Direction-Stratified Distillation [2612.26111], DIGE
+  [2612.20878], category-wise selective OPD [2612.21381], multi-teacher dynamic-depth OPD
+  [2612.28238], Nanbeige4.3-3B [2612.22025] (a compact-agent OPD recipe —
+  glm-qwen-recipes territory), MiniCPM5-1B dual-track distillation [2612.33985], and the
+  VLM/efficiency hits [2612.34850, 2612.38821, 2612.36528]. Checked and excluded as
+  already registered or cross-registered: Jupiter [2612.35406], CoSD [2612.35151], VIVID
+  [2612.38171], the automatisation paper [2612.17319], PATH-GRPO [2612.32529], OPD Before
+  RL [2610.02781], GAPD [2605.29584], the storage-precision paper [2612.39602], OASIS
+  [2612.30186], and the midday pass's off-lens exclusions, which re-surfaced unchanged
+  (2612.39601, 2612.36752, 2612.36607, 2612.36593, 2612.34548, 2612.34353).
