@@ -64,7 +64,7 @@ morning, and afternoon passes, the 2026-12-26 morning and evening passes, and th
 2026-12-27 overnight and morning passes; synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, and the
-2026-12-27 overnight pass.
+2026-12-27 overnight and morning passes.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -108,9 +108,9 @@ pass raises it from 595 with one entry).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~23 adjacent
 papers one-line (seed + 2026-12-26 evening pass),
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~75 further papers as compact entries (seed + 2026-12-24 evening pass +
+carries ~82 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight,
-morning, and evening passes + the 2026-12-27 overnight pass),
+morning, and evening passes + the 2026-12-27 overnight and morning passes),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
@@ -1064,6 +1064,11 @@ sync).
     measurement remain unpublished; the pass's two new compacts (VERA,
     arXiv:2610.05923; WorkForge, arXiv:2610.04906) are environment/verifier
     synthesis only. Depreciation 0/9 stays decisive.
+    *Update (2026-12-27 morning synthetic-data pass):* re-searched — dated
+    null again: no content-surface binding diagnosis and no surface-coverage
+    repair measurement in tool-agent RL; the pass's new compacts are
+    data-curation, task-construction, environment-synthesis, and
+    verifier-quality papers. Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -1764,3 +1769,13 @@ sync).
     count and data volume, not profiles per spec at fixed spec count; VERA
     (arXiv:2610.05923) is rubric-gated sandbox synthesis with no diversity
     split. #E076 stays decisive.
+    *Update (2026-12-27 morning synthetic-data pass):* still no direct S-axis
+    ablation — the axis instead gained its first published counterweights:
+    River (arXiv:2608.22631) finds "verifier quality... more important than
+    simply increasing environment quantity or diversity" (<30% of TMax's
+    environments, RL gains +106%/+30% at 2B-27B) and Echoverse
+    (arXiv:2607.28074) shows twelve deep, continuously repaired environments
+    beating bulk generation, while RoMA (arXiv:2611.41797) adds the widest
+    count curve (100→5,000 environments, LIBERO-Pro 11.07%→56.07%) — count,
+    not profiles per spec. #E076 stays decisive, now with a verifier-quality
+    covariate to co-report.
