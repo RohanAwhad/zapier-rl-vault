@@ -801,6 +801,59 @@ budgets), real 100-task set held out as the transfer test throughout.
   curation is orthogonal to feedback decomposition — the decomposed-feedback
   transfer residue stays single-source.
 
+### MO-CAPO: Multi-Objective Cost-Aware Prompt Optimization (arXiv:2605.18869, 2026)
+
+- **Takeaway:** Makes inference cost a first-class optimization objective
+  alongside performance: "a novel multi-objective prompt optimization
+  algorithm that jointly optimizes performance and inference cost while
+  leveraging budget allocation for cost-efficient optimization," plus "a
+  deployment-oriented cost objective that captures the full computational
+  profile of LLM inference." Across four tasks and three LLMs it
+  "consistently identifies strong, robust, and diverse Pareto front
+  approximations while maintaining cost-efficiency," outperforming its
+  NSGA-II baseline on 8 of 12 cases (noisy R2), "often already at a
+  considerably lower budget," with top-performance candidates "competitive
+  with single-objective solutions" — and it runs "the first evaluation of
+  multi-objective machine learning experiments that considers
+  generalization and robustness through noisy R2 and approximation gap."
+- **Applies to us?** Partially — two couplings to established axes, one
+  boundary. The budget-allocation half is the multi-objective face of the
+  evaluation-budget axis BudgetAPO prices (spending optimizer calls cheaply
+  across candidates), and the noisy-R2/approximation-gap protocol is a
+  robustness-aware generalization readout for optimizer-discovered fronts,
+  adjacent to the selection audits. But the objective pair is
+  accuracy-vs-inference-cost on single-turn tasks — no tool agents, no
+  held-out-distribution transfer test — and deployment cost is not our turn
+  budget. Registered as the primary baseline of MO-GEPA below and as the
+  cost-axis member of any reopened line's objective set.
+
+### MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution (arXiv:2612.41428, 2026)
+
+- **Takeaway:** The GEPA-native form of the multi-objective axis: extends
+  "GEPA's Pareto-based optimization with Pareto-aware candidate selection
+  and a diversity-aware archive to discover and retain distinct
+  accuracy-cost trade-offs," generating mutations "through reflection on
+  execution feedback" rather than MO-CAPO's "template-based crossover and
+  rephrasing." Across three tasks and two open-weight models, all three
+  MO-GEPA variants beat MO-CAPO and an NSGA-II-PO baseline on noisy R2 and
+  hypervolume in five of six model-dataset settings; the diversity-aware
+  archive "retains 36% fewer prompts than the full candidate-pool front
+  while preserving 99.2% of its training-set hypervolume on average," and
+  its selected prompts "remain non-dominated on test data in 12 of 18 runs,
+  compared with 7 for the Pareto-based variant." Selecting the
+  highest-accuracy prompt per front "achieves accuracy within 0.03 of
+  single-objective GEPA at 2.3-9.2x lower inference cost." MultiRobust@
+  AAAI-2027; fresh posting (2026-12-24).
+- **Applies to us?** Partially — the MOPrompt verdict ("length belongs in
+  the objective, not bolted on as a clamp") now has a GEPA-native
+  implementation: the cost objective lives inside the reflective loop and
+  is nearly free on accuracy (within 0.03) at their scale. The 12/18
+  test-time front persistence is a selection-stability datapoint beside
+  the selection audits — but the test split is same-distribution, so it
+  does not touch the transfer residue. Workshop-scale: three tasks, two
+  open-weight models, no agents; registered for the mechanism, not the
+  numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -932,6 +985,22 @@ budgets), real 100-task set held out as the transfer test throughout.
   accounting, frontier optimizer models, no 4B subject, and curation is
   orthogonal to feedback decomposition — all three dated residues hold.
 
+- **Eighth pass (2026-12-26 night): the multi-objective axis gained its
+  budget-allocation member and its GEPA-native form.** MO-CAPO
+  (arXiv:2605.18869, full entry above) jointly optimizes performance and a
+  deployment-oriented inference-cost objective with budget allocation, and
+  contributes the noisy-R2/approximation-gap robustness readout for
+  optimizer-discovered fronts; MO-GEPA (arXiv:2612.41428, full entry above)
+  moves the same axis inside reflective evolution — a diversity-aware
+  archive retaining 36% fewer prompts at 99.2% of training hypervolume,
+  front persistence on test data in 12/18 runs, and the cost objective
+  nearly free on accuracy (within 0.03 at 2.3-9.2x lower inference cost).
+  The reopeners list now spans the objective-encoding spectrum — clamps
+  (our 4k cap), constraints (CAPO), semantic evolution (MOPrompt), and now
+  budget-allocated and reflective multi-objective search. Boundaries:
+  single-turn tasks, no agents, same-distribution test splits — all three
+  dated residues hold.
+
 ## Open questions / gaps (updated 2026-12-26)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -980,6 +1049,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     enter optimization but leaves feedback granularity untouched, so it is
     adjacent mechanism evidence, not a second transfer source. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-26 night (eighth pass):* re-searched — still single-source for
+    held-out transfer; the pass's two new entries (MO-CAPO, MO-GEPA, full
+    entries above) evaluate robustness on same-distribution test splits, so
+    they extend the cost and selection axes, not the transfer evidence. The
+    local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1034,6 +1108,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     evidence closer (AppWorld, τ-bench) but with frontier optimizer models
     and no 4B subject; prompt optimization under a hard turn cap and any
     4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-26 night (eighth pass):* dated null on both again — turn-budget
+    and 4B-agent queries surface only already-ingested papers plus one
+    off-lens hit (a prompt-injection turn-budget sensitivity study,
+    arXiv:2605.30686 — security, not optimization); prompt optimization
+    under a hard turn cap and any 4B/25-turn prompt-optimization evidence
+    remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1209,3 +1289,22 @@ budgets), real 100-task set held out as the transfer test throughout.
   home benchmarks-and-eval-methodology.md) and PROOF-Gen (arXiv:2608.23911 —
   per-scenario reflective prompt optimization that recovers failed teacher
   trajectories for distillation data; distillation/curriculum territory).
+- Eighth pass (2026-12-26 night): two new full entries verified against
+  their arXiv abstract pages (arXiv:2605.18869, submitted 2026-05-15,
+  cs.LG; arXiv:2612.41428, submitted 2026-12-24, cs.AI,
+  MultiRobust@AAAI-2027; all quotes from those pages). MO-CAPO was located
+  as MO-GEPA's named baseline and abstract-verified the same way. Five
+  web-search batches (eleven queries across fresh December-2026 postings,
+  transfer/overfitting, decomposed feedback, turn budget, 4B agents, and
+  baseline identification) surfaced only already-ingested papers for the
+  dated residues; the arXiv API recency query timed out twice and was
+  replaced with targeted web searches. Judged out and not registered:
+  UniMASO (arXiv:2610.31743, abstract-verified — joint prompt +
+  model-assignment optimization for heterogeneous multi-agent systems;
+  model assignment is inapplicable under the fixed-model fully-RL
+  constraint and the MAS configuration angle is already carried by the
+  MAS-PromptBench entry, the same ruling as MASS in the sixth pass), the
+  dataset-level feature-discovery APO (arXiv:2601.13922, abstract-verified
+  — text-feature extraction for classification pipelines, domain
+  off-lens), and the turn-budget injection-depth study (arXiv:2605.30686 —
+  prompt-injection security, not optimization).
