@@ -99,6 +99,24 @@ inits diverge under identical post-training). The opens themselves stay open: no
 identical-re-convergence report, and the effort-matching duty extends to PIVOT's
 self-trajectory context. Most remaining hits were already-registered papers.*
 
+*Midday pass 2026-12-27 (tenth pass on this note): seven further entries appended below the
+overnight set, each marked (midday) — same verification standard, abstracts fetched this pass
+(arXiv API sweeps; the web-search bridge was rate-limited on both attempts). Search
+priorities: the three routed leads first — FINALE (routed by the frontier-recipes pass) and
+E2L (routed by the prompt-optimization pass) verified and landed, and OpenThoughts-Agent's
+training half evaluated (terminal SFT at 32B, no RL arm; cross-referenced to its compact in
+synthetic-data-and-environments.md rather than re-entered) — then fresh self-distillation and
+warm-start/erasure postings. The sweeps were productive beyond the routed leads: the
+middle-path family gained its experience-selection criterion (E2L — gradient alignment, not
+test-time gain, predicts distillation utility), a trajectory-memory form (VIVID — judge-scaled
+sign-preserving turn credit plus self-trajectory retrieval stripped at eval), and a published
+correction to its cornerstone (CoSD — a message-independent score-shift confound in SDPO-style
+feedback distillation); the warm-start side gained critique-vs-action content evidence (CAFT),
+teacher-side localization confirmation at 27B-35B (FINALE), state-anchor-aligned teacher
+guidance (GAPD), and a stochasticity-vs-knowledge diagnosis instrument (APEX). The ninth
+pass's dated opens stay open: no 25-turn partial-credit ablation, no identical-re-convergence
+report, and the reality-check full text is blocked (no HTML, no extractable PDF text).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -1697,6 +1715,155 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   behavior; model scale and both families unnamed in the abstract; no LoRA, distillation, or
   agentic evidence.
 
+### FINALE: Reconstructing Local Supervision with Terminal-Anchored Replay for End-to-End Web Agents (arXiv:2612.36579, 2026) (midday)
+
+- **Takeaway:** Teacher-trajectory SFT for end-to-end web-development agents with the
+  supervision units reconstructed rather than whole: repeated file revisions leave "multiple
+  candidate endpoints, while local objectives and action boundaries remain unlabeled," so
+  FINALE anchors sub-tasks to observable endpoints — ArtifactReplay "groups file histories
+  contributing to shared functionality retained in the delivered project," BuildReplay
+  "extracts edit phases ending in successful builds" — then, per unit, "recovers the
+  repository prestate, synthesizes a local query from recorded target evidence, and uses
+  endpoint-supported teacher actions as supervision," mixed with complete trajectories for
+  training. Across the Web and Game subsets of ArtifactsBench and Cookie-Bench it improves
+  Qwen3.5-35B-A3B-Base to an average score of 47.29, "surpassing its official post-trained
+  counterpart by 17.2%," and raises Qwen3.6-27B from 40.73 to 62.22, "comparable to
+  DeepSeek-V4-Pro"; "trained on the same teacher trajectories," it exceeds
+  complete-trajectory training by 3.79 and 3.29 points on the two backbones "while
+  surpassing intermediate replay and same-target reweighting."
+- **Applies to us?** No — teacher-token SFT (constraint-banned), full-parameter 27B-35B,
+  web-development agents, no RL arm. Two transferable reads. (a) The localization law's
+  teacher-side confirmation: under matched teacher data, supervision localized to
+  endpoint-anchored sub-trajectory units beats whole-trajectory SFT — the same
+  breakpoint/locality axis as CD-OPD [2612.08461], DART-SD [2608.18524], and PIVOT
+  [2609.35303], now shown from the demonstration side, so any hypothetical relaxation should
+  build local units, not full demos. (b) A same-family hinge datapoint for what the banned
+  pole buys: base + reconstructed teacher SFT beats the family's own official post-trained
+  model on agentic benchmarks — a data-pipeline gain of the DeepSeek-V4-Flash kind
+  (glm-qwen-recipes.md), at ~8× our scale. No venue listed; margins over two benchmark
+  families carry the reality-check caveat [2610.19789].
+
+### Evolve to Learn: Gradient-Aligned Experience Evolution for Model Self-Improvement (E2L) (arXiv:2611.32390, 2026) (midday)
+
+- **Takeaway:** OPSD "largely assumes that the generated experience is worth learning"; E2L
+  shows the assumption fails — "experiences that improve test-time performance may provide
+  limited or even harmful training signals" — and that "gradient-based alignment is a more
+  reliable indicator of downstream distillation gains than immediate test-time improvement,"
+  established by systematically analyzing "diverse mutated experiences across multiple tasks
+  and reflection models." E2L then "iteratively generates, evaluates, and distills
+  experiences according to their estimated training utility," closing the loop between
+  experience generation and parameter learning.
+- **Applies to us?** Partially — self-generated experience with no stronger teacher, so it
+  sits in the OPSD family's ruling-pending territory [2601.18734], not the
+  legal-by-construction pole. Its transferable piece is a selection instrument this note's
+  family lacked: candidate privileged context (hint- or diagnosis-shaped) should be screened
+  by estimated gradient alignment with the policy's update, not by whether it helps test-time
+  performance — a sibling criterion to EpiC's reflection-contrast law [2612.40749]; together
+  they give any #E081-style arm a two-signal pre-screen (reflection contrast + gradient
+  alignment) before spending rollouts. It also prices a new family failure mode: experience
+  that helps at test time can be harmful as a training signal. The abstract states no model
+  scale, benchmarks, or agentic setting, and lists no venue; margin claims inherit the
+  reality-check bar [2610.19789].
+
+### VIVID: Fine-Grained Trajectory Memory for On-Policy Agent Self-Distillation (arXiv:2612.38171, 2026; ICLR 2027) (midday)
+
+- **Takeaway:** "An agent can make a mistake and repair it in the same rollout, yet a shared
+  rollout advantage gives both actions identical credit" — and compressing the rollout into a
+  skill "can also obscure the circumstances that distinguish the two decisions." VIVID
+  preserves the agent's own trajectories and "uses individual turns twice during training":
+  before acting, the agent "retrieves examples from successful and failed attempts in similar
+  states"; after each rollout, "an offline judge labels the turns to scale their
+  group-relative advantages without reversing their signs." "At evaluation, the trained
+  policy acts without retrieval or a judge."
+- **Applies to us?** Partially — a new middle-path member composed almost entirely of pieces
+  this note already holds: the credit half is GRSD's sign-preserving modulation [2607.28076]
+  at turn level under an offline judge (the stronger-model-judge ruling's territory), and the
+  context half applies NuRL's gating hygiene [2509.25666] to trajectory memory — self-exemplar
+  retrieval during training, stripped at eval. Retrieving from *failed* attempts in similar
+  states is the residue-probe shape (our information-bound cells). Two cautions carry over:
+  self-trajectory context is the strongest thinking-collapse trigger class [2612.17319], so
+  the effort-matching pre-registration duty applies; and the abstract states no scale,
+  benchmarks, LoRA status, or judge identity, and reports no numbers — the reality-check bar
+  [2610.19789] applies to any margin.
+
+### Contrastive Self-Distillation from User Feedback (CoSD) (arXiv:2612.35151, 2026) (midday)
+
+- **Takeaway:** A published correction to SDPO-style feedback-conditioned self-distillation
+  [2601.20802]: using the next user message as hindsight evidence works, "but we show that
+  the change itself contains a systematic confound: even empty templates or unrelated
+  messages induce sizable, response-dependent score shifts," and "directly distilling the
+  full score change therefore writes this component into the update, which is unrelated to
+  the current feedback." The component "is message-independent and enters the score
+  additively," so it "cancels when scores under the real message are contrasted with those
+  under randomly sampled reference messages" — CoSD distills that contrast, "requiring no
+  external reward model, preference annotations, or additional generation," and improves over
+  the initial model and outperforms SDPO across multiple backbones, two production
+  interaction corpora, and both on- and off-policy training.
+- **Applies to us?** Partially — the domain is conversational production feedback, not
+  verifiable-reward tool agents, and scale/LoRA are unstated; but the confound is general and
+  lands on this note's first middle-path lever: any feedback-conditioned self-distillation
+  arm (per-assertion feedback as the hindsight message) must subtract a message-independent
+  baseline — contrast against reference or empty feedback — or it distills response-dependent
+  noise into the update. A pre-registration-grade design rule to sit beside the breadth and
+  cross-input readouts already required of the family.
+
+### Beyond Corrected Actions: Training LLM Agents on Textual Critiques (CAFT) (arXiv:2610.19367, 2026) (midday)
+
+- **Takeaway:** Expert supervision for multi-turn agents beyond actions: for each incorrect
+  student action the expert yields "both a corrected action and a textual critique explaining
+  the student's mistake -- which we then use as the training target for fine-tuning." Across
+  four students from the Nemotron 3 and Gemma 4 families on τ²-Bench Airline+Retail and
+  WebShop, "adding critiques to action-level supervision improves performance by 8% on
+  average over action-only distillation," and — the warm-start read — "CAFT checkpoints can
+  also provide a better warm start for reinforcement learning than expert-trajectory
+  distillation."
+- **Applies to us?** No — expert supervision (constraint-banned), non-Qwen students, reward
+  shapes unstated. But it is the first published warm-start-content ablation in multi-turn
+  agent territory: critique-shaped targets beat action-shaped targets both standalone and as
+  RL initializations — the teacher-side form of the diagnosis-not-demonstration law
+  [2606.11559, 2608.23911], now with the downstream-RL warm-start quality read attached. Any
+  hypothetical relaxation of the constraint should train on critiques, not demos; the
+  form-vs-function reading [2611.26756] (RL keeps form, discards content) predicts the
+  surviving content is the diagnosis, which is consistent.
+
+### GAPD: Gold-Action Policy Distillation for Agentic Reinforcement Learning in Knowledge-Base QA (arXiv:2605.29584, 2026) (midday)
+
+- **Takeaway:** Dense token-level guidance inside outcome-based RL for KBQA: gold logical
+  forms are executable action sequences, but existing pipelines use them "mainly for
+  warm-start data construction rather than for on-policy RL updates." GAPD aligns gold actions
+  to student rollouts via mid-anchor matching — it "treats the intermediate entities reached
+  during student exploration and gold execution as state anchors, and matches student states
+  to gold states through these explored entity sets"; "the current policy conditioned on this
+  aligned gold action serves as a stop-gradient teacher," distilled over generated
+  action-token spans. "GAPD consistently surpasses the current state of the art on WebQSP,
+  GrailQA, and GraphQ."
+- **Applies to us?** No — gold-action teacher tokens (constraint-banned), KBQA with gold
+  annotations, no partial-credit multi-turn agent. Transferable mechanism: supervision
+  aligned to *student-visited states* through explored-entity anchors is the operational form
+  of the state-locality discriminator this note flagged [2605.22731, 2602.01058] — the axis
+  the erasure bracket says any future warm start must shift (states visited, not answer
+  mass); the teacher-side counterpart of PEAR's reweighting. No venue listed; scale and LoRA
+  unstated.
+
+### APEX: Adaptively Balancing Off-Policy Guidance and On-Policy Exploration for LLM Reasoning (arXiv:2612.19853, 2026; EMNLP 2026 Findings) (midday)
+
+- **Takeaway:** SFT-then-RL mixing gated by statistics instead of schedules: a
+  "perplexity-based Student's t-test" compares "the sequence-level perplexity distributions
+  of on-policy generations against candidate offline data" to "diagnose whether failures
+  reflect sampling stochasticity or missing knowledge," then "adaptively gates GRPO
+  optimization and modulates SFT supervision" — preferentially selecting offline samples
+  "statistically consistent with the current on-policy distribution" while "filtering out
+  high-shift data and verifiably incorrect samples that could destabilize training." Improves
+  over SFT-then-RL by +7.10 points average pass@1 on six math benchmarks and +15.50 on three
+  general reasoning benchmarks.
+- **Applies to us?** Partially — the SFT+RL hybrid is banned; the instrument is not. The
+  stochasticity-vs-missing-knowledge t-test is a cheap per-prompt cousin of the residue
+  probe's optimization-bound vs information-bound split (#E079): a distribution-level
+  diagnosis of whether failing rollouts sit inside the policy's support, computable from
+  persisted logprobs without new rollouts, and a candidate pre-screen beside the base-model
+  pass@k probe. Math-domain, single-turn evidence only; the mixed-objective margins do not
+  transfer under the constraint.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -1998,6 +2165,29 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   of the three is at 4B/LoRA/partial-credit/25-turn, and both method margins face the
   reality check's common-basis bar [2610.19789].
 
+- **(2026-12-27 midday pass) The middle path gained its selection criterion, a
+  trajectory-memory form, and a correction to its cornerstone; the banned pole gained
+  warm-start content-shape evidence.** E2L [2611.32390] supplies the family's missing
+  selection rule — test-time gain does not predict distillation gain, gradient alignment does
+  — which pairs with EpiC's reflection-contrast law [2612.40749] into a two-signal pre-screen
+  for any privileged-context arm, and prices a new failure mode (experience that helps at
+  test time but harms as a training signal). VIVID [2612.38171] composes the cluster's
+  existing pieces into a new form — GRSD's sign-preserving turn credit under a judge plus
+  self-trajectory retrieval stripped at eval — inheriting the collapse-trigger effort-matching
+  duty [2612.17319]. CoSD [2612.35151] corrects SDPO [2601.20802]: feedback-score shifts
+  carry a message-independent confound cancelled only by contrastive baselines, so any
+  feedback-conditioned arm must pre-register the contrast. On the teacher side, CAFT
+  [2610.19367] shows critique-shaped targets beating action-shaped targets as supervision and
+  as RL warm starts (multi-turn agents) — the diagnosis-not-demonstration law with its
+  downstream-RL read attached; FINALE [2612.36579] shows reconstructed local-supervision
+  units beating complete-trajectory SFT at 27B-35B (localization confirmed from the
+  demonstration side, plus a base+teacher-SFT pipeline beating its own family's post-trained
+  model); GAPD [2605.29584] operationalizes state-alignment for teacher guidance (the
+  PEAR/state-locality axis); APEX [2612.19853] contributes the
+  stochasticity-vs-missing-knowledge t-test as an instrument shape for the residue-probe
+  classes. None of the seven is at 4B/LoRA/partial-credit/25-turn, every margin faces the
+  reality-check bar [2610.19789], and the ninth pass's opens stay open.
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -2029,6 +2219,10 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   setting at 30B-A3B) and PIVOT [2609.35303] (multi-turn VLM agents at 2B-3B vs an SFT+GRPO
   baseline) — but neither runs the SFT-warm-start-vs-pure-RL ablation; the exact 25-turn
   partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-27 midday pass): FINALE [2612.36579] and CAFT [2610.19367] add
+  SFT-side agentic datapoints (web-dev at 27B-35B; τ²-Bench/WebShop students) but neither
+  runs the SFT-warm-start-vs-pure-RL ablation — the exact 25-turn partial-credit ablation
+  stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2170,6 +2364,12 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   selective to final-window content and recency-dependent [2607.25063]; persistence through
   RL is pretraining-grade, so warm-start-vs-cold-start identical re-convergence itself stays
   unreported.*
+  *One-line update (2026-12-27 midday pass): the bracket's forgetting measurements gained a
+  measurement caveat — storage precision alone moves forgetting by up to 16.3 points on
+  average, can exceed the algorithm choice, and "can change the scientific conclusions"
+  (bf16 vs fp32 storage under identical compute, full-SFT configs; arXiv:2612.39602,
+  surfaced and verified this pass, flagged not entered — SFT-domain);
+  warm-start-vs-cold-start identical re-convergence itself stays unreported.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -2282,6 +2482,29 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   [2607.25063] measures refusal alignment with model scale unstated. None of the three
   touches 4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged, and the
   reality check's [2610.19789] full-text method list stays queued.
+
+- *(2026-12-27 midday pass, new)* The queued reality-check full-text read [2610.19789] is
+  blocked, not forgotten: arXiv serves no HTML for v1 ("HTML is not available for the
+  source") and the PDF yields no extractable text to this pipeline, so the ten-method list,
+  model sizes, and LoRA status stay unread — every GRPO-margin claim above keeps the
+  single-benchmark caveat until a readable source appears.
+
+- *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
+  [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
+  of Qwen3-32B on 100K curated examples (44.8% average across seven agentic benchmarks) with
+  no RL stage, no warm-start-vs-RL ablation, and no init-swap — the curation findings that
+  drive the gains are registered in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md) (compact,
+  2026-12-27 morning pass), and the training half offers this note only a 32B full-parameter
+  SFT-only calibration point. Cross-referenced, not duplicated.
+
+- *(2026-12-27 midday pass, new)* Transfer unknowns on this pass's seven entries: E2L's
+  abstract states no scale, benchmarks, or agentic setting; VIVID leaves scale, benchmarks,
+  LoRA, and the judge's identity unstated and reports no numbers; CoSD is conversational
+  production feedback with unnamed backbones; FINALE is full-parameter 27B-35B web-dev with
+  no RL arm; CAFT's students are Nemotron 3 / Gemma 4 (not our family) with the RL warm-start
+  read at unstated scale; GAPD is KBQA and APEX math, both with LoRA unstated. None of the
+  seven touches 4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged.
 
 ## Verification notes
 
@@ -2430,3 +2653,27 @@ self-trajectory context. Most remaining hits were already-registered papers.*
   (agentic-rl-methods / reward-design / curriculum); EigenData [2601.22607] (previously
   excluded as registered). Beyond the three registered, the fresh-postings searches
   surfaced only already-registered papers.
+
+- Midday pass 2026-12-27: all seven new entries verified against arXiv pages/feeds fetched
+  this pass (2612.36579 v1, 2611.32390 v1, 2612.38171 v2, 2612.35151 v1, 2610.19367 v1,
+  2605.29584 v2, 2612.19853 v1); quotes are taken directly from those pages/feeds. The three
+  routed leads were fetched first: FINALE and E2L entered above; OpenThoughts-Agent
+  [2606.24855] re-fetched and its training half judged off-scope for this note (see the gap
+  bullet). Venue claims (ICLR 2027 for 2612.38171; EMNLP 2026 Findings for 2612.19853, via
+  its journal_ref) are from the fetched pages'/feeds' metadata, not from proceedings. The
+  web-search bridge was rate-limited (429) on both attempts; the searches ran as arXiv API
+  sweeps (self-distillation × cs.CL; warm-start × RL × cs.CL; cold-start × GRPO), the same
+  fallback the 2026-12-27 morning prompt-optimization pass used. The queued reality-check
+  full text [2610.19789] could not be read: no HTML for v1, and the PDF returns no text.
+  Surfaced via the sweeps and evaluated but not registered: 2612.30186 (OASIS — privileged
+  user-latent-state OPSD with an SFT cold start; conversational, no verifiable rewards),
+  2612.20551 (SENS — same-architecture OPD+RL self-evolution at Qwen3-4B; math-only; its
+  capability-gap-driven problem synthesis is flagged for the synthetic-data pass), 2611.35651
+  (repair witnesses — nearest-verified-program supervision from a self-bootstrapped bank;
+  code repair; requires passing-proposal banks our information-bound pool lacks), 2612.39602
+  (storage-precision forgetting confound — flagged into the erasure gap above), and
+  off-lens-domain hits 2612.39601, 2612.33064, 2612.36752, 2612.36607, 2612.36593,
+  2612.34548, 2612.34353 (moral-evidence gating, essay scoring, video response timing, voice
+  computer-use, moderation tagging, medical world models, reasoning-safety immunity). Checked
+  and excluded as already registered or cross-registered: Jupiter [2612.35406], PATH-GRPO
+  [2612.32529], OPD Before RL [2610.02781].
