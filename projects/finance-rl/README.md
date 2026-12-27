@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (morning sync; stage-9 arms live — #E086 exp089 REFUTED 38.8% two-run with a late-phase collapse, #E087 exp090 training with gate-matching readouts, #E084 replicate queued)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — credit mechanism works, mix still drags; the s910 isolation read slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
 ---
 
 # finance-rl — current status
@@ -215,11 +215,18 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   real-task distribution. Union-capture bars never approached; the adoption
   bar (≥ 49.0, clearing 45.7 task-level resampled) decisively missed — third
   consecutive failed stage (7 −0.8; 8 −4.7/flat; 9a −5.2). **exp090 is now
-  the pre-registered isolation read** (~s819, slowed spot lane; s910 read
-  ~20:30 UTC): same mix, credit variant — ~−5 again ⇒ the data mix itself is
-  harmful; less regression ⇒ step credit partially protects; flat+ ⇒ the
-  credit channel dominated. #E084's confirmation replicate stays queued
-  behind the arms; cycle 6 opens at the next wake-up.
+  the pre-registered isolation read** (same mix, credit variant: ~−5 again ⇒
+  the data mix itself is harmful; less regression ⇒ step credit partially
+  protects; flat+ ⇒ the credit channel dominated). **Its mid-stage s832 read
+  (r9m, ~20:30 UTC): 40.9% / 0.776 / 120.6 — −2.3 n.s. vs the base's 43.2
+  and BEHIND the retention arm's s832 (+1.1) on the same mix**, while the
+  SCPO midread over steps 781-832 shows the mechanism working as designed
+  (sign-flip 63.6% vs the gate's 62.7%; read-step advantage −0.239 → −0.040,
+  ~83% of the mispricing recovered; 0 ordering violations) — credit flows,
+  pass does not follow yet. A spot preemption at step 839 (resume watcher
+  resubmitted from s832) slipped the s910 endpoint to ~09:00-11:00 UTC
+  Dec 28; cycle 6 opens on that read. #E084's confirmation replicate stays
+  queued behind the arms.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -358,9 +365,11 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   the no-hint totals primaries supply the dev-matched depreciation form).
   Stage 9 then launched: exp089 (retention) REFUTED at 38.8% two-run
   (late-phase collapse; third consecutive failed stage) and exp090 (SCPO)
-  training — its read (~20:30 UTC) is the pre-registered isolation (does
-  step credit mitigate the harmful mix?) and opens cycle 6. The per-task
-  oracle (60.1% / 59.3% shrunk) sits at the bar — the consolidation fork now
+  training — its mid-stage s832 read is in (40.9%, −2.3 n.s.; mechanism
+  working, mix dragging) and its s910 isolation read (does step credit
+  mitigate the harmful mix?) slipped to ~09:00-11:00 UTC Dec 28 after a
+  spot preemption at step 839; it opens cycle 6. The per-task oracle
+  (60.1% / 59.3% shrunk) sits at the bar — the consolidation fork now
   rides the credit variant and the queued #E084 replicate.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of

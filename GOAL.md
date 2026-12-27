@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (morning sync; stage-9 arms live — #E086 exp089 REFUTED 38.8% two-run with a late-phase collapse, #E087 exp090 training with gate-matching readouts, #E084 replicate queued)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — credit mechanism works, mix still drags; the s910 isolation read slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -243,11 +243,18 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   consecutive failed stage (7 −0.8; 8 −4.7/flat; 9a −5.2). exp089's read
   makes **exp090 the pre-registered isolation** (same mix, credit variant):
   ~−5 again ⇒ the data mix itself is harmful; less regression ⇒ step credit
-  partially protects; flat+ ⇒ the credit channel dominated. exp090 was at
-  ~s819 (slowed spot lane; s910 read ~20:30 UTC) with the next wake-up set
-  to process its read and open cycle 6. #E084's r9c replicate stays queued
-  behind the arms — 45.7% remains the best single read and exp083 s650
-  (42.7%) the best confirmed.
+  partially protects; flat+ ⇒ the credit channel dominated. **Mid-stage read
+  (s832, ~20:30 UTC): r9m 40.9% / 0.776 / 120.6 — −2.3 n.s. vs the base's
+  43.2 and BEHIND the retention arm's s832 (+1.1) on the same mix**, while
+  the SCPO midread over steps 781-832 shows the credit working as designed
+  (sign-flip 63.6% vs the gate's 62.7%; read-step advantage −0.239 → −0.040,
+  ~83% of the mispricing recovered — the offline gate predicted +0.007;
+  0 ordering violations) — mechanism functioning, pass not following yet.
+  exp090 was then preempted at step 839 (spot lane); the resume watcher
+  resubmitted from s832, and the s910 endpoint — the isolation read —
+  slipped to ~09:00-11:00 UTC Dec 28 at ~10 min/step; cycle 6 opens on it.
+  #E084's r9c replicate stays queued behind the arms — 45.7% remains the
+  best single read and exp083 s650 (42.7%) the best confirmed.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -413,3 +420,13 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   mix?), and cycle 6 opens at the next wake-up. No new best — exp083 s650
   (42.7%) holds; #E084's 45.7% single read stays unconfirmed (replicate
   queued); bar and gap unchanged (+16.3).
+- **2026-12-27 (afternoon):** exp090's mid-stage read landed in place of the
+  endpoint: s832 r9m **40.9% / 0.776 / 120.6** (−2.3 n.s. vs the base's
+  43.2; behind the retention arm's +1.1 at the same step on the same mix),
+  with the SCPO mechanism midread confirming the credit channel works
+  mechanically (flip 63.6%, read-step advantage −0.239 → −0.040, 0 ordering
+  violations) while the mix still drags — credit flows, pass does not
+  follow yet. A spot preemption at step 839 (resume resubmitted from s832)
+  slipped the s910 isolation read to ~09:00-11:00 UTC Dec 28; cycle 6 did
+  NOT open. No new best — exp083 s650 (42.7%) holds; #E084's 45.7% single
+  read stays unconfirmed; bar and gap unchanged (+16.3).

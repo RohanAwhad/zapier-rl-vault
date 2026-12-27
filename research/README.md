@@ -904,6 +904,15 @@ sync).
     read lands on a capability-drift signature — and the routed Hydra lead
     (arXiv:2612.35149, compact in agentic-rl-methods.md) registers the tied-group-filter
     guard for cost-shaped rewards.
+    *Update (2026-12-27 afternoon sync — local read):* exp090's s832 mid-stage read
+    is in: r9m 40.9% / 0.776 (−2.3 n.s. vs the base's 43.2; BEHIND the retention
+    arm's +1.1 at the same step on the same mix) while the mechanism midread holds
+    (flip 63.6%, read-step advantage −0.239 → −0.040, 0 ordering violations) — the
+    credit channel works mechanically and the mix still drags. The NPO repair-arm
+    conditional stays undecided until the s910 endpoint, which slipped to
+    ~09:00-11:00 UTC Dec 28 after a step-839 spot preemption (the resume watcher
+    resubmitted from s832); the bf16 serving-precision pre-flight (gap 9) stands
+    ready for that decision read.
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -1112,6 +1121,18 @@ sync).
     repair measurement in tool-agent RL; the pass's new compacts are
     data-curation, task-construction, environment-synthesis, and
     verifier-quality papers. Depreciation 0/9 stays decisive.
+    *Update (2026-12-27 afternoon tools pass — triage fold):* the binding-repair
+    menu gained its first constraint-legal training-side member — CIPR
+    (arXiv:2610.20576, [tool-use-training.md](tool-use-training.md)): a
+    self-supervised cross-interface KL-consistency objective evaluated inside RL
+    post-training (held-out interface perturbations cost a post-trained agent
+    ~25%; CIPR recovers 10.5% with no teacher signal) — a candidate repair for
+    the depreciation readout if the stage-9 f9tot dose confirms the failure is
+    binding-shaped. LeaveItOutBench (arXiv:2611.41768) adds the
+    absence-convention lever: unstated omission semantics are convention-guessed
+    (26.7-point gap; explicit rule tables repair +5.8/+6.7 without worked
+    examples) — the published form of stating the record-all convention our
+    synthetic schemas leave implicit. Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -1854,3 +1875,15 @@ sync).
     count curve (100→5,000 environments, LIBERO-Pro 11.07%→56.07%) — count,
     not profiles per spec. #E076 stays decisive, now with a verifier-quality
     covariate to co-report.
+    *Update (2026-12-27 afternoon tools pass — triage fold):* the nearest
+    #E076 shape yet is registered — ProgAgent (arXiv:2610.14774,
+    [tool-use-training.md](tool-use-training.md); full text read): verifiable
+    long-horizon task synthesis with environment-state difficulty scaling
+    (215 templates × four scales, retained only when a frontier model's pass
+    rate stays in (0, 0.8) at every scale — our banded filter applied
+    per-scale). It scales environment states rather than DB profiles per spec
+    at fixed spec count, and its RL stage is binary-reward with an SFT cold
+    start (off-limits under FULLY-RL); its context-rot diagnosis (DTC pass@8
+    0.95 → 0.42 as environment state scales, with context filtering learnable
+    in RL) is a measurable candidate for our late-episode breadth loss. #E076
+    stays decisive.

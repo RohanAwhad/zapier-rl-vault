@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-27
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (morning sync; stage-9 launch — #E086 exp089 REFUTED on both nine-blocks with a late-phase collapse, #E087 exp090 running, #E084 replicate queued)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — mechanism works, mix drags; s910 isolation slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
 ---
 
 # finance-rl — experiment register
@@ -437,3 +437,15 @@ E required content, F required record. Eval protocol and decision rules:
   protects; flat+ ⇒ the credit channel dominated. #E084's confirmation
   replicate stays queued behind the arms. Entry count stays 85; rows above
   resolve: #E086 DONE (REFUTED), #E087 RUNNING.
+- **2026-12-27 (afternoon):** #E087 mid-stage read — exp090 s832 r9m
+  **40.9% / 0.776 / 120.6** (single nine-block; pass −2.3 n.s. vs base
+  exp085 s780's 43.2; behind the retention arm's s832 +1.1 on the same
+  mix). The SCPO mechanism midread (steps 781-832): sign-flip share 63.6%
+  (gate 62.7%), read-step advantage −0.239 → −0.040 (~83% of the mispricing
+  recovered; offline predicted +0.007 — the live gap is the creditable-mass
+  share), 0 ordering violations — the credit works mechanically; it is not
+  converting to pass yet. Ops: exp090 was preempted at step 839 (spot lane);
+  the resume watcher resubmitted from s832 (~78 steps at ~10 min/step), so
+  the **s910 isolation read slips to ~09:00-11:00 UTC Dec 28**; cycle 6
+  opens then. #E084's r9c replicate stays queued. Entry count stays 85;
+  rows above: #E087 RUNNING (mid-stage read in, endpoint pending).
