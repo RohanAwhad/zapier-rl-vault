@@ -34,6 +34,9 @@ latter full-text-verified), and the last one, ingested in the overnight pass on 
 and the last one, ingested in the morning pass on 2026-12-27 (a live-priority search find:
 per-sample exposure-balanced data organization, the nearest published form of epoch-exposure
 control, abstract-verified);
+and the last one, ingested in the evening pass on 2026-12-27 (a search find on the same
+gap: filter-induced update-mixture drift under dynamic sampling, with an inverse-acceptance
+target-allocation controller, abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1214,6 +1217,44 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   no numbers, scale, or benchmarks. Family-size-keyed exposure caps, late-phase data rotation,
   and tail-of-stage replay-share scheduling remain unpublished (dated nulls below).
 
+### Gradient Eligibility Is Not Learning Utility: Hidden Curricula in Vision-Language RL (arXiv:2612.09666, 2026)
+
+- **Takeaway:** Formalizes how zero-variance handling silently reallocates training exposure.
+  In GRPO with binary rewards, "only mixed groups containing both correct and incorrect
+  responses provide a relative correctness signal", and dynamic sampling keeps them — so
+  "queries that keep producing mixed groups accumulate more updates, creating a hidden
+  curriculum that can shift the task mixture used for updates even when the nominal data
+  mixture stays fixed". Predicts this persistence before RL via *response demand* — "the
+  median thinking-token length from a fixed probe VLM" — which "predicts persistence beyond
+  the target model's initial success rate". Persistence is not value: in matched three-seed
+  interventions on Qwen3-VL-2B-Thinking, high-demand pools "consume 1.68-2.12 times as many
+  generated tokens as low-demand pools at the same update budget", yet low-demand training
+  "yields 2.17 percentage points greater held-out pass@1 gains". The repair makes allocation
+  an explicit choice: "a lightweight inverse-acceptance controller that adjusts sampling
+  using past acceptance rates, without changing the filter", reducing "deviation from a
+  chosen target allocation by 55-62% across three seeds at comparable generation cost"; the
+  demand-persistence pattern reproduces across Qwen and MiMo-VL families at 2B-7B (abstract;
+  extended version of papers accepted to the VLM4RWD and Pre to Post workshops at NeurIPS
+  2026).
+- **Applies to us?** **Direct for the exposure gap — the second published allocation
+  mechanism, and controlled evidence that maldistribution is net-harmful, not merely
+  inefficient.** SDO (entry above) balances exposure under the sampler; this shows the
+  *filter* is also an exposure lever: any acceptance-rate filter — dynamic sampling, or the
+  pre-registered binary-pass-keyed zero-advantage filter (arXiv:2609.13866,
+  agentic-rl-methods note) — concentrates updates on persistent rows at fixed nominal mix.
+  Two consequences for the stage-10 ledger: count *update* shares (post-filter), not nominal
+  sampling shares, or the ledger misreads where training actually went; and the
+  low-demand-beats-high-demand result is published single-turn support for the stage-9
+  collapse read (small flip9 families at ~8.7/~16 epochs) — over-exposure shows up as a
+  capability regression, not just wasted compute. The inverse-acceptance controller is the
+  cheapest published guard: a per-row acceptance ledger steering sampling back toward the
+  target mix, no filter change, no extra rollouts at comparable generation cost; response
+  demand is the free pre-RL forecast of which rows will eat the budget (its probe is
+  thinking-token length; our analog is a rollout-length probe). Boundaries that keep the
+  design ours: per-query, not per-family; binary rewards, single-turn thinking tasks, 2B-7B
+  VLMs; no family-size keying, no late-phase rotation, no tail-of-stage dose scheduling
+  (dated nulls below).
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1510,6 +1551,8 @@ entry stays in the synthetic-data note.)
   *(2026-12-27 overnight: re-searched staged/data-refresh designs — dated null; ResearchTree
   stays the nearest controlled ablation, and the restart-control arm at multi-turn partial
   credit remains ours.)*
+  *(2026-12-27 evening: re-searched — dated null again; the newest curriculum postings are
+  single-pool, self-evolving, or teacher-guided designs, and ResearchTree stays nearest.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1532,6 +1575,8 @@ entry stays in the synthetic-data note.)
   rewards; nothing bands by partial-credit statistics.)*
   *(2026-12-27 overnight: re-searched — dated null; still nothing bands or filters by
   partial-credit statistics.)*
+  *(2026-12-27 evening: re-searched — dated null; the newest curriculum postings train
+  under binary, rubric, or LLM-judged rewards.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -1580,6 +1625,15 @@ entry stays in the synthetic-data note.)
   dated null on all but SDO's per-sample form. The family-size-keyed exposure budget a
   stage-10 redesign needs stays locally novel; per-row/per-family participation counts are the
   free instrument, loggable from mix assembly.)*
+  *(2026-12-27 evening pass: re-searched exposure/allocation control — one genuine
+  addition (arXiv:2612.09666, entry above): the filter-induced form of the drift
+  (zero-variance handling concentrates updates on persistent rows "even when the nominal
+  data mixture stays fixed"), a pre-RL persistence predictor (response demand), and an
+  inverse-acceptance controller that holds the post-filter update mixture to a chosen
+  target allocation (55-62% deviation reduction at comparable generation cost). It is
+  per-query and binary-reward, so family-size-keyed budgets, late-phase rotation, and
+  tail-of-stage replay-share scheduling remain unpublished and the family-keyed design
+  stays locally novel.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1757,5 +1811,22 @@ entry stays in the synthetic-data note.)
   (2511.14045, RLVR membership auditing), DisCO (2505.12366, GRPO difficulty bias). Dated
   nulls: family-size-keyed exposure budgets, late-phase data rotation, tail-of-stage
   replay-share scheduling.)*
+  *(2026-12-27 evening pass: the one new entry (arXiv:2612.09666) is abstract-verified
+  (listing + abstract page); caveats — extended NeurIPS 2026 workshop paper, VLM domain,
+  binary rewards, three seeds, one group. Search hygiene: Generative Curriculum Learning
+  (2612.04319) left unregistered — writes the progression into synthetic pretraining data
+  (SFT), the authoring-time-progression idea already registered via TRUSTEE; Unlocking the
+  Unsolvable (2609.13997) left unregistered — teacher partial-trace curriculum is
+  demonstration-shaped content excluded under the hint ruling, and its monotone-to-unguided
+  withdrawal is confirmatory to CGS/SKILL0; PGB (2610.25704), ClosedLoopGaussian
+  (2610.39056), and MGE-PO (2610.23245) left unregistered — cadence-estimator family
+  members confirmatory to the registered set (gradient-clustered units, probe-paced band
+  adjustment, entropy-keyed question weighting); VSR (2610.15888) left unregistered —
+  variance-optimal allocation over replayed prefixes, the state-granularity form of the
+  registered PACE-style partial-rollout pool, at toy-agent scale; KuaFu-Credit
+  (2612.01942) left unregistered — turn-level credit with a penalty-weight curriculum,
+  agentic-rl-methods territory; MTA-Zero (2610.33799), QbQ (2608.01522), and LURE
+  (2608.21871) left unregistered — self-evolving task generation, excluded under the
+  fixed-author constraint.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
