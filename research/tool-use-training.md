@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -93,6 +93,16 @@ All new items were verified against their arXiv abstract pages on
 4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
 breadth-retention coupling, recovery-at-our-scale — returned nothing
 again; dated nulls in the gaps.
+
+Ingestion pass 10 (2026-12-27, early morning): null pass — no entries added; the
+note holds at 49. Three search rounds (fresh tool-calling training postings;
+breadth/diversity objectives; implicit-constraint, credit, and recovery training)
+plus a last-14-days agent-paper aggregator listing (updated 2026-12-24) returned
+only items already registered in this note or cross-registered elsewhere; two
+off-lens finds were left unregistered with routing reasons in the gaps. The dated
+opens — channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
 
 ## Papers
 
@@ -1781,3 +1791,24 @@ again; dated nulls in the gaps.
   generalization study (arXiv:2612.32402) and a world-model-reading
   paper (arXiv:2611.34656) are off-lens for formats, parsers, schema
   conditioning, and reward granularity.
+- **Pass-10 remainder (2026-12-27, early morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (nearest
+  unchanged from pass 9: AOVO/SPaRK/DoF; Randomized Objectives remains
+  bandit/reasoning-only); RL training of pointer-following allusion-reading
+  (ImpRIF remains nearest — instruction-internal, not pointer-following;
+  TTExplore stays the environment-side nearest); any breadth mechanism tied
+  to retention across stage transitions; interruption- or execution-error
+  recovery inside a partial-credit multi-turn agent at small scale
+  (Fission-GRPO remains the nearest published instance; TRIAL's model scales
+  still unread). Searched and left unregistered (both abstract pages fetched
+  2026-12-27): Reward as An Agent (arXiv:2606.19990, 2026 —
+  embodied-world-model RL; its DynDiff-GRPO "explicitly expands action-space
+  exploration" with reward hacking held at bay by an agentic verifier, a
+  breadth-objective datapoint for the diversification menu in
+  [reward-design.md](reward-design.md), but no tools/formats/schema content)
+  and Hydra (arXiv:2612.35149, 2026 — asynchronous multi-agent RL systems
+  for web-research agents from a 321B GLM-5.3-Flash base; the
+  tied-rollout-group filtering fragment routes to the async-RL cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md) and the GLM-lineage recipe
+  datapoint to [glm-qwen-recipes.md](glm-qwen-recipes.md) — systems scale,
+  nothing here for formats/parsers/schemas/reward granularity).
