@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-26
+last_ingested: 2026-12-27
 seed: private loop literature note
 ---
 
@@ -51,6 +51,15 @@ entries marked **(new, evening 2026-12-26)** — ToolVerse's HTML was read for t
 equations, the rest are abstract-verified; its searches prioritized the #E087 offline gate
 (step-credit readouts, advantage diagnostics) and the #E084 adapter-averaging pilot (two
 compact registry entries).
+A ninth pass (2026-12-27 overnight) handled the routed async-RL systems lead (arXiv:2612.39594,
+fetched and verified at abstract level, with the agentic arm, queueing relation, and collapse
+diagnostics read from the full text) and added the three entries marked **(new, overnight
+2026-12-27)**: the async throughput/staleness mechanics, EG-GRPO (annotation-derived step
+credit), and CrEST (routed here from tool-use-training.md's compact registry, which flagged
+its privileged self-teacher for a constraint ruling). Its searches prioritized exp090's
+training-time readouts; the reward-side find (a Qwen3-4B monitor-intervention study) is
+registered in reward-design.md, and a BetaPRM pointer for the replay-bank sizing question is
+recorded in the gaps below.
 
 ## Papers
 
@@ -608,6 +617,58 @@ compact registry entries).
   study list, not the config list, until its keying is task-outcome-based. Caveats:
   multimodal reasoning (not agents), five authors, no dominance across settings.
 
+### EG-GRPO — Evidence-Guided Step-level Credit Assignment for Deep Search Agents ([arXiv:2610.25269](https://arxiv.org/abs/2610.25269), 2026) (new, overnight 2026-12-27)
+
+- **Takeaway:** Step-level supervision "derived ... from the evidence annotations available
+  in synthetic deep search data": EG-GRPO "identifies the first supporting citation for each
+  required evidence claim and uses the newly acquired evidence to construct step-level
+  process rewards," represents accumulated evidence "as an evolving knowledge state,"
+  performs "state-conditioned relative advantage estimation," and "combines the resulting
+  step-level signal with the standard trajectory-level outcome advantage." Across "five
+  challenging deep search benchmarks" it "generally outperforms standard GRPO and existing
+  reward-enhanced and step-level RL baselines across different model scales" — "task-grounded
+  evidence annotations can provide effective process supervision for credit assignment in
+  deep search RL."
+- **Applies to us?** Applies — a sixth published step-credit route, and the nearest published
+  marking source to our residual: the supervision comes from the synthetic task's own
+  ground-truth annotations, not a judge (DARS), a golden trace (TARA), a successful sibling
+  (SCPO), or counterfactual replay (CRR). Our assertion suite plus the deterministic mock
+  world provide exactly that channel — the first turn a check becomes true is the "first
+  supporting citation," and per-claim first-hit marking is the same single-use monotonic
+  logic SCPO's frontier implements. The grouping key is the second transfer: advantages are
+  conditioned on the accumulated-evidence state (which predicates are satisfied) rather than
+  on raw observation hashes, a coarser behavior-relevant key that may survive where #E078's
+  anchor states failed (surface states high-entropy from turn 1). Caveats: deep-search
+  domain (retrieval rather than stateful workflow assertions), model scales and
+  parameterization unstated in the abstract, requires evidence annotations in the training
+  data (true for us), and the step+outcome two-channel composition is exp090's shape — it
+  corroborates the design rather than extending it.
+
+### CrEST — Teach the Magnitude, Not the Direction: Verifier-Anchored Credit Assignment for Multi-Turn Multi-Step LLM Agents ([arXiv:2608.13179](https://arxiv.org/abs/2608.13179), 2026) (new, overnight 2026-12-27; routed from tool-use-training.md)
+
+- **Takeaway:** RLVR's "trajectory-level credit assignment conflates heterogeneous per-turn
+  outcomes into a single reward signal," while on-policy distillation "uses a teacher-defined
+  token-level objective and can be prone to gradient concentration collapse." CrEST "anchors
+  each sampled token's scalar advantage sign to verified rewards while incorporating dense
+  magnitude signals from a privileged self-teacher," resolving credit at two levels:
+  "turn-segmented verified advantages address inter-turn dilution, while entropy-gated
+  self-teacher modulation refines intra-turn token contributions." On BFCL V3 and
+  WildToolBench it "consistently outperforms both RL and distillation baselines across two
+  model scales, with the largest gains on long-trajectory and strict session-level metrics"
+  — "the teacher's role in policy optimization can be reduced from determining token-level
+  reinforcement or suppression to modulating update magnitudes," keeping verifier rewards as
+  the training objective.
+- **Applies to us?** Partially, split by half. The verifier-anchored turn segmentation (sign
+  from verified rewards, objective unchanged) is the legal half and a published instance of
+  exp090's step-channel shape on tool-use benchmarks — verifier-referenced where TARA is
+  golden-trace-referenced, so a valid alternative path can still earn credit. The magnitude
+  channel is the constraint-banned pole (privileged self-teacher; the AgentOPSD/iStar ruling
+  family), registered as the pole we cannot use — but its framing is CreditBench's magnitude
+  result turned into a design rule: teachers may modulate sizes, never direction, and since
+  our executable marking recovers sign *and* magnitude, the paper is another argument that
+  the constraint-clean path is also the empirically stronger one. Caveats: the self-teacher
+  core needs the standing ruling; parameterization unstated in the abstract.
+
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
 - **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
@@ -804,6 +865,47 @@ compact registry entries).
   asymmetry: if hard tasks need more exploration than the cap allows, the cap itself becomes the
   ceiling; consider a turn-cap curriculum (relaxing for hard sources) before or alongside
   cap-shaped rewards.
+
+### Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness ([arXiv:2612.39594](https://arxiv.org/abs/2612.39594), 2026) (new, overnight 2026-12-27)
+
+- **Takeaway:** Systems/mechanics paper for disaggregated async RL: the train:rollout node
+  ratio "shifts execution between train-bound and rollout-bound regimes and determines step
+  time and staleness via a steady-state queueing relation" — expected training-data staleness
+  `E[S] ≈ h + C/λ + Q/λ` (in-flight plus queued prompt groups over per-step consumption),
+  validated across 59 reasoning RL runs (Qwen3-4B, Qwen3-30B-A3B) and multi-turn agentic RL
+  (SWE tasks, Nemotron-3.5-Lightning-30B-A3B on a 16-node GB200 cluster). Findings: balancing
+  the node ratio over a train-bound allocation improves steady-state update throughput
+  1.80–2.15×, 300-step wall-clock 1.70–2.11×, and time-to-target AIME accuracy 1.47–2.24× at
+  comparable or higher accuracy (staleness ~2–3 on the rollout-bound side of the balance
+  point); all eight observed collapses occur under train-bound allocations above staleness 15
+  (8 of 15 runs above 15 collapse, 0 of 44 below); "sample-level loss maintains stability at
+  higher staleness than token-level loss" (at staleness 15.9 on Qwen3-4B: 59.8% AIME vs
+  0.0%); and "train–rollout log-probability mismatch normalized by each run's early-step
+  mean anticipates every collapse before training reward declines" — a 2× early-step
+  threshold fires a median 46.5 steps before training reward halves (AUROC 0.89–0.90 in the
+  high-staleness regime where staleness alone degrades to 0.54–0.76), while the
+  truncated-response fraction is a late symptom (0.01–0.20 before collapse, 0.96–1.00 in the
+  final ten steps). In the agentic arm, "higher in-flight concurrency raises empty-buffer
+  staleness": long, high-variance trajectories need a larger concurrency-to-batch ratio,
+  inflating the pre-queue term even when rollout-bound. Recommendation: balance the node
+  ratio first, then set W_max as an upper bound on staleness.
+- **Applies to us?** Yes — the methods half of the routed lead, judged against our async
+  setup (async rollouts, trainer colocated on a single shared node, 25-turn episodes). Three
+  pieces transfer. (a) The empty-buffer staleness formula `E[S] ≈ h + C/B` prices our regime:
+  our episodes are exactly the long, high-variance trajectories the paper says force a high
+  concurrency-to-batch ratio, so pre-queue staleness is the quantity to log beside our
+  already-conservative off-policy caps — and the queueing relation says buffer occupancy, not
+  the staleness bound, is what actually determines it. (b) The early-step-normalized
+  train–rollout logprob-mismatch monitor is a free, live readout for exp090's mid-stage read:
+  computable from trainer logs, fires before training-reward decline, and complements the
+  first-few-updates hack watch (arXiv:2612.10167, reward-design.md) on the stability axis;
+  truncation-share monitoring is explicitly a late signal, so it should not be our collapse
+  tripwire. (c) The loss-aggregation finding (sample-level tolerates higher staleness than
+  token-level) is a config check for any arm that loosens the async caps. Not ours: the MoE
+  Rollout Routing Replay material (dense 4B) and the multi-node ratio dial itself (though the
+  regime analysis still applies to rollout-worker counts). Caveats: clusters far larger than
+  ours, the agentic arm is systems-level only (no eval), staleness conventions documented in
+  the paper's appendices.
 
 ### Kimi line — K2 / K2.5 (PARL) / K3 / Kimi-Researcher (arXiv:2507.20534, 2602.02276, 2607.24653; Kimi-Researcher project page, 2025–2026) (seed)
 
@@ -1237,6 +1339,16 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the replay-bank audit (arXiv:2608.19760: association ≠ ordering at finite replay
   budgets), and TACE (arXiv:2610.40250: the two-stage baselining/credit factorization
   with mean-one, sign-anchored token redistribution).
+  *(Overnight pass additions, 2026-12-27:)* the cluster gained its annotation-derived route
+  and its magnitude-pole articulation — EG-GRPO (arXiv:2610.25269) derives step credit from
+  the synthetic task's own evidence annotations (the nearest published marking source to our
+  assertion-state-diff) with evidence-state-conditioned advantages, and CrEST
+  (arXiv:2608.13179) keeps verifier rewards as the objective while relegating a privileged
+  self-teacher to magnitude modulation (constraint-banned core; the CreditBench
+  sign-vs-magnitude split made a design rule) — while the routed async-systems entry
+  (arXiv:2612.39594) contributes the infrastructure layer this note lacked: the queueing law
+  for training-data staleness and the early-step-normalized logprob-mismatch collapse monitor
+  exp090 can watch live.
 - **The zero-variance problem is attacked from three directions at once.** DAPO's dynamic sampling
   stops degenerate groups from consuming the batch (our logged zero-variance fraction is 21–34%);
   GiGPO plus partial credit keeps micro-advantage signal alive inside all-fail groups; VPR and
@@ -1330,8 +1442,22 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   shows rule-based turn marking exists only in golden-trace-referenced form (binary
   coverage, not signed progress predicates), leaving assertion-state-diff predicate
   marking ours. The LoRA × pc-anchor residual is unchanged.)*
+  *(Overnight 2026-12-27: exp090 (#E087's step-credit arm) is live from the exp085 s780
+  base — the composition residual is now under live test, not just designed. EG-GRPO
+  (arXiv:2610.25269, entry above) is the nearest published marking source (task-grounded
+  annotations) but touches neither LoRA nor a pc anchor, and CrEST (arXiv:2608.13179)
+  registers the verifier-sign/teacher-magnitude pole with the same residual. For the
+  replay-bank audit's second seeded replay pass: BetaPRM (arXiv:2605.15529, verified this
+  pass) fits a Beta belief over Monte-Carlo continuation counts via a Beta-Binomial
+  likelihood — candidate statistics for pricing continuations-per-arm before an ordering
+  readout is claimed; its PRM core is the constraint-gated family, so adopt the likelihood,
+  not the model.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
+  *(Overnight 2026-12-27: the async-staleness half is now partially digested —
+  arXiv:2612.39594 (entry above) names and positions AReaL, StreamRL, PipelineRL, and miles
+  and contributes the queueing relation; VerlTool and the persistent-state systems stay
+  open.)*
 - **Constraint rulings needed before building:** whether a frozen reference model used only as a
   value estimator (TRACE) or a skill-conditioned self-teacher (AgentOPSD) sits inside the
   no-distillation constraint; whether env-outcome-trained scorers (Math-Shepherd family) count as
