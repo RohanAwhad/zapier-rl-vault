@@ -985,6 +985,118 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   backbone), SFT + RL (not fully-RL), single-team report whose benchmark
   claims carry this family's grader-error caveats unread.
 
+### Explore More, Drift Less: Outcome-Only RL for Long-Horizon Interactive Agents — CANOPY (arXiv:2609.01245, 2026)
+
+- **Takeaway:** Argues that the "shared belief holds that outcome-only RL
+  soon hits a ceiling on small open models" is "an artifact of two failures
+  of common practice": *signal starvation* — "group-relative RL with sparse
+  outcome-only rewards yields a gradient only when a task's rollout group
+  mixes successes and failures, so under-scaled exploration silences exactly
+  the hardest, most instructive tasks" — and *policy drift* — "squeezing
+  many updates out of a small task pool degrades the policy itself, as an
+  unanchored objective lets the sampling distribution collapse exactly when
+  saturation has already made informative groups rare." CANOPY
+  (Coverage-ANchored On-PolicY RL) attacks both: "scale same-task
+  exploration until the natural signal reappears, keep every update
+  on-policy, KL-anchored, and confined to the agent's own action tokens,
+  then cash in an enlarged interaction budget at test time." On AppWorld,
+  "a Qwen3-14B policy trained with CANOPY through environment interaction
+  alone — without task-specific supervision, auxiliary credit signals, or
+  elaborate agent scaffolding — topped the public leaderboard (Feb. 2026;
+  Test-Normal TGC 86.9, Test-Challenge 67.6), and the same design
+  principles lift Qwen3.5-9B on SWE-bench Verified by 16.6 points";
+  "agentic RL alone thus internalizes long-horizon capability directly into
+  a small open model," with the training stack slated for open release.
+- **Applies to us?** High. Both named failures are our two named pain
+  points — deterministic zero-variance groups (signal starvation) and
+  search-breadth/entropy collapse from over-updating a fixed pool (policy
+  drift) — and the recipe answers on the exploration side rather than the
+  reward side: scale same-task exploration until groups mix instead of
+  filtering, re-banding, or densifying. AppWorld is a tool-agent benchmark
+  adjacent to our setting, which makes this the strongest published
+  "outcome-only suffices at small scale" datapoint for the pc-vs-binary
+  fork (gap below): binary terminal reward plus scaled exploration
+  internalized long-horizon capability at 14B. Caveats: 14B/9B bases sit
+  above our 4B; parameterization unstated in the abstract; the KL anchor
+  contradicts GLM-5's no-KL choice — a config fork, not a settled rule; and
+  we densify with partial credit exactly where CANOPY claims
+  sparsity-plus-exploration suffices, so the two recipes disagree on
+  mechanism while agreeing that unmixed groups carry no gradient.
+
+### MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning (arXiv:2612.27067, 2026)
+
+- **Takeaway:** A family of "fully open visual web agents at 2B, 4B, 9B, and
+  27B parameters that sits on the Pareto frontier of size and performance":
+  MolmoWeb2-27B "is competitive with GPT-6.2 Astra and Fable 5.2, reaching
+  75.3% on Online-Mind2Web and perfectly solving 46.0% of tasks on the
+  long-horizon Odysseys benchmark," while "MolmoWeb2-2B, the smallest
+  released web agent, needs 8GB of GPU memory and runs on consumer
+  hardware." Every recipe stage is analyzed: "training data, harness
+  design, supervised fine-tuning (SFT), reinforcement learning (RL), and
+  safety. RL on live websites drives the largest gains," with an
+  asynchronous loop whose "single-call LLM judge as reward makes each RL
+  step about 3x faster than the synchronous OpenWebRL loop it builds on."
+  "RL fixes the main failure modes of the SFT model: repetition loops drop
+  by up to 3.7x, and the agent finishes with an answer far more often
+  (64.7% to 84.2% on DeepShop) while requiring fewer steps. RL also brings
+  out behaviors SFT does not: the agent backtracks to recover from mistakes
+  and reasons 3-4x more per step, lifting the 27B model from 32.7% to 41.6%
+  on WebTailBench2." Safety is "cheap to add and robust to RL": "a small
+  amount of refusal data in SFT is enough for the 2B model to refuse 96.7%
+  of harmful tasks on WebTailBench-Refusals, and RL, which rewards task
+  success alone, lowers this rate only slightly." Models, intermediate
+  checkpoints, data, and code are released.
+- **Applies to us?** Medium-high. Not fully-RL and outside the tracked
+  lineages, but the most fully disclosed small-scale (2B-27B) agent recipe
+  in this register, with four lens-relevant findings: (a) RL repairing
+  exactly our flailing failure mode — repetition loops down up to 3.7x and
+  answer-finishing up ~20 points at fewer steps (our turn-cap flailing and
+  cap-share pain); (b) RL *increasing* per-step reasoning 3-4x and inducing
+  backtracking — counter-evidence that breadth/depth collapse is intrinsic
+  to agent RL; (c) refusal behavior trained in a supervised stage survives
+  outcome-only RL nearly intact — a published restraint-vs-completion
+  datapoint (restraint can be installed before RL and left largely
+  untouched by task-success rewards); (d) harness design as an explicit
+  recipe stage, echoing the harness-first-order line (FrogNano,
+  INTELLECT-4). Caveats: visual browser domain, LLM-judge reward rather
+  than executable assertions, SFT+RL pipeline (constraint-illegal as a
+  recipe), base models and parameterization not stated in the abstract.
+
+### Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents (arXiv:2612.35146, 2026)
+
+- **Takeaway:** Post-training open-weight vision-language models as robot-use
+  agents. Its baseline PEAR "trained a 27B vision-language model using
+  online reinforcement learning (RL) in simulation and demonstrated
+  zero-shot transfer to real robots," but "when we applied the same
+  approach to Qwen3.5-4B on LIBERO, the model succeeded in only 4 of 1,952
+  attempts, too few for a single policy update." Datum fixes the cold start
+  with SFT from simulator-state-scripted demonstrations — "neither human
+  demonstrations nor a stronger teacher model" — augmented "to help the
+  agent generalize across action representations and recover from execution
+  errors"; "SFT alone enabled Datum-4B to match PEAR-27B on LIBERO (74.3%
+  vs. 74.4% success) using about 1/880 of PEAR's estimated training compute
+  on this benchmark," with zero-shot real-robot transfer at largely
+  retained general capabilities. "Further online RL raised LIBERO success
+  to 80.6%, with the largest gains on multi-stage tasks that combined
+  familiar skills"; the closing finding: "online RL can improve the
+  reliability of skills learned from demonstrations, while acquiring new
+  skills from task rewards alone remains challenging."
+- **Applies to us?** Medium-high. The fully-RL family's first published
+  same-base failure boundary: our exact post-trained Qwen3.5-4B, under
+  outcome-only online RL in a domain where its sampled success is ~0
+  (4/1,952), produced no usable gradient — "too few for a single policy
+  update" — the q≈0 cold-start made concrete, with the published repair
+  (scripted demonstrations) constraint-illegal for us, which is exactly why
+  the stepping-stone/hint machinery owns that band instead. It bounds the
+  family's wins (DR-Tulu2, FrogNano, OpenFrogNano, Tmax): fully-RL works
+  where the base already samples nonzero success; at pass@k ≈ 0 it cannot
+  start. The RL-after-SFT reliability gain (+6.3, largest on multi-stage
+  tasks combining familiar skills) is the amplifier reading in robot form,
+  and it resolves the 2026-12-25 leftover in
+  [small-model-capacity.md](small-model-capacity.md) that had this paper's
+  primary source unlocated. Caveats: embodied VLM domain, binary success,
+  SFT-first recipe (banned), parameterization not stated in the abstract.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1147,6 +1259,28 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   weight-preserving harness swaps to co-training. Re-checks both null:
   Qwen3.5 text TR and Cascade-3 TR remain absent/pending.
 
+- **(2026-12-26 evening pass) The fully-RL family gains its first same-base
+  failure boundary, and its two failure modes get a recipe-level answer.**
+  Datum (arXiv:2612.35146) applies outcome-only online RL to our exact
+  post-trained Qwen3.5-4B in the robot domain and records 4 successes in
+  1,952 attempts — "too few for a single policy update" — so the family's
+  wins (DR-Tulu2, FrogNano, OpenFrogNano, Tmax) now carry a stated
+  boundary: fully-RL works where the base already samples nonzero success;
+  at q≈0 it cannot start, and the published repair (scripted demonstrations)
+  is constraint-illegal, leaving the stepping-stone/hint machinery as the
+  legal owner of that band. CANOPY (arXiv:2609.01245) names the same two
+  mechanisms as our pains — signal starvation (unmixed groups carry no
+  gradient) and policy drift (over-updating a small pool collapses the
+  sampling distribution) — and answers them exploration-side, topping the
+  AppWorld public leaderboard with outcome-only RL at Qwen3-14B: the
+  strongest "outcome-only suffices" datapoint for the pc-vs-binary fork.
+  MolmoWeb2 (arXiv:2612.27067) contributes the fully open 2B-27B agent
+  recipe with RL-side findings we track: repetition loops down up to 3.7x,
+  answer-finishing 64.7% → 84.2%, RL-induced backtracking with 3-4x more
+  per-step reasoning, and refusal behavior surviving outcome-only RL nearly
+  intact. Re-checks both null: the Qwen3.5 text TR and Cascade-3's TR
+  remain absent/pending.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1190,6 +1324,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first, 1,050 hits) — newest matches still all
   third-party; a "Qwen4" query likewise returns no first-party report (only
   third-party uses of Qwen4-35B-A3B / Qwen4-Max). Watch stays at minimal.
+  **Still absent as of 2026-12-26 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits) — the newest matches
+  remain all third-party uses of the models; watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1212,6 +1349,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   wrong, and the open reads narrow to Cascade-3's own curation/training
   detail plus full-text reads of the origin recipes' domain-ordering and
   regression-recovery mechanics.
+  **Re-checked (2026-12-26 evening pass; official page):** still pending —
+  the page still reads "A technical report with full details on our data
+  curation and model training will be released soon," verbatim.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1247,6 +1387,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   startup and over 6× memory overcommit in production." Still no K3.1 arXiv
   TR (API re-check; newest "Kimi K3" / "Moonshot AI" matches all
   third-party).
+  **Re-checked (2026-12-26 evening pass):** lineage re-search null — no new
+  first-party report beyond the registered set (Kimi K3 TR + K3.1 Pro blog,
+  DeepSeek V4 / V4.1-Flash TRs, GLM-5, and the Qwen4 repository's
+  Qwen3.8-Next architecture report); the K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1285,6 +1429,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   Qwen3.5-0.8B search agents with GRPO across three reward shapes × three seeds and
   finds the sparse exact-match reward worst at every seed, even on exact match itself;
   the pc-vs-binary ablation in a multi-tool partial-credit agent is still missing.)
+  (2026-12-26 evening pass: the exploration-side pole now has a recipe-level
+  anchor — CANOPY, arXiv:2609.01245, tops the AppWorld public leaderboard
+  with outcome-only RL at Qwen3-14B by scaling same-task exploration until
+  groups mix, with a Qwen3.5-9B transfer arm; the pc-vs-binary ablation in a
+  multi-tool partial-credit agent is still missing.)
 - LoRA replication of the fully-RL 4B recipes is unpublished (added 2026-12-24 evening
   pass). DR-Tulu2 and OpenFrogNano do not mention LoRA in what we read; the Nemotron
   LoRA paper is rank-32 on a 12B-active base. No published fully-RL recipe combines
@@ -1305,6 +1454,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   updated"), on a Qwen3.8-27B base; the new math recipe (arXiv:2612.32382)
   stays parameterization-silent. The curve still has exactly one LoRA point
   (rank-32, 12B-active) — our rank-16 sub-4B point stays alone.
+  **Update (2026-12-26 evening pass):** the three new entries (CANOPY
+  arXiv:2609.01245, MolmoWeb2 arXiv:2612.27067, Datum arXiv:2612.35146)
+  all leave parameterization unstated in their abstracts — the curve still
+  has exactly one LoRA point (rank-32, 12B-active), and our rank-16 sub-4B
+  point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
