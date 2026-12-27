@@ -58,8 +58,9 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-27 early-morning and midday architectures passes;
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
-2026-12-26 morning, afternoon, and night tools passes, and the 2026-12-27
-early-morning tools pass (null); prompt-optimization in the
+2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
+early-morning tools pass (null), and the 2026-12-27 afternoon tools pass;
+prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes, the
 2026-12-26 morning, afternoon, and night passes, and the 2026-12-27
 morning pass (null);
@@ -83,9 +84,9 @@ passes, the 2026-12-26 overnight, morning, and evening passes, and the
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), dynamic-rubric advantage redistribution (DRACO), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control, monitor-based intervention design with evasion/leakage trade-offs), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline, spurious-reward clipping-bias entropy mechanism (2512.16912), verifier-gap phenotypes under an exact process oracle, token-level entropy-flow balancing, clipping-free trust regions | 2026-12-27 | 43 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs, budget-distribution erosion countermeasures), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split (incl. 0.8-4B capacity-substitute pricing), diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure, date-artifact tokenization fragmentation), RL plumbing failure modes, headroom-gated GRPO nulls, sparse-policy-selection token-level mechanism, same-base 4B tool-agent RLVR proof-of-concept datapoints, small-models-as-explorers pass@k diversity; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-27 | 33 |
 | [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, fully-LLM-simulated environments (stateful-tool collapse, simulated-vs-rule-based verifier cross-checks) and stateful-DB rollout isolation, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-27 | 40 |
-| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition incl. learned tool-use reward models; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets, tool-aware trajectory curation incl. post-tool-call entropy-guided advantage reshaping); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap | 2026-12-27 | 49 |
+| [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition incl. learned tool-use reward models; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets, tool-aware trajectory curation incl. post-tool-call entropy-guided advantage reshaping); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap; programmatic-vs-direct tool-calling training (environment-state difficulty scaling, learned context filtering); interface-binding consistency regularization and absence-convention schema semantics | 2026-12-27 | 52 |
 
-Counting rule: "papers" is the number of full template entries per note (610 total;
+Counting rule: "papers" is the number of full template entries per note (613 total;
 the 2026-12-26 synthetic-data morning pass also reconciles a one-entry undercount the
 2026-12-25 afternoon pass introduced into this note's row; the 2026-12-26 distillation
 midday pass raises it from 543 with eight entries, the 2026-12-26 frontier-recipes
@@ -112,7 +113,8 @@ pass raises it from 595 with one entry, and the 2026-12-27 RL morning
 pass raises it from 596 with one entry, and the 2026-12-27 distillation midday pass
 raises it from 597 with seven entries, and the 2026-12-27 frontier-recipes
 midday pass raises it from 604 with two entries, and the 2026-12-27
-architectures midday pass raises it from 606 with four entries).
+architectures midday pass raises it from 606 with four entries, and the
+2026-12-27 afternoon tools pass raises it from 610 with three entries).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~24 adjacent
 papers one-line (seed + 2026-12-26 evening and 2026-12-27 morning passes),
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
@@ -701,7 +703,16 @@ release posts / repository documentation in
   execution errors by fissioning failed trajectories into diagnostic-feedback
   recovery instances (Qwen3-8B: BFCL v4 Multi-Turn +4.0 overall, up to +17.4
   on τ-bench); recovery training inside a partial-credit multi-turn agent at
-  small scale stays unpublished. Carried by [tool-use-training.md](tool-use-training.md) and
+  small scale stays unpublished. *Update (2026-12-27 afternoon tools pass,
+  tools note):* the interface axis now includes the calling paradigm itself —
+  PTC-trained models beat DTC-trained models under both evaluation
+  interfaces, and a uniform programmatic action space beat a hybrid one
+  (ProgAgent, arXiv:2610.14774) — plus two schema-side levers: absence
+  semantics are convention-guessed when unstated (26.7-point gap; rule tables
+  repair +39.8 points without examples, LeaveItOutBench, arXiv:2611.41768),
+  and interface binding has a generalizing repair (cross-interface
+  consistency regularization inside RL post-training, CIPR, arXiv:2610.20576).
+  Carried by [tool-use-training.md](tool-use-training.md) and
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
 - **Prompt-level optimization is a proxy objective: in-distribution gains are cheap,
   and transfer to a held-out real benchmark fails unless the protocol meets named

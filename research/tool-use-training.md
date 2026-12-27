@@ -104,6 +104,27 @@ opens — channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
 training of pointer-following allusion-reading, breadth-retention coupling,
 recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
 
+Ingestion pass 11 (2026-12-27, afternoon): +3 entries marked **(new)** — the
+routed lead ProgAgent (programmatic tool calling as a training paradigm:
+verifiable long-horizon task synthesis with environment-state difficulty
+scaling, a persistent-kernel PTC runtime, cold-start SFT then binary-reward
+RL; 215 tasks × four scales; PTC-trained beats DTC-trained under both
+evaluation interfaces), CIPR (cross-interface consistency regularization —
+the interface-binding repair that generalizes beyond the training interface
+distribution, evaluated inside RL post-training), and LeaveItOutBench
+(absence conventions in stateful tool use — unstated omission semantics cost
+26.7 points; explicit rule tables repair them without worked examples). Two
+compact registrations added in the gaps — T-Lens (label-free inference-time
+tool-call withholding) and STIR (state-guided trajectory repair;
+teacher-diagnosis caveat). Three arXiv search rounds (recent function-calling
+postings; recent tool-use RL postings; a targeted breadth/diversity sweep).
+All new items were verified against their arXiv abstract pages on 2026-12-27;
+ProgAgent's full text was also read. The dated opens — channel-breadth as an
+explicit objective at 4B/LoRA/partial-credit, RL training of
+pointer-following allusion-reading, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again; dated nulls and routing
+reasons in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -1035,6 +1056,80 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   protocol, and chains change rollout economics (at most two attempts per
   chain in training).
 
+### ProgAgent: Learning Tool Orchestration through Programmatic Training (arXiv:2610.14774, 2026) (new)
+
+- **Takeaway:** Direct Tool Calling (DTC) has tool responses "accumulate in
+  the model context, which can lead to context rot and orchestration
+  breakdown"; Programmatic Tool Calling (PTC) "invokes tools through
+  executable code and stores intermediate results in runtime variables rather
+  than appending them to the context." ProgAgent is a full PTC training stack
+  — a pipeline synthesizing verifiable long-horizon tasks, a persistent-kernel
+  PTC runtime, and a two-stage recipe (cold-start SFT on teacher trajectories,
+  then RL with binary verifier rewards). "Using only 215 tasks instantiated at
+  four environment scales," ProgAgent beats comparable-size baselines on four
+  benchmarks; "on LOCA-bench, ProgAgent-14B achieves a 30.7% pass rate at a
+  64k-token environment state, where these baselines score zero," and
+  cross-harness experiments show "PTC-trained models outperform DTC-trained
+  models under both evaluation interfaces."
+- **Applies to us?** Partially — the recipe is off-limits under FULLY-RL (SFT
+  cold start; Qwen3-8B/14B full-parameter thinking mode, binary verifier
+  rewards) and the format is off-format for our benchmark (structured calls
+  through a fixed parser — the Tool-R1/NLT ruling), but four fragments
+  transfer. (a) Environment-state scaling as a controllable difficulty axis:
+  instruction, task logic, and tool schemas stay fixed while the environment
+  state roughly doubles per level (v0-v3), with tasks retained only when a
+  frontier model's pass rate stays in (0, 0.8) at *every* scale — our banded
+  filter applied per-scale, and the nearest published shape for the
+  profiles-per-spec axis (215 templates → 860 instances), though not a
+  controlled S-vs-new-specs ablation. (b) Context rot is a named,
+  interface-controlled long-horizon failure mechanism — a frontier model's
+  DTC pass@8 falls 0.95 → 0.42 as the environment state scales v0→v3 while
+  its PTC pass@8 stays above 0.90 — and context filtering is *learnable*:
+  tool-output tokens entering context fell during RL under PTC (26.2k →
+  22.5k) while staying near 30k under DTC. A diagnosis for our late-episode
+  breadth loss and carrier failures (decisive observations rotting under
+  accumulated output) that we can measure but not adopt, since our interface
+  is fixed. (c) Action-space uniformity: PTC training beat Hybrid (PTC+DTC)
+  training, and trained baselines handed the PTC interface at eval score near
+  zero — interface coverage must be trained, Action-Space Shaping's rule at
+  the paradigm scale. (d) Explicit error semantics are load-bearing:
+  disabling the conversion of server errors into tool exceptions lowered pass
+  rates — published ablation support for ToolRLA's runtime-validation layer
+  and the empty-success repair (make failure legible). Full text read
+  2026-12-27; single-version v1; eval suites are MCP/long-horizon benchmarks,
+  not partial-credit finance.
+
+### One Task, Many Interfaces: Simple Cross-Interface Consistency Training Improves LLM Agent Robustness (CIPR) (arXiv:2610.20576, 2026) (new)
+
+- **Takeaway:** "Post-training binds the competence of an LLM agent to the
+  interface it was trained on," and semantics-preserving perturbations such as
+  "renaming an action or changing the notation" leave the task unchanged yet
+  degrade the agent. Interface randomization "only broadens this dependence
+  from a single interface to the training interface distribution, so
+  out-of-distribution perturbations still degrade the agent." CIPR is a
+  self-supervised objective that "replaces action names with uninformative
+  identifiers and presents each training sample under two interfaces in which
+  equivalent actions are identified by construction," penalizing the KL
+  divergence between the induced action distributions. Evaluated "in both
+  supervised and reinforcement-learning post-training"; "on agentic function
+  calling, held-out interface perturbations reduce the accuracy of a
+  post-trained agent by nearly 25%, and CIPR recovers 10.5% while leaving
+  accuracy on the unchanged interface intact."
+- **Applies to us?** Directly — the repair side this note's interface cluster
+  lacked: Action-Space Shaping measured schema-variant sensitivity and set the
+  coverage rule ("training repairs a schema variant only when that variant
+  appears in the training data"); CIPR supplies the generalization mechanism —
+  consistency across two constructed interfaces beats coverage-by-randomization
+  on OOD perturbations, inside RL post-training, with no teacher signal
+  (constraint-legal in shape). Two local hooks: the pending schema
+  naming/factoring ablation gains a treatment arm (randomized coverage vs
+  CIPR-style consistency), and the content-surface binding cluster
+  (cross-registered in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md))
+  gains a candidate training-side complement. Caveats: the abstract leaves
+  model scale and RL algorithm unstated; the headline numbers come from one
+  agentic-function-calling domain; full text unread.
+
 ### From Reward Engineering to Data-Centric Reinforcement Learning for Effective Agentic Visual Tool Use (AOVO) (arXiv:2611.28558, 2026) (new)
 
 - **Takeaway:** Tool-use RL methods "often rely on call-contingent rewards to
@@ -1085,6 +1180,33 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   the environment executes — otherwise the policy optimizes one grammar while the
   executor reads another. Their parse-once-then-normalize recommendation is the
   right shape for our reward pipeline.
+
+### Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use (LeaveItOutBench) (arXiv:2611.41768, 2026; FAST workshop, NeurIPS 2026) (new)
+
+- **Takeaway:** "When a tool updates a record, leaving a field out can keep it
+  unchanged or reset it to a default." LeaveItOutBench scores "the full state
+  after the call," distinguishing "stored values from inherited defaults";
+  each task pair "changes one update rule for the same request, schema and
+  target state," so "when the tool description leaves the rule unstated, both
+  tasks use the same prompt." Across "five pre-registered models and 120
+  held-out task families, exact accuracy was 76.2% under conventional rules
+  and 49.5% under reversed rules, a gap of 26.7 points" — and on the 32
+  omission families, "76.9% when omission kept the field unchanged and 3.8%
+  when it reset the field to a default." "Defining the operations and adding a
+  rule table raised accuracy under reversed rules by 39.8 percentage points
+  without worked examples."
+- **Applies to us?** Directly — the schema-conditioning sibling of IFEval-FC:
+  format rules inside parameter descriptions are violated; absence semantics
+  are *convention-guessed* when unstated, and the guess follows the default
+  convention rather than the task. Two actions: audit our synthetic task
+  schemas for implicit omission/empty/null semantics (stateful update tools
+  carry exactly this ambiguity, and a convention-guess that happens to match
+  the training data would read as competence while being luck), and adopt rule
+  tables in generator-side tool descriptions — the zero-training repair,
+  echoing TSCG (the Qwen3-14B follow-up finds interfaces with explicit
+  operations beat full documentation +5.8/+6.7, under a pre-registered
+  eight-point bar). Caveats: single-turn JSON-call-as-text, two-author
+  workshop paper, models write one call rather than run 25-turn episodes.
 
 ### AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization (EGPO) (arXiv:2612.12533, 2026) (new)
 
@@ -1279,6 +1401,14 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   epoch-timestamp bugs the first suspicion should move from "policy can't decode
   timestamps" toward "schema/description rendering and format-instruction
   salience" — testable with a zero-training schema-rendering ablation.
+  *Update (pass 11):* the format axis extends three ways — the calling
+  paradigm itself is trainable (ProgAgent: PTC training beats DTC training
+  under both evaluation interfaces; a uniform action space beats a hybrid
+  one), absence semantics are convention-guessed when unstated
+  (LeaveItOutBench: 26.7-point conventional-vs-reversed gap, rule tables
+  +39.8 points without examples), and interface binding has a generalizing
+  repair (CIPR: cross-interface KL consistency recovers 10.5 of ~25
+  perturbation-lost points inside RL post-training).
 - **Restraint is reward-tunable, but the literature is biased against us.** OTC-PO
   proves call-count behavior moves with reward (−68.3% calls at unchanged
   accuracy) — but every paper in this set either ignores or penalizes exploration
@@ -1590,6 +1720,11 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   operators plus the training-coverage result. The right local test now spans
   JSON-schema vs. compiled text vs. enriched descriptions × varied naming ×
   varied factoring.
+  **Update (2026-12-27, pass 11):** LeaveItOutBench (full entry above) adds
+  absence semantics to the design space — explicit rule tables beat full
+  prose documentation (+5.8/+6.7 on Qwen3-14B, under a pre-registered
+  eight-point bar), so the description axis should span prose vs rule-table,
+  and synthetic tool schemas should state omission semantics explicitly.
 - **Full-text queue: cleared (2026-12-24, pass 3).** All five pending reads are
   done — 2606.00135 (techniques named: online pre-rollout filtering,
   variance-aware down-sampling), ToolMaster (trial credit: no separate reward,
@@ -1712,6 +1847,30 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   is program-writing agents with no tools or partial credit; belongs with
   the hint-dosage cluster in
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), not here.
+- **T-Lens registered compact (2026-12-27, pass 11):** Explainable Tool-Call
+  Withholding Beyond Uncertainty (arXiv:2611.41747, 2026) — "uncertainty
+  alone is insufficient to prevent many inappropriate calls"; T-Lens reads
+  applicability (necessity/compatibility) and U-Space uncertainty from hidden
+  states plus output entropy and "withholds inappropriate tool calls before
+  they run," label- and training-free: it "stops 52% of inappropriate calls at
+  a 5% false positive rate" on BFCL (vs "at most 37%" for label-free
+  baselines), transferring to RelyToolBench and MetaTool. The inference-time
+  restraint instrument beside ParamBench's probe-guided reranking —
+  constraint-legal, no training change; kept compact here because the
+  training-side restraint cluster lives in [reward-design.md](reward-design.md).
+- **STIR registered compact (2026-12-27, pass 11), recovery cluster:**
+  State-Guided Trajectory Intervention and Repair (arXiv:2612.26329, 2026) —
+  in agentic RL, "all-failure groups provide no binary reward contrast and
+  sparse-success groups offer few positive examples"; STIR uses structured
+  execution evidence for "teacher diagnosis, checked sandbox reentry, and
+  student-generated correction," replaces failed slots in sparse-success
+  groups (sparse-only variant), and adds "shared-hint groups for all-zero
+  groups" — a composition also relevant to the granted hint arm. Qwen3-14B
+  reaches 20.4% SWE-bench Verified vs 17.0% for GRPO. The fifth
+  recovery-family member (with TRIAL/Bench2Robust/FC-SWE/Fission-GRPO), but
+  the diagnosis comes from a teacher model (ICRL-class constraint ruling) and
+  it is 14B/SWE/binary-reward — recovery inside a 25-turn partial-credit
+  agent at small scale stays unpublished.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -1812,3 +1971,39 @@ recovery-at-our-scale — returned nothing again; dated nulls in the gaps.
   [agentic-rl-methods.md](agentic-rl-methods.md) and the GLM-lineage recipe
   datapoint to [glm-qwen-recipes.md](glm-qwen-recipes.md) — systems scale,
   nothing here for formats/parsers/schemas/reward granularity).
+- **Pass-11 remainder (2026-12-27, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted diversity sweep of recent arXiv listings for "tool
+  diversity"/"diverse tool use" surfaced no new objective-design paper;
+  nearest unchanged from pass 10: AOVO/SPaRK/DoF; Randomized Objectives
+  stays bandit/reasoning-only); RL training of pointer-following
+  allusion-reading (ImpRIF/TTExplore remain nearest); any breadth mechanism
+  tied to retention across stage transitions; interruption- or
+  execution-error recovery inside a partial-credit multi-turn agent at small
+  scale (STIR, compact above, is the new nearest but teacher-diagnosis-based;
+  Fission-GRPO stays the nearest RL-native instance; TRIAL's model scales
+  still unread). Searched and left unregistered with routing reasons: GEMTA
+  (arXiv:2612.24136 — manifold-geometry-modulated turn-level advantages for
+  multi-turn tool use; belongs with the credit-assignment cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md)), ECHO (arXiv:2610.16027 —
+  responsibility-aware credit assignment at 4B/8B tool-use scale with a
+  frozen judge; same cluster, same constraint ruling), MORL
+  (arXiv:2612.24687 — multi-orchestration RL over per-orchestration GRPO
+  groups with D-UCB selection; harness/orchestration diversity routes to the
+  synthetic-data pass), the on-policy-distillation gradient-concentration
+  analysis (arXiv:2612.40441 — top 5% of tokens by gradient norm carry over
+  90% of the net projection; routes to the distillation pass), ALET
+  (arXiv:2612.39880 — Turkish function-calling eval built on paired
+  uncertainty and repeat variability; routes to the benchmarks pass), the
+  cross-agent pass_X@k estimator (arXiv:2611.08666 — debugger-vs-bash SWE
+  agents; its unbiased cross-agent pass@k routes to the benchmarks pass),
+  CCTU (arXiv:2603.15309 — tool use under twelve explicit constraint
+  categories with step-level validation, no model above 20% under strict
+  adherence; a benchmarks-pass item), and SchemaShield-Lite
+  (arXiv:2610.23342 — training-free validation-and-repair for interface
+  drift; our eval interface is fixed, and the runtime-validation fragment is
+  already registered via ToolRLA). The on-the-job tool-use learning
+  measurement (arXiv:2612.28037) surfaced again and is already
+  cross-registered in [small-model-capacity.md](small-model-capacity.md) —
+  not re-added; likewise TRIAL, TIO, TRUST, ARG, CreditBench, FOLIA, DFAR,
+  and InScribe.
