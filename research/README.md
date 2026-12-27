@@ -45,7 +45,8 @@ landscape, midday, and evening passes, in the midday and evening landscape
 re-checks, and in the 2026-12-26 methodology and landscape passes, the
 midday methodology and landscape re-checks (null), the 2026-12-26
 evening methodology pass, the 2026-12-26 evening landscape pass, the
-2026-12-27 early-morning methodology pass, and the 2026-12-27 landscape pass;
+2026-12-27 early-morning methodology pass, the 2026-12-27 landscape pass, and
+the 2026-12-27 midday methodology re-check (null);
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, and the 2026-12-27
