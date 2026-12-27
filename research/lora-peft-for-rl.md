@@ -625,6 +625,133 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   out of reach. Caveats: pretraining/LM-training study, no RL, no LoRA; the
   tested architectures are not named in the abstract (flagged).
 
+### NExt: Low-rank Optimization Trajectories Modeling for LLM RLVR Acceleration ([arXiv:2604.11446](https://arxiv.org/abs/2604.11446), 2026) (new, 2026-12-26 night — routed from the evening RL pass; compact in agentic-rl-methods.md)
+
+- **Takeaway:** Re-examines parameter dynamics during RLVR and finds "the
+  rank-1 subspace of the model does not evolve linearly, and its dominance
+  over the original parameters is further amplified during LoRA training" —
+  so prior linear parameter extrapolation is insufficient. NExt (Nonlinear
+  Extrapolation of low-rank trajectories) "train[s] the model using LoRA and
+  extract[s] the rank-1 subspace of parameter differences at multiple
+  training steps," trains a predictor over the extracted subspaces, and
+  "perform[s] the predict-extend process to extrapolate model parameters,
+  achieving the acceleration of RLVR," reducing "computational overhead by
+  approximately 37.5%" while remaining "compatible with a wide range of RLVR
+  algorithms and tasks."
+- **Applies to us?** **Yes — the #E084 pre-flight evidence from the
+  rank/spectral side this note owns** (the pilot framing sits in the compact
+  registration in agentic-rl-methods.md). (a) The dominant subspace of a
+  LoRA-RLVR run both moves and *amplifies* non-linearly, so an average of two
+  checkpoints is generically off-trajectory — the averaging pilot's parity
+  gates are load-bearing, not a formality. (b) Rank-1 subspace extraction at
+  multiple steps is a cheap, training-free diagnostic to run before any eval
+  spend: check whether the candidate checkpoints share a dominant direction,
+  and whether the run's own rank-1 dominance is still growing (averaging
+  mid-growth freezes an immature direction). (c) It sharpens the tension with
+  the linear-dynamics result (arXiv:2601.04537 above): the *full* trajectory
+  may be near-linear while the *dominant rank-1* component is not — our SVD
+  logging should track both. Caveats: an acceleration paper, not
+  consolidation; math/code RLVR; working-paper status (not peer-reviewed);
+  no multi-turn or partial-credit setting.
+
+### LambdaMix: Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank Adapters ([arXiv:2611.09634](https://arxiv.org/abs/2611.09634), 2026) (new, 2026-12-26 night — routed from the evening RL pass; compact in agentic-rl-methods.md)
+
+- **Takeaway:** "Jointly trains one low-rank adapter per objective over a
+  frozen base model," where "one preference vector selects the adapter
+  mixture that generates responses and weights the separately normalized
+  rewards used to update the adapters," so "a single training run supports
+  changing preferences at inference without further optimization." On
+  helpfulness/harmlessness and math-while-following-instructions across four
+  models it "achieves higher hypervolume than all evaluated conditioned and
+  policy merging baselines," while using "fewer training completions" and
+  storing "fewer adapter parameters than a set of GRPO specialist policies";
+  "varying adapter mixtures and objective weights together gives wider score
+  ranges and higher coverage than varying either alone."
+- **Applies to us?** **Yes, for the mixture surface — with the boundary
+  stated.** (a) Weighted LoRA mixtures over a frozen base are trainable and
+  steerable *under group-relative online RL*: mixture weights are a live dial
+  during training, not just a post-hoc averaging knob. Constraint read: the
+  "preference" is a multi-objective weighting vector, not preference-pair
+  tuning — the banned family is not involved. (b) It is the trained form of
+  the per-behavior adapter split this note already carries (DART,
+  arXiv:2602.00994): act/restraint objectives as separate adapters composed
+  by a weighting vector. (c) Boundary: LambdaMix trains its mixture jointly
+  from scratch; #E084 averages checkpoints of *one* run post hoc — the paper
+  validates the mixture surface, not the consolidation operation. Caveats:
+  helpfulness/harmlessness and instruction-following objectives, not
+  multi-turn partial-credit agents; adapter rank and model sizes unstated in
+  the abstract (flagged); preprint, under review.
+
+### When Model Merging Rivals Joint Multi-Task Reinforcement Learning: A Task-Vector Geometry Analysis ([arXiv:2607.16062](https://arxiv.org/abs/2607.16062), 2026; v2 2026-12-11) (new, 2026-12-26 night)
+
+- **Takeaway:** Builds "the missing comparison" — merge vs the joint baseline
+  merging claims to replace: two Qwen3-8B LoRA-r16 specialists (difficulty-1
+  and difficulty-2 AppWorld tasks, LOOP in its on-policy regime, reward =
+  fraction of the task's unit tests passed; all from the paper body, flagged)
+  merged via TIES and RAM+ and pitted against a jointly trained model on the
+  same data. "On task-goal completion, merging matches joint RL — and every
+  merge variant is statistically indistinguishable." Geometry explains the
+  null: the specialists' task vectors are "near-orthogonal (cosine 0.06–0.10)
+  despite 65% support overlap," with sign agreement at chance and "a small,
+  shared direction that grows over training," calibrated "against a
+  random-init floor and a same-run ceiling to confirm it reflects learning,
+  not the low-rank parameterisation" — random rank-16 adapters give
+  |cos|<10^-4 while same-run checkpoint pairs reach cos ≈ 0.78–0.81 (body).
+  "Because direction and support are decoupled, support- and sign-based
+  merging (RAM, TIES) collapse to near-uniform averaging." On AppWorld's
+  continuous per-task score, "joint and both specialists significantly
+  outscore the merges (Wilcoxon p≤0.016)" — a metric-sensitivity result, not
+  a capability claim: the effect "reverses relative to TGC," the merges track
+  the per-task *average* of specialist competence, and joint shows no
+  emergence over best-of-specialists (body).
+- **Applies to us?** **Yes — the closest published configuration to #E084
+  anywhere: LoRA r16, multi-turn tool agents, verifiable unit-test
+  partial-credit rewards, merging under RL.** Four loads: (a) the
+  floor/ceiling calibration is the pilot's parity-gate instrument verbatim —
+  same-run checkpoint-pair cosine (expect ≈0.8) against a random-adapter
+  floor (≈10^-4) brackets what "shared direction" means before any
+  averaged-adapter eval is spent; (b) the partial-credit caveat is the
+  sharpest warning: merges matched binary completions while losing diffuse
+  partial-credit progress, so #E084's readout must pair nine-block pass-rate
+  parity with per-assertion partial-credit deltas — the cost surfaces on the
+  continuous metric first; (c) averaging is competence-averaging (tracks the
+  per-task mean, not the max), so an averaged adapter should not be expected
+  to recover either input's best behaviors; (d) 65% support overlap at cos
+  0.06–0.10 is the caution against reading "same modules touched" as "same
+  thing learned" — the confusion the intruder-dimension and
+  spectral-concentration entries already flag. Boundary: cross-specialist
+  merge-vs-joint, not same-run checkpoint averaging — the #E084 operation
+  itself stays untested. Caveats: single seed per model, 8B (top of our
+  band), AppWorld with LOOP/RLOO rather than GRPO, ~10 RL iterations.
+
+### PoEM: Predicting RL Outcomes from Existing Policies ([arXiv:2609.30226](https://arxiv.org/abs/2609.30226), 2026) (new, 2026-12-26 night)
+
+- **Takeaway:** Asks "given a new reward function, is it possible to predict
+  the policy RL would produce without actually training on that reward?" —
+  and answers yes: "if the new reward function can be written as a linear
+  combination of existing ones, then the optimal policy can be expressed as a
+  combination of the existing policies in log-probability space"; "even in
+  cases where the rewards are not linearly connected, we observe that
+  policies learned through RL often span an approximately low-rank subspace
+  across rewards," with the combination weights "estimated using only the
+  reward or basis policy outputs on the samples." Evaluated "across
+  programmatic and learned rewards for open-ended generation, with additional
+  experiments on math reasoning, tool calling, and image generation."
+- **Applies to us?** **Partially — the averaging-surface boundary marker for
+  #E084.** (a) The principled combination surface for RL policies is
+  *log-probability space*, not weight space: a weighted log-prob combination
+  of existing policies can approximate the policy a different reward mix
+  would produce, without training. Our serving contract (base + one LoRA,
+  single policy) cannot deploy a log-prob mixture, and freezing one into
+  weights would be distillation (banned) — so weight-space adapter averaging
+  is an approximation to an operation that is exact one space over, and its
+  gap is measurable in log-prob terms. (b) The low-rank-across-rewards
+  observation says consolidation-fork siblings plausibly share a low-rank
+  log-policy subspace — checkable on stored rollouts with no training.
+  Caveats: outcome-prediction is the goal, not consolidation; no LoRA or
+  adapter-merging mechanics; tool calling appears only as an auxiliary
+  experiment; model sizes unstated in the abstract (flagged); preprint.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -739,6 +866,22 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   is RL, so the RL-side exercise of retrieval under our own drift stays with
   online GRPO (OPAL's lesson), and the cluster's biggest missing number — long-run
   dynamics on a shipped hybrid under partial-credit multi-turn RL — remains ours.
+- **(2026-12-26 night pass) Same-run adapter averaging is still untested in print —
+  but its pre-flight instruments and failure signatures now are.** Four entries
+  converge on the #E084 ruling: the rank-1 subspace of a LoRA-RLVR run evolves
+  non-linearly and *amplifies* (NExt), so a checkpoint average is generically
+  off-trajectory; merge-vs-joint at our configuration class (LoRA r16,
+  multi-turn tool agents, unit-test partial credit) is a calibrated null on
+  binary completion but loses diffuse partial-credit progress (2607.16062) —
+  the pc metric is where averaging's cost surfaces first; mixture weights over
+  adapters are a live, steerable dial under group-relative online RL
+  (LambdaMix), though only when trained jointly; and the principled
+  combination surface for RL policies is log-probability space (PoEM), which a
+  base+LoRA serving contract cannot deploy. Net for #E084: run the parity gates
+  (rank-1 extraction; floor/ceiling cosine calibration — same-run pairs ≈0.8 vs
+  random-adapter floor ≈10^-4), read the result on per-assertion partial credit
+  beside pass-rate parity, and expect averaging to be a competence-averaging
+  operation (tracks the mean, not the max).
 
 ## Open questions / gaps
 
@@ -800,6 +943,10 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   partial-credit multi-turn evidence on hybrid bases, intruder dimensions
   under RL, merging under verifiable-reward GRPO — and RL-side long-run
   dynamics on a shipped hybrid, which stays ours.)*
+  *(Night pass 2026-12-26: re-searched hybrid linear-attention under RLVR and
+  LoRA rank/module findings — dated null; nothing new beyond the registered
+  cluster. The pass's yield landed on the averaging/merging axis instead: see
+  the four new entries above and the merging gap below.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -819,7 +966,19 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   rules on RLVR tasks — the check to run before any rank change is now published.
 - **Merging under verifiable-reward RL.** WARP is RLHF/KL-based; EMA/SLERP/checkpoint
   merging under GRPO with verifiable rewards is untested — including whether it helps
-  or hurts never-pass task conversion.
+  or hurts never-pass task conversion. **Update (2026-12-26 night pass):** the
+  #E084-priority searches landed four adjacent legs, all full entries above —
+  NExt (arXiv:2604.11446: LoRA-RLVR rank-1 subspace evolves non-linearly and
+  amplifies, so checkpoint averages are off-trajectory), LambdaMix
+  (arXiv:2611.09634: preference-weighted adapter mixtures stay steerable under
+  group-relative online RL, trained jointly), merge-vs-joint geometry
+  (arXiv:2607.16062: LoRA-r16 AppWorld specialists — merging matches joint RL
+  on binary completion while losing diffuse partial-credit progress, with the
+  floor/ceiling cosine calibration as the parity-gate instrument), and PoEM
+  (arXiv:2609.30226: the principled RL-policy combination surface is
+  log-probability space). Same-run LoRA-checkpoint averaging under verifiable
+  rewards stays untested in print; the #E084 readout must pair nine-block
+  pass-rate parity with per-assertion partial-credit deltas.
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -866,3 +1025,12 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   decoding — architecture context only, not ingested as a full entry. A
   "harness adapters" result (small LoRAs over a frozen base, async GRPO) surfaced
   via a secondary weekly-roundup blog with no locatable primary — not ingested.
+- **Night-pass leftovers (2026-12-26):** two surfaced-but-not-ingested leads from
+  the #E084 searches, both outside this note's lens: GTR-Turbo
+  (arXiv:2512.13043; search snippet only, abstract not fetched) uses a merged
+  checkpoint as a free teacher/corrector for agentic VLM training — the merge is
+  in service of teacher supervision (constraint-banned use), VLM domain;
+  Isothermal Policy Gradients (arXiv:2612.34288; search snippet only) targets
+  cross-task mode-sharpening collapse in continual LLM self-improvement — a
+  retention/curriculum axis that belongs to curriculum-and-staged-rl.md, not the
+  adapter lens.
