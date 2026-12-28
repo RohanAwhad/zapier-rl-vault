@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: private loop literature note
 ---
 
@@ -1157,6 +1157,75 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   "open lab" framing implies availability); the lineage ties to none of our
   tracked families.
 
+### FORGE: Forging Obstacles into Reasoning via Guided Exploration (arXiv:2612.27975, 2026)
+
+- **Takeaway:** A single-policy, self-guided RL recipe for the zero-gradient
+  (all-incorrect) group problem: "89.1% of the failed prefixes we audited
+  contain enough mathematical progress to identify a concrete intermediate
+  subproblem," so the live policy "turns the impasses in its failed attempts
+  into intermediate questions without access to reference solutions or target
+  answers," reattempts the original problem with the extracted subgoal
+  appended, and trains hinter and solver jointly whenever the guided group
+  mixes ("an unlocking reward"). "In controlled 350-step comparisons from
+  Qwen3.5-4B-Base, FORGE outperforms GRPO, DAPO, and reference-guided HATCH
+  and SAGE in both Pass@1 and Pass@32. Using within 20K open-source problems
+  and 500 training steps, FORGE surpasses the official post-trained
+  Qwen3.5-4B by 5.05 percentage points in Pass@1 and 12.18 percentage points
+  in Pass@32 across seven competition, Olympiad, and research-level
+  mathematical benchmarks" (58.4% Pass@1 / 83.3% Pass@32).
+- **Full text (read this pass):** All methods are "initialized from
+  Qwen3.5-4B-Base" — the raw Base, not the post-trained checkpoint — inside
+  the slime framework, fully on-policy: B=128 prompts × G=16 rollouts (2,048
+  trajectories per update), token-level clipped surrogate with asymmetric
+  clipping (ε_low 0.2 / ε_high 0.28), βKL = 0, entropy coefficient 0, no
+  format or language penalties, temperature 1.0; Adam (β1 0.9, β2 0.98,
+  weight decay 0.1) on a cosine 1e-6 → 1e-7 schedule over a 500-step
+  horizon; progressive context expansion 16,384 → 32,768 → 49,152 → 65,536
+  response tokens across four stages (hinter extraction capped at 16K/32K;
+  hinter reward scale α = 0.3). No SFT or distillation stage appears
+  anywhere (grep-verified), and parameterization is likewise stated nowhere
+  (grep-verified: no LoRA/FSDP mention). FORGE fills 99.53% of the 128-group
+  solver batch with mixed groups (DAPO reaches 100% only by backfilling
+  easier problems), and by the third epoch 69.2% of Epoch-1 all-incorrect
+  problems are solved unassisted on revisit (GRPO: 47.6%). Evaluation spans
+  AIME25/26, HMMT Feb25/26, BeyondAIME, and two uncontaminated research-math
+  sets built from May/June 2026 arXiv preprints (312 problems). The
+  mode-crowding theory (Appendix E) proves the contrast: DAPO-style natural
+  backfilling can *strictly decrease* hard-problem pass rates (easier mixed
+  groups crowd out the scarce deep solution mode), while any rescued mixed
+  group on the hard problem itself strictly increases its pass rate and the
+  dataset Pass@G coverage; answer-anchored hint extraction is shown to
+  degrade into restatement and leakage shortcuts that an online leakage
+  judge (coupled to the evolving policy) fails to filter as reasoning
+  lengthens.
+- **Applies to us?** High. Three lens hits. (a) The fully-RL Qwen3.5 family
+  gains a sixth member and a new pole — its first initialized from the raw
+  Base, a harder start than ours, and the first family member to beat an
+  *official post-trained checkpoint*: 500 RL-only steps surpass the
+  post-trained Qwen3.5-4B on both Pass@1 (+5.05) and Pass@32 (+12.18), the
+  strongest same-family 4B counter-datapoint yet to Qwen3's Table 21
+  ordering (RL lifts pass@1, leaves pass@64 unchanged at 8B) and a
+  calibration input for the what-did-the-base-absorb question behind our
+  pass@k probe. (b) The mechanism is a constraint-legal repair for the
+  all-fail regime our never-pass pool lives in: hints authored by the
+  policy itself from its own failed prefixes — no reference solution, no
+  answer exposure, no stronger model — purer than our granted #E081 hint
+  arm's stronger-model authors, with the answer-leakage failure mode
+  documented and the semantic-cluster coverage argument (distinct subgoals
+  beat repeated formulations) proved via a rescue-probability convexity
+  bound. The mode-crowding result warns our re-banding directly:
+  backfilling batch slots with easier mixed groups — what dynamic sampling
+  does — can shrink never-pass pass rates, so repair should target the
+  hard problem, not the slot. (c) The optimizer knobs converge with the
+  family (asymmetric clip 0.2/0.28 = GLM-5's ε_low/ε_high, βKL = 0,
+  token-level loss) and the recipe runs on slime, the GLM team's framework.
+  Caveats: single-turn math with binary rewards (no multi-turn tools, no
+  partial credit), G=16, 500 steps, parameterization unstated — the LoRA
+  replication curve is unchanged; the subgoal-machinery half (reference-free
+  self-hints, semantic selection, unlocking reward) is curriculum /
+  agentic-rl territory and should be cross-registered by those passes, not
+  re-registered here.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1362,6 +1431,25 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   Re-checks both null: the Qwen3.5 text TR and Cascade-3's TR remain
   absent/pending.
 
+- **(2026-12-28 overnight pass) The fully-RL family gains its first
+  Base-initialized member — and its first win over an official post-trained
+  checkpoint.** FORGE (arXiv:2612.27975) initializes from the raw
+  Qwen3.5-4B-Base — a harder start than the family's post-trained
+  checkpoints, and than ours — and in 500 RL-only steps over 20K open-source
+  problems surpasses the official post-trained Qwen3.5-4B by +5.05 Pass@1
+  and +12.18 Pass@32 across seven math benchmarks: the first same-family
+  4B datapoint where pure RL beats a lineage post-training product on the
+  coverage (pass@k) axis, against Qwen3's Table 21 ordering. The
+  load-bearing mechanism is a constraint-legal all-fail repair — the policy
+  authors question-only subgoals from its own failed prefixes (no
+  references, no answers, no stronger model) — and the mode-crowding theory
+  shows DAPO-style easier-group backfill can strictly reduce hard-problem
+  pass rates, a direct caution for our dynamic-sampling / re-banding
+  slot-filling. Optimizer knobs converge with the family (asymmetric clip
+  0.2/0.28, βKL = 0, token-level loss; slime framework). The subgoal
+  machinery routes to curriculum / agentic-rl passes; the recipe, boundary,
+  and family-record halves are registered here.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1420,6 +1508,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-27 (evening pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
   — still all third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-28 (overnight pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
+  — still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1453,6 +1544,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Re-checked (2026-12-27 evening pass; official page):** still pending —
   "A technical report with full details on our data curation and model
   training will be released soon. Stay tuned!" verbatim; the watch
+  re-dates.
+  **Re-checked (2026-12-28 overnight pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon. Stay tuned!" verbatim again; an arXiv API
+  query ("Cascade-3" AND "Nemotron") returns zero entries. The watch
   re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
@@ -1586,6 +1682,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (2612.32382, OpenFrogNano), so five same-base recipes + PRIME stand and
   the curve still has exactly one LoRA point (rank-32, 12B-active); our
   rank-16 sub-4B point stays alone.
+  **Update (2026-12-28 overnight pass):** FORGE (arXiv:2612.27975)
+  likewise leaves parameterization unstated (grep-verified: no LoRA/FSDP
+  mention) — the family now numbers six (five post-trained-start members
+  plus FORGE's Base start) and the curve still has exactly one LoRA point
+  (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -1672,3 +1773,22 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   replication point stay the family's missing local pieces. Search
   context: arXiv-API and web-index sweeps ran after the web-search backend
   rate-limited.
+
+- **The 2026-12-28 overnight pass: re-checks null, one recipe landed.** Both
+  standing re-checks null (Qwen3.5 text TR absent; Cascade-3's own TR still
+  pending, sentence verbatim). Three honest searches — a no-SFT /
+  fully-RL-recipe sweep, a cs.CL technical-report sweep, and a newest-first
+  "Qwen3.5-4B" abstract sweep — surfaced one registerable recipe: FORGE
+  (arXiv:2612.27975, full entry above; the web-search backend rate-limited
+  again, so the sweeps ran on the arXiv API and a web index). Two further
+  on-base leads were evaluated and passed over: TIVI (arXiv:2612.31972 —
+  dual-path GRPO on Qwen3.5-4B for AI-generated-image detection;
+  tool-guided training-time exploration with decaying incentives is
+  tool-use-training territory, the domain is single-turn perception, and no
+  lineage or recipe claim is at stake) and PaperTrail (arXiv:2612.34765 —
+  fine-tunes Qwen3.5-4B on verified tool-use trajectories then DPO; SFT +
+  preference training, both constraint-banned). The newest cs.CL
+  "technical report" + RL hits are likewise off-lens (a 1B ASR
+  bag-of-tricks, arXiv:2612.15931; a medical SFT+RL report,
+  arXiv:2611.37274). One entry added; the DPPO-vs-GRPO local run and the
+  LoRA replication point stay the family's missing local pieces.
