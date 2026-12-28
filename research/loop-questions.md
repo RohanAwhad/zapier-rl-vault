@@ -326,3 +326,10 @@ usernames, or credentials. Sanitize before writing.
    sharpens the isolation question: same base family, different
    consolidation channel — the s910 read is still the only incoming
    step-credit × data-mix datapoint.
+
+## 2026-12-28 — Two new directions from the human: multi-teacher on-policy distillation from RL parents, and orthogonal-subspace specialization
+- **Question:** (1) Has anyone distilled MULTIPLE RL-trained teachers into one student where each teacher holds a DISCRETE mode (not a continuous skill level) — does per-token KL to multiple teachers preserve the modes or average them away? What resolves teacher disagreement on the same state (routing? per-task gating? mixture-of-experts distillation)? (2) For orthogonal-subspace LoRA training (Sculpting Subspaces arXiv:2504.07097, O-LoRA arXiv:2310.14152, OSRM arXiv:2505.22934): has anyone used it for RL (GRPO/RLVR) rather than SFT — constraining the POLICY-GRADIENT updates to the orthogonal complement of a champion's used directions? Does the orthogonality constraint survive RL's advantage-weighted updates?
+- **Why it matters:** Our champion is a weight-averaged blend (46.83) of RL-trained siblings; averaging captures ~44% of the oracle headroom but dilutes with more parents. Distillation-from-parents and orthogonal-specialist-training are the two candidate mechanisms to hold MORE modes simultaneously — the human has authorized both (the distillation ban is amended for our own RL parents).
+- **Gates:** The cycle-7 strategy design (the specialist program).
+- **Raised by:** the human's standing directive amendment #2 (2026-12-28).
+- **Status:** open
