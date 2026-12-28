@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: private loop literature note
 ---
 
@@ -72,6 +72,14 @@ the ARG entry) and added the entry marked **(new, evening 2026-12-27)**: STAMP, 
 published first-hit-marking step-credit instance whose redistribution preserves
 within-group ranking. Its searches re-ran the step-credit × data-mix interaction that
 exp090's live state motivates — a dated null again, recorded in the gaps below.
+A twelfth pass (2026-12-28 overnight) searched the PG-replay mechanics the live
+replay arm (exp091) motivates plus fresh GRPO and verifiable-reward postings, and added
+the three entries marked **(new, overnight 2026-12-28)**: POPO (replay-based
+zero-variance repair), SPLICE (all-fail-group local targets), and CIPS (the
+prefix-baseline dense-credit pole), plus three compacts (ReFlow, EPIC, HiVa-GRPO) in the
+registry below. The RLVR small-tool-agent diagnostic the sweep also surfaced
+(arXiv:2612.11854) is already registered in small-model-capacity.md and is not re-added.
+The finds' exp091/exp090 relevance and the dated gap updates are in the gaps below.
 
 ## Papers
 
@@ -734,6 +742,91 @@ exp090's live state motivates — a dated null again, recorded in the gaps below
   workflow assertions, SFT-initialized policies (pipeline off-constraint; the credit
   mechanism itself does not require it), and scale/parameterization unstated in the
   abstract.
+
+### POPO — RLVR without Ineffective Samples: Group Prioritized Off-Policy Optimization ([arXiv:2606.01281](https://arxiv.org/abs/2606.01281), 2026) (new, overnight 2026-12-28)
+
+- **Takeaway:** Targets RLVR's ineffective batches — "many sampled prompts yield response
+  groups that are either entirely correct or entirely incorrect, resulting in
+  zero-variance rewards and limited learning signals" — where rollout-filtering repairs
+  come "at the cost of considerable computational overhead" and predictive sampling /
+  trajectory replay "often remain insufficient and may introduce additional issues such
+  as systematic bias or suboptimal constraints." POPO instead "replaces ineffective
+  on-policy groups with effective off-policy groups via a recency-based replay mechanism
+  that jointly considers sample quality and the degree of off-policyness," with
+  "decoupled importance sampling to correct off-policy bias while maintaining stable
+  policy updates under consistent trust-region constraints." Across "mathematics,
+  planning, and visual geometry" it "substantially accelerates RL finetuning and achieves
+  strong reasoning performance with significantly fewer rollouts."
+- **Applies to us?** Applies twice over. Zero-variance cluster: a fourth published
+  operation beside filter (DAPO), pre-generation selection (TSC), posterior banding
+  (RIDGE), and quality-spectrum splitting (Prism-GRPO) — replace the degenerate group
+  with an *effective replayed own group* rather than resampling or dropping it, so the
+  decisive same-trainer config diff gains a published replay arm. Live-arm relevance:
+  POPO is the signal-efficiency pole of own-group replay where MemRetain/MRPD
+  (curriculum-and-staged-rl.md, which owns the retention framing) is the retention pole —
+  its recency × quality × off-policyness weighting is the published contrast to exp091's
+  deliberately fixed chronological one-pass order (order-dominant per MRPD; POPO's
+  recency dial is what that trade-off prices). Caveats: single-turn reasoning tasks,
+  group-level (not trajectory-level) replay, decoupled importance sampling needs a
+  ruling against our divergence-based trust region, and "replaces ineffective groups"
+  silently routes never-pass rows out of the batch — the opposite of #E090's scheduled
+  carrier retest — so any POPO-style arm must exclude the never-pass pool from
+  replacement.
+
+### SPLICE — When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL ([arXiv:2611.34777](https://arxiv.org/abs/2611.34777), 2026) (new, overnight 2026-12-28)
+
+- **Takeaway:** "Group-based reinforcement learning with verifiable rewards often yields
+  all-fail groups on long-horizon agent tasks: every sampled trajectory receives zero
+  reward, leaving group-relative methods without a reward-based policy gradient. A common
+  remedy supplies complete solutions from a stronger model, but full trajectories are
+  expensive and expose the learner to long off-policy histories." SPLICE "constructs
+  local training targets from failed current-policy trajectories online": for each
+  all-fail group "a proposal model selects a splice point in a current-policy trajectory
+  and generates several bounded options from that point. We estimate each option's value
+  using repeated current-policy continuations, convert positive estimates into a
+  return-weighted local target, and fit the current policy on the options." It
+  "outperform[s] GRPO and full-trajectory guidance baselines in all four settings"
+  (SWE-bench Verified and BrowseComp-Plus across two policy families), "improving over
+  GRPO by 2.8–9.8 percentage points," and "raises GRPO's graduation rate by 10.8
+  percentage points" on initially failed SWE tasks.
+- **Applies to us?** Partially, split exactly along the PATH-GRPO hint ruling. The legal
+  half is the valuation machinery: splice points inside *failed current-policy
+  trajectories* (our never-pass carriers' rollouts) valued by repeated current-policy
+  continuations from the branch point — the CreditBench/#E087 branch-from-turn replay
+  our deterministic world runs free, and a cheaper per-task never-pass probe than a full
+  pass@k resweep. The banned half is the target: option text generated by a stronger
+  proposal model that the policy is then fit on — privileged content entering the loss
+  (the HINT/AgentOPSD ruling family); a constraint-legal variant would fit on the
+  policy's own highest-valued continuations, which changes the method. Caveats: SWE and
+  deep-research domains, scales/parameterization unstated in the abstract, and the
+  proposal-model core makes the published form off-constraint as-is.
+
+### CIPS — Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards ([arXiv:2612.36549](https://arxiv.org/abs/2612.36549), 2026) (new, overnight 2026-12-28)
+
+- **Takeaway:** Sequence-level RLVR rewards are coarse, and likelihood-of-correct-answer
+  prefix signals "also reflect[] spurious context and answer syntax rather than
+  reasoning progress alone." CIPS "uses the likelihood of plausible incorrect answers
+  from the same rollout group as a control for these effects. A prefix counts as
+  progress only if it raises the likelihood of correct answers relative to incorrect
+  ones." Used "as a prefix-dependent baseline in place of the group mean, CIPS requires
+  neither a learned reward model nor additional rollouts"; it is "robust to spurious
+  prefix content, retains the prompt-difficulty information of the group-mean baseline,
+  and additionally distinguishes rollouts within a group and along the reasoning trace,"
+  "consistently outperform[ing] outcome-only training and prior dense-credit methods"
+  across "many model scales, two model families, and multiple reasoning tasks," and
+  "reaches the final performance of Dr. GRPO with about 25% shorter training time" at
+  essentially unchanged step time.
+- **Applies to us?** Partially — registers the baseline-replacement pole of the
+  dense-credit family, the one member that touches neither the reward nor credit
+  redistribution: the group mean is swapped for a per-prefix baseline (TACE's S1/S2
+  factorization with no S2 at all). Transfer to our setting is blocked twice: scoring a
+  prefix by answer likelihoods requires a gold answer string to condition on (our tasks
+  have no gold trajectory — the 712 assertions verify state, not text), and
+  cross-rollout continuation likelihoods are ill-defined once environment states diverge
+  (#E078's anchor-scarcity result, again). Registered as the pole that completes the
+  estimator menu — and as the reminder that the group-mean baseline is itself a design
+  choice a denser credit scheme must beat, not just uniform spreading. Caveats:
+  single-turn math, three authors, gold-answer availability assumed throughout.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -1418,6 +1511,55 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   GLM-5.3-Flash 321B async multi-agent RL lineage datapoint belongs to
   [glm-qwen-recipes.md](glm-qwen-recipes.md) — routed, not duplicated here.
 
+### Also ingested this pass (2026-12-28 overnight, compact — exp091 PG-replay mechanics and zero-variance sweep)
+
+- **ReFlow — Replay-Driven Decoupling for Efficient RL Post-Training**
+  (arXiv:[2610.21640](https://arxiv.org/abs/2610.21640), 2026) — Systems-algorithm
+  co-design whose "key insight is that, unlike existing RL frameworks which consume each
+  trajectory only once, experience replay of recent trajectories enables effective
+  sample reuse, thereby amortizing the high cost of rollout generation without incurring
+  excessive policy staleness"; a "dual replay data cycle supports efficient experience
+  reuse while balancing training throughput and optimization stability," reaching "up to
+  2.06×" throughput over synchronous and asynchronous systems "while maintaining
+  comparable or better model performance," including multi-turn agentic workloads.
+  **For exp091:** the systems-side staleness bound for recent-own-trajectory replay —
+  throughput is not our constraint, but its stability finding (recent-trajectory replay
+  does not degrade model quality) is corroborating evidence for the arm's one-pass
+  chronological design, and its throughput/stability dual cycle is the published frame
+  if replay ever widens beyond one pass. Off-lens: single-turn reasoning plus agentic
+  coding benchmarks, system-level contribution.
+- **EPIC — Rethinking Trust Regions for Autoregressive LLM Policies via Exact-KL Prefix
+  Importance-Ratio Clipping** (arXiv:[2610.29999](https://arxiv.org/abs/2610.29999),
+  2026) — "Standard token-level clipping measures policy change only through the
+  conditional probability of the current token, while the prefix conditioning context is
+  itself generated by the policy," a mismatch that "becomes especially consequential in
+  long-response and off-policy training"; reformulating autoregressive generation as a
+  finite-horizon MDP "identifies the cumulative likelihood ratio of the generated prefix
+  as the exact importance weight for each stepwise policy-improvement term," yielding "a
+  prefix-level trust region using the exact reverse-KL coordinate r−1−log r" that
+  "directly regulates prefix-level policy drift." **For exp091:** replayed own
+  trajectories are off-policy data whose drift accumulates multiplicatively across the
+  prefix — the arm's clip-frac stop-draw reads the per-token ratio and can miss
+  prefix-level drift, so a prefix-level ratio/KL readout is the cheap upgrade to the
+  stop-draw guard. Caveats: sparse-MoE focus, math domain; our divergence-based trust
+  region anchors in parameter space rather than EPIC's prefix space.
+- **HiVa-GRPO — Calibrated Hints and Harder Variants for Reinforcement Learning of
+  Verilog Generation** (arXiv:[2612.40506](https://arxiv.org/abs/2612.40506), 2026) —
+  Both zero-variance regimes repaired by group *addition* rather than discard: "when the
+  policy passes every rollout, the group has no gradient, and when it fails every
+  rollout, the partial-credit reward at best favors slightly better incorrect designs";
+  unsolvable problems "receive hinted specifications that make them easier," mastered
+  problems "receive harder variants with their own reference design and testbench,
+  accepted only after simulation checks," every hint and variant is "calibrated on the
+  policy," and "the method only adds training groups, so every update of vanilla GRPO is
+  kept" (71.3% VerilogEval v2 at 7B; +1.9 to +4.7 pass@1 on three other models).
+  **For the zero-variance cluster:** the all-pass pole gets verified harder variants
+  instead of removal — the published alternative to #E090's scheduled solved-row retest
+  and a repair shape for the filter-induced update-mixture drift the curriculum cluster
+  documents. The hint half belongs to [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md)'s
+  hint cluster (PSP / PATH-GRPO lineage); domain is Verilog with simulation-verified
+  variants.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -1605,6 +1747,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   RL arms, and coherent token-level credit amplifying reference KL 1.2–1.8× with a
   matched trust-region pairing named — the boundary condition any token/step-credit
   arm on our stack inherits).)*
+  *(Overnight 2026-12-28: the step-credit × data-mix interaction was not re-searched —
+  the 2026-12-27 evening null stands — and the s910 endpoint read stays the only
+  incoming datapoint on it; this pass's searches pivoted to the live arms' replay
+  mechanics, registered in the new bullet below.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -1641,6 +1787,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   diff well-posed; RIDGE (arXiv:2610.25330) prices the resampling bill (29.6% fewer rollouts,
   32.7% fewer tool calls); the curriculum note carries DA3PO's hard-prompt defect and AVSPO's
   zero-rollout virtual samples. The same-trainer config-diff experiment stays decisive locally.
+  *(Overnight 2026-12-28: POPO (arXiv:2606.01281, entry above) adds a fourth operation
+  to this comparison set — replace the degenerate group with an effective replayed own
+  group (recency-weighted, importance-corrected) rather than resampling or dropping —
+  so the config diff now has a published replay arm; its silent never-pass routing is
+  the exclusion to pre-register.)*
 - **Filter-metric semantics under partial credit (new, 2026-12-25 overnight pass).** The
   phantom-advantage audit (arXiv:2609.13866) is the first LoRA-scale evidence that *what* the
   zero-advantage filter keys on matters more than whether it filters: shaped-score filtering
@@ -1654,6 +1805,18 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   into an early tipping point (arXiv:2612.10167, reward-design.md), so both the filter predicate
   and any advantage modification should stay binary-pass-keyed under our composite reward. The
   same-trainer config diff stays decisive.
+- **Own-trajectory replay mechanics under group-relative PG (new, overnight 2026-12-28).**
+  The live replay arm (exp091) pushes stored own-policy rollouts back through the
+  policy-gradient update; this pass's searches registered the estimator and systems side
+  — POPO's decoupled importance sampling under a consistent trust region (entry above),
+  ReFlow's recency/staleness bounds and EPIC's prefix-level importance-ratio trust
+  region (compacts above) — while the retention framing and dose shapes (MemRetain,
+  MRPD, DyJR, EliteReplay) live in curriculum-and-staged-rl.md. Unpublished everywhere:
+  replayed-group advantage computation under a divergence-based trust region at
+  multi-turn partial credit (our configuration), and any replay-channel × step-credit
+  interaction measurement (neither exp091 nor exp090 composes the two) — both stay
+  ours, with exp091's clip-frac/prefix-ratio readouts the first incoming datapoints
+  on the first.
 - **Turn-PPO / PlanPO / TACA / overnight-pass implementation detail (2026-12-24 evening +
   2026-12-25 overnight passes):** abstracts carry the mechanisms but not the estimator equations;
   read full texts before building, same standing rule as TRACE and RSPO. Overnight-pass papers

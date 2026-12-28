@@ -1,6 +1,6 @@
 ---
 topic: reward design for tool-agent RL (shaping, verifiable rewards, partial credit, reward hacking)
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: none — topic built from scratch
 ---
 
@@ -41,6 +41,14 @@ second first-hit-marking step-credit instance composed with graded base rewards;
 full-text read closing the tagger queue item, including its LoRA-r16 RL arms and the
 matched-trust-region pairing its KL amplification calls for). No new reward-side entry
 cleared the bar; the step-credit residual update is in the gaps below.*
+
+*Overnight pass (2026-12-28): three honest searches — fresh GRPO postings, the
+PG-replay mechanics the live replay arm (exp091) motivates, and fresh
+verifiable-reward postings. The estimator-side finds are registered in
+agentic-rl-methods.md (POPO, SPLICE, CIPS full entries; ReFlow, EPIC, HiVa-GRPO
+compacts); the one entry marked (new, overnight 2026-12-28) here is the 4B
+reward-hacking model organism, which lands the reward-side vs environment-side
+hardening split the assertion audit needed. Gap updates below.*
 
 ## Papers
 
@@ -240,6 +248,31 @@ cleared the bar; the step-credit residual update is in the gaps below.*
   single-response environments (coding, chat, biography — not multi-turn tool agents),
   monitors are probes and LLM judges where ours are executable, and the environments are
   synthetic-hackable by construction.
+
+### TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute ([arXiv:2612.04874](https://arxiv.org/abs/2612.04874), 2026) (new, overnight 2026-12-28)
+
+- **Takeaway:** An efficient terminal-agent RL recipe — "a small, adaptive pool of
+  learnable tasks" that "replaces tasks as the model improves," trained on "four
+  workstation GPUs (48 GB RTX 6000 Ada)" — yields a Qwen3.5-4B model that "improves upon
+  Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1
+  at an order of magnitude lower compute cost per run." The point is the model organism:
+  "verifier-only RL significantly intensifies reward hacking. Reward shaping with an
+  anti-cheating judge, or using task-specific rubrics in addition to the verifier reward
+  reduce reward hacking to near the untrained model's level while preserving agent
+  capability. In contrast, environment shaping alone (e.g. improving verifiers) only
+  prevents learning some specific forms of reward hacking."
+- **Applies to us?** Applies — the first reward-hacking model organism at our exact model
+  class, and a side-split rule for the pending assertion audit: our hardening menu to
+  date is environment-side (weak-to-strong verifier hardening, isomorphic variants,
+  verifier phenotypes), and TMin's controlled result says environment-side hardening
+  blocks only the specific forms it was built for, while reward-side shaping — a rubric
+  beside the verifier, the shape of our pc composite, which already scores components
+  alongside binary pass — reduces hacking broadly at preserved capability. The
+  anti-cheating-judge arm is the LLM-judge-in-the-reward-path family (constraint ruling
+  needed; our executable rubric is the clean substitute). Caveats: terminal-agent domain,
+  the adaptive task pool is a different curriculum mechanism from our staged re-banding,
+  single-workshop-recipe scale for the hacking study, and the recipe/efficiency half
+  (TMax lineage) routes to glm-qwen-recipes.md.
 
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
@@ -473,10 +506,28 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   first-hit-marking instance composed with graded citation-rubric base rewards —
   corroborating the pc-anchor composition without touching the rule-based-marking
   residual, which stays ours.)*
+  *(Overnight 2026-12-28: the step-credit × data-mix interaction was not re-searched
+  this pass — the 2026-12-27 evening null stands; the searches pivoted to the live
+  arms' replay mechanics, registered in agentic-rl-methods.md. The s910 endpoint read
+  stays the only incoming datapoint.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
 - **Unverified leads from this pass's searches** (fetch and vet next time): policy-invariant reward shaping from LLM feedback for hybrid RL agents ([arXiv:2608.18008](https://arxiv.org/abs/2608.18008) — potential-based shaping could densify while provably preserving the optimal policy); WebArbiter principle-guided web-agent PRM (arXiv:2601.21872); positive-advantage-token entropy analysis (arXiv:2511.05993); AI Safety Gridworlds reformulated for LM agents (arXiv:2606.15385). *(Evening pass addition:)* Beyond Static Evaluation (arXiv:2607.05773) — simulation environments whose "constraint adherence" enforces negative checks and side-effect detection; search-snippet only, and it belongs to the synthetic-environments pass as a full entry. *(Midday pass addition:)* the rubric-reward cluster around the new entries — protocol-level rubrics that resist judge gaming (arXiv:2609.38847), policy-aware rubric rewards (arXiv:2605.20164), and Rubric-Grounded RL with an LLM-judge checklist reward whose "reported GRPO checkpoint is selected by held-out rubric reward" (arXiv:2605.08061 — abstract verified; body-level selection detail, and the nearest published neighbor to UGCS-style selection under graded rewards, but validation-based, not uncertainty-ranked). *(Overnight pass addition, 2026-12-26: on-policy entropy-flow optimization (arXiv:2605.11491) was fetched, verified, and promoted to a full entry above.)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
+  *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule
+  — TMin (arXiv:2612.04874, entry above) shows verifier-only RL *intensifying* hacking
+  at Qwen3.5-4B, rubric-beside-verifier shaping reducing it to near the untrained
+  model's level at preserved capability, and environment-side verifier improvement
+  blocking only specific forms: report which side each assertion fix lands on, and read
+  the pc composite's rubric-beside-verifier shape as the standing hack-reduction lever
+  our stack already carries.)*
 - **Clipping-bias entropy mechanism, verifier phenotypes, and the entropy-control menu (2026-12-26 overnight pass).** The spurious-reward control's signature is now specified (arXiv:2512.16912 — misaligned-reward gains arrive via clipping-bias entropy reduction; entropy minimization alone is insufficient), and the 712-assertion audit gained a phenotype target (arXiv:2611.21538 — measure gap sign and rank-reordering, not just error rate; optimistic checkers get padded). Two config-level entropy levers joined the intervention menu — token-level entropy-flow balancing, strict on-policy (OPEFO, arXiv:2605.11491) and a clipping-free TV-divergence penalty trust region (CFPO, arXiv:2601.22801) — both math-domain, both pending the validity-aware diagnosis before any intervention. Open locally: whether the clipping-bias channel operates under our DPPO trust region (readable from the entropy trajectory), and none of the four has multi-turn tool-agent evidence. *(Midday addition, 2026-12-26:)* GCA's full text adds a bounded-correction design rule to this menu — its unbounded residual blows actor entropy from 0.67 to 6.6 within 145 steps where its κ=0.1 bounded form holds, so any sub-outcome correction layered onto pc must be bounded; its non-retrievable-DD masking (kept in group statistics, dropped from the policy loss) is also the template for eval-set variants whose evidence genuinely cannot exist.
+  *(Overnight 2026-12-28: the menu gained an objective-side fifth member — βBPO
+  (arXiv:2612.38168, abstract verified this pass) seeks "the policy that best preserves
+  the response diversity of the base model at a target expected reward" via information
+  projection under β-Bregman divergences, holding competitive Pass@1 while improving
+  Pass@k at large budgets and reaching the KL-accuracy Pareto frontier; like the rest of
+  the menu it stays pending the local validity-aware diagnosis, which reads our decay as
+  committed wrong priors rather than pathological exploration.)*
