@@ -365,6 +365,37 @@ usernames, or credentials. Sanitize before writing.
   composition, built from published components; its decisive readouts
   (never-pass conversion vs champion preservation, signal discarded at
    champion/consistently-signed overlap) are unpublished. (1) multi-teacher
-   distillation from RL parents remains **open** — routed to the
-   distillation-and-warm-start pass (fires 18:30 local, 2026-12-28; the
-   afternoon sync also entered it in the ranked gap list, README.md).
+   distillation from RL parents — **answered in
+   [distillation-and-warm-start.md](distillation-and-warm-start.md) (2026-12-28 evening
+   pass; see its "Loop question (2026-12-28)" section and nine new entries):**
+   multi-teacher on-policy distillation from RL teachers is a published, deployed
+   paradigm (MOPD, arXiv:2606.30406: frozen per-domain RL teachers, per-prompt routing,
+   per-token reverse KL on student rollouts; 91-95% per-domain headroom closure at
+   Qwen3-30B-A3B plus a frontier-scale deployment), and the design laws are measured.
+   Route, never pool: unrouted distillation from mixtures of teachers' output
+   distributions fits each teacher worse than domain-routed distillation
+   (arXiv:2612.11322). Same-origin teachers are the stability requirement — a
+   stronger external teacher degrades the student and narrows its policy "toward a
+   single mode" (2606.30406 controlled swap). Per-token KL erodes successful student
+   modes the teacher disfavours even with ONE teacher (distillation overshoot;
+   SPOD's success-masked supervision + probability floor, arXiv:2610.25034).
+   Disagreement is resolved by per-prompt routing (the default), LoRA-rank gating
+   protecting the remaining teachers (GMOPD, arXiv:2612.32062, 20 heterogeneous
+   teachers), alignment-weighted intermediate-layer fusion (Depth-MOPD,
+   arXiv:2612.28238, +8.2-14.5 over domain-routed), or merge-init +
+   merge-as-online-reference at Qwen3-4B (arXiv:2612.28478 — our champion blend is
+   exactly the merge-init case; negative-advantage erosion of the student's own
+   winning modes is the pre-registered failure mode). Teacher provenance shapes
+   retention: RLVR-teacher students retain prior capabilities where SFT-teacher
+   students lose more (OPDArena, arXiv:2610.25651), with >95% recovery and no
+   systematic forgetting on average (arXiv:2612.13544). Residuals stay locally novel
+   for OPD-3T: every published teacher set is domain/task-family specialists — no
+   published instance distils same-domain RL siblings each holding a DISCRETE mode;
+   overlapping-state disagreement (two parents relevant to one task) is unresolved
+   beyond routing/gating/fusion (theory: pooled gradients can interfere with
+   unpredictable sign, arXiv:2612.40580, no LM training results); no
+   LoRA/GRPO/partial-credit multi-turn instance at 4B, and the MOPD benchmark warns
+   of "severe degradation on multi-turn agentic tasks" (arXiv:2612.36522) — our
+   regime is the unstable one, so the paired nine-block stays the deciding readout;
+   and no published student-as-MoE-over-teachers form exists (GMOPD's rank gate is
+   nearest).

@@ -158,6 +158,21 @@ bracket [2611.13276]. The ninth pass's dated opens stay open: no 25-turn partial
 ablation, no identical-re-convergence report, and the reality-check full text stays blocked
 (re-fetched this pass — still no HTML for v1).*
 
+*Evening pass 2026-12-28 (fourteenth pass on this note): nine further entries appended
+below the midday set, each marked (evening) — same verification standard, abstract pages
+fetched this pass; MOPD [2606.30406] additionally profiled from its full arXiv HTML (v1).
+Search priorities: the live loop question first (multi-teacher on-policy distillation from
+RL parents — mode preservation, per-token KL to multiple teachers, teacher-disagreement
+resolution; the amended ban legalizes distillation from our own RL parents,
+loop-questions.md 2026-12-28), then the routed lead OPDArena [2610.25651, left by the
+2026-12-28 evening curriculum pass], then fresh self-distillation / warm-start × RL /
+on-policy-distillation sweeps (the web-search bridge was rate-limited (429) again; arXiv
+API sweeps, the same fallback as the four prior passes). The loop question landed a
+December MOPD cluster that earlier passes had deferred as "glm-qwen-recipes territory" —
+this pass claims the OPD-mechanics angle here (routing note in Verification notes) and
+answers the question in a dedicated section below. All nine landed; the ninth pass's dated
+opens stay open.*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -2202,6 +2217,219 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   a single OLMo-2 1B GSM8K check; no agentic, LoRA, partial-credit, or multi-family evidence;
   NeurIPS 2026 per the fetched page's comments field.
 
+### MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training (arXiv:2606.30406, 2026) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass):** The multi-teacher-from-RL-teachers
+  primary. Per-domain specialised RL from a shared SFT checkpoint yields frozen domain
+  teachers; the student (initialised from that same checkpoint) trains on its own rollouts,
+  each trajectory "dispatched to its corresponding domain teacher according to the task's
+  domain," under a per-token reverse KL to that teacher — capability integration realised
+  "in policy space through per-prompt routing rather than weight-space fusion." On
+  Qwen3-30B-A3B across math / instruction following / software engineering, MOPD's
+  normalised score is 0.937 vs Mix-RL 0.882, Cascade RL 0.775, Off-Policy Finetune 0.824,
+  Param-Merge (average) 0.328, and Param-Merge (task arithmetic) 0.857 — "inheriting nearly
+  all of each teacher's capability" (per-domain closure 0.91-0.95, the smallest range of any
+  method); the recipe is deployed in a frontier-scale model (MiMo-V2-Flash), matching or
+  exceeding its teachers on most of seven benchmarks. Two loss forms, "comparable" under
+  same-origin teachers: policy-gradient (teacher–student log-difference as a per-token
+  advantage, two-side clipped at ±5, which "drops directly into existing PPO/GRPO training
+  frameworks") and top-k=64 distillation with a bias-correction term. Same-origin teachers
+  are load-bearing: swapping the math teacher for a stronger external model
+  (Qwen3-235B-A22B) raises initial KL ~5× (~0.19 vs ~0.04) and degrades the student under
+  both forms — entropy contracting 0.30 → 0.21 as "the student's policy narrows toward a
+  single mode," the top-k form diverging catastrophically around step 18.
+- **Applies to us?** **Direct — the OPD-3T primary.** The legalised form (own RL parents
+  only, per the amended ban) is exactly this paradigm, and three design laws transfer.
+  (a) Route, never pool: each state sees ONE teacher, so teachers never disagree on a state
+  and each parent's mode is preserved — their Param-Merge collapse (0.328; instruction
+  following falling 78.40 → 53.74 under plain averaging) is the published mirror of our
+  blend-B dilution (44% headroom capture at two parents, 28% at three). (b) Same-origin
+  teachers are the stability requirement, and our parents satisfy it by construction (one
+  base, one LoRA budget) — the controlled-swap failure is the mechanism-level argument
+  against any external-teacher substitution. (c) The PG form is GRPO-compatible with the
+  advantage computation as the only change, and their MOPD stage ran N=1 without dynamic
+  sampling (dense per-token signal replaces the zero-variance machinery). Residuals:
+  30B-A3B full-parameter; teachers are domain specialists (continuous), not same-domain
+  siblings holding discrete modes; the student initialises from the shared pre-RL SFT
+  checkpoint (our analog is the base or the champion blend — see Merge-Guided MOPD
+  [2612.28478] for the merge-init form); no multi-turn partial-credit agent tasks in the
+  main grid. The survey's earlier characterisation of MOPD as "peer-conditioned
+  success/failure rollout groups" [2604.00626] does not match the fetched primary and is
+  superseded by it.
+
+### OPDArena: Understanding Learning and Forgetting in On-Policy Distillation (arXiv:2610.25651, 2026) (evening)
+
+- **Takeaway:** A framework comparing SFT, RLVR, and OPD "across five pretrained models and
+  diverse teacher sources," jointly evaluating mathematical learning, general capability
+  retention, and predictive distribution changes. Load-bearing findings: "Teacher choice
+  strongly shapes retention: students of RLVR-trained teachers improve on the target task
+  while retaining prior capabilities, whereas students of SFT-trained teachers incur
+  greater capability loss"; out-of-domain distribution change "shows a more consistent
+  positive association with forgetting than in-domain change"; and controlled teacher
+  comparisons show "the task-specific preferences teachers acquire through post-training
+  make student updates more concentrated in-domain."
+- **Applies to us?** Direct for OPD-3T teacher provenance — our teacher set is all-RLVR,
+  the retention-favourable provenance by the published split, so multi-teacher retention is
+  inherited by teacher choice rather than needing a retention term. Two readouts to
+  pre-register: OOD predictive-distribution change as the forgetting tracker (our paired
+  nine-blocks are the behavioural version), and in-domain concentration (a multi-teacher
+  student's updates concentrate where its parents' post-training preferences agree).
+  Caveats: math learning + general-capability retention, single-turn; five models unnamed
+  in the abstract; no LoRA, no partial-credit, no multi-turn agents.
+
+### Recovery, Transfer and Forgetting with On-Policy Distillation (arXiv:2612.13544, 2026) (evening)
+
+- **Takeaway:** A systematic OPD study measuring recovery of the teacher's expertise in the
+  distilled domain, transfer to domains the student never sees, and forgetting of skills
+  neither teacher nor data covers — "across two model families, three domains, RL and SFT
+  teachers, and single and multi-teacher setups": "students recover over 95% of the
+  teacher's expertise," "significantly but partially transfer their teachers' expertise in
+  other domains," and "show no systematic forgetting." Dynamics: "recovery is reached early
+  and is maintained as training continues, transfer grows with additional steps, and longer
+  training does not cause forgetting"; the findings "hold for multi-teacher distillation,
+  distillation from SFT teachers, and distilling across model sizes."
+- **Applies to us?** Yes — the retention baseline OPD-3T pre-registers against: >95%
+  recovery with no systematic forgetting is the published expectation for a same-family
+  multi-teacher OPD run, and our paired nine-block regression gate is the local instrument
+  for the negative tail. Read together with OPDArena [2610.25651]: average retention is
+  high, but retention is teacher-provenance-dependent — RLVR teachers (our case) are the
+  safe provenance. Caveats: reasoning-style domains, single-turn; no partial-credit
+  multi-turn agents; parameterization unstated in the abstract.
+
+### Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation (arXiv:2612.11322, 2026) (evening)
+
+- **Takeaway:** Reframes OPD from RL teachers as a manifold-fit problem: "a teacher is
+  unreachable when its output distributions lie off the student's manifold, which is the
+  set of distributions the student architecture can represent." Measurements (Qwen3-1.7B
+  student): its own same-architecture RL teacher is "reachable by construction" (final
+  top-16 overlap 0.9816, KL 0.0016); larger same-family RL teachers plateau near 0.75
+  overlap (KL 0.2907 / 0.1665 for 4B / 8B teachers); and "normalized geometric mixtures of
+  pre-RL and RL output distributions remain close to the student's manifold" (overlap
+  >0.94, KL <0.01 across mixture weights 0.8-1.2). The multi-teacher cell: "domain-routed
+  distillation yields a closer fit to each domain's RL teacher than unrouted distillation
+  from mixtures of the teachers' output distributions" — mean final overlap 0.9759, KL
+  0.0036 across math and code.
+- **Applies to us?** Direct — the mode-preservation-vs-averaging question gets its measured
+  answer: distilling from MIXTURES of teachers' distributions fits each teacher worse than
+  routing does, so a pooled per-token KL is the predicted-bad form and per-prompt routing
+  the published-good one. Two further transfers: same-architecture RL teachers (our
+  parents — Qwen3.5-4B LoRA siblings of one base) sit in the reachable-by-construction
+  class, the favourable fit regime; and geometric mixtures of pre-RL and RL distributions
+  staying near-manifold is a published footing for interpolation-style blends like our
+  champion. Caveats: fit is output-distribution overlap/KL, not task success; math/code
+  domains; no multi-turn; parameterization unstated.
+
+### Beyond the Teacher: Understanding and Preserving Distillation Overshoot in Agentic On-Policy Distillation [SPOD] (arXiv:2610.25034, 2026) (evening)
+
+- **Takeaway:** Uncovers "distillation overshoot" in multi-turn agentic OPD: "a smaller,
+  initially weaker student can substantially outperform its teacher during training, only
+  to regress as distillation continues." Decision- and task-level analyses trace it to "two
+  competing effects of OPD: repairing weak student decisions and eroding successful student
+  choices that the teacher disfavors" — repair outpaces erosion early (student surpasses
+  teacher), erosion overtakes late (gains vanish). SPOD "selectively masks conflicting
+  teacher supervision on successful student choices and introduces a soft probability floor
+  to counteract their erosion," requiring "only binary episode success and model
+  probabilities already available during OPD." Across two model families and three agentic
+  benchmarks: final success up to +15.2 points, surpassing the teacher by up to 20.0, with
+  final checkpoints beating ordinary OPD's best intermediate checkpoints in all six
+  settings.
+- **Applies to us?** Direct — the per-token-KL mode-erosion mechanism in our regime: even a
+  single teacher's KL deletes student modes the teacher disfavours, precisely the failure a
+  champion-blend student meets on families where it already exceeds a parent (the
+  negative-advantage problem Merge-Guided MOPD [2612.28478] solves from the multi-teacher
+  side). The mask + floor guard composes with our binary-pass signal constraint-clean
+  (mask teacher signal on rollouts our verifier passes). Caveats: single teacher; binary
+  episode success where our partial credit is richer; model scales and benchmarks unnamed
+  in the abstract; multi-turn agentic but not partial-credit/LoRA.
+
+### Multi-Teacher On-Policy Distillation via Gated Meta-Learning [GMOPD] (arXiv:2612.32062, 2026) (evening)
+
+- **Takeaway:** Names the failure that grows with teacher strength: "current methods easily
+  suffer from a teacher-strengthening paradox — stronger teachers can yield a worse merged
+  student — due to increasingly specialized reasoning patterns and the resulting loss of
+  student-teacher overlap across domains." GMOPD formulates each base-referenced OPD task
+  "as a KL-regularized RL problem," optimises "a meta-objective that learns a shared
+  initialization capable of rapidly adapting to each teacher," and trains "an adaptive rank
+  gate that selectively activates teacher-relevant LoRA ranks while protecting capabilities
+  required by the remaining teachers." Across six benchmarks (mathematical reasoning,
+  coding, scientific reasoning, instruction following, tool use, general reasoning) and
+  multiple model scales: "consistently outperforms existing merging and distillation
+  methods, scales to 20 heterogeneous teachers, and composes complementary capabilities
+  beyond those of individual teachers."
+- **Applies to us?** Direct for the disagreement-resolution menu — the per-task gating pole:
+  rank-level gating that protects the other teachers' capabilities is LoRA-native and maps
+  onto our adapter-rank budget, and "composes complementary capabilities beyond those of
+  individual teachers" is the mode-holding claim our weight-averaging failed to deliver.
+  The paradox is the named parent-choice rule for OPD-3T: pick parents by complementarity,
+  not strength. Caveats: model scales unnamed in the abstract; where the gate lives
+  (student-side vs teacher-side) is abstract-level; no multi-turn partial-credit.
+
+### A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth [Depth-MOPD] (arXiv:2612.28238, 2026) (evening)
+
+- **Takeaway:** Output-only MOPD supervision leaves "large teacher-student gaps" at
+  intermediate layers, where "RL specialists diverge most from their shared base model."
+  Depth-MOPD fuses "specialists' intermediate predictions weighted by alignment with the
+  student's needs" along student trajectories and dynamically selects high-loss layers
+  online. Across two model families and three scales (math, coding, instruction following):
+  "closes roughly 90% of the base-to-specialist gap," is "8.2-14.5 percentage points
+  higher" in overall recovery than domain-routed MOPD, and "surpasses the coding specialist
+  on average at every scale"; dynamic layer selection beats full-depth supervision with
+  39.7% less training compute. Analysis: "intermediate layers sustain broader specialist
+  fusion than final outputs, shifting from balanced early mixtures to domain-specific
+  deeper ones."
+- **Applies to us?** Medium-high — the per-state fusion pole of the disagreement menu (vs
+  routing and gating), and representation-level in exactly the PR-OPD/PreSO sense
+  [2609.36642, 2610.14001]: if our parents disagree at the token level but align
+  representationally, intermediate-layer fusion preserves more than output-level routing,
+  and the note's token-level readout blind spot applies to multi-teacher diagnostics too.
+  Caveats: math/coding/instruction-following, single-turn; requires intermediate access to
+  every teacher (infra cost grows with parent count); LoRA and multi-turn unstated.
+
+### Merge Once, Then Distill: Rethinking When to Use Expert Weights in Multi-Teacher On-Policy Distillation (arXiv:2612.28478, 2026) (evening)
+
+- **Takeaway:** Existing MOPD "faces the twin challenges of slow convergence from a
+  supervised fine-tuning (SFT) model and incomplete recovery of expert performance";
+  rethinking when to use expert weights shows "a strong initial merge lets ordinary MOPD
+  outperform fully trained baselines early in training" — from a strong merge, 25 steps of
+  ordinary MOPD beat the fully trained state-of-the-art Open-MOPD and IM-MOPD (8× and 4×
+  step speedups). But a merged student that "matches or exceeds its teacher" breaks naive
+  imitation: "direct imitation can assign negative advantages even in valid responses and
+  erode those strengths." Merge-Guided MOPD initialises the student from the merge and
+  reuses that merge "as an online reference so that the student learns where it lags while
+  retaining existing strengths" — a domain-specific proxy teacher incorporating merged
+  token preferences, stopping correction that preserves expert stopping behaviour, and
+  selective down-weighting that reduces penalties on verified student responses. On
+  SmolLM3-3B and Qwen3-4B: final mean recovery 102.49% and 99.96%, outperforming Open-MOPD
+  and IM-MOPD by 14.31 and 11.02 percentage points.
+- **Applies to us?** **Direct — the OPD-3T initialisation question answered at Qwen3-4B.**
+  Our champion blend is exactly their "strong initial merge," and their negative-advantage
+  finding is the first failure mode to pre-register: a student that already beats a parent
+  on a family receives punitive gradients on its own winning modes there. The
+  merge-as-reference guard plus down-weighting on verified (binary-pass) student responses
+  composes with our verifier signal, and the 25-step result prices the compute (probe-scale
+  before any full run). Caveats: domain-specialist teachers and single-turn domains; LoRA
+  unstated; recovery normalised to the teacher set.
+
+### Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation (arXiv:2612.36522, 2026) (evening)
+
+- **Takeaway:** The common-basis benchmark the cluster lacked: "10 representative methods
+  across six domains and three model sizes," 14 benchmarks, 450 checkpoint evaluations, and
+  12,915.4 recorded TPU-hours, covering standard OPD baselines, single-teacher OPD methods
+  applied to MOPD, and dedicated MOPD methods. Three findings: "basic MOPD with standard
+  OPD objectives already approaches the teacher composite reference, leaving limited room
+  to improve final accuracy"; "similar final scores mask substantial differences in
+  convergence speed, training stability, and multi-teacher compute cost"; and
+  "near-identical single-turn performance contrasts with sharp divergence and severe
+  degradation on multi-turn agentic tasks." Code, specialist teachers, and evaluation
+  pipelines are promised for release.
+- **Applies to us?** Yes — two adoptions. (a) The caution datapoint: multi-teacher OPD
+  instability concentrates exactly in our regime — multi-turn agentic tasks — where
+  single-turn scores are published to look identical; any OPD-3T single-turn pilot read is
+  therefore non-decisive by published evidence, and the paired nine-block multi-turn read
+  is. (b) The common-basis bar for MOPD-cluster margin claims (the multi-teacher analog of
+  the self-distillation reality check [2610.19789]). Caveats: method list / domains /
+  sizes unread (release pending); no partial-credit; TPU-side infrastructure.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -2583,6 +2811,101 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   plateau-shortening. None of the three is at 4B/LoRA/partial-credit/25-turn; every margin
   faces the reality-check bar [2610.19789].
 
+- **(2026-12-28 evening pass) Multi-teacher on-policy distillation from RL teachers is a
+  published, deployed paradigm — and its design laws are loadable into OPD-3T.** MOPD
+  [2606.30406] is the primary: per-prompt routing to frozen domain RL teachers, per-token
+  reverse KL on student rollouts, same-origin teachers as the stability requirement (a
+  stronger external teacher degrades the student and narrows it "toward a single mode"),
+  and weight-averaging collapse (0.328 vs routed 0.937) as the published mirror of our
+  blend-B dilution. The December cluster prices the variants: rank gating [2612.32062],
+  alignment-weighted intermediate-layer fusion [2612.28238], merge-init +
+  merge-as-reference at Qwen3-4B [2612.28478] (our champion blend is the merge-init case),
+  the common-basis benchmark whose warning is multi-turn agentic instability [2612.36522],
+  and the routed-beats-mixture fit measurement [2612.11322]. Teacher provenance shapes
+  retention — RLVR-teacher students retain where SFT-teacher students lose [2610.25651] —
+  and >95% recovery with no systematic forgetting is the multi-teacher expectation
+  [2612.13544]. Erosion is the live risk even single-teacher: per-token KL deletes
+  successful student modes the teacher disfavours [2610.25034]. The locally-novel cells —
+  discrete-mode same-domain parents, overlapping-state disagreement,
+  LoRA/GRPO/partial-credit at 4B — are decomposed in the Loop question section below.
+
+## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
+
+*From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
+distilled multiple RL-trained teachers into one student where each teacher holds a discrete
+mode — does per-token KL to multiple teachers preserve the modes or average them away, and
+what resolves teacher disagreement on the same state? Answered this pass; citations are the
+entries above unless flagged.*
+
+**Has anyone distilled multiple RL-trained teachers into one student?** Yes — the form is a
+published, deployed paradigm. MOPD [2606.30406] freezes per-domain RL teachers and distils
+them into one student on its own rollouts (Qwen3-30B-A3B; deployed in MiMo-V2-Flash),
+closing 91-95% of per-domain headroom where weight-averaging collapses (normalised 0.328)
+and joint multi-domain RL leaves a see-saw gap (0.882). ConfluxNav [2612.34907,
+abstract-verified, not entered — embodied navigation] replicates the shape at 0.8B-4B: RL
+specialists 76.0 mean success → MOPD generalist 75.8, +1.6 over multi-task RL. **But every
+published teacher set is domain/task-family specialists — continuous specialisation. No
+published instance distils same-domain RL siblings where each parent holds a discrete mode
+(our parents: one lineage, one benchmark, disjoint task-family wins).** That cell stays
+locally novel.
+
+**Does per-token KL to multiple teachers preserve the modes or average them away?** No
+published instance pools a per-token KL across multiple teachers on the same state — and
+the evidence says don't. (a) The default form routes: each trajectory is "dispatched to its
+corresponding domain teacher," so "capabilities are merged by routing each prompt to its
+matching teacher, not by averaging or task arithmetic on teacher parameters" [2606.30406]
+— teachers never disagree on a state. (b) Where mixing was measured it loses: unrouted
+distillation from mixtures of teachers' output distributions fits each teacher worse than
+domain-routed distillation (overlap 0.9759 / KL 0.0036 routed vs ~0.75 / KL 0.17-0.29
+mixture) [2612.11322]. (c) Theory agrees: pooled reverse-KL gradients admit "teacher pairs
+that produce identical training paths yet opposite signs of pairwise transfer," and a joint
+update can increase either teacher's loss [2612.40580 — theory only, no LM training
+results]. (d) Weight-space averaging — the other combination — is the published mirror of
+our blend-B dilution: Param-Merge (average) 0.328 vs MOPD 0.937 [2606.30406]; our local
+stakes (44% headroom capture at two parents, 28% at three) sit between those poles.
+(e) The erosion mechanism is published even for a SINGLE teacher: per-token KL erodes
+"successful student choices that the teacher disfavors" until beyond-teacher gains vanish
+(distillation overshoot) [2610.25034] — more teachers multiply the erosion surface unless
+the success-mask + probability-floor guard is applied.
+
+**What resolves teacher disagreement on the same state?** Four published mechanisms, in
+order of adoption cost. (1) **Per-prompt routing** — the default (MOPD; also the
+routed-beats-mixture measurement [2612.11322]); disagreement is prevented, not resolved;
+per-task-family routing is our exact analog (route each family to the parent that wins it).
+(2) **LoRA-rank gating** — GMOPD's adaptive rank gate "selectively activates
+teacher-relevant LoRA ranks while protecting capabilities required by the remaining
+teachers" [2612.32062], scaling to 20 heterogeneous teachers and composing "complementary
+capabilities beyond those of individual teachers" — the LoRA-native form. (3)
+**Alignment-weighted fusion at intermediate layers** — Depth-MOPD fuses specialists'
+intermediate predictions "weighted by alignment with the student's needs," beating
+domain-routed MOPD by 8.2-14.5 percentage points [2612.28238] — the representation-level
+pole (consistent with PR-OPD/PreSO [2609.36642, 2610.14001]: token-level diagnostics miss
+representational gains). (4) **Merge-as-reference + verified-response down-weighting** —
+Merge-Guided MOPD at Qwen3-4B [2612.28478]: initialise from a strong merge (blend B is
+exactly that) and reuse it "as an online reference so that the student learns where it lags
+while retaining existing strengths," down-weighting penalties on verified student responses
+— because "direct imitation can assign negative advantages even in valid responses" once
+the student matches its teacher. **Mixture-of-experts distillation (student-as-MoE over
+teachers) has no published instance** — GMOPD's rank gate is the nearest form; ACLArena's
+routed network of RL-specialised LoRA experts [2609.23989, curriculum note] is the nearest
+deployment shape.
+
+**What OPD-3T inherits for free, and the residual.** Favourable by construction: teacher
+provenance (all-RLVR teachers retain; SFT-teacher students lose more [2610.25651]);
+same-origin teachers (our parents share base and LoRA budget — the low-initial-KL stability
+case [2606.30406]); >95% recovery with no systematic forgetting as the published
+expectation [2612.13544]; and a GRPO-compatible loss (teacher–student log-difference as
+per-token advantage [2606.30406]). Residual — locally novel cells the literature does not
+cover: (a) discrete-mode same-domain parents (all published teachers are domain
+specialists); (b) overlapping-state disagreement, where two parents both hold modes for one
+task — routing picks one, gating protects, and no published form fuses (pooled-KL theory
+predicts sign-unpredictable interference [2612.40580]); (c) LoRA-r16 / GRPO /
+partial-credit / 25-turn at 4B — untouched, and the benchmark's warning is that
+multi-teacher OPD shows "sharp divergence and severe degradation on multi-turn agentic
+tasks" [2612.36522], so the paired nine-block (plus hard-band pass@k [2612.33415]) is the
+mandatory deciding readout; (d) the parent-choice rule — GMOPD's teacher-strengthening
+paradox says pick parents by complementarity, not strength [2612.32062].
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -2626,12 +2949,19 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   teacher-guided OPD on ALFWorld/ScienceWorld/WebShop (pre-commitment selection, no RL
   arm, no warm-start ablation) — the exact 25-turn partial-credit ablation stays
   unpublished; exp048/exp030 remains the closest evidence.*
-  *One-line update (2026-12-28 midday pass): the sweeps' nearest-setting hits are
-  representation-level OPSD papers (PR-OPD [2609.36642] on ALFWorld/WebShop; PreSO
-  [2610.14001] at Qwen3-4B math) and the multistage warm-start theory [2611.13276] —
-  none runs the SFT-warm-start-vs-pure-RL ablation on a multi-turn partial-credit agent;
-  the exact 25-turn ablation stays unpublished; exp048/exp030 remains the closest
-  evidence.*
+   *One-line update (2026-12-28 midday pass): the sweeps' nearest-setting hits are
+   representation-level OPSD papers (PR-OPD [2609.36642] on ALFWorld/WebShop; PreSO
+   [2610.14001] at Qwen3-4B math) and the multistage warm-start theory [2611.13276] —
+   none runs the SFT-warm-start-vs-pure-RL ablation on a multi-turn partial-credit agent;
+   the exact 25-turn ablation stays unpublished; exp048/exp030 remains the closest
+   evidence.*
+  *One-line update (2026-12-28 evening pass): the multi-teacher cluster adds two
+   nearest-yet neighbours that still don't run the ablation — OPDArena [2610.25651]
+   compares SFT, RLVR, and OPD with joint learning/retention measurement across five
+   pretrained models (math + general capability, single-turn), and Merge-Guided MOPD
+   [2612.28478] runs MOPD at Qwen3-4B from a merged initialisation (single-turn domain
+   specialists) — the exact 25-turn partial-credit ablation stays unpublished;
+   exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2779,13 +3109,20 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   (bf16 vs fp32 storage under identical compute, full-SFT configs; arXiv:2612.39602,
   surfaced and verified this pass, flagged not entered — SFT-domain);
   warm-start-vs-cold-start identical re-convergence itself stays unreported.*
-  *One-line update (2026-12-28 midday pass): the bracket gains its first pro-persistence
-  analytic datapoint — in a linear-autoencoder multistage model with noisy stepwise SFT
-  labels and sparse episodic RL rewards, SFT initialization shortens the initial RL plateau
-  and longer SFT warm starts improve the asymptotic RL endpoint (OLMo-2 1B GSM8K check;
-  arXiv:2611.13276), making endpoint-insensitivity [2606.09059] and content-discarding
-  [2611.26756] regime-dependent rather than universal claims; warm-start-vs-cold-start
-  identical re-convergence itself stays unreported anywhere.*
+   *One-line update (2026-12-28 midday pass): the bracket gains its first pro-persistence
+   analytic datapoint — in a linear-autoencoder multistage model with noisy stepwise SFT
+   labels and sparse episodic RL rewards, SFT initialization shortens the initial RL plateau
+   and longer SFT warm starts improve the asymptotic RL endpoint (OLMo-2 1B GSM8K check;
+   arXiv:2611.13276), making endpoint-insensitivity [2606.09059] and content-discarding
+   [2611.26756] regime-dependent rather than universal claims; warm-start-vs-cold-start
+   identical re-convergence itself stays unreported anywhere.*
+   *One-line update (2026-12-28 evening pass): the OPD side of the bracket gained its
+   first systematic forgetting measurements — students recover >95% of teacher expertise
+   and show "no systematic forgetting" across RL and SFT teachers and single/multi-teacher
+   setups [2612.13544], while retention is teacher-provenance-dependent (RLVR-teacher
+   students retain; SFT-teacher students lose more; OOD distribution change tracks
+   forgetting) [2610.25651] — warm-start-vs-cold-start identical re-convergence itself
+   stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -2965,6 +3302,36 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   theory [2611.13276] is a linear-autoencoder model with a single OLMo-2 1B GSM8K check.
   None of the three touches 4B/LoRA/partial-credit/25-turn — the local replication gap is
   unchanged, and the ninth pass's three opens stay open.
+
+- *(2026-12-28 evening pass, new)* Transfer unknowns on this pass's nine entries: MOPD
+  [2606.30406] is 30B-A3B full-parameter with an SFT-initialised student and domain
+  teachers (math / instruction following / SWE, single-turn); OPDArena [2610.25651] names
+  five models but measures math learning + general retention, single-turn; the recovery
+  study [2612.13544] is reasoning domains with parameterization unstated; the manifold
+  study [2612.11322] measures output-distribution fit, not task success (math/code); GMOPD
+  [2612.32062], Depth-MOPD [2612.28238], and the benchmark [2612.36522] leave scales/LoRA
+  unstated in their abstracts; SPOD [2610.25034] is single-teacher with binary episode
+  success; Merge-Guided MOPD [2612.28478] reaches Qwen3-4B but on single-turn domain
+  specialists. None touches LoRA/partial-credit/25-turn, and the benchmark's own warning —
+  "severe degradation on multi-turn agentic tasks" [2612.36522] — makes the paired
+  nine-block the mandatory readout for any local adoption; the local replication gap is
+  unchanged.
+
+- *(2026-12-28 evening pass, new)* The loop question's residuals stay open beside its
+  answers (full decomposition in the Loop question section): every published multi-teacher
+  instance specialises teachers by domain/task family — no published instance distils
+  same-domain RL siblings each holding a DISCRETE mode (our parents' configuration);
+  overlapping-state disagreement (two parents both holding modes for one task) has no
+  published resolution beyond routing/gating/fusion, with theory only for the pooled case
+  [2612.40580, no LM training results]; and no student-as-MoE-over-teachers form exists
+  (GMOPD's rank gate is the nearest). The OPD-3T design now has published components for
+  every mechanism choice and stays first-of-kind on the composition.
+
+- *(2026-12-28 evening pass, new)* Dated nulls: the warm-start × RL sweep surfaced only
+  already-registered papers (PATH-GRPO [2612.32529], CAFT [2610.19367], OPD Before RL
+  [2610.02781], GAPD [2605.29584]); the MoE × distillation × policy sweep surfaced only
+  recipe reports and off-domain hits; the teacher-disagreement sweep's one on-lens find
+  (SPOD [2610.25034]) was registered and the rest were off-lens or already registered.
 
 ## Verification notes
 
@@ -3228,3 +3595,52 @@ ablation, no identical-re-convergence report, and the reality-check full text st
   SkipStop [2612.25461], Teaching through Trajectories [2612.10449], and MiniCPM5-1B
   [2612.33985]; the prior passes' off-lens exclusions re-surfaced unchanged (2612.36752,
   2612.36607, 2612.36593, 2612.34548, 2612.34353).
+
+- Evening pass 2026-12-28: all nine new entries verified against arXiv abstract pages
+  fetched this pass (2606.30406 v1, 2610.25651 v1, 2612.13544 v2, 2612.11322 v1,
+  2610.25034 v1, 2612.32062 v1, 2612.28238 v1, 2612.28478 v1, 2612.36522 v1); quotes are
+  taken directly from those pages. MOPD [2606.30406] was additionally profiled from its
+  full arXiv HTML (v1): the routing quote, the Table 2 cells, the same-origin
+  controlled-swap numbers (initial KL ~0.04 vs ~0.19, entropy 0.30 → 0.21, the step-18
+  top-k divergence), the ±5 advantage clip, top-k=64, N=1 / batch 2048, and the
+  MiMo-V2-Flash deployment row are from that fetched text. The survey's [2604.00626]
+  earlier characterisation of MOPD ("peer-conditioned success/failure rollout groups") does
+  not match the fetched primary (per-prompt domain routing, per-token reverse KL) and is
+  superseded by it. The routed lead OPDArena [2610.25651] was left unregistered by the
+  2026-12-28 evening curriculum pass ("distillation-note territory and directly relevant to
+  the multi-teacher design routed there"). The web-search bridge was rate-limited (429) on
+  the attempt; the searches ran as arXiv API sweeps (multi-teacher × distillation; on-policy
+  distillation × cs.CL; teacher disagreement; MoE × distillation × policy; warm-start × RL ×
+  cs.CL; distillation × mode × reinforcement), the same fallback as the four prior passes.
+  Routing note: the standing "multi-teacher consolidation → glm-qwen-recipes" routing is
+  superseded for the OPD-mechanics angle by the 2026-12-28 loop question (part 1) — the
+  MOPD cluster is entered here; glm-qwen-recipes keeps the recipe/consolidation-practice
+  angle (DeepSeek-V4's consolidation stage; Experts-Generalists [2612.36734], already
+  registered there). ConfluxNav [2612.34907] is abstract-verified this pass and cited inside
+  the Loop question section rather than entered (embodied navigation; the transferable
+  finding is its RL-specialists → MOPD-generalist vs multi-task-RL comparison at 0.8B-4B).
+  Surfaced via the sweeps, evaluated, and not registered: DSD [2612.26111] and SCS-OPD
+  [2612.21381] (single-teacher OPD token/category-selection refinements — the
+  supervision-allocation axis already carried by the SAFER/CS-OPD flags), DIGE [2612.20878]
+  (single-teacher granularity-decoupled privileged OPD with a teacher-free RLVR second
+  stage; the privileged-decomposition axis is already carried by EpiC/PAINT), the
+  soft-prompt interference theory [2612.40580] (no LM training results per its own comments
+  field; theory cited in the Loop question section), AudioMixdown [2612.16135] (audio
+  specialise-then-distil, off-domain), ROAM-GRPO [2611.25926] (single-policy off-mode
+  approach mining — breadth-axis territory, not multi-teacher), MiniMax-M4 [2612.11484],
+  LingSante-3.1-flash [2612.16318], and Turing post-training [2610.39876] (recipe/report
+  territory — glm-qwen-recipes), and the remaining MoE-sweep hits (off-lens). Checked and
+  excluded as already registered or cross-registered: MRPD [2611.24059] (curriculum — the
+  consolidation form that beats MOPD on long-horizon agentic domains; cross-referenced in
+  the Loop question section), ACLArena [2609.23989] (curriculum — multi-teacher OPD vs
+  self-distilled fine-tuning vs merging, with routed LoRA experts; cross-referenced),
+  Experts-Generalists [2612.36734] (glm-qwen-recipes; cross-referenced), Nanbeige4.3-3B
+  [2612.22025] and MiniCPM5-1B [2612.33985] (glm-qwen-recipes territory, still unregistered
+  there), PATH-GRPO [2612.32529], CAFT [2610.19367], OPD Before RL [2610.02781], GAPD
+  [2605.29584], the pass@k theory [2612.33415], PACE [2612.23090], IPD [2612.10844],
+  SkipStop [2612.25461], SAFER [2612.23791], MinCPSD [2612.17933], CoCo-Alpha [2612.23219],
+  Jupiter [2612.35406], the automatisation paper [2612.17319], the gradient analysis
+  [2612.40441], VIVID [2612.38171], PROOF-Gen [2608.23911], and the reality check
+  [2610.19789] (full text still blocked as of the midday re-fetch); the prior passes'
+  off-lens exclusions re-surfaced unchanged (2612.39601, 2612.36752, 2612.36607, 2612.36593,
+  2612.34548, 2612.34353, CueDuet [2612.36528], MP-OPD [2612.38821], MIND [2612.22303]).
