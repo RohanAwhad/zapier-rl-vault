@@ -41,6 +41,10 @@ and the last three, ingested in the eleventh pass on 2026-12-28 (live-priority s
 the running replay arm's published basis and nearest neighbors: off-policy consolidation by
 replaying training logs, a plasticity-preserving replay regularizer, and a
 diversity-preserving replay archive, all abstract-verified);
+and the last two, ingested in the twelfth pass on 2026-12-28 (live-priority searches on the
+averaging-vs-replay consolidation fork and on dose floors for under-powered task-family
+launches: a moving-recipient merging-vs-distillation arithmetic and a recipe-level instance
+of checkpoint averaging as late-stage diversity retention, both abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1338,6 +1342,56 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   QD archive construction (distinct-approach coverage before training) are ingestible.
   Single-turn text-to-SQL; scale unstated in the abstract.
 
+### The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient (arXiv:2612.17722, 2026)
+
+- **Takeaway:** Asks "how an update learned along one trajectory composes with a model advancing
+  along another": a fixed RLVR or OPD update from one source lineage is transferred "via merging
+  or distillation, onto successive checkpoints of a peer lineage differing only in random seed"
+  (Qwen3 0.6B-8B). "Transferred updates stay portable across lineages and preserve their
+  teacher's problem-level signature across both gained and lost problems", but direct addition
+  "depends sharply on recipient progress" — "the same RLVR or OPD update improves early
+  checkpoints while degrading mature ones". The headline law: "Once direct addition turns
+  harmful, weight averaging overtakes same-size peer distillation and matches or exceeds TIES
+  merging", because "as the recipient matures, teacher-only opportunity shrinks while
+  recipient-only capability grows, and peer distillation forfeits items that weight averaging
+  preserves" — post-training updates "act as state-dependent operators whose utility depends
+  jointly on the transferred update and the recipient's current capabilities" (abstract;
+  preprint 2026-12-10).
+- **Applies to us?** **Direct for the exp091-vs-blend-B consolidation ruling — the published
+  mechanism boundary on the fork the local read opened.** The local parents are mature
+  late-stage checkpoints (the s780s), exactly the regime where averaging preserves
+  recipient-only items that distillation-shaped consolidation forfeits — and MRPD's
+  distillation term (constraint-banned here) is that channel family, so the local
+  "MRPD-by-replay loses to MRPD-by-averaging" read now has a mechanism hypothesis behind it.
+  It also prices future sibling designs: transferred updates stay portable across seed-peer
+  lineages, so composing sibling arms was legal by construction. Boundaries: it composes a
+  delta onto a moving recipient (the local blends average two full sibling checkpoints — its
+  merging arm, not its direct-addition arm), its peers differ only by seed rather than data
+  mix, there is no replay arm — the averaging-vs-replay A/B stays locally decided — and
+  domains/reward types are unstated in the abstract; cross-register with the averaging
+  cluster in [lora-peft-for-rl.md](lora-peft-for-rl.md) (merge-vs-joint, NExt, PoEM).
+
+### Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction (arXiv:2508.03613, 2025)
+
+- **Takeaway:** A staged theorem-proving recipe — "scaffolded data synthesis: We generate
+  synthetic tasks of increasing difficulty to train the model to master increasingly complex
+  theorems" — built "on the standard expert iteration and reinforcement learning pipeline",
+  with averaging as the third named ingredient: "Model averaging: We merge model checkpoints
+  to mitigate the decrease in model output diversity in later stages of training".
+  Goedel-Prover-V2-8B "reaches 84.6% pass@32 on MiniF2F and outperforms DeepSeek-Prover-V2-671B
+  under the same metric, despite being 80X smaller" (abstract; models, code, and data released).
+- **Applies to us?** **Partial — the first registered recipe-level instance of checkpoint
+  averaging deployed as a late-stage breadth-retention repair inside a staged RL curriculum.**
+  Late-stage diversity decay is countered by averaging own checkpoints rather than by a replay
+  or retention dose — the recipe-side mirror of the local fork where blend B cleared the
+  family-blend base bar while the exp091 replay dose read flat — and its pass@32/pass@184
+  readouts are the coverage-style metrics the diversity argument implies. Caveats: the
+  averaging contribution is unquantified in the abstract (checkpoint count, stage placement,
+  and the averaging-vs-no-averaging delta need the full text); the expert-iteration stages are
+  constraint-gray under FULLY-RL (own-trajectory supervised rounds), so the scaffolded-difficulty
+  curriculum and averaging mechanics are the ingestible pieces; 8B/32B full-parameter, binary
+  Lean verification, single-turn — not partial credit at LoRA scale.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1609,6 +1663,17 @@ their seed verdicts; new finds are marked new.)
    the published target nearest the R3 reads gate, though its loss shape is
    constraint-gray.
 
+   **Addendum (2026-12-28 morning pass):** the consolidation fork the exp091 read opened now
+   has its averaging side published too. Composing post-training updates across lineages is
+   recipient-maturity-dependent, and once recipients mature, weight averaging preserves
+   recipient-only items that peer distillation forfeits (arXiv:2612.17722, entry above) — the
+   mechanism hypothesis behind blend B beating the replay dose — and a staged
+   expert-iteration+RL recipe deploys checkpoint averaging specifically against late-stage
+   diversity loss (arXiv:2508.03613, Goedel-Prover-V2, entry above). Still unpublished
+   anywhere: an averaging-vs-replay A/B, and either channel measured on reads-style breadth
+   in a multi-turn partial-credit agent — the #E084/#E088 ruling and the R3 readout stay
+   locally decided.
+
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
 ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
@@ -1739,6 +1804,12 @@ entry stays in the synthetic-data note.)
   purity routing, arXiv:2609.36724) is supervised multi-task router design, not RL
   training. Counting *update* shares post-filter (the 2612.09666 rule) stays the only
   published instrument; the family-keyed exposure budget remains locally novel.)*
+   *(2026-12-28 morning pass: searched the dose-floor vocabulary directly — minimum
+   dose/exposure/sample and dose-response alongside curriculum and RL, prompted by the exp092
+   late-gain families launching under their ≥100-routed floors — dated null: the dose phrasing
+   is owned by medical physics, and nothing publishes a minimum-dose requirement, a dose-floor
+   estimator, or a launching-under-known-underpower protocol for curriculum task families; the
+   ≥100-routed floors and their missed-floor fallback log stay locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1859,6 +1930,13 @@ entry stays in the synthetic-data note.)
   measures reads-style breadth inside a multi-turn partial-credit episode, and none is a
   one-pass chronological retention dose over a peak window — the #E089 read stays
   first-of-kind, now against published supports and a published concentration caution.)*
+   *(2026-12-28 morning pass: the consolidation menu's averaging channel gained its two
+   missing members — a moving-recipient arithmetic showing weight averaging preserves
+   recipient-only items that peer distillation forfeits as recipients mature (arXiv:2612.17722,
+   entry above) and a recipe-level checkpoint-averaging deployment against late-stage
+   diversity loss in a staged RL curriculum (arXiv:2508.03613, entry above). Neither measures
+   reads-style breadth in a multi-turn partial-credit agent, and no averaging-vs-replay A/B
+   exists — the R3 readout and the exp091-vs-blend-B ruling stay locally decided.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -1961,5 +2039,18 @@ entry stays in the synthetic-data note.)
    SDO/2612.09666 (nothing further); numeric-format/value-fidelity degradation under RL
    training (leading zeros — nothing; the format-fidelity frame stays with the
    temporal-and-format gap in the index).)*
+   *(2026-12-28 morning pass: both new entries are abstract-verified from their arXiv pages.
+   Caveats — 2612.17722 is an 18-day-old two-author preprint composing a fixed update onto
+   seed-peer recipients (its merging arm, not its direct-addition arm, is the local blend's
+   shape), with domains and reward types unstated in the abstract; Goedel-Prover-V2's averaging
+   contribution is unquantified in the abstract (checkpoint count, stage placement, and the
+   averaging-vs-no-averaging delta await the full text), and its expert-iteration stages are
+   constraint-gray under FULLY-RL. Search hygiene: Metrics-Weighted Averaging (2504.18580)
+   surfaced and is confirmed already registered (distillation-and-warm-start.md); MaP
+   (2510.09295) and ScheduleFree+ (2605.19095) left unregistered — pretraining-side checkpoint
+   merging (evaluation smoothing; schedule-free theory), not RL consolidation; PreSO
+   (2610.14001) left unregistered — OPSD self-distillation territory, distillation-note queue;
+   SALSA (2411.01798) left unregistered — RLHF soup reference, off-window. Dated null:
+   dose-floor/minimum-dose/underpowered-launch estimators for curriculum task families.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
