@@ -89,6 +89,16 @@ replay/staleness cluster the live arms price) and SC-GRPO (self-conditioned toke
 credit), plus two compacts (DelTA, the EMA-spike fragment) in the registry below. The
 sweep's other on-lens hits are all already registered; the dated gap updates are in
 the gaps below.
+A fourteenth pass (2026-12-28 evening) ran three honest arXiv-API searches (the
+web-search backend rate-limited again) — fresh GRPO postings, the multi-turn
+credit-assignment sweep, and reward-hacking — and handled the routed leads the day's
+tools passes left for this note. It added the five entries marked **(new, evening
+2026-12-28)**: GEMTA, Proximal Actor-Critic, and ECHO (all routed here from
+tool-use-training.md), PEARL and OMA (fresh-sweep finds), plus four compacts
+(REINFORCE-K, ST-DAG, PaRe — routed; KuaFu-Credit — routed from the curriculum note)
+in the registry below. The CRR full text was read, closing the decision-point
+selection rule queue item (folded into its entry). The finds' relevance and the dated
+gap updates are in the gaps below.
 
 ## Papers
 
@@ -614,6 +624,36 @@ the gaps below.
   decision points" selection rule is the unspecified detail to read before any build, and
   all-fail tasks whose branches also fail get zero contrast — the never-pass coverage gap
   SCPO shares.
+- **Evening follow-up (2026-12-28; full text read — closes the decision-point queue item
+  and two caveats).** The selection rule is fully specified: at most k=4 non-terminal
+  decisions per trajectory, scored `score(t) = H_t·(1+λ_type·type(a_t))`, where H_t is
+  "the mean grammar-masked next-token entropy over semantic tokens of the emitted tool
+  call" and the tool-type weight is 0 for passive reads, 0.25 for focused tests, 0.75
+  for shell commands (including search), 1.0 for file edits; terminal submit actions
+  are excluded, and the top-k is taken among steps passing an entropy gate H_t > η=0.4
+  ("a near-unit action probability drives the masked-token entropy of the emitted call
+  toward zero," so near-deterministic steps are skipped rather than forced off-support).
+  The counterfactual proposal is the current policy tempered (T_cf=0.7, "broadly
+  insensitive over [0.5,1.0]") with the realized action excluded by rejection. Two
+  corrections to the entry above: **the policy is rank-128 LoRA** (Qwen3-14B, one
+  8×H100 node, G=8 sibling trajectories, 24,000 on-policy trajectories / 4,000
+  updates) — "parameterization unstated" is superseded, making CRR a LoRA datapoint
+  for counterfactual step credit — and the estimator is explicitly *selector-weighted*:
+  unbiased only as a fixed-index, proposal-dependent action-conditional contrast (their
+  Proposition 1), with the trajectory-level selector inducing data-dependent weighting
+  ("not an unbiased estimator of the unweighted per-step GRPO objective"), and the
+  variance advantage over a group-mean baseline is a diagnostic condition (their
+  Proposition 2), not a guarantee. Boundary results any build must copy: the matched
+  Search-Select control — using the same forks to *select* a better training sequence
+  (expert-iteration style, 12% replacement rate) reads 34.4% vs CRR's
+  credit-assignment use 36.2% (GRPO 33.3±0.7, three seeds) — and the fork-cost
+  break-even: gains hold at 1×/2× fork-cost multipliers (+2.8/+1.4) and flip at 4×
+  (−0.2), with a single serial fork worker still ahead (+1.4). Selector alignment:
+  entropy+tool-type hits the gold-patch file on first touch 3.2× more often than
+  random (41% vs 13%) with 2.8× top-decile advantage enrichment; spreading forks
+  across more decision points (k=4, K=1: 36.2) beats concentrating them (k=1, K=4:
+  35.0) at matched fork counts, and validity-filtering the proposal changes nothing
+  (36.2→36.4, n.s.).
 
 ### Credit Without Ground Truth: Claim-Matched Evaluation of Step-Level Credit with Finite Executed Replay ([arXiv:2608.19760](https://arxiv.org/abs/2608.19760), 2026) (new, evening 2026-12-26)
 
@@ -866,6 +906,138 @@ the gaps below.
   the KL-derived weight). Caveats: math/code/agentic benchmarks with episode shape
   unstated in the abstract, parameterization/LoRA unstated, ten authors, EMNLP
   Findings scale.
+
+### GEMTA — Reasoning Geometry Guides Agentic Reinforcement Learning ([arXiv:2612.24136](https://arxiv.org/abs/2612.24136), 2026) (new, evening 2026-12-28; routed from tool-use-training.md)
+
+- **Takeaway:** Turn-level credit with no annotations and no judge: "we introduce
+  Geometry-Modulated Turn-level Advantages (GEMTA) for multi-turn tool use. We first
+  compute a relative advantage from the verifiable returns of trajectories sampled for
+  the same task. We then use the manifold geometry of the reasoning segment before
+  each tool call to adjust the magnitude of the advantage for that turn." The rule is
+  asymmetric: in above-average-return trajectories, steps with geometric scores above
+  an initial reference value "receive stronger positive reinforcement"; in
+  below-average-return trajectories the same steps "receive a smaller penalty."
+  Across "two model families on six benchmarks for multi-turn agent interaction,"
+  GEMTA beat both the base policy and outcome-only RL "in all twelve evaluations,"
+  largest gain +10.24 points over outcome-only; on the four benchmarks with token
+  counts one model produced "up to 40.3% fewer output tokens" with no explicit length
+  penalty during training.
+- **Applies to us?** Applies — a new turn-level queue member with two properties the
+  cluster lacked: the magnitude modulator is annotation-free (an internal-representation
+  geometry measure, no judge, no labels, no extra rollouts), and the asymmetric rule
+  (amplify credit for geometrically strong reasoning on good turns, damp the penalty
+  on bad ones) is a bias dial against TACA's tool-token suppression — the same
+  direction as Advantage Projection but computed from the policy's own geometry rather
+  than a token-class shift. Caveats: the manifold-geometry computation is unspecified
+  in the abstract (joins the full-text queue), model families/scales unstated, and as a
+  magnitude-only modulator it must still clear the uniform-spreading control
+  (arXiv:2609.02417) at matched concentration.
+
+### ECHO — Of Errors and Echoes: Responsibility-Aware Credit Assignment for Tool-Use Agents ([arXiv:2610.16027](https://arxiv.org/abs/2610.16027), 2026) (new, evening 2026-12-28; routed from tool-use-training.md)
+
+- **Takeaway:** "An observed error may be inherited from an earlier decision, while
+  multiple responsible decisions may share the same downstream consequence or
+  participate in later recovery." ECHO separates responsibility identification from
+  credit allocation: "a frozen judge combines retrospective trajectory analysis with
+  decision-time assessment from the policy-visible prefix to distinguish newly
+  introduced errors, inherited consequences, missed corrections, and successful
+  corrections"; it then "counts shared downstream consequences once across responsible
+  decisions and constrains rewards for repairing self-induced errors through
+  source-funded recovery, producing bounded action-level supervision alongside
+  terminal supervision." On six tool-use benchmarks at both 4B and 8B it shows "strong
+  and consistent improvements over the compared baselines, with ECHO achieving the
+  highest score on five of six benchmarks at each scale."
+- **Applies to us?** Partially — the four-way responsibility taxonomy (new / inherited
+  / missed-correction / successful-correction) is the finest-grained published
+  decomposition of our deterministic single-check failure mode, the count-shared-
+  consequences-once rule is the multi-decision form of DARS's dependency discount, and
+  source-funded recovery (repairing a self-induced error earns less than fresh
+  progress) is the executable anti-inaction anchor our pc composite lacks. But the
+  identifier is a frozen LLM judge reading the policy-visible prefix — the
+  HCAPO/FocalRL constraint-ruling family — so the published form needs the standing
+  ruling; our assertion state-diff could instantiate the taxonomy without the judge.
+  4B/8B tool-use evidence, parameterization unstated in the abstract, 29 pages.
+
+### PEARL — Process-Experience Aware Reinforcement Learning for Multi-Turn Agents ([arXiv:2610.14636](https://arxiv.org/abs/2610.14636), 2026) (new, evening 2026-12-28)
+
+- **Takeaway:** Local credit from paired continuations plus cross-trajectory pattern
+  memory: "Given two continuations from the same history with different outcomes,
+  PEARL locates their first divergence and builds a feature representation of each
+  branch's local decision. It clusters these decision features in recent failure and
+  success memories to identify recurring local patterns." Using that pattern memory it
+  "selectively strengthens negative advantages at lower-reward decisions, while leaving
+  positive advantages and the base policy optimizer unchanged." On AppWorld it
+  "improves over ARPO on Normal and Challenge tasks at both 4B and 8B scales"; on
+  ALFWorld it "achieves 97.9% mean success at 4B, 2.7 points above the strongest
+  baseline"; ablations of shaping location, success-bank filtering, and memory window
+  "support the value of selective, recurring-pattern-based updates."
+- **Applies to us?** Partially — the first-divergence pair is CreditBench's branch
+  contrast turned into a training signal, and the recurring-pattern memory adds what
+  every per-group scheme in this note lacks: failure *patterns* aggregated across
+  tasks, which is exactly our repeated-failure families (the same construct family
+  failing across stages). The asymmetry (strengthen negative advantages only) is the
+  inverse of Clip-Higher and prices as an entropy risk on a stack already decaying
+  0.46 → 0.31. Caveats: the decision-feature representation is a learned component
+  (clustering over own rollouts — no teacher, but a new trained piece needing the
+  same ruling as a critic), binary rewards, ALFWorld/AppWorld domains, positive
+  advantages untouched means breadth gains must come from elsewhere.
+
+### OMA — Outcome-Mass Alignment: Controlling Length-Dependent Trajectory Influence in Multi-Turn LLM Agent Reinforcement Learning ([arXiv:2611.16816](https://arxiv.org/abs/2611.16816), 2026) (new, evening 2026-12-28)
+
+- **Takeaway:** Names an accounting layer the stepwise-GRPO literature skips:
+  "stepwise group-relative training for multi-turn LLM agents materializes each source
+  trajectory into multiple response rows and valid tokens," and this expansion creates
+  "an outer-accounting problem distinct from within-trajectory credit assignment:
+  row-based outcome statistics can count one episode outcome multiple times, while
+  token-level reduction can assign unequal aggregate objective mass across
+  trajectories" — "outcome-statistics multiplicity and objective-mass imbalance." OMA
+  makes both choices explicit: "Outcome Alignment computes outcome statistics over
+  unique source trajectories, while Mass Alignment controls aggregate objective mass
+  after within-trajectory aggregation of optimizer-native token objectives," and
+  "neither redesigns the base optimizer's credit assignment, importance ratios, or
+  clipping." On matched ALFWorld GRPO comparisons at two model scales — "where failed
+  trajectories typically expand much more than successful ones" — OMA improves
+  matched-horizon endpoint success by 7.0-9.4 percentage points; ordinary WebShop
+  shows "weak or reversed expansion-outcome coupling and correspondingly mixed
+  effects," and components are separable and GiGPO/GSPO-compatible.
+- **Applies to us?** Strongly — the first paper to audit the accounting our own data
+  model creates: our trainer materializes multi-turn episodes into per-turn response
+  rows, so a failed 25-turn episode can carry up to 25× the outcome-statistics weight
+  and more aggregate objective mass (longer, more tokens) than a passing one — an
+  unlogged confounder behind every pc-shaping and zero-advantage-filter readout we
+  have ever taken. The audit is free (the row → source-trajectory mapping is in the
+  rollout logs) and the fix is config-level. Caveats: ALFWorld-strong / WebShop-mixed
+  means the effect is expansion-coupling-dependent, three authors, 18 pages; read the
+  accounting equations before adopting.
+
+### PAC — Proximal Actor-Critic ([arXiv:2612.10857](https://arxiv.org/abs/2612.10857), 2026) (new, evening 2026-12-28; routed from tool-use-training.md)
+
+- **Takeaway:** Revives the learned-critic pole: "actor-critic methods address credit
+  assignment via a learned value model, [but] critics are largely abandoned in LLM RL
+  because they are difficult to train reliably and rarely justify their cost." Two
+  root causes: "squared-error regression conflicts with cross-entropy pretraining,
+  failing to leverage pretrained representations, and under proximal policy updates,
+  small value drift is buried in large return variance, corrupting the critic online."
+  PAC "pairs a pretraining-aligned binary cross-entropy objective with proximal online
+  critic regularization," which "reduces in closed form to value-space smoothing,
+  suppressing return noise without letting estimation errors compound." "Changing only
+  a few lines of code at zero overhead over PPO, PAC scales critics reliably from 0.6B
+  to 32B," and "on multi-turn search, PAC accelerates training over GRPO with up to
+  3.7× higher sample efficiency and 2.4× end-to-end wall-clock speedup," improving
+  accuracy "+3.3 points in-distribution and +7.4 points zero-shot out-of-distribution
+  while generating 3.1× fewer tokens and 26% fewer tool calls" — gains the authors
+  attribute to bootstrapping on a pretraining-aligned critic introducing "a favorable
+  bias that we hypothesize stems from pretrained prior regularization against reward
+  misspecification."
+- **Applies to us?** Partially — the strongest published challenge to the critic-free
+  consensus at our exact pain point (long-horizon multi-turn tool use), and the named
+  PPO-side fallback should the GRPO turn-level rework stall (Turn-PPO's "PPO is more
+  robust than GRPO" claim made practical: two diagnosed failure causes and their
+  fixes). The bootstrapping-bias reading (critic as prior-regularization against
+  reward misspecification) is directly relevant to our misaligned-pc risk. But it is a
+  new trained component in the loop (the VETTA ruling family: a critic on the policy's
+  own rollouts), PPO-based, search-agent domains, scale/LoRA unstated in the abstract;
+  the critic regularization form needs the full text before any ruling.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -1663,6 +1835,76 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   optimizer-state corruption, frozen-prefix backward-cost laws, SFT-focused, two
   authors.
 
+### Also ingested this pass (2026-12-28 evening, compact — routed async/resampling leads + fresh-GRPO sweep)
+
+- **REINFORCE-K — Stable Asynchronous RL with KL-Regularized Importance Sampling**
+  (arXiv:[2612.27713](https://arxiv.org/abs/2612.27713), 2026; routed from
+  tool-use-training.md) — Diagnoses the async mismatch our stack also carries: "the
+  rollout engine and the learner assign different probabilities to the same token,
+  because the engine's weights are older (weight lag) and its numerical kernels
+  differ (kernel mismatch)," while masks and clipping "buy stability by giving up
+  exactness." REINFORCE-K "keeps unclipped IS and adds one loss term, a forward-KL
+  penalty that keeps the learner close to the probabilities the engine recorded,"
+  proven to bound importance-weight variance "for bounded ratios, while the reward
+  update of each token stays unbiased." On "long-horizon tool-calling agents in real
+  software environments" it "gives the best held-out result on a 35B
+  mixture-of-experts model, and it keeps a weaker, dense 9B model training where a
+  sample mask collapses," remaining "stable at larger policy lags." **For the async
+  cluster:** the fourth published stabilization form beside GGPO's ratio-free
+  objective, NPO's moving anchor, and EPIC's prefix trust region — one forward-KL
+  term on engine-recorded probabilities, composable with our divergence-based trust
+  region; our conservative off-policy caps are the dial it prices. Caveats: 9B/35B
+  arms, reasoning + tool-calling domains, ten authors.
+- **ST-DAG — Verified State-Transition DAG for Efficient Agentic Reinforcement
+  Learning Rollouts** (arXiv:[2612.21412](https://arxiv.org/abs/2612.21412), 2026;
+  routed from tool-use-training.md) — Rollout-side tool-result reuse for sibling
+  groups: "organizes sibling rollouts into a shared directed acyclic graph of
+  verified state transitions," reusing "a recorded transition only when the current
+  environment satisfies its state conditions," merging concurrent requests for the
+  same transition, and storing "a transition for reuse only after a verification run
+  on an isolated state copy reproduces the tool result and updated state produced by
+  the real execution." Up to 3.958× tool-serving speedup over no cache and 1.697×
+  over exact-history caching "with no degradation in RL rewards," with "replay rate
+  and tool-serving speedup increas[ing] with the number of sibling rollouts."
+  **For our stack:** our sibling groups (16 rollouts of one deterministic task) are
+  the ideal instance — the verification condition is trivially met in the mock world,
+  so this is a serving-cost dial, not a learning-signal change; pairs with the
+  state-restore machinery CRR/FocalRL price. Systems contribution, six benchmarks,
+  no learning-side claims.
+- **PaRe — Pareto Frontier Snapshot-Based Resampling for Efficient Agent RL**
+  (arXiv:[2612.07066](https://arxiv.org/abs/2612.07066), 2026; routed from
+  tool-use-training.md) — Rollout-allocation form of the capability-region idea:
+  "identifies frontier states near the model's capability boundary and directs
+  further reasoning and training toward them," selecting "promising resampling
+  points using entropy weighted criterion residuals" and resuming "exploration from
+  the selected workspace snapshots." On ClawGym with a Qwen3-4B agent it "achieves
+  higher Average@3 and Best-of-3 scores than GRPO after 100 training steps" while
+  reducing "wall-clock time by 8.3% and training tokens by 12.5%." **For the
+  resampling/snapshot cluster:** joins RIDGE (posterior banding) and TSC
+  (pre-generation selection) with a third selection signal — state-level frontier
+  identification with snapshot restore, the Depth-Before-Breadth capability region
+  instantiated as a rollout allocator; snapshot restore is free in our deterministic
+  world. Caveats: 5 pages, ClawGym only, ten authors.
+- **KuaFu-Credit — Reward-Penalty Decoupling and Turn-Level Differencing for Credit
+  Assignment in Long-Horizon RL with Lifelong User Memory**
+  (arXiv:[2612.01942](https://arxiv.org/abs/2612.01942), 2026; routed from
+  curriculum-and-staged-rl.md as agentic-rl territory) — Turn-level credit with the
+  quality and penalty axes separated: conventional GRPO "obscure[s] individual turns'
+  contributions, carrying over scores from inherited memory, and entangling quality
+  with penalties," so each turn's advantage "combines a trajectory-level baseline
+  with separately normalized quality and penalty differences"; counterfactual
+  differencing "re-evaluates the previous turn's memory objects using the current
+  turn's input, holding the evaluation input fixed" to cut inherited-memory
+  contamination; and "a penalty-weight curriculum counteracts collapse to empty
+  memory output." On an SFT-tuned Qwen3.5-4B: +1.8 points over the SFT base, +3.0
+  with the curriculum; removing axis decoupling costs −0.7. **For the restraint
+  axis:** the separately-normalized quality/ penalty axes are the estimator-side form
+  of our act/abstain coupling complaint (group normalization silently rewriting
+  designed penalties — arXiv:2608.00301, reward-design.md), and its
+  empty-output-collapse-plus-curriculum is the #E077 inaction-trap family at our
+  exact base model. Off-lens domain (advertising/user-memory construction, SFT base,
+  dense rewards); registered for the decoupling rule, not the domain.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -1863,6 +2105,18 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   2026-12-27 evening null stands); the s910 endpoint read stays the only incoming
   datapoint, and CRR's decision-point selection rule stays this section's only open
   full-text queue item.)*
+  *(Evening 2026-12-28: the s910 endpoint read slipped again — a late-stage
+  slowdown (~23 min/step) moved it to ~05:30 UTC Dec 29, with the carrier arm
+  queued behind it — so the isolation verdict stays pending and the step-credit ×
+  data-mix null stands. The pass's searches enlarged the menus around the residual
+  instead: CRR's decision-point rule is now closed (full text folded into its entry
+  — entropy-gated top-k with tool-type weighting, rank-128 LoRA arms,
+  credit-assignment use of forks beating matched branch-selection), five new full
+  entries join the turn-level/accounting/critic clusters (GEMTA, ECHO, PEARL, OMA,
+  PAC) plus four compacts (REINFORCE-K, ST-DAG, PaRe, KuaFu-Credit), and OMA's
+  outcome-multiplicity/objective-mass audit is a free config-level check on our
+  row-materialized trainer that should run before the next pc-shaping readout is
+  trusted.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -1888,6 +2142,13 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   fragment (arXiv:2612.40610, compact above), says averaging windows must be
   spike-aware — the published form of the parity gates the blend family already
   runs.)*
+  *(Evening 2026-12-28, local read: the weight dimension landed locally — the
+  B-heavy 0.7/0.3 weighted blend of blend B + the s832 peak read 48.67 r9f / 46.67
+  r9c (two-run 47.67, task-level significant on both nine-blocks, the new champion),
+  confirming DESA's budget-equalization direction at two parents and pricing the
+  weight dial for any future averaging-axis literature watch. The literature claim
+  is unchanged: same-run checkpoint averaging under verifiable rewards stays
+  untested in print.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -1968,6 +2229,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   tagger is a frozen same-backbone copy with a linear token head, LoRA-fitted offline
   on a source-disjoint split, and the RL arms are LoRA r16. CRR's decision-point
   selection rule is now this section's only open full-text queue item.)*
+  *(Evening 2026-12-28: CRR's selector is read and folded into its entry — that
+  queue item is closed. New abstract-level members joining the queue from this
+  pass's entries: GEMTA's manifold-geometry computation (how the reasoning-segment
+  geometry is measured), PAC's value-space-smoothing critic form, OMA's accounting
+  equations, and ECHO's judge rubric.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -2005,3 +2271,13 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   constraint-banned pole), though its two-knob finding (local clip as a stabilizer,
   optimal step-signal mixing strength task-dependent) is a design caution for any fixed
   step-channel weight.)*
+  *(Evening pass additions, 2026-12-28: searched and left unregistered with
+  reasons — Messi (arXiv:2612.34425, ICLR 2027: retained-state credit for
+  memory-compressing search agents; memory-write credit is off our tool surface,
+  and its frozen-reader gold-answer likelihood is the TRACE ruling family), EMPO
+  (arXiv:2610.29427: effect-level surrogate coupling updates across textual
+  realizations with the same executable effect; our fixed-schema tool calls make
+  textual-realization divergence second-order — revisit if response-text credit
+  ever lands), and TSBPO (arXiv:2610.41697: tree-branch budget allocation +
+  tree-aware step credit; ARPO/AEPO-adjacent, three-author v2 with corrected
+  claims).)*

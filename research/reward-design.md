@@ -58,6 +58,13 @@ sweep whose reward-side hits are all already registered (arXiv:2612.40924,
 in agentic-rl-methods.md (GGPO and SC-GRPO full entries; DelTA and an EMA-spike
 fragment compacts); no new reward-side entry cleared the bar. Gap updates below.*
 
+*Evening pass (2026-12-28): three further arXiv-API searches (fresh GRPO postings,
+the multi-turn credit-assignment sweep, reward hacking). The credit-assignment finds
+are registered in agentic-rl-methods.md (GEMTA, ECHO, PEARL, OMA, PAC full entries;
+REINFORCE-K, ST-DAG, PaRe, KuaFu-Credit compacts; the CRR decision-point full-text
+read closing its queue item); the two entries marked (new, evening 2026-12-28) here
+extend the verifier-audit and monitor clusters. Gap updates below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -281,6 +288,16 @@ fragment compacts); no new reward-side entry cleared the bar. Gap updates below.
   the adaptive task pool is a different curriculum mechanism from our staged re-banding,
   single-workshop-recipe scale for the hacking study, and the recipe/efficiency half
   (TMax lineage) routes to glm-qwen-recipes.md.
+
+### Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry ([arXiv:2612.24033](https://arxiv.org/abs/2612.24033), 2026) (new, evening 2026-12-28)
+
+- **Takeaway:** Extends the pre-training screen family with a negative result and a repair: "training with imperfect verifiers can degrade final task performance as models learn to reward hack," and prior screens built on confusion-matrix statistics (Youden's index) are provably insufficient — "when verifier errors are systematic, these statistics are insufficient even for simple log-linear policies." The repair uses "information about the policy's gradient geometry": approximate "the base policy's tangent kernel using sampled generations and reuse this kernel to efficiently simulate linearized RLVR dynamics across many verifiers," so "benchmarking further verifiers is cheap" — "for models up to 8B parameters, this linearized simulation already improves task performance prediction in many settings."
+- **Applies to us?** Strongly — the third instrument for the 712-assertion audit beside the verifier-truth-gap screen (arXiv:2612.20932) and the first-few-updates tipping-point watch (arXiv:2612.10167), and it covers the regime those two leave open: our grader errors are systematic (shared assertion handlers across task families), exactly where confusion-matrix screens fail. The tangent-kernel simulation is computable from our own artifacts (sampled generations + grader labels, no new rollouts) before any stage launch — pre-register it for the next assertion-suite change. Caveats: "initial evidence," three authors, imperfect-verifier/LLM-judge settings rather than executable assertions, and the linearization's fidelity at our 25-turn horizon is the read-before-build question.
+
+### An Empirical Study of the Nuances in Probe Design for Reward Hacking Monitoring in RL ([arXiv:2612.23605](https://arxiv.org/abs/2612.23605), 2026) (new, evening 2026-12-28)
+
+- **Takeaway:** A 144-run GRPO sweep crossing "model family, probe type, placement site, training dataset, and placement depth," with linear and structural probes applied "as static hack-detector penalties during fine-tuning" in the MBPP-Honeypot environment: the 48 runs with probes fitted to the target policy's unprobed task rollouts "reached 200 steps with final hack rates of 9.1%-38.5%" ("in-domain and on-policy; this design cannot separate the two"), while "50 of the 96 runs using general reward-hacking and diverse deception text broke (47 ended early; 3 reached 200 steps with final hack rates of 63%-77%)." "Probe training data and the model being fine-tuned accounted for the majority of the differences"; the structural probe "did not suppress reward hacking more frequently than the simple probe; when both failed, the structural probe usually failed later, though not significantly so." Conclusion: "probe design is task specific and requires experimentation and curation."
+- **Applies to us?** Applies — the design-rule paper for the monitor menu's probe members (AWE, arXiv:2612.20932; the evasion audit's probes, arXiv:2611.09828): a probe penalty fitted on generic hacking/deception text is worse than nothing (most runs broke outright), and the only fitting source that works is the target policy's own task rollouts — the same source discipline as ARG's tagger (source-disjoint split, fitted on-policy). For any assertion-derived probe penalty or monitor we add: fit on our own traces, per task family, with a pre-registered fitting split, and remember the monitor enters the reward here — the evasion/leakage trade-off applies. Caveats: MBPP-Honeypot coding domain, GRPO with a myopic reward, three authors.
 
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
@@ -525,6 +542,18 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   rule-based-marking × LoRA × pc-anchor residual, which stays ours. The step-credit ×
   data-mix interaction was not re-searched (the 2026-12-27 evening null stands); the
   s910 endpoint read stays the only incoming datapoint.)*
+  *(Evening 2026-12-28: the s910 read slipped to ~05:30 UTC Dec 29 (a late-stage
+  slowdown), so the isolation verdict stays pending. This pass's reward-side sweep
+  added two audit-cluster instruments — the gradient-geometry verifier-impact
+  simulation (arXiv:2612.24033) and the probe-design training-source rule
+  (arXiv:2612.23605) — and passed over two finds with reasons: a robot-manipulation
+  judge-intervention study whose small-penalty finding (arXiv:2612.33811: small
+  penalties suppress hacking nearly as well as strong ones at less task-performance
+  cost under judge error) is the violation-penalty sizing rule for #E076/#E077 but
+  VLA/VLM-judge domain, and a best-of-N proxy-coarsening theory paper
+  (arXiv:2612.37479: pooling proxy scores within intervals eliminates
+  nonmonotonicities at any budget) that is selection-time and belongs to the
+  benchmarks pass.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
