@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: private loop literature note
 ---
 
@@ -37,6 +37,10 @@ control, abstract-verified);
 and the last one, ingested in the evening pass on 2026-12-27 (a search find on the same
 gap: filter-induced update-mixture drift under dynamic sampling, with an inverse-acceptance
 target-allocation controller, abstract-verified);
+and the last three, ingested in the eleventh pass on 2026-12-28 (live-priority searches on
+the running replay arm's published basis and nearest neighbors: off-policy consolidation by
+replaying training logs, a plasticity-preserving replay regularizer, and a
+diversity-preserving replay archive, all abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1255,6 +1259,85 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   VLMs; no family-size keying, no late-phase rotation, no tail-of-stage dose scheduling
   (dated nulls below).
 
+### Replay, Don't Resample: Off-Policy Consolidation of Long-Horizon RL Experts (MRPD) (arXiv:2611.24059, 2026)
+
+- **Takeaway:** Consolidating per-domain RL experts is normally redone with multi-teacher
+  on-policy distillation; MRPD instead replays the experts' own training logs through the
+  student "in the experts' order": "at each step, the policy gradient is recomputed on these
+  scored trajectories", with the final experts' distributions distilled at the logged
+  prefixes. "Following the experts' own trajectory reduces the training-inference mismatch
+  and keeps the student within the clip range, so the replay is off-policy in origin but
+  quasi-on-policy throughout consolidation"; it "samples nothing and calls no environment or
+  reward model", costs "about a seventh of the compute used to train them", and beats both
+  online RL baselines and MOPD on three long-horizon agentic domains. Decomposition: "the
+  replayed trajectories carry most of the gain", and "both the policy gradient and the
+  distillation term add to it"; "the order of the logs matters more than their amount or
+  rewards, suggesting that expert training logs are a curriculum, not a data mixture"
+  (abstract).
+- **Applies to us?** **Direct — the published basis of the running replay arm (#E089/exp091,
+  registered there as "MRPD PG-only own-trajectory replay").** Three design confirmations:
+  replaying stored own-policy rollouts with recomputed policy gradients stays quasi-on-policy
+  under a PPO clip (our clip on stored-vs-current logprob ratios); log *order* dominates
+  amount and rewards — published support for the chronological, never-shuffled, one-pass
+  choice; and the trainer-only cost profile (no generation, no reward model) is the
+  rollout-free property the arm's smoke read already showed. One boundary to pre-register
+  against: MRPD's decomposition says the PG channel carries most but not all of its gain —
+  its distillation term adds too — and that term is constraint-banned for us (teacher
+  targets), so the PG-only variant may under-capture. Setting differs: multi-expert
+  consolidation into a student, not a single-policy retention dose over a peak window;
+  scale and parameterization unstated in the abstract.
+
+### DyJR: Preserving Diversity in Reinforcement Learning with Verifiable Rewards via Dynamic Jensen-Shannon Replay (arXiv:2603.16157, 2026)
+
+- **Takeaway:** Experience replay for GRPO "reus[es] accurate samples for direct policy
+  updates, but this can incur additional storage costs and concentrate the policy on a
+  narrow set of solutions". DyJR argues "historical data should prioritize sustaining local
+  policy plasticity rather than simply reinforcing accuracy" — "a persistent ability to
+  remain backtrackable and switchable with respect to recent successful trajectories" — and
+  "replaces direct replay policy-gradient updates with a regularization signal that
+  discourages premature over-commitment to a single Rank-1 trajectory", over a "Time-
+  Sensitive Dynamic Buffer" that "us[es] FIFO and adaptive sizing to retain only temporally
+  proximal samples, synchronizing with model evolution". It "improves over GRPO as well as
+  baselines such as RLEP and Ex-GRPO, while maintaining training efficiency comparable to
+  the original GRPO" on math, Text-to-SQL, and coding; "Rank-k token probability evolution
+  and semantic-mode analyses show reduced concentration and greater retention of
+  alternative continuations", with "matched admission-objective comparisons and repeated
+  runs" (abstract; NeurIPS 2026).
+- **Applies to us?** **Direct as the published caution for the exp091 mechanism — direct
+  replay PG updates concentrate the policy.** The failure mode it names is what the arm's
+  pre-registered guards watch: the per-window clip-frac stop-draw and the mastered-sample
+  canary are concentration detectors, and the peak-window-only bank is its
+  temporally-proximal-buffer rule in miniature. Its alternative shape — replay as
+  regularization against a dynamic reference rather than as gradient — is the named
+  fallback if the guards fire; the constraint cost is that a reference distribution reopens
+  the KL-side design our trainer currently avoids. Boundary: sustained replay beside live
+  training, not a one-pass retention dose; single-turn math/SQL/code domains; scale
+  unstated in the abstract.
+
+### EliteReplay: Preserving Diverse Solutions in RL Post-Training via Quality-Diversity Search (arXiv:2610.22290, 2026)
+
+- **Takeaway:** RL post-training "can narrow the set of solutions the model can produce";
+  EliteReplay pairs GRPO with an "elite" archive built by quality-diversity search:
+  "before training, we use the frozen base model to collect solutions that span distinct
+  approaches; during training, GRPO is combined with a replay loss on this archive",
+  yielding "a post-trained model that improves accuracy while preserving more of the base
+  model's solution diversity". On multiple text-to-SQL tasks it "achieves a higher pass@128
+  than all baselines, producing up to 77% more distinct correct strategies than the
+  strongest baselines", "outperforming existing methods in strategy retention", and "covers
+  both interpretations nearly twice as often as the strongest baseline" on ambiguous
+  questions (abstract).
+- **Applies to us?** **Partial — the breadth-keyed member of the retention-dose cluster,
+  and a published strategy-retention readout.** The registered doses key on correctness
+  (MemRetain's variance-prioritized replay; Prioritized Replay's solved-row retests); this
+  one keys the dose on breadth — the archive preserves *distinct correct strategies*
+  (pass@128, strategy retention, ambiguous-question coverage), the published target nearest
+  our R3 reads gate. Constraint split: the archive is frozen-base-model solutions consumed
+  by a replay loss — base-lineage and self-generated at the source, but supervised on
+  stored outputs, so it sits in the same gray zone as SIRI/RESCUE's own-trajectory channels
+  (ruling pending) and the loss shape is excluded as-is under FULLY-RL; the metric and the
+  QD archive construction (distinct-approach coverage before training) are ingestible.
+  Single-turn text-to-SQL; scale unstated in the abstract.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1510,6 +1593,21 @@ their seed verdicts; new finds are marked new.)
    SAGE's hint diversity is itself an adaptive curriculum
    ([arXiv:2602.03143](https://arxiv.org/abs/2602.03143)). None measures reads-style breadth
    under a composed mix — #E080's R3 gate still decides.
+   **Addendum (2026-12-28 pass):** the retention menu's replay channel is now published,
+   with a design rule and a caution. Replaying stored own-policy rollouts with recomputed
+   policy gradients is quasi-on-policy under a clip, and — the headline — "the order of the
+   logs matters more than their amount or rewards": training logs are "a curriculum, not a
+   data mixture" (MRPD, [arXiv:2611.24059](https://arxiv.org/abs/2611.24059)), published
+   support for the never-shuffled one-pass retention dose (#E089), with the boundary that
+   its distillation term (constraint-banned) carries part of the gain. The caution: direct
+   replay PG updates concentrate the policy, and the published alternative is
+   replay-as-regularization over a temporally proximal buffer (DyJR,
+   [arXiv:2603.16157](https://arxiv.org/abs/2603.16157)) — the failure mode the #E089
+   guards (clip-frac stop-draw, mastered canary) are registered detectors for. And the dose
+   objective gains a breadth-keyed member: a quality-diversity archive preserving distinct
+   correct strategies (EliteReplay, [arXiv:2610.22290](https://arxiv.org/abs/2610.22290)) —
+   the published target nearest the R3 reads gate, though its loss shape is
+   constraint-gray.
 
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
@@ -1634,6 +1732,13 @@ entry stays in the synthetic-data note.)
   per-query and binary-reward, so family-size-keyed budgets, late-phase rotation, and
   tail-of-stage replay-share scheduling remain unpublished and the family-keyed design
   stays locally novel.)*
+  *(2026-12-28 pass: re-searched mid-run update-share drift measurement and control beyond
+  the two registered mechanisms — "update mixture"/"update allocation"/"gradient mass"
+  under GRPO/RL, and "effective task mixture" — dated null; PAC (arXiv:2608.30528)
+  resurfaced and is confirmed registered, and the nearest new neighbor (gradient-mass
+  purity routing, arXiv:2609.36724) is supervised multi-task router design, not RL
+  training. Counting *update* shares post-filter (the 2612.09666 rule) stays the only
+  published instrument; the family-keyed exposure budget remains locally novel.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1745,6 +1850,15 @@ entry stays in the synthetic-data note.)
   lead contributes a published *inference-time* breadth instrument (its Q: distinct new
   action-information dependencies explored beyond the seed) — adjacent to reads, not a
   stage-transition retention metric; R3 stays locally novel.)*
+  *(2026-12-28 pass: the replay channel of the retention-dose menu is now published — MRPD
+  (arXiv:2611.24059, entry above) replays stored own-policy training logs with recomputed
+  policy gradients (the running #E089 arm's basis; log order dominates amount and rewards),
+  DyJR (arXiv:2603.16157, entry above) names direct-replay-PG concentration and replaces it
+  with regularization over a temporally proximal buffer, and EliteReplay (arXiv:2610.22290,
+  entry above) keys the dose to breadth (distinct correct strategies retained). None
+  measures reads-style breadth inside a multi-turn partial-credit episode, and none is a
+  one-pass chronological retention dose over a peak window — the #E089 read stays
+  first-of-kind, now against published supports and a published concentration caution.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -1828,5 +1942,24 @@ entry stays in the synthetic-data note.)
   agentic-rl-methods territory; MTA-Zero (2610.33799), QbQ (2608.01522), and LURE
   (2608.21871) left unregistered — self-evolving task generation, excluded under the
   fixed-author constraint.)*
+   *(2026-12-28 pass: all three new entries are abstract-verified from their arXiv pages.
+   Caveats — MRPD consolidates per-domain experts into a student rather than dosing a single
+   policy, and its PG-vs-distillation decomposition is abstract-level; DyJR (NeurIPS 2026
+   accepted, with matched admission-objective comparisons and repeated runs) and
+   EliteReplay leave model scale unstated in their abstracts; EliteReplay's replay loss on
+   frozen-base-model solutions is constraint-gray (the SIRI/RESCUE own-trajectory ruling
+   queue) and its domain is single-turn text-to-SQL. Search hygiene: PAC (2608.30528)
+   resurfaced, confirmed registered above; gradient-mass-purity routing (2609.36724) left
+   unregistered — supervised multi-task router design, not RL training; Honest Small
+   Decision Models (2611.03755) left unregistered — SFT decision-model specialization
+   collapse, off-lens; MTM (2610.01238) left unregistered — merge-time branch-mixture
+   design, lora-peft territory; Cross-Source OPD (2612.06556) left unregistered —
+   distillation-note territory (prompt source moves format-compliance behaviors); ZipRL
+   (2605.28069) left unregistered — context-compression RL; Surface Cues (2611.26913) left
+   unregistered — prompted numeric-format sensitivity in non-RL probing, not training
+   degradation. Dated nulls: mid-run update-share drift measurement/control beyond
+   SDO/2612.09666 (nothing further); numeric-format/value-fidelity degradation under RL
+   training (leading zeros — nothing; the format-fidelity frame stays with the
+   temporal-and-format gap in the index).)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
