@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -863,6 +863,74 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   story. (c) Math-competition evals, not tool agents; ten models, sizes
   unstated in the abstract (flagged); preprint.
 
+### GRPO Training Dynamics for Small Language Models ([arXiv:2609.39321](https://arxiv.org/abs/2609.39321), 2026) (new, 2026-12-28)
+
+- **Takeaway:** "A systematic study of GRPO fine-tuning for SLMs ranging from
+  1.5B to 7B parameters under a practical single-node 8xA100 compute budget,"
+  spanning "multiple model families and reasoning domains, including
+  mathematics, coding, and multiple-choice question answering (MCQ) in
+  science." Analyzes "how group size affects policy convergence, training
+  stability, and downstream benchmark performance," characterizes
+  "tensor-level update dynamics during GRPO training," and investigates
+  "whether the choice of LoRA target modules and layers can improve the
+  performance of GRPO-tuned models." Headline split: initial GRPO-tuned models
+  "outperform their base counterparts on approximately 80% of mathematical
+  benchmark evaluations" but "demonstrate limited capability on MCQ and code
+  reasoning tasks"; "guided by our mechanistic evaluations, we refined our
+  LoRA and reward-shaping configurations to improve performance in latter
+  domains."
+- **Applies to us?** **Yes — the first found paper that varies LoRA target
+  modules and layers under one GRPO recipe, inside the 1.5B-7B band, across
+  multiple families.** (a) The module-coverage half of this note's anchor
+  (all-layer, MLP-inclusive coverage) has SFT-era and single-study support
+  under RL; this is direct variation evidence that module/layer choice moves
+  GRPO outcomes, with tensor-level update dynamics as the mechanism window —
+  the same class of readout our accumulated-adapter SVD logging planned.
+  (b) The group-size axis (convergence, stability, downstream score) is a
+  config dial we hold fixed; their sweep is the published neighbor any
+  group-size change should be read against. (c) The domain split (~80% of
+  math evaluations improved, MCQ/code limited until LoRA and reward-shaping
+  refinement) is another instance of the base-competence /
+  domain-conditionality pattern the sibling note carries
+  (small-model-capacity.md). Caveats: math/coding/MCQ reasoning, not tool
+  agents; no partial-credit rewards; LoRA rank and exact module sets unstated
+  in the abstract (flagged); a practical-guidance study at single-node scale.
+
+### T-Router: Learning Thalamic Routing for Reasoning with Parameter-Efficient Reinforcement Learning ([arXiv:2609.39109](https://arxiv.org/abs/2609.39109), 2026) (new, 2026-12-28)
+
+- **Takeaway:** Parameter-efficient RL "aims to improve reasoning with a
+  compact trainable interface to a pretrained model"; T-Router "concentrates
+  adaptation on the reuse of completed computations": "a compressed,
+  addressable bank preserves block changes; a depth-recurrent controller
+  conditions their selection and relative-scale writeback" — "learn which
+  earlier contributions a receiving layer uses, and with what influence" —
+  while "correctness rewards train the interface while preserving backbone
+  parameters and layer order." On an 8.95B-parameter backbone, T-Router
+  allocates "41.73M parameters (0.466% of the backbone)" and achieves
+  "83.64 +/- 1.16 MathAvg after GSM8K RL, compared with 73.79 +/- 1.83 for
+  full-parameter GRPO across three evaluation rounds"; "at a comparable
+  parameter budget and with matched retries, it exceeds LoRA's 77.28 +/- 1.95
+  MathAvg, improving all three task families and raising mean AIME accuracy
+  from 48.33 to 60.56." "Capacity-controlled comparisons favor addressable
+  block changes and recurrent context; separate search training extends the
+  interface to tool-mediated reasoning."
+- **Applies to us?** **Partially — the fourth PEFT-geometry datapoint under
+  RL, and the strongest matched-budget comparison against LoRA yet.**
+  (a) Beside deletion masks (2611.10866) and random sparse subsets
+  (2611.41224), the "which adapter geometry under RL?" question gains
+  computation-reuse routing: an addressable bank of block changes with a
+  recurrent controller beats both LoRA and full-parameter GRPO on their
+  suite — plain low-rank adapters now trail at least three alternative
+  geometries under RL evidence, each with a retention or capacity story
+  attached. (b) The capacity-controlled comparison design
+  (parameter-budget-matched, matched retries) is the instrument pattern the
+  r16-vs-DoRA ablation this note names as cheapest already follows. (c) Not
+  adoptable for us: a new interface class changes the base+LoRA serving
+  contract, the backbone is 8.95B math-reasoning, and the tool extension is
+  "separate search training," not multi-turn RL. Caveats: single backbone;
+  math/retrieval domains; preprint; interface internals beyond the
+  bank/controller split unstated in the abstract (flagged).
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1012,6 +1080,19 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   every eval read of our hybrid base, not a training result. None of the four
   is RL on a GDN-hybrid LoRA at 4B; the standing opens stay ours.
 
+- **(2026-12-28 morning pass) Module choice under GRPO has its first direct
+  variation study, and the geometry menu is now four wide.** A 1.5B-7B
+  multi-family GRPO sweep (2609.39321 above) varies LoRA target modules and
+  layers under one algorithm and finds config refinements rescue weak domains
+  (MCQ, code) — module/layer choice is a live GRPO dial, not an SFT-only one,
+  though nothing in it tests GDN-hybrid targets, partial-credit rewards, or
+  tool agents. T-Router (2609.39109 above) adds computation-reuse routing as
+  a fourth PEFT geometry that beats LoRA at matched budget — beside deletion
+  masks and random sparse subsets, plain low-rank adapters now trail three
+  geometries under RL evidence, sharpening the case for the same-trainer
+  r16-vs-alternative ablation. Neither touches GDN-hybrid bases, multi-turn
+  agents, or verifiable partial credit; the standing opens stay ours.
+
 ## Open questions / gaps
 
 - **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
@@ -1102,6 +1183,15 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
   RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
   readout — all stay ours.)*
+  *(Morning pass 2026-12-28: re-searched hybrid linear-attention under RLVR
+  via the arXiv API — dated null; the sweep returned only registered items
+  (OPAL, Kimi Linear, Sparse State Expansion, MURL) and systems papers
+  (HARTS prefix-sharing trainer, Pacemaker rollout orchestration — infra,
+  not training dynamics). One adjacent lead verified and left as a one-liner
+  below (Turnout, RL-governed attention switching in a converted dual-path
+  hybrid). Recurrent-layer-target rank/LR guidance, intruder dimensions
+  under RL, and RL-side long-run dynamics on a shipped hybrid — the
+  25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1239,3 +1329,17 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Selective Memory's adapter-side state gating — retention as a learned
   harness module rather than LoRA behavior; streaming-video domain, no LoRA on
   the backbone, no tool agents.
+
+- **Morning-pass leftovers (2026-12-28):** Turnout
+  ([arXiv:2611.27500](https://arxiv.org/abs/2611.27500); abstract fetched) —
+  adaptive attention switching for post-hoc linearized hybrids: a dual-path
+  model (original full-attention path kept, distilled linear path added) in
+  which "a learned policy to control when each layer switches from full to
+  linear attention" is trained "with reinforcement learning using a reward
+  that balances answer correctness and memory use," beating fixed switching
+  and static hybrids on the accuracy-efficiency frontier. Left as a
+  one-liner: the hybrid is converted (distilled linear path, not our shipped
+  GDN base), the reward is memory-shaped rather than a verifiable outcome,
+  and there is no LoRA or long-horizon agent setting — the cluster's
+  RL-governed-attention-mode adjacent member, not GDN-under-RLVR training
+  evidence.
