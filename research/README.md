@@ -73,7 +73,8 @@ tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
 early-morning tools pass (null), the 2026-12-27 afternoon and night
-tools passes, and the 2026-12-28 morning tools pass (null);
+tools passes, and the 2026-12-28 morning and afternoon tools passes
+(null);
 prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes, the
 2026-12-26 morning, afternoon, and night passes, and the 2026-12-27

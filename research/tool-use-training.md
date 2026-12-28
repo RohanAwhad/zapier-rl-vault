@@ -156,6 +156,20 @@ dated opens — channel-breadth as an explicit objective at
 breadth-retention coupling, recovery-at-our-scale — returned nothing
 again; dated nulls in the gaps.
 
+Ingestion pass 14 (2026-12-28, afternoon): null pass — no entries added; the
+note holds at 54. Three search rounds over the arXiv API (the web-search
+backend rate-limited again): a recent tool-calling/function-calling RL
+posting sweep, a breadth/diversity sweep, and an implicit-constraint round.
+Everything on-lens was already registered here or cross-registered elsewhere
+(DuplexOne, GEMTA, ST-DAG, CARTER, REINFORCE-K, Closed-Book Thinking, FOLIA,
+MORL, PRIOR, MedPACT, StateForge, State-Verified RL, Nanbeige4.3-3B, MSFC,
+SkipStop, ALET, TIO, LeaveItOutBench, T-Lens, ARG, AnyTool-Agent among
+them); six vault-relevant off-lens finds were left unregistered with routing
+reasons in the gaps. The dated opens — channel-breadth as an explicit
+objective at 4B/LoRA/partial-credit, RL training of pointer-following
+allusion-reading, breadth-retention coupling, recovery-at-our-scale —
+returned nothing again; dated nulls in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -2224,3 +2238,75 @@ again; dated nulls in the gaps.
   MaxSail (arXiv:2612.12367, withdrawn) surfaced again and are already
   registered, cross-registered, or routed with reasons in earlier pass
   remainders — not re-added.
+
+- **Pass-14 remainder (2026-12-28, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 13: SPADER on the reward side in tool-use
+  RL; AOVO/SPaRK/DoF stay the conditioning/reward-side nearest); RL
+  training of pointer-following allusion-reading (ImpRIF/TTExplore remain
+  nearest; two fresh eval-side carrier benchmarks in other domains —
+  VibeLifeBench, arXiv:2608.10875, and MolDesignBench, arXiv:2609.27349 —
+  score the shape without training it); any breadth mechanism tied to
+  retention across stage transitions; interruption- or execution-error
+  recovery inside a partial-credit multi-turn agent at small scale
+  (Fission-GRPO remains the nearest RL-native instance; TRIAL's model
+  scales still unread). Searched and left unregistered with routing
+  reasons: Agent-Reflex (arXiv:2610.17953, 2026 — reflection-and-recovery
+  training under noisy tool feedback: grounded tool-feedback perturbations
+  injected into environment scaling, success-failure pair mining, then
+  ReSFT plus ORPO (agentic RL with reflection-guided on-policy
+  distillation) at Qwen3-8B; a sixth recovery-family neighbor, but its
+  core stages are SFT + distillation — the constraint-banned halves — and
+  its fragments duplicate the TRIAL/Fission-GRPO/STIR family already
+  registered), TaoLive HAT (arXiv:2608.15763, 2026 — harness-aware
+  training for a deployed compact digital-avatar agent: compact models
+  "overfit to fixed Harness configurations", and harness-state
+  augmentation applies task-preserving transformations to tool schemas,
+  skills, and prompts, with HSA-RL improving robustness to changing
+  harnesses; the schema-transform half is the interface cluster's
+  randomization arm beside CIPR's consistency objective, but the recipe is
+  SFT + on-policy distillation in an industry tech report), SVRL
+  (arXiv:2609.08025, 2026; ECCV 2026 — RL-only multimodal
+  self-verification with a search-aware penalty and a query-diversity
+  reward at Qwen-2.5-VL-7B; a breadth-objective datapoint in
+  search-query space, visual domain — the breadth menu lives in
+  [reward-design.md](reward-design.md) and the channel-breadth nearest is
+  unchanged), AgentMercury (arXiv:2608.20634, 2026 — world-first
+  synthesis of 4,783 executable business-scenario environments with
+  cross-service invariants, lifting Qwen3.5-4B on enterprise workflows;
+  the world-first authoring axis routes to the synthetic-data pass),
+  DELVE (arXiv:2612.23555, 2026 — medical model-tool arbitration with
+  Keep/Refine/Override/Abstain decisions; the abstain fragment routes to
+  the restraint cluster in [reward-design.md](reward-design.md)), and
+  VibeLifeBench (arXiv:2608.10875, 2026 — 200 multi-week life-assistant
+  tasks over 22 mock services where "many constraints are never stated
+  outright" and world changes are silent; a second implicit-constraint
+  carrier benchmark, eval-only — routes to the benchmarks pass). Further
+  off-lens finds stay unregistered: TOUMAII (arXiv:2611.26722 — 4.5M-pair
+  tool-calling preference dataset for DPO, the constraint-banned
+  preference-tuning pole), DM-Call (arXiv:2611.10977 — inference-time
+  decision-model verification with cumulative feedback; the
+  runtime-validation fragment is already registered via ToolRLA),
+  ReelBranch (arXiv:2612.29305), TurboRUA (arXiv:2612.21840), Revisit
+  with Evidence (arXiv:2611.37026), RoboHarness-RL (arXiv:2611.32016),
+  MedUIGym (arXiv:2611.30983), SiliconGym (arXiv:2611.25658), ZeroVLN
+  (arXiv:2611.26414), Mosaic (arXiv:2609.39363), MIRA
+  (arXiv:2608.10827), MAI-Gym (arXiv:2610.20939), AgentSafeEvo
+  (arXiv:2610.19422), the depth-pruning capability-damage study
+  (arXiv:2611.00877), and the robot/video/GUI/EDA/memory systems papers
+  — off-lens for formats, parsers, schema conditioning, and reward
+  granularity. DuplexOne (arXiv:2612.40869), Closed-Book Thinking
+  (arXiv:2612.28085), REINFORCE-K (arXiv:2612.27713), GEMTA
+  (arXiv:2612.24136), Learned Safety Games (arXiv:2612.23339), ST-DAG
+  (arXiv:2612.21412), CARTER (arXiv:2612.16930), MaxSail
+  (arXiv:2612.12367, withdrawn), Proximal Actor-Critic
+  (arXiv:2612.10857), FOLIA (arXiv:2612.28717), MORL (arXiv:2612.24687),
+  Nanbeige4.3-3B (arXiv:2612.22025), PRIOR (arXiv:2611.33648), MedPACT
+  (arXiv:2611.33777), StateForge (arXiv:2611.38108), State-Verified RL
+  (arXiv:2611.30559), MSFC (arXiv:2612.20687), SkipStop
+  (arXiv:2612.25461), ALET (arXiv:2612.39880), TIO (arXiv:2612.35696),
+  LeaveItOutBench (arXiv:2611.41768), T-Lens (arXiv:2611.41747), ARG
+  (arXiv:2612.11646), the OPD gradient analysis (arXiv:2612.40441), and
+  the on-the-job learning measurement (arXiv:2612.28037) surfaced again
+  and are already registered, cross-registered, or routed with reasons in
+  earlier pass remainders — not re-added.
