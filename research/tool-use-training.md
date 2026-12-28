@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -143,6 +143,18 @@ explicit objective at 4B/LoRA/partial-credit, RL training of
 pointer-following allusion-reading, breadth-retention coupling,
 recovery-at-our-scale — returned nothing again; dated nulls and routing
 reasons in the gaps.
+
+Ingestion pass 13 (2026-12-28, morning): null pass — no entries added; the
+note holds at 54. Three search rounds (recent tool-calling/function-calling
+RL postings; a breadth/diversity/exploration sweep; an implicit-constraint
+and underspecified-request round) returned only items already registered
+here or cross-registered elsewhere (When the Loop Closes, State-Verified RL,
+SYNTHAGENT, DFAR, FOLIA, MORL, GEMTA, AnyTool-Agent among them); five
+off-lens finds were left unregistered with routing reasons in the gaps. The
+dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
+breadth-retention coupling, recovery-at-our-scale — returned nothing
+again; dated nulls in the gaps.
 
 ## Papers
 
@@ -2164,3 +2176,51 @@ reasons in the gaps.
   (arXiv:2610.29458), TRUST (arXiv:2606.06976), and AnyTool-Agent
   (arXiv:2612.12533) surfaced again and are already registered here or
   cross-registered elsewhere — not re-added.
+
+- **Pass-13 remainder (2026-12-28, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 12: SPADER on the reward side in tool-use
+  RL; AOVO/SPaRK/DoF stay the conditioning/reward-side nearest); RL
+  training of pointer-following allusion-reading (ImpRIF/TTExplore remain
+  nearest; StateAlign's decision layer stays above the reading); any
+  breadth mechanism tied to retention across stage transitions;
+  interruption- or execution-error recovery inside a partial-credit
+  multi-turn agent at small scale (Fission-GRPO remains the nearest
+  RL-native instance; TRIAL's model scales still unread). Searched and
+  left unregistered with routing reasons: CARTER (arXiv:2612.16930, 2026 —
+  capability-aware tool-efficiency RL for visual reasoning: the
+  pre-generation hidden-state tool-necessity probe is ParamBench/T-Lens
+  re-instantiated as training-time guidance allocation, and its
+  correctness-conditioned adherence and lowest-observed-cost reference
+  advantages sit in the EAPO/OTC-PO efficiency-penalty family — the mirror
+  direction of our breadth collapse; the training-side restraint cluster
+  lives in [reward-design.md](reward-design.md)), PaRe (arXiv:2612.07066,
+  2026 — Pareto-frontier snapshot resampling for agent RL at Qwen3-4B;
+  rollout allocation and state-restore credit, the resampling/snapshot
+  cluster in [agentic-rl-methods.md](agentic-rl-methods.md)), Tool-to-Self
+  (arXiv:2611.28564, 2026 — visual tools internalized as annealable RL
+  scaffolds via privileged on-policy self-distillation from tool
+  observations; the constraint-relevant half routes to the OPSD family in
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)),
+  REINFORCE-K (arXiv:2612.27713, 2026 — KL-regularized importance sampling
+  for stable asynchronous RL on long-horizon tool-calling agents; async-RL
+  cluster in [agentic-rl-methods.md](agentic-rl-methods.md)), and SkipStop
+  (arXiv:2612.25461, 2026 — self-distilled when-to-think stopping times
+  trained partly on function calling; the when-to-think cluster in
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Further
+  off-lens finds (Closed-Book Thinking KV-read protocol arXiv:2612.28085,
+  Learned Safety Games runtime enforcement arXiv:2612.23339, MedPACT
+  observation credit arXiv:2611.33777, PBPT population-based post-training
+  arXiv:2611.29014, RISE structured-environment scaling arXiv:2611.19871,
+  and the robot/GUI/EDA-domain systems papers) stay off-lens for formats,
+  parsers, schema conditioning, and reward granularity. When the Loop
+  Closes (arXiv:2612.11854), State-Verified RL (arXiv:2611.30559),
+  SYNTHAGENT (arXiv:2601.22511), MORL (arXiv:2612.24687), DFAR
+  (arXiv:2612.31885), FOLIA (arXiv:2612.28717), GEMTA
+  (arXiv:2612.24136), InScribe (arXiv:2612.30546), AnyTool-Agent
+  (arXiv:2612.12533), DuplexOne (arXiv:2612.40869), ReAgent
+  (arXiv:2612.02795), PRIOR (arXiv:2611.33648), ST-DAG
+  (arXiv:2612.21412), Proximal Actor-Critic (arXiv:2612.10857), and
+  MaxSail (arXiv:2612.12367, withdrawn) surfaced again and are already
+  registered, cross-registered, or routed with reasons in earlier pass
+  remainders — not re-added.
