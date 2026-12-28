@@ -50,6 +50,14 @@ compacts); the one entry marked (new, overnight 2026-12-28) here is the 4B
 reward-hacking model organism, which lands the reward-side vs environment-side
 hardening split the assertion audit needed. Gap updates below.*
 
+*Midday pass (2026-12-28): arXiv-API queries (the web-search backend rate-limited
+again) across the averaging axis — three phrasing variants, with the direct
+checkpoint-averaging/merging queries all returning zero hits — plus a fresh-GRPO
+sweep whose reward-side hits are all already registered (arXiv:2612.40924,
+2612.23441, HiVa-GRPO, CIPS, RLPgR). The new finds are estimator-side and registered
+in agentic-rl-methods.md (GGPO and SC-GRPO full entries; DelTA and an EMA-spike
+fragment compacts); no new reward-side entry cleared the bar. Gap updates below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -510,6 +518,13 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   this pass — the 2026-12-27 evening null stands; the searches pivoted to the live
   arms' replay mechanics, registered in agentic-rl-methods.md. The s910 endpoint read
   stays the only incoming datapoint.)*
+  *(Midday 2026-12-28: the sweep's token-credit finds — SC-GRPO's self-conditioned KL
+  weighting (sibling-gated, no marking, arXiv:2606.18810) and DelTA's discriminative
+  side-contrast (formatting-token dilution of advantage-weighted centroids,
+  arXiv:2605.21467) — are registered in agentic-rl-methods.md; neither touches the
+  rule-based-marking × LoRA × pc-anchor residual, which stays ours. The step-credit ×
+  data-mix interaction was not re-searched (the 2026-12-27 evening null stands); the
+  s910 endpoint read stays the only incoming datapoint.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.

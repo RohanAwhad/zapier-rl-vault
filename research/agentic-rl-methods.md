@@ -80,6 +80,15 @@ prefix-baseline dense-credit pole), plus three compacts (ReFlow, EPIC, HiVa-GRPO
 registry below. The RLVR small-tool-agent diagnostic the sweep also surfaced
 (arXiv:2612.11854) is already registered in small-model-capacity.md and is not re-added.
 The finds' exp091/exp090 relevance and the dated gap updates are in the gaps below.
+A thirteenth pass (2026-12-28 midday) re-searched the averaging axis the supported
+blend-B two-run motivates (direct "checkpoint averaging"+GRPO and "checkpoint
+merging"+RL queries both return zero arXiv hits) plus fresh GRPO postings, via the
+arXiv API after the web-search backend rate-limited again, and added the two entries
+marked **(new, midday 2026-12-28)**: GGPO (the ratio-free off-policy objective for the
+replay/staleness cluster the live arms price) and SC-GRPO (self-conditioned token
+credit), plus two compacts (DelTA, the EMA-spike fragment) in the registry below. The
+sweep's other on-lens hits are all already registered; the dated gap updates are in
+the gaps below.
 
 ## Papers
 
@@ -828,6 +837,36 @@ The finds' exp091/exp090 relevance and the dated gap updates are in the gaps bel
   choice a denser credit scheme must beat, not just uniform spreading. Caveats:
   single-turn math, three authors, gold-answer availability assumed throughout.
 
+### SC-GRPO — Learning from Own Solutions: Self-Conditioned Credit Assignment for RLVR ([arXiv:2606.18810](https://arxiv.org/abs/2606.18810), 2026; EMNLP 2026 Findings) (new, midday 2026-12-28)
+
+- **Takeaway:** Token-level credit inside "the pure RLVR setting" — no process reward
+  model, no ground-truth answers, no external teacher: "conditioning the model on its
+  own verified trajectories induces a measurable per-token KL divergence between the
+  original and conditioned distributions," and SC-GRPO uses that KL divergence "as a
+  multiplicative weight on GRPO gradients." The paper also proves why the
+  distillation-shaped alternative fails: "distilling from a self-teacher constructed
+  by verified trajectories leads to infeasible weighted-average solutions when
+  multiple verified trajectories exist." Across "five benchmarks spanning math, code,
+  and agentic tasks" it "consistently outperforms 8.1% over GRPO and 5.9% over DAPO
+  with stronger OOD performance," and "achieves higher performance than OPD."
+- **Applies to us?** Applies — the newest pole of the step/token-credit menu, and the
+  one that needs nothing beyond the model's own rollouts and verifier verdicts: the
+  credit signal is the policy's own conditioning sensitivity (which tokens move when
+  the model is shown its own verified trace), applied as a multiplicative weight on
+  the group-relative gradient rather than replacing it — composable with
+  RLPgR/TACE-style wrappers rather than competing with them. The self-teacher
+  infeasibility proof doubles as a design rule for our constraint family: any arm
+  tempted to regress onto own-success targets inherits exactly the multi-solution
+  averaging failure it names, so weighting (SC-GRPO's shape) rather than imitating is
+  the constraint-clean form. Two honest boundaries: it requires a verified
+  (successful) trajectory per group — the SCPO coverage gap, never-pass tasks stay
+  uncovered — and the conditioning pass is one extra forward pass per group (the ARG
+  reread-overhead analogue); whether that pass sits inside the constraint is the same
+  ruling family as TRACE's frozen reference (no teacher tokens enter the loss, only
+  the KL-derived weight). Caveats: math/code/agentic benchmarks with episode shape
+  unstated in the abstract, parameterization/LoRA unstated, ten authors, EMNLP
+  Findings scale.
+
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
 - **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
@@ -1104,6 +1143,39 @@ The finds' exp091/exp090 relevance and the dated gap updates are in the gaps bel
   (the R3 analogue stays ours), and the abstract carries no agentic headline numbers.
   ⚠️ Acronym collision: this NPO is unrelated to Naive Prompt Optimization
   (arXiv:2608.27266, prompt-optimization.md) — cite by arXiv ID, never by acronym alone.
+
+### GGPO — Gibbs-Gap Policy Optimization for Off-Policy RL with Verifiable Rewards ([arXiv:2610.20814](https://arxiv.org/abs/2610.20814), 2026) (new, midday 2026-12-28)
+
+- **Takeaway:** The off-policy RLVR objective for stale groups without importance
+  ratios: GGPO "minimizes a log-mean-exp contrast of KL-adjusted rewards among
+  responses to the same prompt, without learner-to-behavior importance weights"
+  (which "can introduce high variance for long responses"). Derived from
+  KL-regularized policy optimization — "on policy, its population loss is exactly the
+  KL-regularized optimality gap, and under suitable coverage the learner's
+  single-response expected reward is at least the behavior policy's best-of-K reward"
+  minus finite-group, regularization, and finite-data terms. Reference refresh is
+  characterized "through exact Gibbs-target composition and a finite-data final-policy
+  reward bound under local reference control and tokenwise behavior mismatch," and it
+  is load-bearing: "fixed-reference GGPO scores 32.96 on the five-benchmark
+  problem-weighted average, versus 46.58 with the default refresh schedule." It
+  "outperforms GRPO and AGRO under training-inference mismatch and on fixed offline
+  data, while maintaining its performance as controlled policy staleness grows."
+- **Applies to us?** Yes — the objective-side member of the replay/staleness cluster
+  the live arms price (POPO's decoupled importance sampling, NPO's moving anchor,
+  EPIC's prefix ratios, and ReFlow's dual replay cycle are the other forms): replayed
+  own-trajectory groups are exactly "responses generated by a different, possibly
+  stale behavior policy," and GGPO tolerates them with no ratios at all. Three
+  transfers. (a) The best-of-K coverage bound gives the replay channel a guarantee
+  shape to read staleness budgets against. (b) The refresh ablation prices the
+  reference-refresh dial quantitatively (32.96 fixed-reference vs 46.58 refreshed) —
+  our divergence-based trust region anchors to a frozen snapshot and NPO's candidate
+  anchors to a slow average; the 13.6-point gap says refresh mechanics matter at least
+  as much as the objective form, a config-level warning for any arm that loosens
+  async caps. (c) "Maintains performance as controlled policy staleness grows" is the
+  controlled-staleness curve our conservative off-policy caps have never been
+  calibrated against. Caveats: math reasoning domain, 51 pages, two authors, no
+  LoRA/agent/multi-turn evidence, and the coverage assumption behind the bound is the
+  detail to read before any transplant.
 
 ### Kimi line — K2 / K2.5 (PARL) / K3 / Kimi-Researcher (arXiv:2507.20534, 2602.02276, 2607.24653; Kimi-Researcher project page, 2025–2026) (seed)
 
@@ -1560,6 +1632,37 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   hint cluster (PSP / PATH-GRPO lineage); domain is Verilog with simulation-verified
   variants.
 
+### Also ingested this pass (2026-12-28 midday, compact — token-credit and averaging-axis sweep)
+
+- **DelTA — Discriminative Token Credit Assignment for Reinforcement Learning from
+  Verifiable Rewards** (arXiv:[2605.21467](https://arxiv.org/abs/2605.21467), 2026) —
+  Discriminator view of the RLVR update: the policy-gradient direction "implicitly
+  acts as a linear discriminator over token-gradient vectors," with positive- and
+  negative-side centroids formed by advantage-weighted averaging of those vectors —
+  and the centroids "can be dominated by shared high-frequency patterns, such as
+  formatting tokens, diluting sparse yet discriminative directions." DelTA estimates
+  token coefficients that "amplify side-specific token-gradient directions and
+  downweight shared or weakly discriminative ones," reweighting "a self-normalized
+  RLVR surrogate" (+3.26/+2.62 average points over the strongest same-scale baselines
+  at Qwen3-8B-Base/14B-Base across seven math benchmarks). **For the step-credit arm
+  family:** the formatting-token dilution mechanism is the caution our token mass
+  makes concrete — tool-call JSON is exactly the shared high-frequency pattern whose
+  gradient dominance drowns decision-token credit — and DelTA joins ARG/TACE as a
+  reweighting form (discriminative side-contrast, failure-agnostic). Math-only
+  evidence, May 2026.
+- **RL spikes hijack EMA weights (FREELUNCH/ZeRO-2 deconstruction)**
+  (arXiv:[2612.40610](https://arxiv.org/abs/2612.40610), 2026) — A selective
+  full-parameter post-training systems study (stock ZeRO-2 + vLLM, 14B) whose one
+  on-axis fragment is an RL-meets-averaging caution: "RL spikes hijack post-EMA
+  scores (mitigated offline by pre-EMA L1)" — exponentially averaged weights are
+  contaminated by RL loss spikes, and pre-spike selection restores the read. **For
+  the averaging cluster (#E084/#E088):** published corroboration that weight
+  averaging under RL is spike-aware — the exp089 sibling's late s910 collapse is
+  exactly the contaminating event class, and the parity-gated pre-flight the blends
+  already run is the selection rule the fragment names. Off-lens remainder: ZeRO-2
+  optimizer-state corruption, frozen-prefix backward-cost laws, SFT-focused, two
+  authors.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -1751,6 +1854,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the 2026-12-27 evening null stands — and the s910 endpoint read stays the only
   incoming datapoint on it; this pass's searches pivoted to the live arms' replay
   mechanics, registered in the new bullet below.)*
+  *(Midday 2026-12-28: SC-GRPO (arXiv:2606.18810, entry above) adds the
+  self-conditioned route — credit from the policy's own conditioning KL on its
+  verified trajectories, no marking, no judge, still sibling-gated (the SCPO
+  coverage gap) — and DelTA (arXiv:2605.21467, compact above) contributes the
+  formatting-token-dilution caution for any token-credit arm on our JSON-heavy
+  traces. The step-credit × data-mix interaction was not re-searched (the
+  2026-12-27 evening null stands); the s910 endpoint read stays the only incoming
+  datapoint, and CRR's decision-point selection rule stays this section's only open
+  full-text queue item.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -1767,6 +1879,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the right pre-flight) and LambdaMix (arXiv:2611.09634: preference-weighted LoRA
   mixtures stay steerable under group-relative online RL). Same-run LoRA-checkpoint
   averaging under verifiable rewards stays untested in print.)*
+  *(Midday 2026-12-28: re-searched after blend B's supported two-run — "checkpoint
+  averaging"+GRPO and "checkpoint merging"+RL both return zero arXiv hits, and the
+  "weight/model averaging" × RLVR sweeps surface only the cross-registered
+  moving-recipient arithmetic (arXiv:2612.17722, curriculum note) and off-lens
+  entries — so same-run checkpoint averaging under verifiable rewards stays
+  untested in print. The sweep's one adjacent datapoint, the EMA-spike contamination
+  fragment (arXiv:2612.40610, compact above), says averaging windows must be
+  spike-aware — the published form of the parity gates the blend family already
+  runs.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -1817,6 +1938,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   interaction measurement (neither exp091 nor exp090 composes the two) — both stay
   ours, with exp091's clip-frac/prefix-ratio readouts the first incoming datapoints
   on the first.
+  *(Midday 2026-12-28: GGPO (arXiv:2610.20814, entry above) joins this menu as the
+  objective-side form — ratio-free off-policy updates with reference refresh priced
+  at 32.96 fixed-reference vs 46.58 refreshed — so the replay channel now spans
+  published objective (GGPO), optimizer (NPO), trust-region (EPIC), systems
+  (ReFlow), and selection (POPO) forms; the replayed-group advantage computation
+  under our divergence-based trust region at multi-turn partial credit stays ours.)*
 - **Turn-PPO / PlanPO / TACA / overnight-pass implementation detail (2026-12-24 evening +
   2026-12-25 overnight passes):** abstracts carry the mechanisms but not the estimator equations;
   read full texts before building, same standing rule as TRACE and RSPO. Overnight-pass papers
