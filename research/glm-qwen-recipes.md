@@ -1511,6 +1511,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-28 (overnight pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
   — still all third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-28 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
+  — still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1549,6 +1552,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   "A technical report with full details on our data curation and model
   training will be released soon. Stay tuned!" verbatim again; an arXiv API
   query ("Cascade-3" AND "Nemotron") returns zero entries. The watch
+  re-dates.
+  **Re-checked (2026-12-28 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon. Stay tuned!" verbatim again; the arXiv
+  query ("Cascade-3" AND "Nemotron") still returns zero entries. The watch
   re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
@@ -1608,6 +1616,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   surface only already-registered artifacts and off-lens domain TRs (no
   Kimi K4, DeepSeek V5, or GLM-5.5 announcement; no Qwen3.5 text TR).
   The K3.1 full TR stays the open read.
+  **Re-checked (2026-12-28 midday pass):** re-search null again — a
+  Kimi/GLM/DeepSeek-V5 arXiv sweep (ti:"Kimi" OR ti:"GLM" OR
+  all:"DeepSeek-V5", newest-first) surfaces only third-party kernels,
+  systems, and market-reaction papers plus the registered Kimi K3 TR; no
+  Kimi K3.1 arXiv TR, no DeepSeek V5, no GLM-5.5 announcement, no
+  Qwen3.5 text TR. The K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1686,6 +1700,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   likewise leaves parameterization unstated (grep-verified: no LoRA/FSDP
   mention) — the family now numbers six (five post-trained-start members
   plus FORGE's Base start) and the curve still has exactly one LoRA point
+  (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
+  **Re-checked (2026-12-28 midday pass):** re-searched for new fully-RL
+  small-model recipes (arXiv API, no-SFT phrase variants — "without
+  supervised fine-tuning" AND "reinforcement learning", "no supervised
+  fine-tuning", "purely through reinforcement learning" — newest-first) —
+  null: the newest matching abstracts are registered or off-lens, so the
+  family still numbers six and the curve still has exactly one LoRA point
   (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
@@ -1792,3 +1813,22 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   bag-of-tricks, arXiv:2612.15931; a medical SFT+RL report,
   arXiv:2611.37274). One entry added; the DPPO-vs-GRPO local run and the
   LoRA replication point stay the family's missing local pieces.
+
+- **The 2026-12-28 midday pass, dated null.** Both standing re-checks null
+  again (Qwen3.5 text TR absent; Cascade-3's own TR still pending, sentence
+  verbatim) and four honest sweeps — the no-SFT/fully-RL phrase queries,
+  the cs.CL technical-report sweep (its newest RL-adjacent item is still
+  the judged-out FactorLLM1.0, arXiv:2612.41077), a newest-first
+  "Qwen3.5-4B" abstract sweep, and a Kimi/GLM/DeepSeek-V5 lineage sweep —
+  surfaced only registered or off-lens material (the web-search backend
+  rate-limited again; the sweeps ran on the arXiv API and a web index).
+  Two judged-out surfacings: RSI-Galaxy (arXiv:2612.41368 — recursive
+  harness evolution whose AutomationBench gains ride a train-time harness
+  distillation via SFT; constraint-banned as a recipe, its harness-evolution
+  half is prompt-optimization / synthetic-data territory, non-lineage) and
+  DESA (arXiv:2612.39741, ICLR 2027 — delivered-energy spectral allocation
+  for merging RLVR experts; the averaging axis of
+  [lora-peft-for-rl.md](lora-peft-for-rl.md), not a frontier recipe —
+  flagged for the next architectures pass). No entry added; the
+  DPPO-vs-GRPO local run and the LoRA replication point stay the family's
+  missing local pieces.
