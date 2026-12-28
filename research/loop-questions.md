@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-27
+last_edited: 2026-12-28
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -204,12 +204,24 @@ usernames, or credentials. Sanitize before writing.
   epoch exposure binds, not just dose composition. The step-credit arm
   (exp090, same mix) is the remaining decoupling test; its read lands
   ~20:30 UTC.
-  *Update (2026-12-27 afternoon sync):* the endpoint slipped — exp090's
-  mid-stage s832 read landed instead (40.9%, −2.3 n.s., behind the
-  retention arm's +1.1 at the same step; the SCPO midread confirms the
-  credit mechanism: flip 63.6%, read-step advantage −0.239 → −0.040,
-  0 ordering violations), and a spot preemption at step 839 pushed the
-  s910 isolation read to ~09:00-11:00 UTC Dec 28.
+   *Update (2026-12-27 afternoon sync):* the endpoint slipped — exp090's
+   mid-stage s832 read landed instead (40.9%, −2.3 n.s., behind the
+   retention arm's +1.1 at the same step; the SCPO midread confirms the
+   credit mechanism: flip 63.6%, read-step advantage −0.239 → −0.040,
+   0 ordering violations), and a spot preemption at step 839 pushed the
+   s910 isolation read to ~09:00-11:00 UTC Dec 28.
+   *Update (2026-12-28 morning sync):* the s910 isolation read slipped again
+   (exp090 at s861 ~06:30 UTC; s910 due ~13:00 UTC). Meanwhile the replay
+   sibling #E089 read its endpoint — exp091 completed its one-pass
+   own-trajectory replay cleanly (clip-frac 0.246→0.07 monotone, canaries
+   above baseline = no forgetting) but s880 r9f 42.4% (−0.8 n.s.) with
+   win-churn (vendor_1099 6→1, qb_customer_onboard 5→1 vs credit_limit
+   2→6, qb_void 2→5): the retention-dose family converts nothing net while
+   reallocating, so the zero-sum coupling now has two cycle-6 datapoints
+   (the refuted retention mix and the clean replay pass) and the decoupling
+   test still rides exp090's credit variant. Averaging, meanwhile, moved the
+   field: blend B 46.83 two-run SUPPORTED (new best) — the consolidation
+   half of the fork is paying where the dose half is not.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
@@ -299,11 +311,18 @@ usernames, or credentials. Sanitize before writing.
   data/mix/steps, credit variant — does step-credit mitigate a harmful mix?
   The R3 ≥ 0.9x anti-regression condition reads on its nine-blocks (~20:30
   UTC).
-  *Update (2026-12-27 afternoon sync):* the nine-block read slipped to
-  ~09:00-11:00 UTC Dec 28 (spot preemption at step 839; the resume watcher
-  resubmitted from s832). The mid-stage read that did land keeps the
-  mechanism on track: s832 r9m 40.9% (−2.3 n.s. vs the base; behind the
-  retention arm's +1.1 on the same mix), flip share 63.6% (gate 62.7%),
-  read-step advantage −0.239 → −0.040 (~83% of the mispricing recovered;
-  offline predicted +0.007 — the live gap is the creditable-mass share),
-  0 ordering violations — credit flows, pass does not follow yet.
+   *Update (2026-12-27 afternoon sync):* the nine-block read slipped to
+   ~09:00-11:00 UTC Dec 28 (spot preemption at step 839; the resume watcher
+   resubmitted from s832). The mid-stage read that did land keeps the
+   mechanism on track: s832 r9m 40.9% (−2.3 n.s. vs the base; behind the
+   retention arm's +1.1 on the same mix), flip share 63.6% (gate 62.7%),
+   read-step advantage −0.239 → −0.040 (~83% of the mispricing recovered;
+   offline predicted +0.007 — the live gap is the creditable-mass share),
+   0 ordering violations — credit flows, pass does not follow yet.
+   *Update (2026-12-28 morning sync):* the endpoint slipped again — exp090
+   at s861 (~06:30 UTC), s910 due ~13:00 UTC Dec 28. Cycle 6 pre-registered
+   the conditional SCPO sibling (exp093) on its tree, and the #E089 replay
+   sibling's FLAT endpoint (s880 r9f 42.4, win-churn at clean mechanics)
+   sharpens the isolation question: same base family, different
+   consolidation channel — the s910 read is still the only incoming
+   step-credit × data-mix datapoint.

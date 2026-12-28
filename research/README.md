@@ -13,9 +13,10 @@ verdict judged against the project lens below. Ingestion protocol lives in the v
 
 LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (limited_zapier per-task named tools, 25 turns). Current best ~44.7% pass
-(two-run nine-block, exp089 s832 — the stage-9 mid-stage peak) vs GLM-5.3 reference
-59.0% single-run / 56.9% nine-block.
+benchmark (limited_zapier per-task named tools, 25 turns). Current best 46.83% pass
+(two-run nine-block, the #E084-extension blend B — a 0.5/0.5 average of two
+fully-RL sibling arms; best single-lineage checkpoint exp089 s832 ~44.7) vs
+GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
 
 - **FULLY-RL constraint:** no SFT, no distillation, no preference tuning — stronger
   models only author/validate/filter tasks.
@@ -838,7 +839,7 @@ release posts / repository documentation in
 ## Ranked gaps — what to ingest next
 
 Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B, which
-requires converting never-pass tasks (+14.3 pts to the bar, ~61-62% point estimate) —
+requires converting never-pass tasks (+12.2 pts to the bar, ~61-62% point estimate) —
 and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
@@ -1157,11 +1158,24 @@ sync).
    (arXiv:2611.24059) supplies the order-dominates-amount result behind the
    never-shuffled one-pass design plus the caveat that its distillation term —
    constraint-banned here — carries part of replay's gain; DyJR (arXiv:2603.16157)
-   names direct-replay-PG concentration, the failure mode the arm's clip-frac
-   stop-draw and mastered-canary guards detect, with replay-as-regularization as
-   the published fallback; EliteReplay (arXiv:2610.22290) registers the
-   breadth-keyed dose shape (distinct strategies retained). The one-pass
-   chronological own-log dose at multi-turn partial credit stays first-of-kind.
+    names direct-replay-PG concentration, the failure mode the arm's clip-frac
+    stop-draw and mastered-canary guards detect, with replay-as-regularization as
+    the published fallback; EliteReplay (arXiv:2610.22290) registers the
+    breadth-keyed dose shape (distinct strategies retained). The one-pass
+    chronological own-log dose at multi-turn partial credit stays first-of-kind.
+    *Update (2026-12-28 morning sync — local read):* the replay arm's endpoint
+    landed and prices the menu's newest member: exp091 completed its one-pass
+    chronological own-log dose cleanly (clip-frac 0.246→0.07 monotone — the
+    consolidation signature; canaries all above baseline — no forgetting) but
+    read FLAT on the primary (s880 r9f 42.4%, −0.8 n.s.) while churning
+    task-level wins (vendor_1099 6→1, qb_customer_onboard 5→1 vs
+    credit_limit 2→6, qb_void 2→5): MRPD-by-replay does not beat
+    MRPD-by-averaging at our scale (blend B 46.83 two-run > the replay's
+    ~42-44), and the churn beside a rising mastered-canary names the failure
+    plane DyJR predicts from the data side — the mastered TRAINING
+    distribution and the eval-task distribution diverge at the family level,
+    so retention doses that hold training-canaries can still reallocate eval
+    wins.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1303,11 +1317,22 @@ sync).
    frontier 78 / stuck 13 on the confirmed s832 peak (46% of rows carry
    variance), and emissions go unpadded 2/9 at s832 → 18/18 at the collapsed
    s910 endpoint vs 0/72 on pre-stage-9 arms: a value-fidelity (leading-zero)
-   drop instrumented as its own channel, with #E090's scheduled carrier dose as
-   the repair and a trace-side acceptance probe (0-unpadded bar) as the gate.
-   Both surfaces are digit-format fidelity failures rather than knowledge
-   gaps — the tokenization-fragmentation pre-check extends to padded-ID
-   surfaces.
+    drop instrumented as its own channel, with #E090's scheduled carrier dose as
+    the repair and a trace-side acceptance probe (0-unpadded bar) as the gate.
+    Both surfaces are digit-format fidelity failures rather than knowledge
+    gaps — the tokenization-fragmentation pre-check extends to padded-ID
+    surfaces.
+    *Update (2026-12-28 morning sync — local read):* the value-fidelity channel
+    now has its standalone instrument validated end-to-end — the padded-ID
+    emission probe reproduces every registered canary (0/72 pre-stage-9, 2/9
+    s832 po_email, 18/18 s910, 0/9 scpo832), with an amendment (the earlier
+    intercompany cells were undercounts: the probe's registered definition
+    reads 2/9 r9x / 7/9 r9f there) and a held-out exception
+    (overdue_invoice_followup emits unpadded pre-stage-9, 3/72). #E088's
+    3-way blend reads 0 unpadded on the coverage set — s832's 2/9 seed does
+    not express at 1/3 weight, so dilution suppresses the fidelity channel
+    while #E090's scheduled carrier dose trains it; the 0-unpadded bar reads
+    on the carrier arm's traces.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -1735,9 +1760,26 @@ sync).
      beats both LoRA and full-parameter GRPO at matched parameter budget on
      an 8.95B math backbone (arXiv:2609.39109, lora-peft-for-rl.md) — a
      fourth adapter geometry beside low-rank, structured, and
-     unstructured-sparse. Neither is tested on GDN-hybrid bases,
-     multi-turn agents, or partial-credit rewards; intruder dimensions under
-     RL and same-run checkpoint averaging stay open.
+    unstructured-sparse. Neither is tested on GDN-hybrid bases,
+    multi-turn agents, or partial-credit rewards; intruder dimensions under
+    RL and same-run checkpoint averaging stay open.
+     *Update (2026-12-28 morning sync — local read):* the averaging cluster
+     gained its first SUPPORTED two-run — #E084's extension blend B (exp085
+     s780 + exp088 s780) read 46.83 (46.44/47.22; vs s650 task-level
+     significant on both nine-blocks; lowest failed on record) and cleared
+     the 46.3 family-blend-base bar, and #E088's 3-way family blend (B +
+     s832 + scpo832) MET its ≥46 r9f gate at 47.22 / 0.803 / 102.3 (union
+     capture 67%, bank-covered 4/4, padded probe clean) with the two-run
+     pending. The published boundary conditions all held: the merge-vs-joint
+     floor/ceiling parity gates and per-module energy16 ran as the
+     pre-flight; the mixture-not-union geometry persisted (the 3-way's
+     losses concentrate on the 1/6-weight member's exclusives — dilution
+     compounds the mixture limit, 28% of the 10.33-pt aggregate headroom vs
+     B's 44% of 7.22); and NExt's off-trajectory warning is visible in the
+     correlated-lineage parity reads (retention 0.84-0.98, not the
+     independent-parent ~0.5 sketch — the parity gate, not the retention
+     number, is the load-bearing pre-flight). Averaging stays default-NO
+     (unruled) pending the two-run read.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);

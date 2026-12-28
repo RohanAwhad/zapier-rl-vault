@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 is the best confirmed; #E084 complete WEAK at two-run 45.1; #E088/#E089/#E090 pre-registered, exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way family blend r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched from s832; exp090's s910 isolation read still pending ~13:00 UTC Dec 28)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -14,20 +14,34 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 
 ## Baseline (as of 2026-12-28)
 
-- Current best: **exp089 s832** (the stage-9 retention arm's mid-stage peak — the
-  stage endpoint refuted but the peak confirmed): two-run **~44.7%** (r9x 44.3% /
-  0.782 / 116.1 failed; r9x2 45.1%) vs base exp085 s780's 44.0 — **the best
-  confirmed two-run**; dethrones exp083 s650 (stage 6, "K-v2": 42.7% / 0.787;
-  SUPPORTED +5.9/+5.6 vs its base; never-pass conversions +1.56/+1.33 per block).
-  The #E084 averaged adapter completed its two-run: **45.1%** (45.7 / 44.6 / 0.798 /
-  107.4) — WEAK per the pre-registered 43-46 band, NOT ≥ 46.3 → a composable rider,
-  not a base; its failed channel is significantly better (pc +0.015 rl*, failed
-  −9.1 rl* vs s650).
+- Current best: **#E084-extension blend B** — the uniform 0.5/0.5 SVD-rank-16
+  average of the two stage-8 sibling arms (exp085 s780 + exp088 s780; zero
+  training cost): two-run **46.83%** (r9f 46.44 ±2.96 / 0.795 / 107.6
+  failed-of-712, cap 4.2%; r9c 47.22 ±2.36 / 0.797 / 106.4, cap 3.1%) —
+  **SUPPORTED** under #E084's pre-registered bands (≥46 on both nine-blocks,
+  above either parent by ≥3): vs exp083 s650, pass +3.56 [rl +0.83, +6.28]* and
+  +4.67 [rl +1.90, +7.43]*, pc +0.013*, failed −10.1* — the first arm of the
+  cycle task-level significant vs s650 on BOTH nine-blocks, with the lowest
+  failed counts on record. The strict adoption bar vs blend A (>45.7
+  task-level resampled) is NOT met (+1.72 two-run, n.s. on every pairing) —
+  B is the best checkpoint on record and the family-blend base (≥46.3), not a
+  stage-recipe member. Mixture-not-union persists at the broadest capture yet
+  (keeps both parents' wins and exceeds both on intercompany_invoice 7/9;
+  loses bank_fee_analysis 5→0); blend C (s650 + exp085) WEAK at 44.89 — the
+  sibling pair re-expresses overlap. Averaging's ceiling: ~+4.1 of the ~17-pt
+  oracle headroom.
+- Best single-lineage checkpoint: **exp089 s832** (the stage-9 retention arm's
+  mid-stage peak — stage endpoint refuted, peak confirmed): two-run **~44.7%**
+  (r9x 44.3% / 0.782 / 116.1; r9x2 45.1%) vs base exp085 s780's 44.0;
+  dethroned exp083 s650 (stage 6, "K-v2": 42.7% / 0.787). The #E084 pilot
+  blend A completed WEAK: two-run **45.1%** (45.7 / 44.6 / 0.798 / 107.4) — a
+  composable rider, NOT ≥ 46.3; its failed channel is significantly better
+  (pc +0.015 rl*, failed −9.1 rl* vs s650).
 - Previous best exp083 s650: 42.7% / 0.787 (dev-50 44.2%, held-out-50 41.2%).
   Untrained base: 12.7% / 0.411.
 - References (same protocol): GLM-5.3 nine-block 56.9% / 0.839 (its single run was
   59.0% / 0.835); Claude Sonnet 5 (1 rollout) 30.0% / 0.713.
-- Gap: **+14.3 pts** to 59.0. Both nine-blocks must clear the bar, so the point
+- Gap: **+12.2 pts** to 59.0. Both nine-blocks must clear the bar, so the point
   estimate must reach ~61-62%.
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
@@ -302,6 +316,43 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   conditional SCPO sibling exp093 (also −5 ⇒ no sibling; less ⇒ launches
   same-mix; flat+ ⇒ SCPO becomes exp092's primary) and the replay bank's
   exp090 window.
+- **Cycle 6 morning (2026-12-28 ~06:30-11:15 UTC) — a new best, the family
+  blend gated through, the replay arm read FLAT, the carrier arm launched.**
+  (1) **#E084 extension**: the registered reserve pairs through the same
+  pipeline — blend B (exp085 s780 + exp088 s780) **46.83 two-run, SUPPORTED —
+  the new best** (above); blend C WEAK at 44.89. Parity reads logp retention
+  0.84-0.95 per parent, NOT the ~0.5 sketched at registration — all arms share
+  the s650 lineage, so parents' deltas correlate and a true midpoint reads
+  high; the midpoint property is confirmed by the Frobenius reconstruction
+  bound (served delta within 1.9%/1.0% of the exact average). (2) **#E088
+  family blend** (3-way: blend B + exp089 s832 + scpo832, uniform 1/3, SVD
+  r16): r9f **47.22 ±2.85 / 0.803 / 102.3 failed, cap 4.3%** — the ≥46 gate
+  MET, the lowest failed count and highest pc of any arm on record; vs s650
+  +4.33 [+1.21, +7.46]* task-level significant on every margin; union capture
+  6/9 = 67% of the 54.7 union (bank-covered subset 4/4 = 100%; the 3 losses
+  are all the 1/6-weight member's exclusives — dilution compounds the
+  mixture limit); padded-ID probe 0 unpadded on the coverage set (s832's 2/9
+  seed does not express at 1/3 weight); r9c replicate armed behind exp091's
+  r9c (beat-B condition: r9c ≥ 46.44) — the two-run read decides the
+  still-unruled averaging question at zero training cost. (3) **#E089
+  complete**: exp091 finished its 48-step one-pass over the
+  954-group/7,632-rollout bank (16.5 H100-h, inside the registered band; no
+  stop-draw; clip-frac 0.246→0.07 monotone — the consolidation signature;
+  canaries s848/s864/s880 all ABOVE baseline — no forgetting), but the s880
+  r9f read is **42.4% / 0.773 / 118.6 — FLAT** (−0.8 n.s. vs exp085 s780):
+  the replay pass traded wins (vendor_1099 6→1, qb_customer_onboard 5→1)
+  against gains (credit_limit 2→6, qb_void 2→5) — the stage-9 reallocation
+  pattern, not consolidation; the mastered-training and eval-task
+  distributions diverge at the family level. MRPD-by-replay does not beat
+  MRPD-by-averaging at our scale (B 46.83 > the replay's ~42-44). (4) **#E090
+  launched**: exp092 live from s832 (48 steps; carrier10 10% scheduled — the
+  195-row padded census never routed out, failed rows at 2x, bite-gate 57%
+  > 50%; anchor10 56% peak-window re-band / prev10 9% protected canary /
+  rev10 2% / subj10 6% / l10gain 17% with the ≥100-routed floors MISSING on
+  all four late-gain families — s832 masters the analog surfaces, miss
+  logged per the registered fallback; stop-draw kill-switch armed; f9body
+  removed). exp090 (SCPO) still trains toward s910 — the isolation read
+  slipped again to ~13:00 UTC and gates exp093.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -495,3 +546,18 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   fails the 195-row padded census at 46% variance carry). exp090's s910
   isolation read due ~09:00-11:00 UTC Dec 28 gates the SCPO-sibling branch
   (exp093). Register 85 → 88 entries.
+- **2026-12-28 (morning):** **New best: #E084-extension blend B 46.83% two-run**
+  (46.44 / 47.22; SUPPORTED per the pre-registered bands — the first SUPPORTED
+  averaging read; lowest failed counts on record; task-level significant vs
+  s650 on both nine-blocks; does NOT clear blend A's 45.7 adoption bar). B
+  clears the 46.3 family-blend-base threshold → the #E088 3-way family blend
+  (B + s832 + scpo832) ran: r9f 47.22 / 0.803 / 102.3 — the ≥46 gate MET
+  (union capture 67%, bank-covered 4/4, padded probe clean); r9c in flight —
+  the two-run decides the unruled averaging question. #E089 exp091 completed
+  cleanly (consolidation signature, canaries up, no forgetting) but read
+  FLAT: s880 r9f 42.4 / 0.773 (−0.8 n.s.) with win-churn — replay does not
+  beat averaging at our scale. #E090 exp092 launched from s832 (scheduled
+  carriers, stop-draw armed; the late-gain ≥100-row floors miss — logged
+  fallback). exp090's s910 isolation read still pending (~13:00 UTC) —
+  exp093 routing undecided. Gap +12.2 to 59.0. Register stays 88 entries;
+  devlogs 5,730 lines.

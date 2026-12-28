@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 is the best confirmed; #E084 complete WEAK at two-run 45.1; #E088/#E089/#E090 pre-registered, exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way family blend r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched from s832; exp090's s910 isolation read still pending ~13:00 UTC Dec 28)
 ---
 
 # finance-rl — current status
@@ -23,18 +23,36 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
 
 ## Status (2026-12-28)
 
-- **Current best — exp089 s832** (the stage-9 retention arm's mid-stage checkpoint,
-  52 steps into the stage from exp085 s780; LoRA r16, lr 4e-5, pc reward; fully RL):
-  **two-run ~44.7% pass** — r9x 44.3% / 0.782 / 116.1 failed-of-712, r9x2 45.1% —
-  vs the base exp085 s780's 44.0 two-run (43.2 / 44.8): the mid-stage peak is real
-  and **CONFIRMED**, dethroning exp083 s650 (stage 6, "K-v2": 42.7% / 0.787;
-  SUPPORTED +5.9*/+5.6* vs its own base — the largest stage gain on record). The
-  stage endpoint refuted (s910 two-run 38.8, late-phase collapse), so s832 is a
-  checkpoint selection, not a stage verdict. Flag: s832 carries the value-fidelity
-  seed (2/9 unpadded po_email emissions on the padded-ID probe; 0/72 on pre-stage-9
-  arms) — instrumented as its own channel for #E090.
+- **Current best — #E084-extension blend B** (uniform 0.5/0.5 SVD-rank-16 average
+  of the two stage-8 sibling arms exp085 s780 + exp088 s780; zero training cost):
+  **two-run 46.83% pass** — r9f 46.44% / 0.795 / 107.6 failed-of-712 (cap 4.2%),
+  r9c 47.22% / 0.797 / 106.4 (cap 3.1%) — **SUPPORTED** under the pre-registered
+  bands (≥46 on both nine-blocks, above either parent by ≥3): the first SUPPORTED
+  averaging read, the lowest failed counts on record, and the first arm of the
+  cycle task-level significant vs exp083 s650 on BOTH nine-blocks (pass
+  +3.56*/+4.67*, pc +0.013*, failed −10.1*). It does NOT clear blend A's strict
+  adoption bar (>45.7 task-level resampled; margin +1.72, n.s. on every pairing) —
+  B is the best checkpoint on record and the **family-blend base** (≥46.3) for
+  #E088, not a stage-recipe member. The mixture-not-union geometry persists at
+  its broadest capture yet (keeps exp085's restraint wins + exp088's unlocks +
+  intercompany_invoice 7/9 beyond both parents; loses bank_fee_analysis 5→0).
+  Blend C (s650 + exp085) WEAK at 44.89 — sibling-parent pairs re-express overlap
+  instead of adding wins.
+- **Best single-lineage checkpoint — exp089 s832** (the stage-9 retention arm's
+  mid-stage checkpoint, 52 steps into the stage from exp085 s780; LoRA r16,
+  lr 4e-5, pc reward; fully RL): **two-run ~44.7% pass** — r9x 44.3% / 0.782 /
+  116.1 failed-of-712, r9x2 45.1% — vs the base exp085 s780's 44.0 two-run
+  (43.2 / 44.8): the mid-stage peak is real and **CONFIRMED**, dethroning
+  exp083 s650 (stage 6, "K-v2": 42.7% / 0.787; SUPPORTED +5.9*/+5.6* vs its own
+  base — the largest stage gain on record). The stage endpoint refuted (s910
+  two-run 38.8, late-phase collapse), so s832 is a checkpoint selection, not a
+  stage verdict. Flag: s832 carries the value-fidelity seed (2/9 unpadded
+  po_email emissions on the padded-ID probe; 0/72 on pre-stage-9 arms) —
+  instrumented as its own channel for #E090. The #E084 pilot blend A completed
+  WEAK at two-run 45.1 (45.7 / 44.6 / 0.798 / 107.4) — a composable rider with
+  a significantly better failed channel, not a base.
 - **Caveats:** all numbers are nine-block means on n=100 tasks (900 rollouts per run);
-  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+14.3 pts to
+  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+12.2 pts to
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. The
@@ -258,6 +276,42 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   (after this sync) and gates the conditional SCPO sibling exp093 (also −5 ⇒
   no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes exp092's
   primary).
+- **Cycle 6 morning reads (2026-12-28, ~06:30-11:15 UTC).** **#E084
+  extension** — the registered reserve pairs: blend B = **46.83 two-run,
+  SUPPORTED — the new best** (above); blend C WEAK (44.89). Parity: logp
+  retention 0.84-0.95 vs each parent, NOT the ~0.5 sketched at registration —
+  all arms share the s650 lineage, so parents' deltas correlate and a true
+  midpoint reads high; the midpoint property is confirmed by the Frobenius
+  reconstruction bound (within 1.9%/1.0%). **#E088 family blend** (3-way
+  blend B + s832 + scpo832, uniform 1/3, SVD r16): r9f **47.22% ±2.85 /
+  0.803 / 102.3 failed, cap 4.3%** — the ≥46 gate MET; lowest failed and
+  highest pc on record; vs s650 +4.33* significant on every margin; union
+  capture 6/9 = 67% (bar ≥50% met; bank-covered subset 4/4; the 3 losses all
+  ride the 1/6-weight member's exclusives — dilution compounds the mixture
+  limit; aggregate headroom capture 28% of 10.33 vs B's 44% of 7.22);
+  padded-ID probe 0 unpadded on the coverage set (s832's 2/9 seed does not
+  express at 1/3 weight). r9c in flight (beat-B: ≥46.44) — the two-run read
+  decides the unruled averaging question. **#E089 exp091 COMPLETE** (48/48
+  steps, 16.5 H100-h; clip-frac 0.246→0.07 monotone = the consolidation
+  signature; no stop-draw; canaries s848/s864/s880 0.974/0.987/0.980, all
+  above the 0.9565 baseline — no forgetting): but s880 r9f **42.4% / 0.773 /
+  118.6 — FLAT** (−0.8 n.s. vs exp085 s780): gains (credit_limit 2→6,
+  qb_void 2→5) traded against losses (vendor_1099 6→1, qb_customer_onboard
+  5→1) — the stage-9 reallocation pattern; the mastered-training and
+  eval-task distributions diverge at the family level (the canary probe went
+  UP while task wins churned). Replay does not beat averaging at our scale.
+  **#E090 exp092 LAUNCHED** (~05:35 EST, 8×H100 dedicated, 48 steps from
+  s832): carrier10 10% SCHEDULED (the 195-row padded census never routed
+  out; failed rows at 2x multiplicity; 120 fresh pad-flip-gated carriers;
+  bite-gate 57%); anchor10 56% peak-window re-band / prev10 9% (protected
+  canary) / rev10 2% / subj10 6% / l10gain 17% — the ≥100-routed floors MISS
+  on all four late-gain families (s832 already masters the analog surfaces:
+  void 77%, fx 82%, quote 70%, notify 69% — under-powered doses launch with
+  the miss LOGGED; the ≤4-epoch caps + stop-draw govern); f9body removed;
+  the stop-draw kill-switch armed (za > 0.30 / reward > 0.90 / prev10 canary
+  −0.03). Mid-stage read at the first stable checkpoint in 850-875; s880
+  decision reads land Dec 28 evening. **exp090 (SCPO) still trains** — the
+  s910 isolation read slipped to ~13:00 UTC and gates exp093.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -277,23 +331,28 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp071 s325 | staged RL, policy-aware data refresh | 34.9% / 33.3% | 0.738 / 0.730 | 147.6 / 150.7 |
 | exp080 s455 | stage 4: +K construct rows | 37.8% (37.3 / 38.3) | 0.727 | — |
 | exp083 s650 | stage 6: K-v2 | 42.7% (42.9 / 42.6) | 0.787 | 115.0 / 116.6 |
-| **exp089 s832** | **stage-9 mid-stage peak (retention arm) — current best confirmed** | **~44.7% (44.3 / 45.1)** | 0.782 / — | 116.1 / — |
-| exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot — best two-run on record; WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
+| exp089 s832 | stage-9 mid-stage peak (retention arm) — best single-lineage checkpoint | ~44.7% (44.3 / 45.1) | 0.782 / — | 116.1 / — |
+| exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot ("blend A") — WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
+| **exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg)** | **#E084 extension ("blend B") — current best; SUPPORTED; family-blend base** | **46.83% (46.44 / 47.22)** | 0.795 / 0.797 | 107.6 / 106.4 |
+| blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — r9f ≥46 gate MET; two-run pending | 47.22% (r9f only) | 0.803 | 102.3 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
 | claude-sonnet-5 | reference (1 rollout per task) | 30.0% | 0.713 | 149 |
 
 Two nine-blocks of one checkpoint differ up to ~5 pts; single n=100 runs swing ±5-10
 pts and are never treated as signal. GLM-5.3's 59.0% headline is a
 single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 56.9% /
-0.839). The #E084 merge row carries its two nine-blocks (45.7 single / 44.6 replicate
-→ two-run 45.1, WEAK — a composable rider, not adopted as a base). The 12.7% → 44.7%
-arc spans 2026-12-18 → 12-27.
+0.839). The merge rows carry their nine-blocks: blend A WEAK (45.7/44.6 → 45.1, a
+composable rider); blend B SUPPORTED and the standing best (46.44/47.22 → 46.83);
+the #E088 3-way's two-run is pending (its 47.22 r9f met the probe gate). The
+12.7% → 46.83% arc spans 2026-12-18 → 12-28; the last step is adapter averaging
+of two fully-RL arms, not training.
 
 ## Established findings
 
 Per-experiment evidence and detail: [findings.md](findings.md).
 
-- **Fully-RL works at 4B, and data construction is the lever.** 12.7% → 44.7% with zero
+- **Fully-RL works at 4B, and data construction is the lever.** 12.7% → 44.7%
+  single-lineage (46.83 by averaging two fully-RL arms) with zero
   teacher tokens in training. What moved it: carrier-dense implicit-pointer data (+pc),
   benchmark-strict omission verifiers + "report-only-findings" tasks (+pass), staged
   re-banding, and matched train/eval token budgets.
@@ -404,15 +463,18 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   spot preemption at step 839; it opens cycle 6. The per-task oracle
   (60.1% / 59.3% shrunk) sits at the bar — the consolidation fork now
   rides the credit variant and the queued #E084 replicate.
-- **Cycle 6 (2026-12-28, midnight sync): consolidation fork → family
-  growth.** s832 confirmed the best two-run (~44.7) and #E084 completed WEAK
-  (two-run 45.1 — a rider, not a base; its failed channel significantly
-  better). The oracle lives in the family (unions 54.7-56.1), so the fork
-  now runs: #E089 exp091 (own-trajectory replay) LIVE from s832; #E090
-  exp092 (the carrier arm) building — funded, 48 steps, scheduled
-  zero-pad carriers, stop-draw kill-switch; #E088 (3-way family blend)
-  probe-gated; exp090's s910 isolation read (due ~09:00-11:00 UTC Dec 28)
-  gates the SCPO-sibling branch (exp093). Gap +14.3 to 59.0.
+- **Cycle 6 (2026-12-28, morning sync): a new best, the family blend gated
+  through, the replay arm read flat.** #E084's extension made blend B the new
+  best (46.83 two-run, SUPPORTED) and the family-blend base; #E088's 3-way
+  family blend MET its ≥46 r9f gate (47.22 / 0.803 / 102.3 — lowest failed,
+  highest pc on record; union capture 67%, bank-covered 4/4; padded probe
+  clean) with the r9c two-run in flight — it decides the unruled averaging
+  question at zero training cost. #E089 exp091 completed cleanly but read
+  FLAT (42.4 r9f): the replay arm churns wins instead of stacking them, so
+  MRPD-by-replay loses to MRPD-by-averaging at our scale. #E090 exp092 is
+  LIVE from s832 (scheduled carriers, stop-draw armed; late-gain floors
+  miss — logged) with decision reads due Dec 28 evening; exp090's s910
+  isolation read (still pending ~13:00 UTC) gates exp093. Gap +12.2 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

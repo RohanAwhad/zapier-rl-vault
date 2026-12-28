@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 the best confirmed; #E084 complete WEAK; #E088/#E089/#E090 pre-registered — entry count 85 → 88; exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched; entry count stays 88; exp090's s910 read still pending ~13:00 UTC Dec 28)
 ---
 
 # finance-rl — experiment register
@@ -521,3 +521,100 @@ E required content, F required record. Eval protocol and decision rules:
   read due ~09:00-11:00 UTC Dec 28 (AFTER this sync); its tree gates exp093
   and the replay bank's conditional exp090 window. devlogs.md unchanged since
   the afternoon sync (5,652 lines).
+- **2026-12-28 (morning):** #E084 extension — the registered reserve partners
+  through the same pipeline (uniform 0.5/0.5 SVD rank-16; parents sha-verified
+  identical across boxes): **blend B (exp085 s780 + exp088 s780) = 46.83%
+  two-run** (r9f 46.44 ±2.96 / 0.795 / 107.6, cap 4.2%; r9c 47.22 ±2.36 /
+  0.797 / 106.4, cap 3.1%) — **SUPPORTED** per the pre-registered bands (≥46
+  both nine-blocks, either parent +3): the first SUPPORTED averaging read and
+  the best checkpoint on record; vs s650, pass +3.56 [rl +0.83, +6.28]* /
+  +4.67 [rl +1.90, +7.43]*, pc +0.013*, failed −10.1 [rl −17.5, −2.7]* —
+  task-level significant on BOTH nine-blocks, the lowest failed counts on
+  record. The strict adoption bar vs blend A (>45.7 task-level resampled) is
+  NOT met (+1.72 two-run, n.s. on all three pairings) — B does not displace
+  the stage recipe but DOES clear the 46.3 family-blend-base threshold →
+  B is the base/parent for #E088. Capture broadest yet (keeps exp085's
+  project_profitability 9/9, qb_estimate_conversion 8/9, qb_recurring_journal
+  7/9 + exp088's qb_sales_receipt_batch 7/9, invoice_reconciliation 6/9 +
+  beyond-both intercompany_invoice 7/9; only parent-win loss
+  bank_fee_analysis 5→0). **Blend C (s650 + exp085) WEAK at 44.89** (r9f
+  only; thinnest capture — exp085 descends from s650, so the pair
+  re-expresses overlap; exp087 stays unprobed as the least-promising
+  reserve). Parity correction: logp retention 0.84-0.95 per parent, NOT the
+  ~0.5 sketched at registration — correlated s650 lineage; the midpoint
+  property is confirmed by the reconstruction bound (served delta within
+  1.9%/1.0% Frobenius of the exact average). Standings: B 46.83 > blend A
+  45.11 > s832 44.7 > exp085 44.0 > s650 42.7; averaging captures ~+4.1 of
+  the ~17-pt oracle headroom.
+- **2026-12-28 (morning):** #E088 executed — the 3-way family blend (blend B +
+  exp089 s832 + scpo832; uniform 1/3 ≈ the 4-way 1/6 exp085 + 1/6 exp088 +
+  1/3 s832 + 1/3 scpo832; ONE SVD rank-16 truncation of the exact per-module
+  average; merge gates energy16 0.99996, reconstruction 0.63%): r9f **47.22%
+  ±2.85 / pc 0.803 ±0.009 / failed 102.3 ±4.0, cap 4.3%** — the registered
+  ≥46 gate MET → r9c armed (chains behind exp091's r9c; beat-B condition
+  r9c ≥ 46.44 → two-run ≥ 46.83). Lowest failed and highest pc on record.
+  vs s650 +4.33 [+1.21, +7.46]* significant on every margin (stronger than
+  B's own r9f-vs-s650); vs blend B +0.78 n.s. Union capture 6/9 = 67% of the
+  54.7 union (bar ≥50% MET; the <1/3 re-park NOT triggered); bank-covered
+  subset 4/4 = 100%; the 3 losses are all e88-exclusives (bank_fee_analysis
+  5→0, invoice_reconciliation 6→2, travel_advance_settlement 5→1) — dilution
+  at 1/6 weight compounds the mixture limit (aggregate capture 28% of 10.33;
+  B's 2-way was 44% of 7.22). Padded-ID probe: 0 unpadded on the coverage
+  set (s832's 2/9 po_email seed did NOT express at 1/3 weight); the known
+  held-out pre-stage-9 exception unchanged. Averaging stays default-NO
+  (unruled) — the two-run read decides.
+- **2026-12-28 (morning):** #E089 RUN COMPLETE — exp091 finished 48/48 steps
+  (one chronological pass over the 954-group/7,632-rollout bank; 16.5
+  accelerator-hours, inside the registered 16-30 band; clean exit; s880
+  STABLE). The registered consolidation signature held end-to-end: clip-frac
+  0.246→0.083 (window A, staler) / 0.080→0.070 (window B, fresher — the
+  staleness ordering exactly as registered); final |log ratio| 0.047; NO
+  stop-draw; canaries s848 0.9736 / s864 0.987 / s880 0.980 all ABOVE the
+  0.9565 baseline (no forgetting). First decision read (s880 r9f): **42.4% /
+  0.773 / 118.6 — FLAT** (pass −0.8 n.s. vs exp085 s780's 43.2; cap 1%):
+  per-task, gains credit_limit 2→6, qb_void 2→5, qb_estimate 3→4,
+  intercompany_transfer 6→7 vs losses vendor_1099 6→1, qb_customer_onboard
+  5→1, wave_product 4→1, capex 3→1 — the stage-9 REALLOCATION pattern, not
+  consolidation; the mastered-TRAINING distribution and the eval-task
+  distribution diverge at the family level (the 128-row mastered canary went
+  UP while task-level wins churned). Preliminary verdict trajectory: FLAT on
+  the primary; the union-capture bar reads on the r9c two-run (churn suggests
+  PARTIAL at best). The MRPD-by-replay form does not beat MRPD-by-averaging
+  (blend B 46.83 > the replay's ~42-44) at our scale. r9c + the mid-stage
+  nine-block queued on the saturated platform; the watcher stack owns them.
+- **2026-12-28 (morning):** #E090 LAUNCHED — exp092 live (8×H100 dedicated,
+  submitted ~05:35 EST; resume exp089 s832 → steps 833-880, 48 steps):
+  carrier10 is a DEDICATED 10% source where the 195-row padded-emission
+  census is NEVER routed out (probe-FAILED rows at 2x multiplicity =
+  prioritized re-draws; solved rows at 1x = scheduled retest) plus 120 fresh
+  pad-flip-gated s10c carriers; the GRPO zero-advantage filter is the
+  conditional gradient (gradient only on regression); bite-gate 57% > 50% —
+  the registered scheduled-retest form runs (the variance-manufactured
+  fallback NOT triggered). Mix: anchor10 56% (the s781-832 peak-window
+  re-band; pc_softcap only here) / prev10 9% (mastered replay queue, 82
+  variance carriers at 2x — the protected canary source) / rev10 2% /
+  carrier10 10% / subj10 6% (68 of 120 kept) / l10gain 17% (129 rows: void
+  21 / sync 55 / quote 24 / fx 29). The ≥100-routed-rows floors MISS on all
+  four l10 families — s832 already masters the analog surfaces (void 77%,
+  fx 82%, quote 70%, notify 69%) — launched under the registered fallback
+  with the miss LOGGED (the s9t precedent); the ≤4-epoch caps + stop-draw
+  govern the small families. f9body REMOVED. Kill-switch patch live
+  (per-family rolling-10 za > 0.30 OR reward > 0.90 → stop-draw re-weighted
+  to the anchor; prev10 canary −0.03; PROTECTED {anchor10, prev10, rev10};
+  trips persist across preemption resumes; mutually exclusive with the
+  replay patch). Batch-8 authoring complete: s10c 186/240, s10v 90/200,
+  s10a-notify 178/200 (the graded-surface pivot — the airtable gold solve is
+  unreachable for the authoring solver; logged limitation), s10q 79/200,
+  s10f 160/200. Mid-stage decision read at the first stable checkpoint in
+  850-875; s880 two-run decision reads land Dec 28 evening. Registered bars
+  unchanged (two-run ≥ 44.7; exchange ≥1:1; padded-ID probe 0 unpadded,
+  blip-qualified; late-gain holds; R3 ≥ 12.7, R1 ≥ 2.1; cap ≤ 12-16%).
+- **2026-12-28 (morning) — status note:** #E087 (exp090, SCPO) UNCHANGED in
+  verdict: still training toward s910 (at s861 as of ~06:30 UTC) — the
+  isolation read slipped again to ~13:00 UTC Dec 28 and gates exp093 (also
+  −5 ⇒ no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes exp092's
+  primary) and the replay bank's conditional exp090 window. devlogs.md
+  5,652 → 5,730 lines (the #E084-extension and #E090 build/launch entries).
+  Entry count stays 88; no new #E registrations; rows above resolve:
+  #E088 r9f gate MET (two-run pending), #E089 DONE (first read FLAT; r9c
+  pending), #E090 RUNNING (launched).

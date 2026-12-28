@@ -35,7 +35,8 @@ synced_from: private STATE.md + reports/finance_rl_4b_report.md, 2026-12-24; ong
 
 ## Ongoing (not complete)
 
-- Beat GLM-5.3's 59.0%: current best **42.7%** (exp083 s650, stage 6). Stage 7
-  (#E076, exp084) was read 2026-12-25 and refuted on the primary (two-run 41.9% vs
-  42.7); the registered blocking gate fired — stage 8 awaits the human's decision.
-  See `GOAL.md`.
+- Beat GLM-5.3's 59.0%: current best **46.83%** two-run (#E084-extension blend B —
+  a 0.5/0.5 adapter average of two fully-RL arms; best single-lineage checkpoint
+  exp089 s832 ~44.7). Stages 7-9 were refuted/flat on the primary; the 2026-12-26
+  standing directive removed the approval gates and cycles 5-6 now run the
+  consolidation/family-growth fork (averaging, replay, carriers). See `GOAL.md`.
