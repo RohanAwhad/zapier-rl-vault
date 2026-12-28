@@ -125,6 +125,25 @@ pointer-following allusion-reading, breadth-retention coupling,
 recovery-at-our-scale — returned nothing again; dated nulls and routing
 reasons in the gaps.
 
+Ingestion pass 12 (2026-12-27, night): +2 entries marked **(new)** —
+StateAlign (state-contrastive RL for reliable multi-turn tool agents: five
+paired task conditions, token-level contrasts comparing the same generated
+reasoning and actions under state twins, tool-hallucination reduction across
+three Qwen3 sizes, BFCL v4 multi-turn 45.5% → 55.2% at Qwen3-8B) and TAR
+(trace-support-conditioned search penalties: a bounded Tool Credit Score
+computed from the agent's own likelihood of the response with vs without its
+interaction trace, penalizing only correct searches with weak support). One
+compact registration added in the gaps — SPADER (diversity-aware exploration
+rewards in long-horizon tool use; the step-credit half routes to the
+agentic-RL pass). Three arXiv search rounds (recent tool-calling RL
+listings; a breadth/diversity-objective sweep; a targeted implicit-constraint
+round returning nothing on-lens). All new items were verified against their
+arXiv abstract pages on 2026-12-27. The dated opens — channel-breadth as an
+explicit objective at 4B/LoRA/partial-credit, RL training of
+pointer-following allusion-reading, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again; dated nulls and routing
+reasons in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -1130,6 +1149,41 @@ reasons in the gaps.
   model scale and RL algorithm unstated; the headline numbers come from one
   agentic-function-calling domain; full text unread.
 
+### StateAlign: Internalizing State-Aware Decision-Making for Reliable Multi-Turn Tool Agents via Reinforcement Learning (arXiv:2611.16304, 2026; rev. v2 2026-12-21) (new)
+
+- **Takeaway:** RL improves tool use, but "better task performance can
+  coincide with increased tool hallucination," and agents "sometimes execute
+  when they should ask for information, retrieve it, or decline an
+  infeasible request, even when reasoning identifies missing information."
+  StateAlign combines task-state construction with state-contrastive RL:
+  data "cover five task conditions and pair states with different action
+  requirements," outcome rewards guide task completion, and "token-level
+  contrasts compare the same generated reasoning and actions under paired
+  states to train outputs that fit the current state." Across five base
+  models from three families it improves BFCL v4 multi-turn, ToolSandbox,
+  and When2Call; "on Qwen3-8B, StateAlign improves BFCL v4 multi-turn
+  accuracy from 45.5% to 55.2%" and cuts no-tool hallucination on
+  SimpleToolHalluBench "from 62.2% under outcome-only training to 56.1%,"
+  with behavioral analyses showing "stronger recovery after tool errors."
+- **Applies to us?** Directly — the state-conditioning mechanism this note's
+  restraint cluster lacked. (a) The execute/ask/retrieve/decline split is
+  restraint-vs-completion restated as a state-conditioning problem, and the
+  named failure — acting even when reasoning identifies missing information
+  — is our empty-success misread's decision-side sibling: the policy acts on
+  a state that does not support the action. (b) The retrieve/ask arms are
+  the decision layer above carrier-task allusion-reading: StateAlign trains
+  *when* information must be fetched before acting, not pointer-following
+  reading itself. (c) Paired states that flip the correct action under the
+  same visible request are a cheap generator-side twin pattern our synthetic
+  tasks lack — the paired-authorization-twin design (Shortcuts and
+  Boundaries, [reward-design.md](reward-design.md)) moved from environment
+  into task data. (d) The token-level contrasts run over the policy's own
+  generations with targets derived from verifiable state-action requirements
+  — constraint-legal in shape (no teacher), but the loss form is unread and
+  needs the contrastive-objective ruling before adoption. Caveats: 8B is the
+  named scale (three Qwen3 sizes in the hallucination ablation, 4B
+  unstated); accuracy rewards, not partial credit; LoRA unstated.
+
 ### From Reward Engineering to Data-Centric Reinforcement Learning for Effective Agentic Visual Tool Use (AOVO) (arXiv:2611.28558, 2026) (new)
 
 - **Takeaway:** Tool-use RL methods "often rely on call-contingent rewards to
@@ -1180,6 +1234,39 @@ reasons in the gaps.
   the environment executes — otherwise the policy optimizes one grammar while the
   executor reads another. Their parse-once-then-normalize recommendation is the
   right shape for our reward pipeline.
+
+### TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents (arXiv:2611.40947, 2026) (new)
+
+- **Takeaway:** "Penalizing search costs during training reduces call
+  frequency, but treats equally costly correct trajectories alike,
+  discouraging useful retrieval alongside redundant calls." TAR assigns
+  search penalties "according to how strongly the interaction trace supports
+  the final response": holding the multimodal input fixed, it "uses the
+  agent itself to compare the likelihood of a completed response with and
+  without its intermediate trace, yielding a bounded Tool Credit Score," and
+  during RL it "penalizes only correct searches with weak trace support,"
+  adding "no extra cost at inference time." On Qwen3.5-9B and
+  Qwen3.5-35B-A3B across SimpleVQA, DynVQA, and MMSearch it "lowers search
+  rate by nearly 20% (from over 95% to 76%-79%) relative to Vanilla GRPO
+  while keeping average accuracy within 0.5%," and outperforms
+  cost-penalized baselines by "1.94%-13.60%" in average accuracy.
+- **Applies to us?** Partially — on the conditioning signal, not the
+  direction. Our failure is the mirror of over-search (breadth collapsed
+  3.19 → 1.56 channels), so the efficiency penalty itself stays a mechanism
+  to avoid; but the Tool Credit Score is the cheap self-supervised form of
+  AOVO's counterfactual observation-attribution probe — whether an
+  observation actually moved the answer distribution, computed from the
+  policy's own likelihoods with vs without its trace (no teacher, no extra
+  model, training-time only — constraint-legal). Two uses survive: (a) a
+  diagnosis instrument on our existing traces — score each call's trace
+  support to split observation-sensitive failures from reasoning-dominated
+  ones, the #E079 optimization-bound vs information-bound split at
+  data-selection or analysis time; (b) a conditioning rule for any #E077
+  penalty or #E080 breadth component — key cost terms to counterfactual
+  trace support rather than call counts, the R3-vs-traffic distinction
+  again. Caveats: a single search tool in multimodal QA, not multi-tool
+  finance; efficiency-oriented; 9B/35B-A3B, LoRA unstated; full text
+  unread.
 
 ### Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use (LeaveItOutBench) (arXiv:2611.41768, 2026; FAST workshop, NeurIPS 2026) (new)
 
@@ -1434,6 +1521,12 @@ reasons in the gaps.
   uncertainty separation. None runs at 4B/LoRA/online-GRPO/partial-credit;
   the local question stays whether #E080's re-dose keys breadth to distinct
   reads — DoF's asymmetry says it must.
+  *Update (pass 12):* the restraint axis gained its state-conditioning
+  mechanism — StateAlign (arXiv:2611.16304, full entry above) trains
+  state-appropriate execute/ask/retrieve/decline decisions through
+  token-level contrasts over paired states, cutting no-tool hallucination
+  from 62.2% (outcome-only) to 56.1% on Qwen3-8B; the mirror direction (our
+  breadth collapse) stays untrained in print.
 - **Eval noise is a documented field-wide property.** The ICML 2026
   effectiveness/efficiency paper independently reaches our protocol conclusions:
   single runs are unreliable, and the sensitivity sources are enumerable (seed,
@@ -1558,6 +1651,13 @@ reasons in the gaps.
   (arXiv:2606.02132) contributes the same rule from the penalty side:
   condition call penalties on query difficulty so exploration survives where
   it pays.
+  *Update (pass 12):* the conditioning axis gained a self-supervised member
+  — TAR (arXiv:2611.40947, full entry above) keys search penalties to
+  counterfactual trace support (the agent's own likelihood of its response
+  with vs without the interaction trace), penalizing only correct searches
+  the trace does not support — observation-value-keyed rather than
+  count-keyed, and computable on our existing traces as a diagnosis
+  instrument.
 - **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
   TRIAL taxonomizes interruptions (runtime execution, response integrity, content
   consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
@@ -1871,6 +1971,23 @@ reasons in the gaps.
   the diagnosis comes from a teacher model (ICRL-class constraint ruling) and
   it is 14B/SWE/binary-reward — recovery inside a 25-turn partial-credit
   agent at small scale stays unpublished.
+
+- **SPADER registered compact (2026-12-27, pass 12):** Step-wise Peer
+  Advantage with Diversity-Aware Exploration Rewards for Multi-Answer QA
+  (arXiv:2606.00593, 2026; rev. v3 2026-10) — RL for long-horizon tool use
+  where the task is discovering a comprehensive answer set: Step-wise Peer
+  Advantage ("a critic-free step-level credit assignment mechanism that
+  aligns parallel trajectories by decision step and estimates advantages
+  from peer returns") plus "a diversity-aware exploration reward that
+  promotes long-tail entity discovery by upweighting rare findings and
+  downweighting redundant ones" (QAMPARI/Mintaka/WebQSP/QUEST: recall and F1
+  over prompting, outcome-supervised RL, and step-level baselines). A new
+  nearest for the breadth open — an on-policy reward-side breadth objective
+  inside tool-use RL, SPaRK's rarity-first rule without the offline judge —
+  but multi-answer search QA, not channel-breadth at
+  4B/LoRA/partial-credit, and the step-credit half belongs with the
+  peer-return cluster in [agentic-rl-methods.md](agentic-rl-methods.md),
+  not here.
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -2007,3 +2124,43 @@ reasons in the gaps.
   cross-registered in [small-model-capacity.md](small-model-capacity.md) —
   not re-added; likewise TRIAL, TIO, TRUST, ARG, CreditBench, FOLIA, DFAR,
   and InScribe.
+
+- **Pass-12 remainder (2026-12-27, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (SPADER, compact above, is the new nearest — on-policy reward-side breadth
+  in tool-use RL, multi-answer search QA; AOVO/SPaRK/DoF stay the
+  conditioning/reward-side nearest); RL training of pointer-following
+  allusion-reading (ImpRIF/TTExplore remain nearest; StateAlign trains the
+  state-conditioned execute/ask/retrieve/decline decision layer above the
+  reading, not the reading itself); any breadth mechanism tied to retention
+  across stage transitions; interruption- or execution-error recovery inside
+  a partial-credit multi-turn agent at small scale (Fission-GRPO stays the
+  nearest RL-native instance; StateAlign's post-tool-error recovery is a
+  behavioral analysis at accuracy-reward scale; TRIAL's model scales still
+  unread). Searched and left unregistered with routing reasons: DuplexOne
+  (arXiv:2612.40869 — 9.5B full-duplex speech+GUI unification, SFT-first; no
+  formats/parsers/schema/reward-granularity content), Help Is Not Always a
+  Cost (arXiv:2612.01473 — difficulty-conditioned expert-delegation shaping
+  with online own-solve-rate difficulty; the EAPO/ALP conditioning rule
+  re-instantiated on the delegation axis at single-turn reasoning scale,
+  nothing new for this note's clusters), ReAgent (arXiv:2612.02795 —
+  teacher-corrected QLoRA self-healing for open-weight tool-calling agents;
+  the repair is SFT-based and the failure taxonomy is already registered via
+  ToolMaster/ToolRLA), PRIOR (arXiv:2611.33648 — pre-call-reasoning
+  properties of SFT data and tool-use retention under RL; premise requires
+  an SFT stage FULLY-RL does not have), ST-DAG (arXiv:2612.21412 — verified
+  state-transition DAG caching for agentic RL rollouts; rollout infra,
+  routes to the async-RL cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md)), Proximal Actor-Critic
+  (arXiv:2612.10857 — critic-based fine-grained credit assignment for
+  multi-turn tool use; same cluster), CoTaP (arXiv:2612.09415 — tool-library
+  and policy co-evolution inside one RL run, medical VLM; the
+  environment-evolution half routes to
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
+  beside ArtRL), and MaxSail (arXiv:2612.12367 — withdrawn by arXiv for
+  unverifiable authorship; excluded on that basis). StateForge
+  (arXiv:2611.38108), GEMTA (arXiv:2612.24136), InScribe (arXiv:2612.30546),
+  DFAR (arXiv:2612.31885), MORL (arXiv:2612.24687), Harness Scaling
+  (arXiv:2610.29458), TRUST (arXiv:2606.06976), and AnyTool-Agent
+  (arXiv:2612.12533) surfaced again and are already registered here or
+  cross-registered elsewhere — not re-added.
