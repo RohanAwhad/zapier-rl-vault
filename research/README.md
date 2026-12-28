@@ -80,7 +80,8 @@ morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the
-2026-12-27 overnight, morning, and evening passes, and the 2026-12-28 pass.
+2026-12-27 overnight, morning, and evening passes, the 2026-12-28 pass, and
+the 2026-12-28 morning pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -146,10 +147,10 @@ Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~27 adjac
 papers one-line (seed + 2026-12-26 evening, 2026-12-27 morning, and 2026-12-28
 overnight passes),
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~86 further papers as compact entries (seed + 2026-12-24 evening pass +
+carries ~87 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight,
 morning, and evening passes + the 2026-12-27 overnight, morning, and evening
-passes + the 2026-12-28 pass),
+passes + the 2026-12-28 pass + the 2026-12-28 morning pass),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
@@ -1274,6 +1275,10 @@ sync).
     TerminalHorizon, arXiv:2610.13166) are analysis-task synthesis,
     cross-environment synthesis, and pre-completion audit papers. Depreciation
     0/9 stays decisive.
+    *Update (2026-12-28 morning synthetic-data pass):* re-searched — dated
+    null again: no content-surface binding diagnosis and no surface-coverage
+    repair measurement in tool-agent RL (the arXiv surface-form sweep's hits
+    are all off-lens). Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -2144,3 +2149,11 @@ sync).
     arXiv:2610.13166, pre-completion audits), and the one AutomationBench-adjacent
     scaling claim (ToolSpace, arXiv:2611.05036) is withdrawn by its authors
     pending verification of calculation errors; #E076 stays decisive.
+    *Update (2026-12-28 morning synthetic-data pass):* still no direct S-axis
+    ablation — the environment-diversity re-sweep (arXiv API after the
+    web-search backend rate-limited again) returned only count-scaling or
+    off-domain datapoints (Player-1, arXiv:2610.20584, games; CUA-Gym,
+    arXiv:2605.25624, computer-use; both data-volume and environment-count
+    axes without a profiles-per-spec split), and the pass's one new compact
+    (EnvSimBench, arXiv:2605.07247) benchmarks environment simulators rather
+    than scaling anything; #E076 stays decisive.
