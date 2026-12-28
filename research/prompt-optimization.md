@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1150,7 +1150,7 @@ budgets), real 100-task set held out as the transfer test throughout.
   dated residues hold: decomposed-feedback transfer single-source,
   prompt-opt-under-cap unstudied, 4B/25-turn unstated.
 
-## Open questions / gaps (updated 2026-12-27)
+## Open questions / gaps (updated 2026-12-28)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -1221,6 +1221,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     enforces rather than optimizes for transfer). The local per-assertion
     ablation on the real set remains the reopener, now with the DCPS
     control and the four-arm critic audit as required arms.
+  - *2026-12-28 morning (twelfth pass):* re-searched — dated null again;
+    the recency sweep shows no new prompt-optimization posting since the
+    eleventh pass (newest 2026-12-23), and the transfer/overfitting
+    sweep resolves to already-ingested or off-lens items, so
+    held-out-transfer evidence remains single-source (2610.12601). The
+    local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1305,6 +1311,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     evaluates over "multi-turn transcripts and tool-call trajectories" but
     is monitor-side enforcement — it neither optimizes prompts under a cap
     nor studies budget-capped flailing; prompt optimization under a hard
+    turn cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
+  - *2026-12-28 morning (twelfth pass):* dated null on both again — the
+    recency and multi-turn/agentic sweeps surface only already-ingested
+    or judged-out papers plus fresh off-lens domains (video prompt
+    optimization, VQA capability diagnosis, e-commerce
+    generative-engine optimization); prompt optimization under a hard
     turn cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
@@ -1569,3 +1582,31 @@ budgets), real 100-task set held out as the transfer test throughout.
   (arXiv:2611.29336 — VLM text/visual prompt-parameter allocation, cs.CV).
   All other fresh hits were already ingested or judged out in earlier
   passes; E2L (arXiv:2611.32390) remains owned by the distillation note.
+- Twelfth pass (2026-12-28 morning): null — no new entries. Web search
+  rate-limited (429) on the first batch, so the pass ran three arXiv API
+  sweeps instead (abs:"prompt optimization" sorted by submission date, 30
+  results; × overfitting/held-out/generalization; ×
+  multi-turn/agentic/"tool agent"). The recency sweep's newest posting
+  (arXiv:2612.39943, submitted 2026-12-23) predates the eleventh pass and
+  was judged out there; nothing new has posted since. Abstract-verified
+  via the API feed and judged out: ProMoA-VPO (arXiv:2612.37096 —
+  progressive multi-objective alignment for text-to-video prompt
+  optimization; off-lens domain), NoteStradamus (arXiv:2612.36386 —
+  behavior notes for predicting closed-LLM errors; prompt optimization
+  appears only as a near-null baseline, kappa 0.179 → 0.181, and the
+  domain is error prediction, not agent prompt optimization), a VQA
+  capability-diagnosis study (arXiv:2612.12011 — prompt optimization only
+  as a question-generation baseline; multimodal diagnosis), a
+  visual-feedback prompt-evolution method for medical-image abnormality
+  grounding (arXiv:2612.34736, cs.CV), a red-teaming text-preprocessing
+  attack (arXiv:2612.18946 — adversarial prompt optimization, security
+  domain), GLOBE (arXiv:2610.23709 — e-commerce listing optimization via
+  an evolving agentic-memory handbook), IntentGEO/AMO (arXiv:2611.04225 —
+  generative-engine optimization for recommendation; its anchored-core
+  finding, that learning-based prompt optimization drifts from explicit
+  task instructions toward generic tactics and a fixed core with learned
+  additions beats full-prompt optimization, is adjacent to the TextReg
+  regularization axis but the domain is product-visibility ranking), and
+  an audio-visual textual-interface APO study (arXiv:2610.20085,
+  cs.AI/eess.AS). All other hits were already ingested or judged out in
+  earlier passes.
