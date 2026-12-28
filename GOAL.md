@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way family blend r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched from s832; exp090's s910 isolation read still pending ~13:00 UTC Dec 28)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 (multi-teacher on-policy distillation from own RL parents + orthogonal subspaces) and #3 (portfolio race; merging HIGH PRIORITY); #E091 merge-exploration portfolio pre-registered and RUNNING FIRST; exp090's s910 read slipped to ~18:00-20:00 UTC; exp092 queued behind it, reads tonight; devlogs unchanged 5,730 lines; register 89 entries)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -353,6 +353,42 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   logged per the registered fallback; stop-draw kill-switch armed; f9body
   removed). exp090 (SCPO) still trains toward s910 — the isolation read
   slipped again to ~13:00 UTC and gates exp093.
+- **Cycle 6 afternoon (2026-12-28 ~14:50-17:20 UTC) — the blend frontier decided; the
+  portfolio race opens.** (1) **#E088 verdict:** the 3-way family blend two-run
+  **46.28%** (r9f 47.22 / 0.803 / 102.3 — the highest single-read pass AND pc on
+  record; r9c 45.33 / 0.799 / 105.0 — the lowest failed count on record):
+  task-level significant vs s650 (pass +2.8 [rl +0.1, +5.4]*, pc +0.016 rl*, failed
+  −11.6 rl*) but the beat-B condition (r9c ≥ 46.44) NOT met → **blend B (46.83)
+  remains the champion**; dilution is real — the 1/6-weight member's exclusives wash
+  out (bank_fee_analysis 5→0, invoice_reconciliation 6→2, travel_advance_settlement
+  5→1), aggregate headroom capture 28% vs B's 44%. (2) **#E089 verdict:** the
+  own-trajectory replay arm REFUTED at the endpoint — exp091 s880 two-run **43.0%**
+  (r9f 42.4 / 0.773; r9c 43.7 / 0.779) vs its base exp085 s780's 44.0; the
+  union-capture bar failed (vendor_1099 6→1, qb_customer_onboard 5→1 vs credit_limit
+  2→6, qb_void 2→5 — reallocation, not consolidation). The machinery survives (a
+  full one-pass over the 954-group bank in 16.5 accelerator-hours; clip-frac
+  0.246→0.07 monotone; canaries all above baseline — zero forgetting); the failure is
+  transfer — consolidating the mastered TRAINING distribution does not consolidate
+  eval-task wins. MRPD-by-replay does not beat MRPD-by-averaging at our scale; the
+  replay bank is banked for reuse. (3) **Directive amendment #2 (~16:45 UTC, the
+  human):** the distillation ban is AMENDED for our OWN RL-trained checkpoints —
+  multi-teacher on-policy distillation from the RL parents is legal (external
+  teachers stay banned; GLM-5.3 stays authoring/validation-only); orthogonal-subspace
+  specialization (tuning only the unused weight pockets for the long tail) is
+  authorized. Citation correction banked: MRPD = arXiv:2611.24059 (the consolidation
+  form #E089 refuted at 43.0); MOPD = arXiv:2606.30406 (the multi-teacher form — the
+  untested cell at our scale). (4) **Directive amendment #3 (~17:20 UTC): the
+  PORTFOLIO RACE** — merging (HIGH PRIORITY: near-zero GPU), multi-teacher
+  distillation (OPD-3T), and orthogonal specialists (ORTHOSPEC) run with split GPU
+  allocation; the worst performer drops after 1-3 experiments each. (5) **#E091
+  pre-registered and RUNNING FIRST** — the merge-exploration portfolio: four r9f
+  probes (M1a B+s832 uniform, M1b B+scpo832 uniform, M2 B+s832 B-weighted 0.7/0.3,
+  M3 B+s832+scpo832 TIES-merge); any r9f ≥ 47.5 advances to r9c, > 48 becomes the
+  family-blend base; ~4 CPU merges + 4 eval-lane hours, zero training GPU. (6)
+  exp090's s910 isolation read slipped again (due ~18:00-20:00 UTC) — the exp093
+  conditional stays open; exp092 (carrier) queued behind exp090's resume, its
+  decision reads landing tonight. Standings: **B 46.83 > family 46.28 > A 45.11 >
+  s832 44.7 > exp085 44.0 > s650 42.7**; the 9-arm oracle 59.8.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -369,13 +405,21 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 
 - Base model stays Qwen3.5-4B (hard). LoRA capacity may grow; policy served as base + LoRA.
 - **Fully RL:** weights change only through online RL on task rewards. No SFT on
-  teacher/expert trajectories, no distillation, no offline preference tuning. Stronger
-  models (GLM-5.3 et al.) may author, validate, and difficulty-filter RL tasks and serve
+  teacher/expert trajectories, no external-teacher distillation, no offline
+  preference tuning. Stronger models (GLM-5.3 et al.) may author, validate, and
+  difficulty-filter RL tasks and serve
   as references — the 4B never sees their tokens. Amended 2026-12-25: GLM-5.3 may also
   write short hints into training prompts for probe-confirmed never-pass families
   (never into eval prompts; every hint row ships a no-hint twin; hints are never
   training targets). Hints were RETIRED from stage 9 on 2026-12-26 (hinted twins
-  77% vs primaries 24% — search behavior, not transferable knowledge).
+  77% vs primaries 24% — search behavior, not transferable knowledge). Amended
+  2026-12-28 (standing directive #2): on-policy distillation is legal when the
+  teachers are our OWN RL-trained checkpoints (each parent a discrete-mode
+  specialist); external teachers stay banned and GLM-5.3 stays
+  authoring/validation-only. Directive #3 set the portfolio race: merging
+  (near-zero GPU, high priority), multi-teacher distillation, and
+  orthogonal-subspace specialists run in parallel, the worst performer dropping
+  after 1-3 experiments each.
 - Eval contract locked: upstream real-100, `limited_zapier` per-task named tools,
   verbatim system prompt, 25 turns, single trajectory per rollout, no test-time
   ensembling or retries.
@@ -561,3 +605,19 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   fallback). exp090's s910 isolation read still pending (~13:00 UTC) —
   exp093 routing undecided. Gap +12.2 to 59.0. Register stays 88 entries;
   devlogs 5,730 lines.
+- **2026-12-28 (afternoon):** the blend frontier is decided. #E088 verdict: the
+  family blend two-run **46.28** (47.22 / 45.33) — task-level significant vs s650
+  but the beat-B condition missed → **blend B (46.83) stays champion** (dilution
+  compounds the mixture limit; capture 28% vs B's 44%). #E089 verdict: the replay
+  arm **REFUTED at 43.0 two-run** — machinery clean (zero forgetting, 16.5
+  accelerator-hours) but transfer failed (win-churn); replay < averaging at our
+  scale; the bank is banked. The human amended the directive twice: **#2** —
+  multi-teacher on-policy distillation from our own RL parents legal +
+  orthogonal-subspace specialization authorized; **#3** — the portfolio race
+  (merging HIGH PRIORITY at near-zero GPU; OPD-3T; ORTHOSPEC; drop the worst after
+  1-3 experiments each). **#E091** (the merge-exploration portfolio: M1a/M1b/M2/M3
+  r9f probes incl. weighted and TIES variants) pre-registered and RUNNING FIRST.
+  exp090's s910 isolation read slipped to ~18:00-20:00 UTC (exp093 routing open);
+  exp092 queued behind exp090's resume — decision reads land tonight. No new best —
+  blend B 46.83 holds; gap +12.2. Register 88 → 89 entries; devlogs unchanged
+  (5,730 lines).

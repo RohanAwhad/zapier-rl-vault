@@ -1,14 +1,14 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched; entry count stays 88; exp090's s910 read still pending ~13:00 UTC Dec 28)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 + #3 (portfolio race); #E091 merge-exploration portfolio pre-registered, RUNNING FIRST; entry count 88 → 89; exp090's s910 read slipped to ~18:00-20:00 UTC; devlogs unchanged 5,730 lines)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E090 span 2026-10-03 → 2026-12-28
+from the private append-only register. Ids #E001–#E091 span 2026-10-03 → 2026-12-28
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 88 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
+there are 89 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -132,6 +132,7 @@ E required content, F required record. Eval protocol and decision rules:
 | #E088 | blend (3-way) | PLANNED | Family-blend consolidation, zero training — uniform 3-way average of exp089 s832 + exp090 s832 (scpo832) + exp088 s780 (the N-way averaging extension or the stacked-exact r'=48 form registered; the pairwise-round 2/3-1/3 fallback compounds truncation); bars: capture ≥ 50% of the 54.7-union's bank-covered exclusive wins, < 1/3 re-parks averaging default-NO; r9f probe first, r9c on ≥ 46; blend A's 44.6 replicate (< 46.3) means it does NOT become the blend base | — (pending) |
 | #E089 | exp091 | RUNNING | MRPD PG-only own-trajectory replay from exp089 s832 (steps 833-880, 48 steps): one chronological, never-shuffled, variance-prioritized pass over STORED own-policy rollouts (exp085 s651-780 + exp089 s781-832 PEAK WINDOW only; s833-910 excluded per registration; exp090's window conditional on its s910 tree; 954 groups / 7,632 rollouts, uniform 8-trace chunks), PPO clip 0.2 on stored-vs-current per-token logprob ratios, GRPO advantages recomputed from stored rewards, NO KL/teacher — ruled legal (own-policy logs); bars: two-run vs best confirmed at launch (SUPPORTED ≥ +5 or failed ≤ −15; rl-CI decides), union capture ≥ 50%, clear 45.7 task-level resampled; guards: per-window clip-frac stop-draw > 0.35, prev-canary (fixed 128-row mastered sample) fire at −0.03, mid-stage nine-block at 50% | — (launched 2026-12-28 04:23 UTC; smoke passed — no generation, 2.2s/step, clip-frac 0.246/0.251, bank matches the dry run exactly) |
 | #E090 | exp092 | RUNNING (build) | The carrier arm from exp089 s832 (steps 833-880, 40-60 steps NOT 130 — the registered response to the last-78-steps damage; funded by the s832 confirm 44.7 ≥ ~44): zero-pad carrier rows SCHEDULED at ~10% so probe-solved rows are never dropped (the stage-9 failure mode was the re-band removing mastered rows), probe-failed rows at 2x multiplicity, f9body REMOVED, one at-bar surface construct at 6%, four late-gain target families at 17% (≥ 100 rows each); per-family stop-draw kill-switch (za > 0.30 OR reward > 0.90 from step 1), ≤ 4-epoch participation caps, prev10 canary; bars: two-run ≥ 44.7, exchange rate ≥ 1:1 (≥ +2 dev task-eq conversions, ≤ 1 pt band loss), padded-ID probe 0, late-gain holds, HARM-W; the SCPO sibling (exp093) gates on exp090's s910 tree (also −5 ⇒ no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes primary) | — (build in flight: re-band done, batch-8 authoring + probe waves live, mix locked, stop-draw patch validated) |
+| #E091 | merges (M1a/M1b/M2/M3) | RUNNING | Merge-exploration portfolio (the GPU-free direction, pre-registered under directive #3 as the high-priority race lane): round-1 r9f probes on champion blend B — M1a B+s832 uniform 0.5/0.5, M1b B+scpo832 uniform 0.5/0.5, M2 B+s832 B-weighted 0.7/0.3, M3 B+s832+scpo832 TIES-merge (sign-consensus + magnitude trim, a new mode in the averaging script); unexplored dimensions: weighted blends, 2-way pairings, merge ALGORITHM (naive SVD-average vs TIES vs DARE); any r9f ≥ 47.5 advances to r9c, > 48 triggers immediate r9c and becomes the family-blend base; ~4 CPU merges + 4 eval-lane hours, ZERO training GPU | — (round-1 probes in flight) |
 
 ## Experiment families
 
@@ -618,3 +619,45 @@ E required content, F required record. Eval protocol and decision rules:
   Entry count stays 88; no new #E registrations; rows above resolve:
   #E088 r9f gate MET (two-run pending), #E089 DONE (first read FLAT; r9c
   pending), #E090 RUNNING (launched).
+- **2026-12-28 (afternoon):** #E089 VERDICT — the replay arm REFUTED at the
+  endpoint: exp091 s880 two-run **43.0%** (r9f 42.4 / 0.773 / 118.6; r9c 43.7 /
+  0.779) vs its base exp085 s780's 44.0 — pass −0.8/−1.1 n.s., never approaching
+  the ≥ +5 SUPPORTED bar; the union-capture bar FAILS (vendor_1099 6→1,
+  qb_customer_onboard 5→1 vs credit_limit 2→6, qb_void 2→5 — the stage-9
+  reallocation pattern, not consolidation). What survives: the ReplayBank +
+  PG-replay machinery (one full pass in 16.5 accelerator-hours; clip-frac
+  0.246→0.07 monotone; canaries s848/s864/s880 all above the 0.9565 baseline —
+  zero forgetting); the failure is transfer — the mastered TRAINING distribution
+  and the eval-task distribution diverge at the family level. MRPD-by-replay
+  does not beat MRPD-by-averaging at our scale (blend B 46.83 >> 43.0); the
+  machinery is banked (replay-from-a-blend, family-growth replay).
+- **2026-12-28 (afternoon):** #E088 VERDICT — the 3-way family blend two-run
+  **46.28%** (r9f 47.22 / 0.803 / 102.3 — the highest single-read pass AND pc on
+  record; r9c 45.33 / 0.799 / 105.0 — the lowest failed count on record): vs
+  s650 r9c, pass +2.8 [rl +0.1, +5.4]*, pc +0.016 rl*, failed −11.6 rl* —
+  task-level significant; the beat-B condition (r9c ≥ 46.44 for two-run ≥ 46.83)
+  NOT MET at 45.33 → **blend B (46.83) remains the champion.** Dilution is real:
+  the 1/6-weight member's exclusives wash out (bank_fee_analysis 5→0,
+  invoice_reconciliation 6→2, travel_advance_settlement 5→1); aggregate headroom
+  capture 28% vs B's 44%. The frontier's verdicts: averaging is the best
+  consolidation route at our scale; the capture is a mixture with real limits;
+  both leading blends are task-level significant over the base; weighted blends
+  are the untested next step.
+- **2026-12-28 (afternoon):** standing directive amendments (the human) — **#2
+  (~16:45 UTC):** the distillation ban is AMENDED for OWN RL-trained parents
+  (multi-teacher on-policy distillation legal; external teachers stay banned;
+  GLM-5.3 stays authoring/validation-only); orthogonal-subspace specialization
+  authorized; citation correction banked (MRPD = arXiv:2611.24059, refuted at 43.0
+  by #E089; MOPD = arXiv:2606.30406, the untested multi-teacher cell at our scale
+  — the cycle-7 designs name them OPD-3T and ORTHOSPEC). **#3 (~17:20 UTC): the
+  PORTFOLIO RACE** — merging (HIGH PRIORITY, near-zero GPU), OPD-3T, and
+  ORTHOSPEC run with split GPU allocation; the worst performer drops after 1-3
+  experiments each. **#E091 pre-registered and RUNNING FIRST** (the
+  merge-exploration portfolio; row above). Entry count 88 → 89.
+- **2026-12-28 (afternoon) — status note:** #E087 (exp090, SCPO) still trains
+  toward s910 — the isolation read slipped again (exp090 at s870 as of ~14:50
+  UTC; s910 due ~18:00-20:00 UTC), so the exp093 conditional (also −5 ⇒ no
+  sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes exp092's primary)
+  stays open. #E090 (exp092, carrier) QUEUED behind exp090's resume (the 8-GPU
+  lane holder; waiting ~3h at ~14:50 UTC) — the mid-stage + s880 decision reads
+  land tonight. devlogs.md unchanged (5,730 lines).

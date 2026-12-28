@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-28
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (morning sync; NEW BEST — #E084-ext blend B 46.83 two-run SUPPORTED, the family-blend base; #E088 3-way family blend r9f 47.22 gate MET, r9c in flight; #E089 exp091 complete, s880 r9f 42.4 FLAT; #E090 exp092 launched from s832; exp090's s910 isolation read still pending ~13:00 UTC Dec 28)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 (multi-teacher on-policy distillation from own RL parents + orthogonal subspaces) and #3 (portfolio race; merging HIGH PRIORITY); #E091 merge-exploration portfolio pre-registered and RUNNING FIRST; exp090's s910 read slipped to ~18:00-20:00 UTC; exp092 queued behind it, reads tonight; devlogs unchanged 5,730 lines; register 89 entries)
 ---
 
 # finance-rl — current status
@@ -15,10 +15,12 @@ on the real AutomationBench Finance-100 benchmark (100 tasks, 712 assertions). A
 objective: beat **GLM-5.3's 59.0% pass** with a **fully-RL** 4B — a checkpoint whose
 all-100 nine-block pass exceeds 59.0% on a primary AND a fresh confirmation nine-block.
 Fully RL = weights change only through online RL on task rewards: no SFT, no
-distillation, no preference warm starts; stronger models may only author, validate, and
-difficulty-filter training tasks — plus, per the 2026-12-25 ruling, write short hints
-into training prompts for probe-confirmed never-pass families (never eval prompts;
-every hint row ships a no-hint twin). Full contract, constraints, open questions:
+external-teacher distillation, no preference warm starts; stronger models may only
+author, validate, and difficulty-filter training tasks — plus, per the 2026-12-25
+ruling, write short hints into training prompts for probe-confirmed never-pass
+families (never eval prompts; every hint row ships a no-hint twin), and per the
+2026-12-28 amendment, on-policy distillation is legal when the teachers are our own
+RL-trained checkpoints. Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
 ## Status (2026-12-28)
@@ -312,6 +314,32 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   −0.03). Mid-stage read at the first stable checkpoint in 850-875; s880
   decision reads land Dec 28 evening. **exp090 (SCPO) still trains** — the
   s910 isolation read slipped to ~13:00 UTC and gates exp093.
+- **Cycle 6 afternoon (2026-12-28, ~14:50-17:20 UTC) — the blend frontier is decided.**
+  **#E088 verdict:** the 3-way family blend two-run **46.28%** (r9f 47.22 / 0.803 /
+  102.3 — the highest single-read pass AND pc on record; r9c 45.33 / 0.799 / 105.0 —
+  the lowest failed count on record): task-level significant vs s650 (pass +2.8 [rl
+  +0.1, +5.4]*, pc +0.016 rl*, failed −11.6 rl*) but the beat-B condition (r9c ≥
+  46.44) NOT met → **blend B (46.83) stays the champion**; dilution compounds the
+  mixture limit (the 1/6-weight member's exclusives wash out; headroom capture 28%
+  vs B's 44%). **#E089 verdict: the replay arm REFUTED at the endpoint** — exp091
+  s880 two-run **43.0%** (r9f 42.4, r9c 43.7) vs its base's 44.0; the union-capture
+  bar failed (vendor_1099 6→1, qb_customer_onboard 5→1 vs credit_limit 2→6,
+  qb_void 2→5): the pass consolidated the mastered TRAINING distribution (canaries
+  all above baseline, zero forgetting, 16.5 accelerator-hours) but churned the
+  eval-task wins — MRPD-by-replay does not beat MRPD-by-averaging at our scale; the
+  replay machinery is banked. **Directive amendment #2 (the human, ~16:45 UTC):**
+  multi-teacher on-policy distillation from our own RL-trained parents is legal
+  (external teachers stay banned; GLM-5.3 stays authoring-only) and
+  orthogonal-subspace specialization is authorized. **Amendment #3 (~17:20 UTC): the
+  portfolio race** — merging (HIGH PRIORITY, near-zero GPU), OPD-3T distillation,
+  and ORTHOSPEC specialists run with split GPU allocation; the worst performer drops
+  after 1-3 experiments each. **#E091 pre-registered, RUNNING FIRST** — the
+  merge-exploration portfolio: M1a (B+s832, uniform), M1b (B+scpo832, uniform), M2
+  (B+s832, 0.7/0.3 B-weighted), M3 (B+s832+scpo832, TIES-merge); any r9f ≥ 47.5
+  advances to r9c and > 48 becomes the family-blend base; zero training GPU.
+  exp090's s910 isolation read slipped to ~18:00-20:00 UTC (exp093 routing open);
+  exp092 sits queued behind exp090's resume — its mid-stage + s880 decision reads
+  land tonight.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -334,7 +362,7 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp089 s832 | stage-9 mid-stage peak (retention arm) — best single-lineage checkpoint | ~44.7% (44.3 / 45.1) | 0.782 / — | 116.1 / — |
 | exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot ("blend A") — WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
 | **exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg)** | **#E084 extension ("blend B") — current best; SUPPORTED; family-blend base** | **46.83% (46.44 / 47.22)** | 0.795 / 0.797 | 107.6 / 106.4 |
-| blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — r9f ≥46 gate MET; two-run pending | 47.22% (r9f only) | 0.803 | 102.3 |
+| blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — SUPPORTED vs s650; does NOT beat blend B | 46.28% (47.22 / 45.33) | 0.803 / 0.799 | 102.3 / 105.0 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
 | claude-sonnet-5 | reference (1 rollout per task) | 30.0% | 0.713 | 149 |
 
@@ -343,7 +371,8 @@ pts and are never treated as signal. GLM-5.3's 59.0% headline is a
 single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 56.9% /
 0.839). The merge rows carry their nine-blocks: blend A WEAK (45.7/44.6 → 45.1, a
 composable rider); blend B SUPPORTED and the standing best (46.44/47.22 → 46.83);
-the #E088 3-way's two-run is pending (its 47.22 r9f met the probe gate). The
+the #E088 3-way's two-run landed at 46.28 (47.22/45.33) — task-level significant
+over s650 but not over blend B, so the champion holds. The
 12.7% → 46.83% arc spans 2026-12-18 → 12-28; the last step is adapter averaging
 of two fully-RL arms, not training.
 
@@ -475,6 +504,20 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   LIVE from s832 (scheduled carriers, stop-draw armed; late-gain floors
   miss — logged) with decision reads due Dec 28 evening; exp090's s910
   isolation read (still pending ~13:00 UTC) gates exp093. Gap +12.2 to 59.0.
+- **Cycle 6 (2026-12-28, afternoon sync): the averaging question answered, the race
+  opened.** #E088's two-run landed at **46.28** (47.22 / 45.33): task-level
+  significant over s650 but NOT over blend B — the champion holds and remains the
+  family-blend base; the 3-way's dilution (28% headroom capture vs B's 44%; exactly
+  the low-weight parent's exclusives lost) is the DESA-shaped under-allocation the
+  midday architectures pass pre-registered against this read. #E089's verdict:
+  **REFUTED at 43.0 two-run** — replay machinery clean (zero forgetting) but
+  transfer fails (win-churn); averaging > replay at our scale, and the bank is
+  banked. The human's amendments open cycle 7: **#2** legalizes multi-teacher
+  on-policy distillation from our own RL parents + orthogonal-subspace specialists;
+  **#3** sets the portfolio race (merging HIGH PRIORITY at near-zero GPU). **#E091**
+  (four merge probes — weighted blends and TIES) runs first. exp090's s910
+  isolation read slipped to ~18:00-20:00 UTC — exp093's conditional still routes on
+  it; exp092's decision reads land tonight. Gap +12.2 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

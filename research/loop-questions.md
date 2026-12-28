@@ -326,6 +326,11 @@ usernames, or credentials. Sanitize before writing.
    sharpens the isolation question: same base family, different
    consolidation channel — the s910 read is still the only incoming
    step-credit × data-mix datapoint.
+   *Update (2026-12-28 afternoon sync):* the endpoint slipped a third time —
+   exp090 reached s870 by ~14:50 UTC with the s910 tree due ~18:00-20:00 UTC;
+   exp093's conditional and the replay bank's exp090 window still route on it,
+   and the carrier sibling (exp092) sits queued behind exp090's resume, so
+   both arms' decision reads land tonight.
 
 ## 2026-12-28 — Two new directions from the human: multi-teacher on-policy distillation from RL parents, and orthogonal-subspace specialization
 - **Question:** (1) Has anyone distilled MULTIPLE RL-trained teachers into one student where each teacher holds a DISCRETE mode (not a continuous skill level) — does per-token KL to multiple teachers preserve the modes or average them away? What resolves teacher disagreement on the same state (routing? per-task gating? mixture-of-experts distillation)? (2) For orthogonal-subspace LoRA training (Sculpting Subspaces arXiv:2504.07097, O-LoRA arXiv:2310.14152, OSRM arXiv:2505.22934): has anyone used it for RL (GRPO/RLVR) rather than SFT — constraining the POLICY-GRADIENT updates to the orthogonal complement of a champion's used directions? Does the orthogonality constraint survive RL's advantage-weighted updates?
@@ -359,6 +364,7 @@ usernames, or credentials. Sanitize before writing.
   champion-complement specialist arm would be first-of-kind on the
   composition, built from published components; its decisive readouts
   (never-pass conversion vs champion preservation, signal discarded at
-  champion/consistently-signed overlap) are unpublished. (1) multi-teacher
-  distillation from RL parents remains **open** — routed to the
-  distillation-and-warm-start pass.
+   champion/consistently-signed overlap) are unpublished. (1) multi-teacher
+   distillation from RL parents remains **open** — routed to the
+   distillation-and-warm-start pass (fires 18:30 local, 2026-12-28; the
+   afternoon sync also entered it in the ranked gap list, README.md).

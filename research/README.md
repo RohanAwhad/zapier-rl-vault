@@ -899,8 +899,8 @@ and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (ba
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
 marked *Loop inbox* were routed from [loop-questions.md](loop-questions.md) on
-2026-12-24 (evening sync), 2026-12-25 (midnight sync), and 2026-12-25 (afternoon
-sync).
+2026-12-24 (evening sync), 2026-12-25 (midnight sync), 2026-12-25 (afternoon
+sync), and 2026-12-28 (afternoon sync).
 
 1. **Turn-localised credit assignment for deterministic single-check failures**
    (serves Q6; the only mechanism GOAL names as a candidate for the never-pass pool).
@@ -1877,6 +1877,15 @@ sync).
      steps, signal surviving at consistently-signed positions,
      arXiv:2605.12207). The specialist program would be first-of-kind on the
      composition, from published components.
+     *Update (2026-12-28 afternoon sync — local read):* the pending 3-way
+     two-run landed and confirms the DESA-shaped dilution prediction: the
+     family blend read 46.28 (r9f 47.22 / r9c 45.33) — task-level significant
+     over s650 but NOT over blend B, with exactly the low-weight parent's
+     exclusives washing out (the 1/6-weight member's three exclusive wins go
+     to zero; aggregate capture falls 44% → 28% as parent count grows) — so
+     DESA's budget-equalization + retention floors are the registered
+     pre-flight for #E091's weighted blends (M2 runs B-heavy 0.7/0.3; TIES is
+     round 1's M3, DARE stays the untested third algorithm).
  10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -2261,3 +2270,24 @@ sync).
     axes without a profiles-per-spec split), and the pass's one new compact
     (EnvSimBench, arXiv:2605.07247) benchmarks environment simulators rather
     than scaling anything; #E076 stays decisive.
+ 15. **Multi-teacher on-policy distillation from RL-trained parents** (gates the
+    cycle-7 specialist program — the human's directive amendment #2 legalizes
+    the form; routed to the
+    [distillation-and-warm-start.md](distillation-and-warm-start.md) pass, next
+    firing 18:30 local 2026-12-28). *Loop inbox (2026-12-28, routed by the
+    afternoon sync):* has anyone distilled MULTIPLE RL-trained teachers into
+    one student where each teacher holds a DISCRETE mode (not a continuous
+    skill level) — does per-token KL to multiple teachers preserve the modes
+    or average them away, and what resolves teacher disagreement on the same
+    state (routing, per-task gating, mixture-of-experts distillation)? Locally
+    the stakes are measured: weight-averaging dilutes (blend B captures 44% of
+    its headroom; the 3-way at 28% — the low-weight parent's wins wash out)
+    and replay-training churns (#E089: 43.0 vs B's 46.83), so holding MORE
+    modes simultaneously is the open consolidation channel. Published anchors
+    already in the note: an exact-KL proximal update can raise Pass@1 while
+    lowering Pass@k on harder prompts (arXiv:2612.33415 — any multi-teacher
+    readout needs the hard-band pass@k view), MOPD (arXiv:2606.30406) is the
+    untested cell at our scale, and PR-OPD (arXiv:2609.36642) warns
+    token-probability diagnostics miss representational gains. The OPD-3T
+    design (owner-routed multi-teacher distillation from the RL parents) waits
+    on this pass.
