@@ -1095,6 +1095,13 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   Recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
   RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
   readout — all stay ours.)*
+  *(Evening pass 2026-12-27: re-searched hybrid linear-attention under RLVR
+  and LoRA rank/module findings — dated null on both axes; the sweep surfaced
+  three adjacent one-liners left below (GlanceNav, Sparse State Expansion,
+  MURL), none an RL-training or LoRA study on a shipped hybrid.
+  Recurrent-layer-target rank/LR guidance, intruder dimensions under RL, and
+  RL-side long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
+  readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1204,3 +1211,31 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   repetition loops and raises MATH-500 ~14 points at 2B/4B/9B, but the gain
   survives forced termination in only one of four settings — mostly
   loop-ending, the truncation rule (2612.02436) once more; no RL, no LoRA.
+
+- **Evening-pass leftovers (2026-12-27):** three finds from the
+  hybrid-linear-attention × RL sweep, all verified against abstracts and left
+  as one-liners. GlanceNav
+  ([arXiv:2611.30900](https://arxiv.org/abs/2611.30900)) — the nearest
+  published instance of an RL stage on a 4B GDN-hybrid agent carrying a
+  recurrent state through whole episodes: a vision-language navigator whose
+  GDN layers carry episode-long state, keyframes selected "by how much each
+  frame changes the recurrent state" (a state-saliency retention criterion —
+  the free piece for the carrier mechanism), and a Counterfactual Rewind RL
+  stage that rewinds a drifting rollout and has an expert correct a few
+  actions (constraint-banned mechanism; embodied domain; outcome credit);
+  whole-episode training with inference-matched memory echoes OPAL's
+  on-policy-recovery lesson. Sparse State Expansion
+  ([arXiv:2507.16577](https://arxiv.org/abs/2507.16577)) — architecture
+  context: expands the fixed contextual state into multiple partitions,
+  "effectively decoupling parameter size from state capacity," with row-sparse
+  top-k updates; "after reinforcement learning (RL) training, our 2B SSE-H
+  model achieves state-of-the-art mathematical reasoning performance among
+  small reasoning models" (64.5 AIME24) — the state-capacity-is-the-dial
+  datapoint beside Kwen's recovery finding, at 2B under RL. MURL
+  ([arXiv:2612.04928](https://arxiv.org/abs/2612.04928)) — RL-learned
+  visual-token retention policies for linear-attention backbones on
+  Qwen3.5-4B/9B with the backbone frozen (a lightweight selector + history gate
+  trained on video-level caption feedback): the external-module alternative to
+  Selective Memory's adapter-side state gating — retention as a learned
+  harness module rather than LoRA behavior; streaming-video domain, no LoRA on
+  the backbone, no tool agents.
