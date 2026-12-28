@@ -931,6 +931,191 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   math/retrieval domains; preprint; interface internals beyond the
   bank/controller split unstated in the abstract (flagged).
 
+### Orthogonal Subspace Learning for Language Model Continual Learning (O-LoRA) ([arXiv:2310.14152](https://arxiv.org/abs/2310.14152), 2023; EMNLP 2023 Findings) (new, 2026-12-28 midday — loop-question anchor)
+
+- **Takeaway:** "Orthogonal low-rank adaptation (O-LoRA)" for continual learning:
+  "O-LoRA learns tasks in different (low-rank) vector subspaces that are kept
+  orthogonal to each other in order to minimize interference," "induces only
+  marginal additional parameter costs and requires no user data storage for
+  replay," and "outperforms state-of-the-art methods" on continual-learning
+  benchmarks while it "excels in preserving the generalization ability of LLMs
+  on unseen tasks."
+- **Applies to us?** **Yes — the namesake anchor for the orthogonal-subspace
+  question, SFT-side.** The mechanism is PEFT-native and constraint-legal under
+  FULLY-RL: a projection/regularization on adapter gradients that keeps each
+  new task's low-rank updates off the span of previously learned subspaces —
+  no supervision change. What does not transfer: all evidence is sequential
+  SFT with supervised objectives and clean task boundaries — nothing about
+  advantage-weighted updates, group-relative baselines, or a fixed champion
+  policy as the protected reference. The RL-side survival question is answered
+  by the GRPO-side entries below; O-LoRA supplies the projection mechanics and
+  the retention claim only.
+
+### Sculpting Subspaces: Constrained Full Fine-Tuning in LLMs for Continual Learning ([arXiv:2504.07097](https://arxiv.org/abs/2504.07097), 2025) (new, 2026-12-28 midday — loop-question anchor)
+
+- **Takeaway:** Continual full fine-tuning via adaptive SVD: the method
+  "dynamically identifies task-specific low-rank parameter subspaces and
+  constrains updates to be orthogonal to critical directions associated with
+  prior tasks, thus effectively minimizing interference without additional
+  parameter overhead or storing previous task gradients." On encoder-decoder
+  (T5-Large) and decoder-only (LLaMA-2 7B) models it "achieves state-of-the-art
+  results, up to 7% higher average accuracy than recent baselines like O-LoRA,"
+  and "maintains the model's general linguistic capabilities,
+  instruction-following accuracy, and safety throughout the continual learning
+  process by reducing forgetting to near-negligible levels."
+- **Applies to us?** **Partially — the second anchor, and the one that names
+  what the protected set is.** Its protected set is the prior tasks'
+  "critical directions," estimated adaptively per module from accumulated
+  deltas — exactly the estimator a champion-orthogonal specialist program
+  needs, since our champion is a weight-averaged blend whose used directions
+  must be estimated rather than read off a single run. Boundaries: full
+  fine-tuning (not adapter-side), SFT objectives, and the constraint is
+  against prior-task directions inside one lineage — not a fixed champion
+  policy during RL, and no verifiable rewards anywhere.
+
+### Unraveling LoRA Interference: Orthogonal Subspaces for Robust Model Merging (OSRM) ([arXiv:2505.22934](https://arxiv.org/abs/2505.22934), 2025; ACL 2025) (new, 2026-12-28 midday — loop-question anchor)
+
+- **Takeaway:** LoRA merging fails through "a previously overlooked interplay
+  between model parameters and data distributions"; OSRM "constrain[s] the
+  LoRA subspace *prior* to fine-tuning, ensuring that updates relevant to one
+  task do not adversely shift outputs for others." The constrained subspaces
+  "can seamlessly integrate with most existing merging algorithms, reducing
+  the unintended interference among tasks"; across eight datasets, three
+  widely used LMs and two large LMs, the method "not only boosts merging
+  performance but also preserves single-task accuracy" and "exhibits greater
+  robustness to the hyperparameters of merging."
+- **Applies to us?** **Yes — the specialist-program template, and the bridge
+  between this note's two live axes (subspace constraint and merging).**
+  Pre-constraining each specialist's LoRA subspace so its updates cannot shift
+  outputs another specialist owns is the published design that would make
+  blend-style averaging safe as the parent count grows — the exact
+  dilution-with-more-parents failure the 3-way blend read showed. Boundaries:
+  SFT-side fine-tunes, merging of separately trained experts, no RL, no
+  verifiable rewards; the constraint is applied at fine-tuning time, so an RL
+  version must project GRPO's adapter gradients — the survival question below.
+
+### DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts ([arXiv:2612.39741](https://arxiv.org/abs/2612.39741), 2026; ICLR 2027) (new, 2026-12-28 midday — routed from the frontier-recipes pass)
+
+- **Takeaway:** Existing merging methods "are largely developed for supervised
+  fine-tuning and do not account for the distinctive structure of
+  reinforcement learning with verifiable rewards (RLVR) updates," which
+  exhibit "(i) apparent sparsity under low-precision representation, and (ii)
+  substantial heterogeneity in update energy across experts." These properties
+  "make sparsification-based heuristics unreliable and cause existing spectral
+  methods to impose an uneven, supply-determined allocation of delivered
+  energy, which strongly affects axis-wise recovery after merging." DESA
+  "explicitly reallocates expert-level delivered energy while preserving a
+  shared spectral frame," introducing "controlled budget equalization across
+  experts together with retention floors that prevent under-allocation to
+  experts whose capabilities are sensitive to reduced budget"; "across both
+  language and vision-language RLVR expert pools, DESA consistently
+  outperforms strong baselines in average accuracy and recovery."
+- **Applies to us?** **Yes — the averaging axis gains its first merging method
+  built for RLVR structure, and it names the mechanism behind our dilution
+  read.** (a) Update-energy heterogeneity across RL-trained experts means
+  uniform/spectral averaging under-allocates low-energy parents — the
+  published form of the 3-way blend's losses concentrating on the
+  1/6-weight member's exclusives; DESA's retention floors are the named
+  repair to pre-register against blend dilution. (b) It composes with the
+  registered cluster rather than replacing it: Sparsity Curse
+  (2606.18521, [distillation-and-warm-start.md](distillation-and-warm-start.md))
+  supplies the fragility mechanism, PSA (2612.03299, same note) the
+  spectral-frame + polar-orthogonalization approach, merge-vs-joint
+  (2607.16062 above) the pc-vs-completion metric split — DESA adds the
+  energy-allocation layer on top. (c) Boundaries: cross-expert pools (not
+  same-run checkpoint averaging — the #E084 operation stays untested),
+  language/VLM RLVR pools with model sizes and domains unstated in the
+  abstract (flagged); no multi-turn partial-credit agents.
+
+### GCPO: Diagnosing and Constraining Subspace Geometry in Rollout RL for LLMs ([arXiv:2608.11674](https://arxiv.org/abs/2608.11674), 2026) (new, 2026-12-28 midday)
+
+- **Takeaway:** Introduces "Principal-Subspace Overlap, a dimension-corrected
+  measure of individual rollout updates relative to the dominant singular
+  subspaces of pretrained weights. Despite low average overlap, transient
+  spikes often precede performance degradation." GCPO (Geometrically
+  Constrained Policy Optimization) "applies hard bilateral orthogonal
+  projections to constrain updates to the complementary subspaces, preventing
+  such excursions by construction." Across "mathematical reasoning, code
+  generation, and tool-use tasks on Qwen3-8B and GLM4-9B, GCPO consistently
+  outperforms GRPO and recent variants, including DAPO and GSPO, improving
+  over the base models and the strongest baseline by up to 27.69 and 2.37
+  points, respectively," while it "preserves general capabilities, eliminates
+  response-length inflation, and stabilizes policy entropy."
+- **Applies to us?** **Yes — the first published hard orthogonal-subspace
+  constraint inside GRPO-family RL, and the loop question's survival answer.**
+  (a) The constraint (project each rollout's update off the dominant singular
+  subspaces of the pretrained weights) survives advantage-weighted updates and
+  is *stabilizing*: entropy stabilizes, length inflation disappears, general
+  capabilities hold — and the failure mode it prevents (subspace-overlap spikes
+  preceding degradation) is our late-stage-collapse family, suggesting
+  per-step subspace-overlap logging as a stage-health readout beside the
+  existing SVD instrumentation. (b) The reference is pretrained-weight
+  subspaces, not a champion's used directions — the champion-complement form
+  stays untested — but the projection machinery, the diagnostic, and the
+  stability result are directly portable to a LoRA-side implementation
+  (project the adapter gradient instead of the full update). (c) Boundaries:
+  parameterization unstated in the abstract (flagged — the measure implies
+  full-parameter updates), 8B-9B, reasoning/tool-use benchmarks rather than
+  25-turn partial-credit episodes; preprint.
+
+### Not How Many, But Which: Parameter Placement in Low-Rank Adaptation ([arXiv:2605.12207](https://arxiv.org/abs/2605.12207), 2026) (new, 2026-12-28 midday)
+
+- **Takeaway:** The parameter-placement problem — a fixed budget of k
+  trainable entries in LoRA's B matrix (A frozen): "under supervised
+  fine-tuning, random and informed subsets achieve comparable performance.
+  Under GRPO on base models, random placement fails to improve over the base
+  model, while gradient-informed placement recovers standard LoRA accuracy."
+  Mechanism: "SFT gradients are low-rank and directionally stable, so any
+  subset accumulates coherent updates; GRPO gradients are high-rank and
+  near-orthogonal across steps, so only elements with consistently signed
+  gradients retain the learning signal." The scoring procedure "identifies
+  these critical parameters in under 10 seconds at less than 0.5% of training
+  cost," and selected parameters "concentrate on residual-stream-writing
+  projections (V, O, Down), stable across model families and scales
+  (1.5B - 8B)."
+- **Applies to us?** **Yes — the sharpest mechanism evidence on what survives
+  GRPO's advantage-weighted updates, plus a target-module finding.**
+  (a) GRPO's per-step gradients being near-orthogonal *across steps* cuts both
+  ways for an orthogonal-complement specialist: a fixed subspace constraint
+  does not fight GRPO's own geometry (updates are already near-orthogonal
+  step-to-step), but the signal that survives a projection concentrates where
+  gradients keep a consistent sign — so the pre-flight for any
+  champion-complement arm is to compare the champion's used directions
+  against the specialist's consistently-signed gradient directions (overlap =
+  the falsifier). (b) The V/O/Down (residual-stream-writing) concentration is
+  a placement prior for any subspace-constrained arm and joins the
+  module-coverage evidence (2609.39321 above). Caveats: base models, math,
+  B-matrix entry placement (unstructured sparse) rather than subspace
+  projection; preprint.
+
+### Weight-Space Geometry of Offline Reasoning Training ([arXiv:2606.23740](https://arxiv.org/abs/2606.23740), 2026; ICML 2026 workshop) (new, 2026-12-28 midday)
+
+- **Takeaway:** Trains "six methods (SFT, RFT, DFT, RIFT, Offline GRPO, DPO)
+  on identical math rollouts from a single base model (Qwen3-4B) with
+  attention-only LoRA," analyzing deltas via "cosine similarity,
+  principal-angle subspace analysis, linear mode connectivity, and CKA."
+  Findings: "SFT, RFT, and RIFT have nearly colinear weight deltas (cosine
+  >= 0.97, top-1 principal angle ~7 deg median over 144 modules)";
+  "Offline GRPO adds a substantial component orthogonal to the SFT direction
+  (~67% globally, up to ~86% in late layers) while staying in the SFT loss
+  basin"; and "DPO sits in a near-orthogonal subspace, shows a
+  mode-connectivity barrier, and collapses late-layer CKA to ~0.46" (DPO also
+  tops accuracy at a 10x smaller learning rate, so norm and accuracy gaps
+  reflect loss and optimizer choices jointly — the authors flag the
+  learning-rate-matched comparison as future work).
+- **Applies to us?** **Partially — Qwen3-4B LoRA-scale evidence that
+  GRPO-family updates naturally carry a large orthogonal component relative
+  to other training directions.** For the loop question this is the raw
+  material: RL updates already move in directions SFT-style training does
+  not, so a champion-orthogonal specialist is not fighting the optimizer's
+  natural geometry. For the averaging axis it adds the same warning as NExt
+  and the Fisher split: deltas rich in orthogonal components (GRPO, DPO)
+  behave differently under weight-space combination than colinear ones, with
+  DPO's mode-connectivity barrier the published extreme of merging across
+  near-orthogonal subspaces. Caveats: offline losses on teacher rollouts
+  (distillation-adjacent setting), attention-only LoRA, single-turn math,
+  workshop paper — weight accordingly.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1093,6 +1278,139 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   r16-vs-alternative ablation. Neither touches GDN-hybrid bases, multi-turn
   agents, or verifiable partial credit; the standing opens stay ours.
 
+- **(2026-12-28 midday pass) The orthogonal-subspace question is answered in
+  parts, and the averaging axis gained its RLVR-native merging method.** The
+  loop question's champion-complement form stays untested, but
+  subspace-constrained GRPO now exists: GCPO's hard bilateral orthogonal
+  projections (against pretrained-weight subspaces) beat GRPO/DAPO/GSPO at
+  8B-9B while stabilizing entropy and preserving general capabilities — the
+  survival answer. The mechanism evidence is favorable: GRPO's stepwise
+  gradients are high-rank and near-orthogonal across steps with signal
+  surviving at consistently-signed positions (2605.12207), and offline GRPO
+  deltas are ~67% orthogonal to the SFT direction at Qwen3-4B/LoRA
+  (2606.23740) — the constraint fights neither the optimizer's geometry nor
+  its update direction. DESA names the blend-dilution mechanism (update-energy
+  heterogeneity across RLVR experts) and its repair (budget equalization +
+  retention floors); the three SFT-side anchors (O-LoRA, Sculpting Subspaces,
+  OSRM) supply the projection mechanics, the protected-set estimator, and the
+  mergeable-by-construction template. The champion-complement composition and
+  its conversion readout stay ours (loop-question section below).
+
+## Loop question (2026-12-28): orthogonal-subspace LoRA training under RL
+
+*From [loop-questions.md](loop-questions.md), the standing directive's second
+new direction: has anyone constrained POLICY-GRADIENT updates to the
+orthogonal complement of a champion's used directions, and does the
+orthogonality constraint survive RL's advantage-weighted updates?*
+
+**Verdict: no published instance of the champion-complement form — but
+RL-side orthogonal-subspace constraints now exist in four published forms, and
+the survival question has favorable mechanism evidence at our scale.** A
+specialist program built on the composition would be first-of-kind, from
+published components.
+
+**The three named anchors, all SFT-side (full entries above):**
+
+- **O-LoRA (2310.14152)** — tasks learned in mutually orthogonal low-rank
+  subspaces; sequential training without replay or forgetting; supplies the
+  projection mechanics.
+- **Sculpting Subspaces (2504.07097)** — the protected set is the prior
+  tasks' "critical directions," estimated adaptively via SVD of accumulated
+  deltas; supplies the estimator shape (and the headroom claim: +7% average
+  accuracy over O-LoRA with near-negligible forgetting).
+- **OSRM (2505.22934)** — subspaces constrained *before* fine-tuning so that
+  merging is robust by construction; supplies the
+  train-specialists-then-average template that would keep blend-style
+  averaging safe as the parent count grows.
+
+**RL-side orthogonal constraints — none yet against a champion's used
+directions:**
+
+1. **GCPO (2608.11674, full entry above) is the load-bearing find:** hard
+   bilateral orthogonal projections *inside GRPO*, constraining each rollout
+   update to the complement of the dominant singular subspaces of the
+   pretrained weights. It beats GRPO/DAPO/GSPO on Qwen3-8B and GLM4-9B across
+   math/code/tool-use while "preserv[ing] general capabilities, eliminat[ing]
+   response-length inflation, and stabiliz[ing] policy entropy" — the
+   constraint survives advantage-weighted updates and is stabilizing, not
+   just tolerable. Reference = pretrained weights, not a champion.
+2. **L-IPG (2612.34288)** — projects each layer's policy gradient "onto the
+   subspace orthogonal to the entropy gradient" for continual-RLVR retention:
+   +9.44/+9.77/+5.24 final Pass@1 over GRPO on Qwen2.5-1.5B/3B and
+   Llama-3.2-3B, requiring "neither replay data nor a reference policy."
+   Abstract verified this pass; the full entry belongs to
+   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) (retention
+   axis) — cited here as the second published RL-side orthogonal projection.
+   One training seed per configuration.
+3. **Alpha-Stabler (2609.34344)** — activation-space form: a controller
+   "removes the principal-subspace component of activation gradients during
+   backpropagation while preserving the orthogonal complement," stabilizing
+   RLVR for 2,000 steps; its geometry finding ("effective control directions
+   lie mainly in the low-variance complement of the activation principal
+   subspace") is the activation-side counterpart of GCPO's weight-space
+   claim. Left as a one-liner (preprint; not adapter-specific).
+4. **MRPO (2602.02545)** — orthogonal *initialization* rather than a
+   constraint: "Spectral Orthogonal Exploration (SOE) to eject the policy
+   initialization into the null space of the bias manifold" plus an
+   effective-rank regularizer in the objective, at 4B, "expanding the
+   capability boundary beyond standard GRPO." Its capacity-axis reading is
+   registered as a one-liner in
+   [small-model-capacity.md](small-model-capacity.md); cited here as the
+   null-space-init variant. Preprint with an anonymous repository; math-only.
+
+**Does the constraint survive advantage-weighted updates? Three mechanism
+results say yes, with named conditions:**
+
+- **Parameter Placement (2605.12207, full entry above):** GRPO gradients are
+  "high-rank and near-orthogonal across steps, so only elements with
+  consistently signed gradients retain the learning signal." A fixed
+  orthogonal-complement projection is compatible with that geometry — but the
+  surviving signal concentrates at consistently-signed positions, so the
+  pre-flight for any champion-complement arm is to compare the champion's
+  used directions against the specialist's consistently-signed gradient
+  directions; overlap there is the falsifier.
+- **Weight-Space Geometry (2606.23740, full entry above):** offline GRPO on
+  Qwen3-4B/LoRA already adds "~67% globally" of its delta orthogonal to the
+  SFT direction — RL moves in directions other training does not, so
+  orthogonality is not fighting the optimizer.
+- **Retention Probe (2611.36453; abstract verified, one-liner below):**
+  "the SFT and GRPO updates point in nearly orthogonal directions" and "the
+  GRPO update is much more concentrated in a small number of directions.
+  These leading directions contain most of the capability gain, but the
+  learned ability also depends strongly on them" — compressible-yet-fragile.
+  Two consequences: a champion's capability lives in a small estimated
+  direction set (well-posed to protect), and unconstrained sibling updates
+  interfere exactly there (why the constraint is worth paying for).
+
+**The averaging end already carries the orthogonalization machinery:**
+RLVR-trained experts' updates are "spread farther apart in parameter space,
+forming near-orthogonal shortcuts that make aggregation inherently fragile"
+(Sparsity Curse, 2606.18521, in
+[distillation-and-warm-start.md](distillation-and-warm-start.md)); PSA
+(2612.03299, same note) "polar-orthogonalizes the truncated bases across
+experts to reduce cross-expert conflict"; DESA (2612.39741, full entry above)
+allocates delivered energy with retention floors; OSRM (above) constrains
+subspaces up front so merging is robust by construction.
+
+**The residual, if we take it:** (a) no paper trains an RL specialist
+constrained to a champion's orthogonal complement under GRPO — the
+composition (O-LoRA-style separation + GCPO-style in-loop projection +
+OSRM-style mergeable subspaces) is untested; (b) our champion is a
+weight-averaged blend, so its "used directions" need estimation — the #E084
+pre-flight instruments (rank-1 extraction at multiple steps, floor/ceiling
+cosine calibration) are the natural estimator, with the correlated-lineage
+parity reads already in hand; (c) the decisive readouts are unpublished:
+whether a complement-constrained specialist converts *new* tasks (the
+never-pass pool) or only avoids damaging the champion, and what fraction of
+GRPO's signal the projection discards when champion directions overlap the
+consistently-signed gradient directions. Constraint-legality is clean: the
+projection is an optimizer-side reparameterization — no supervision change.
+
+Adjacent non-LLM: IN-RIL (2505.10442, robotics) separates "possibly
+conflicting gradient updates in orthogonal subspaces" when interleaving
+imitation and RL — the only found RL-side orthogonal-separation use outside
+LLM post-training.
+
 ## Open questions / gaps
 
 - **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
@@ -1224,6 +1542,24 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   log-probability space). Same-run LoRA-checkpoint averaging under verifiable
   rewards stays untested in print; the #E084 readout must pair nine-block
   pass-rate parity with per-assertion partial-credit deltas.
+  **Update (2026-12-28 midday pass):** DESA (arXiv:2612.39741, full entry
+  above) is the first merging method built for RLVR structure — update-energy
+  heterogeneity across RL-trained experts makes uniform and sparsification
+  merging under-allocate low-energy parents, and its retention floors are the
+  published repair to pre-register against blend dilution. Cross-expert
+  pools, so same-run checkpoint averaging under verifiable rewards stays
+  untested (the #E084 operation).
+- **Champion-orthogonal-complement specialist training under GRPO (new
+  standing open, 2026-12-28 midday pass):** no published instance — the
+  loop-question residual (see the loop-question section above). Every
+  component is now registered: in-loop orthogonal projection (GCPO),
+  subspace-separation mechanics (O-LoRA), protected-set estimation (Sculpting
+  Subspaces), mergeable-by-construction subspaces (OSRM), energy-aware
+  merging (DESA). Open locally: the champion's used-directions estimator on
+  a blended champion (#E084 pre-flight instruments), the
+  consistently-signed-vs-champion overlap check (2605.12207's falsifier), and
+  whether a complement-constrained specialist converts never-pass tasks or
+  only preserves the champion.
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -1279,6 +1615,13 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   cross-task mode-sharpening collapse in continual LLM self-improvement — a
   retention/curriculum axis that belongs to curriculum-and-staged-rl.md, not the
   adapter lens.
+  *(Midday pass 2026-12-28: L-IPG's abstract is now verified via the arXiv
+  API — it "projects the policy gradient within each layer onto the subspace
+  orthogonal to the entropy gradient," improving final mean Pass@1 by
+  +9.44/+9.77/+5.24 over GRPO on Qwen2.5-1.5B/3B and Llama-3.2-3B with no
+  replay data and no reference policy (one training seed per configuration);
+  cited in the loop-question section above as the second RL-side orthogonal
+  projection. The full entry stays routed to curriculum-and-staged-rl.md.)*
 
 - **Midday-pass leftovers (2026-12-27):** Delta-Softmax Attention
   ([arXiv:2612.20844](https://arxiv.org/abs/2612.20844); abstract fetched, v3
@@ -1343,3 +1686,24 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   and there is no LoRA or long-horizon agent setting — the cluster's
   RL-governed-attention-mode adjacent member, not GDN-under-RLVR training
   evidence.
+
+- **Midday-pass leftovers (2026-12-28):** two loop-question one-liners,
+  verified against abstracts and left unregistered as full entries.
+  Alpha-Stabler ([arXiv:2609.34344](https://arxiv.org/abs/2609.34344)) —
+  activation-space orthogonal-complement projection for RLVR: a Predictor
+  monitors principal-subspace intrusion for early collapse warnings and a
+  Controller "removes the principal-subspace component of activation
+  gradients during backpropagation while preserving the orthogonal
+  complement," stabilizing training for 2,000 steps across five LLMs and six
+  verifiable-reward tasks; left out because it is activation-side (not
+  adapter geometry), and its collapse-warning instrument duplicates what the
+  async collapse monitor already covers on our stack. Retention Probe
+  ([arXiv:2611.36453](https://arxiv.org/abs/2611.36453)) — controlled
+  SFT-vs-GRPO retention study on identical data: retention difference
+  depends on the *subsequent* domain (math 49.68% vs 49.98%, code 84.29% vs
+  78.03%, summarization 95.02% vs 72.58%), SFT and GRPO updates point in
+  nearly orthogonal directions, and the GRPO update is concentrated in few
+  leading directions that carry both the gain and the fragility; left out as
+  a full entry because its stage-transition framing belongs to
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and this note
+  carries its geometry claim in the loop-question section above.

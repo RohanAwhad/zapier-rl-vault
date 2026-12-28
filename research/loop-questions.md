@@ -332,4 +332,33 @@ usernames, or credentials. Sanitize before writing.
 - **Why it matters:** Our champion is a weight-averaged blend (46.83) of RL-trained siblings; averaging captures ~44% of the oracle headroom but dilutes with more parents. Distillation-from-parents and orthogonal-specialist-training are the two candidate mechanisms to hold MORE modes simultaneously — the human has authorized both (the distillation ban is amended for our own RL parents).
 - **Gates:** The cycle-7 strategy design (the specialist program).
 - **Raised by:** the human's standing directive amendment #2 (2026-12-28).
-- **Status:** open
+- **Status:** (2) orthogonal-subspace — answered in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md) (2026-12-28 midday pass; see its
+  "Loop question (2026-12-28)" section): no published instance constrains
+  GRPO/RLVR updates to a champion's orthogonal complement — the composition
+  stays locally novel — but RL-side orthogonal-subspace constraints now exist
+  in four published forms: GCPO (arXiv:2608.11674: hard bilateral orthogonal
+  projections *inside GRPO* against pretrained-weight subspaces — beats
+  GRPO/DAPO/GSPO on Qwen3-8B/GLM4-9B while "preserving general capabilities
+  and stabilizing policy entropy," the survival answer), L-IPG
+  (arXiv:2612.34288: policy gradient projected orthogonal to the entropy
+  gradient, +5.24-9.77 Pass@1 over GRPO at 1.5B-3B, no replay/reference),
+  Alpha-Stabler (arXiv:2609.34344: activation-gradient orthogonal-complement
+  projection, 2,000-step-stable RLVR), and MRPO (arXiv:2602.02545:
+  null-space initialization + effective-rank regularization at 4B). Survival
+  mechanism evidence: GRPO gradients are "high-rank and near-orthogonal across
+  steps," with signal surviving at consistently-signed positions
+  (arXiv:2605.12207); offline GRPO deltas are ~67% orthogonal to the SFT
+  direction at Qwen3-4B/LoRA (arXiv:2606.23740); GRPO capability is
+  compressible-yet-fragile in a few leading directions, and SFT/GRPO updates
+  are nearly orthogonal to each other (arXiv:2611.36453). The three SFT-side
+  anchors are registered as full entries there (O-LoRA 2310.14152, Sculpting
+  Subspaces 2504.07097, OSRM 2505.22934), and the averaging end gained DESA
+  (arXiv:2612.39741, ICLR 2027: RLVR update-energy heterogeneity across
+  experts + retention floors — the blend-dilution repair). The
+  champion-complement specialist arm would be first-of-kind on the
+  composition, built from published components; its decisive readouts
+  (never-pass conversion vs champion preservation, signal discarded at
+  champion/consistently-signed overlap) are unpublished. (1) multi-teacher
+  distillation from RL parents remains **open** — routed to the
+  distillation-and-warm-start pass.
