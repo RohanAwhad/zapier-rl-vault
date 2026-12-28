@@ -1417,6 +1417,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-27 (midday pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
   — still all third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-27 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
+  — still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1447,6 +1450,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Re-checked (2026-12-27 midday pass; official page):** still pending —
   "A technical report with full details on our data curation and model
   training will be released soon," verbatim again; the watch re-dates.
+  **Re-checked (2026-12-27 evening pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon. Stay tuned!" verbatim; the watch
+  re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1500,6 +1507,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   listing scan surface only already-registered artifacts and off-lens
   domain TRs; no new first-party lineage report. The K3.1 full TR stays the
   open read.
+  **Re-checked (2026-12-27 evening pass):** re-search null again — an
+  arXiv-API technical-report sweep (cs.CL, newest-first) and a web sweep
+  surface only already-registered artifacts and off-lens domain TRs (no
+  Kimi K4, DeepSeek V5, or GLM-5.5 announcement; no Qwen3.5 text TR).
+  The K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1568,6 +1580,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   all leave parameterization unstated in their abstracts — the curve still
   has exactly one LoRA point (rank-32, 12B-active), and our rank-16 sub-4B
   point stays alone.
+  **Re-checked (2026-12-27 evening pass):** re-searched for new fully-RL
+  small-model recipes (arXiv API, no-SFT recipe queries, newest-first) —
+  null: the newest matching abstracts are the registered family members
+  (2612.32382, OpenFrogNano), so five same-base recipes + PRIME stand and
+  the curve still has exactly one LoRA point (rank-32, 12B-active); our
+  rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -1638,3 +1656,19 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   AutomationBench-family eval in what we read. The 35B Mini is a
   performance-band claim, not a recipe artifact. Re-evaluate only if a
   recipe-detail full text or a tracked-lineage tie appears.
+
+- **The 2026-12-27 evening pass, dated null.** Both standing re-checks null
+  (Qwen3.5 text TR absent; Cascade-3's own TR pending on the official page)
+  and three honest searches surfaced only registered or off-lens material:
+  the cs.CL technical-report sweep's newest RL-adjacent item is FactorLLM1.0
+  (arXiv:2612.41077 — SFT+distillation quant factor-mining on Qwen3.8-27B;
+  constraint-banned training pole, non-lineage, no agentic RL — judged out),
+  and the no-SFT recipe queries return only the registered family. One
+  further judged-out surfacing: MARS (arXiv:2510.04935, Oct 2025; 8B
+  zero-RL multi-agent deep research) — base model unnamed in the abstract,
+  methods territory owned by
+  [agentic-rl-methods.md](agentic-rl-methods.md), off our single-policy
+  regime. No entry added; the DPPO-vs-GRPO local run and the LoRA
+  replication point stay the family's missing local pieces. Search
+  context: arXiv-API and web-index sweeps ran after the web-search backend
+  rate-limited.

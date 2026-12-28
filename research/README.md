@@ -53,7 +53,8 @@ landscape pass, the 2026-12-27 evening methodology pass, and the
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, the 2026-12-27
-early-morning pass (null), and the 2026-12-27 midday pass;
+early-morning pass (null), the 2026-12-27 midday pass, and the
+2026-12-27 evening pass (null);
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes, the
 2026-12-26 morning, midday, and night architectures passes, and the
