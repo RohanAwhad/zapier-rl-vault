@@ -74,8 +74,8 @@ morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 2026-12-27 overnight, morning, and evening passes, and the 2026-12-28 pass;
 synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
-passes, the 2026-12-26 overnight, morning, and evening passes, and the
-2026-12-27 overnight, morning, and evening passes.
+passes, the 2026-12-26 overnight, morning, and evening passes, the
+2026-12-27 overnight, morning, and evening passes, and the 2026-12-28 pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -89,7 +89,7 @@ passes, the 2026-12-26 overnight, morning, and evening passes, and the
 | [reasoning-models-and-rl.md](reasoning-models-and-rl.md) | Thinking-token budgets as learned behavior, truncation and budget-internalization effects (incl. budget-forcing nulls and placebo-controlled budget disclosure), overthinking dilemma, entropy-collapse interventions, thinking-mode reactivation, adaptive when-to-think RL (incl. cross-turn reasoning-persistence allocation in multi-turn agents, fully-RL per-step allocation in multi-hop retrieval loops, and effort-tier separation under one-stage RL with its unseen-agentic-task transfer boundary), multi-turn trace reliability, per-turn interleaved deliberation in tool loops, verifier-free stopping-time (answer-settling) effort matching, information-theoretic view of zero-variance groups | 2026-12-27 | 33 |
 | [reward-design.md](reward-design.md) | Partial-credit and verifiable reward design (incl. checklist-rubric tradeoffs), zero-variance group repairs, step-credit implementation mechanics (SCPO/DARS full texts: monotonic sibling credit, dependency-discounted predicate potentials, commitment anchoring against the inaction trap; bounded dependency-aware advantage rescaling, programmatic component rewards), dynamic-rubric advantage redistribution (DRACO), reward hacking of extensional and rubric-structured verifiers (incl. verifier-error screens, susceptibility/tipping-point theory, audit-based selective control, monitor-based intervention design with evasion/leakage trade-offs), restraint training under verifiable rewards (authorized twins), budget/turn penalty shapes, breadth-tied diversity rewards (incl. novelty-bonus repair), conditional penalty risk mechanics, the entropy-performance law, attribution discipline, spurious-reward clipping-bias entropy mechanism (2512.16912), verifier-gap phenotypes under an exact process oracle, token-level entropy-flow balancing, clipping-free trust regions | 2026-12-27 | 43 |
 | [small-model-capacity.md](small-model-capacity.md) | What 3B-7B models can and cannot learn under RL: pass@k boundary debate (incl. q≈0 conversion existence proofs, budget-distribution erosion countermeasures), information vs exploration, observation-prediction auxiliary losses, prefix replay, harness-vs-weights split (incl. 0.8-4B capacity-substitute pricing), diversity-preserving objectives, temporal competence (incl. the temporal-arithmetic transfer failure, date-artifact tokenization fragmentation), RL plumbing failure modes, headroom-gated GRPO nulls, sparse-policy-selection token-level mechanism, same-base 4B tool-agent RLVR proof-of-concept datapoints, small-models-as-explorers pass@k diversity; same-recipe multi-scale RLVR sweeps (3B-32B causal reasoning, 4B-12B temporal grids) and temporal-reward nearest neighbors | 2026-12-27 | 33 |
-| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, fully-LLM-simulated environments (stateful-tool collapse, simulated-vs-rule-based verifier cross-checks) and stateful-DB rollout isolation, verifier soundness and verifier-generation gates (incl. state-change supervision and reference-free outcome rubrics), failure-driven and stepping-stone task authoring, online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL, restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-27 | 40 |
+| [synthetic-data-and-environments.md](synthetic-data-and-environments.md) | Environment/task/trajectory scaling laws, harness/profile-diversity organization, world-complexity scaling, fully-LLM-simulated environments (stateful-tool collapse, simulated-vs-rule-based verifier cross-checks) and stateful-DB rollout isolation, verifier soundness and verifier-generation gates (incl. state-change supervision, reference-free outcome rubrics, independent-reproduction gates, and item-level scoring contracts), failure-driven and stepping-stone task authoring (incl. pre-completion audits), online task rewriting and augmentation-vs-curation economics, hint-authoring as a generation task (turn placement, author conditioning, counterfactual gating, pool refresh), within- vs cross-environment generalization of agent RL (incl. cross-environment task synthesis), restraint gates, mirror-world precedents, surface-format binding and perturbation robustness | 2026-12-28 | 40 |
 | [tool-use-training.md](tool-use-training.md) | Tool-call formats, parsers, and schema conditioning; grammar-constrained decoding vs abstention; schema naming/factoring bias incl. single-tool action abstraction; checklist vs multiplicative reward decomposition incl. learned tool-use reward models; user-interaction RL; zero-variance rollout-waste repairs (online filtering, dynamic sample queues, action-level execution-grounded credit, attempt-chain active sets, tool-aware trajectory curation incl. post-tool-call entropy-guided advantage reshaping); strategy-space exploration and controlled-failure recovery (retry/switch/abstain, failure-conditioned chains incl. on-policy execution-error fission) training; implicit-constraint carrier benchmarks incl. trained implicit-rule inference; data-training loops; explicit tool-diversity objectives and uncertainty-aligned decision rewards; difficulty-conditioned restraint shaping and the call-contingent-reward critique (incl. its data-centric alternative); the breadth-unrewarded gap; programmatic-vs-direct tool-calling training (environment-state difficulty scaling, learned context filtering); interface-binding consistency regularization and absence-convention schema semantics; state-contrastive decision training and trace-support-conditioned call penalties | 2026-12-27 | 54 |
 
 Counting rule: "papers" is the number of full template entries per note (634 total;
@@ -135,9 +135,10 @@ with three entries).
 Beyond those, [agentic-rl-methods.md](agentic-rl-methods.md) registers ~24 adjacent
 papers one-line (seed + 2026-12-26 evening and 2026-12-27 morning passes),
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~83 further papers as compact entries (seed + 2026-12-24 evening pass +
+carries ~86 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight,
-morning, and evening passes + the 2026-12-27 overnight, morning, and evening passes),
+morning, and evening passes + the 2026-12-27 overnight, morning, and evening
+passes + the 2026-12-28 pass),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
@@ -1215,7 +1216,13 @@ sync).
     null again: no content-surface binding diagnosis and no surface-coverage
     repair measurement in tool-agent RL; the pass's one new compact (EnvSched,
     arXiv:2610.37609) is environment-level rollout allocation. Depreciation 0/9
-    stays decisive.
+    stays decisive. *Update (2026-12-28 synthetic-data pass):* re-searched —
+    dated null again: no content-surface binding diagnosis and no
+    surface-coverage repair measurement in tool-agent RL; the pass's new
+    compacts (VADE, arXiv:2611.30202; CrossEnv, arXiv:2611.22777;
+    TerminalHorizon, arXiv:2610.13166) are analysis-task synthesis,
+    cross-environment synthesis, and pre-completion audit papers. Depreciation
+    0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -2015,3 +2022,9 @@ sync).
     interaction patterns, with environment quotas and a similarity penalty —
     reaching in 40 training steps what random task selection needs 120 for at
     Qwen3-8B), not a diversity ablation. #E076 stays decisive.
+    *Update (2026-12-28 synthetic-data pass):* still no direct S-axis ablation —
+    the environment-synthesis sweep's newest hits are off-axis (CrossEnv,
+    arXiv:2611.22777, cross-environment task synthesis; TerminalHorizon,
+    arXiv:2610.13166, pre-completion audits), and the one AutomationBench-adjacent
+    scaling claim (ToolSpace, arXiv:2611.05036) is withdrawn by its authors
+    pending verification of calculation errors; #E076 stays decisive.
