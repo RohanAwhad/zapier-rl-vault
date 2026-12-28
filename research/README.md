@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-27
+last_edited: 2026-12-28
 ---
 
 # Research — literature index
@@ -13,8 +13,9 @@ verdict judged against the project lens below. Ingestion protocol lives in the v
 
 LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (limited_zapier per-task named tools, 25 turns). Current best 42.7% pass
-(two-run nine-block) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
+benchmark (limited_zapier per-task named tools, 25 turns). Current best ~44.7% pass
+(two-run nine-block, exp089 s832 — the stage-9 mid-stage peak) vs GLM-5.3 reference
+59.0% single-run / 56.9% nine-block.
 
 - **FULLY-RL constraint:** no SFT, no distillation, no preference tuning — stronger
   models only author/validate/filter tasks.
@@ -806,7 +807,7 @@ release posts / repository documentation in
 ## Ranked gaps — what to ingest next
 
 Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B, which
-requires converting never-pass tasks (+16.3 pts to the bar, ~61-62% point estimate) —
+requires converting never-pass tasks (+14.3 pts to the bar, ~61-62% point estimate) —
 and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
@@ -956,6 +957,14 @@ sync).
      named pairing — a published boundary condition for any token/step-credit arm on our
      stack). The step-credit × data-mix interaction re-search is a dated null again; the
      s910 endpoint read stays the only incoming datapoint on it.
+     *Update (2026-12-28 midnight sync — local read):* cycle 6 pre-registered the
+     conditional SCPO sibling (exp093) ahead of the endpoint, so exp090's s910 read
+     (due ~09:00-11:00 UTC Dec 28, after this sync) now routes three ways — also
+     −5 ⇒ no sibling (the data mix itself is harmful); less regression ⇒ the
+     sibling launches same-mix; flat+ ⇒ SCPO becomes the carrier arm's primary.
+     The isolation read stays the only incoming step-credit × data-mix datapoint,
+     and exp090's window enters the #E089 replay bank only conditionally on its
+     tree.
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -1090,6 +1099,20 @@ sync).
    the damage is a search-budget blowout, not the stage-7 reallocation
    signature; the exp087 no-hints control read decides hint-driven vs
    mix-driven.
+   *Update (2026-12-28 midnight sync — local read):* cycle 6 instrumented the
+   stage-9a late-phase collapse into three mechanisms — a value-fidelity drop
+   (leading zeros), a hidden gradient-curriculum reallocation, and decision-dose
+   failure — the filter-induced update-mixture drift the curriculum cluster
+   documents, seen locally as the re-band removing mastered rows while small
+   construct families over-expose (f9enum ~8.7 epochs, f9wave ~16). The s832
+   mid-stage peak was CONFIRMED (two-run ~44.7 — the best checkpoint) and the
+   two funded arms instantiate the published repair menu: #E089 (exp091) is
+   variance-prioritized retention replay over stored own-policy rollouts
+   (chronological, never shuffled, one pass — the MemRetain shape, now live),
+   and #E090 (exp092) is the scheduled solved/unsolved retest form (carriers
+   SCHEDULED at 10% so mastered rows are never routed out; failed rows at 2x;
+   ≤4-epoch participation caps; per-family stop-draw) at 48 steps instead of
+   130 — the registered response to the last-78-steps damage.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1219,6 +1242,17 @@ sync).
    carry no Y/M/D token structure at all, matching the 3-8% rows, and a
    fragmentation-ratio pre-check on our own epoch vs written-date surfaces is
    free. The repair frame stays epoch-surface exposure in task data.
+   *Update (2026-12-28 midnight sync — local read):* the format-fidelity frame
+   gained a second measured surface beside dates — zero-padded record IDs. The
+   cycle-6 padded-emission census (195 distinct carrier rows) reads solved 104 /
+   frontier 78 / stuck 13 on the confirmed s832 peak (46% of rows carry
+   variance), and emissions go unpadded 2/9 at s832 → 18/18 at the collapsed
+   s910 endpoint vs 0/72 on pre-stage-9 arms: a value-fidelity (leading-zero)
+   drop instrumented as its own channel, with #E090's scheduled carrier dose as
+   the repair and a trace-side acceptance probe (0-unpadded bar) as the gate.
+   Both surfaces are digit-format fidelity failures rather than knowledge
+   gaps — the tokenization-fragmentation pre-check extends to padded-ID
+   surfaces.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -1618,6 +1652,17 @@ sync).
      default) stalls GDN decay updates and can cost up to 9.2 points at eval
      (arXiv:2612.29580, lora-peft-for-rl.md) — audit serving precision before
      reading any hybrid-base eval delta.
+     *Update (2026-12-28 midnight sync — local read):* #E084's confirmation
+     replicate landed and partially reverses the pc-flat half of the midnight
+     fold: r9c 44.6% / 0.798 / 107.4 → two-run 45.1 (45.7 / 44.6) with pc
+     +0.015 rl* and failed −9.1 rl* vs s650's r9c — the blend cuts assertion
+     failures significantly while pass moves modestly (+2.4 two-run), so the
+     merge-vs-joint rule's "averaging trades diffuse partial progress for
+     equal completions" is boundary-dependent: at two-run resolution BOTH
+     completions and partial credit moved. WEAK per the registered band; NOT
+     ≥ 46.3, so blend A stays a composable rider and the #E088 3-way family
+     blend (s832 + scpo832 + exp088 s780) proceeds with its own r9f probe —
+     the mixture-not-union geometry holds (~half the oracle gap recovered).
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);

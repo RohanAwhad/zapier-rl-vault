@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-27
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — credit mechanism works, mix still drags; the s910 isolation read slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
+last_edited: 2026-12-28
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 is the best confirmed; #E084 complete WEAK at two-run 45.1; #E088/#E089/#E090 pre-registered, exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -12,17 +12,22 @@ rate** on the real AutomationBench Finance-100 benchmark under the locked eval p
 a checkpoint whose all-100 nine-block pass is **> 59.0% on a primary AND a fresh
 confirmation nine-block** (independent eval runs of the same checkpoint).
 
-## Baseline (as of 2026-12-27)
+## Baseline (as of 2026-12-28)
 
-- Current best: **exp083 s650** (stage 6, "K-v2" construct mix, from exp081 s520):
-  two-run **42.7% / 0.787** (dev-50 44.2%, held-out-50 41.2%). SUPPORTED: +5.9 pass vs
-  its base; mechanism bars met; never-pass conversions +1.56/+1.33 per block. (The
-  #E084 averaged adapter read 45.7% on a single nine-block — the best single-read on
-  record, unconfirmed; see the cycle-5 reads below.)
-- Previous best exp080 s455: 37.8% / 0.727. Untrained base: 12.7% / 0.411.
+- Current best: **exp089 s832** (the stage-9 retention arm's mid-stage peak — the
+  stage endpoint refuted but the peak confirmed): two-run **~44.7%** (r9x 44.3% /
+  0.782 / 116.1 failed; r9x2 45.1%) vs base exp085 s780's 44.0 — **the best
+  confirmed two-run**; dethrones exp083 s650 (stage 6, "K-v2": 42.7% / 0.787;
+  SUPPORTED +5.9/+5.6 vs its base; never-pass conversions +1.56/+1.33 per block).
+  The #E084 averaged adapter completed its two-run: **45.1%** (45.7 / 44.6 / 0.798 /
+  107.4) — WEAK per the pre-registered 43-46 band, NOT ≥ 46.3 → a composable rider,
+  not a base; its failed channel is significantly better (pc +0.015 rl*, failed
+  −9.1 rl* vs s650).
+- Previous best exp083 s650: 42.7% / 0.787 (dev-50 44.2%, held-out-50 41.2%).
+  Untrained base: 12.7% / 0.411.
 - References (same protocol): GLM-5.3 nine-block 56.9% / 0.839 (its single run was
   59.0% / 0.835); Claude Sonnet 5 (1 rollout) 30.0% / 0.713.
-- Gap: **+16.3 pts** to 59.0. Both nine-blocks must clear the bar, so the point
+- Gap: **+14.3 pts** to 59.0. Both nine-blocks must clear the bar, so the point
   estimate must reach ~61-62%.
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
@@ -255,6 +260,48 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   slipped to ~09:00-11:00 UTC Dec 28 at ~10 min/step; cycle 6 opens on it.
   #E084's r9c replicate stays queued behind the arms — 45.7% remains the
   best single read and exp083 s650 (42.7%) the best confirmed.
+- **Cycle 6 opened early (2026-12-28 ~01:05 UTC) — on the s832 confirmation, not
+  the slipped endpoint.** Overnight results: (1) **exp089 s832 CONFIRMED** — r9x2
+  45.1% → two-run **~44.7** with r9x 44.3; the best confirmed two-run; the
+  mid-stage peak is real even though the stage endpoint refuted. (2) **#E084
+  complete** — blend A's replicate read r9c 44.6% / 0.798 / 107.4 → two-run
+  **45.1** vs s650's 42.7 (+2.4): WEAK (the pre-registered 43-46 band); NOT
+  ≥ 46.3, so the blend does NOT become the family-blend base — but it cuts
+  assertion failures significantly (failed −9.1 rl*, pc +0.015 rl*) while pass
+  moves modestly: the composite captures partial credit where full-task pass
+  doesn't flip yet. (3) The consolidation fork sharpened: the per-task oracle
+  lives in the FAMILY — union estimates 54.7-56.1, the 9-arm oracle 59.8 sits
+  at/below the ~61-62% double-clear point — so **family growth is required**,
+  not consolidation alone; stage 9a's collapse decomposed into a value-fidelity
+  drop (leading zeros), a hidden gradient-curriculum reallocation, and
+  decision-dose failure — all instrumented now. **Pre-registered: #E088** — the
+  3-way family blend (s832 + scpo832 + exp088 s780, zero training, r9f probe
+  first); **#E089** — MRPD PG-only own-trajectory replay (exp091, 48 steps from
+  s832: one chronological variance-prioritized pass over 954 stored groups /
+  7,632 own-policy rollouts from the exp085 s651-780 + exp089 s781-832 PEAK
+  windows — s833-910 excluded per registration; PPO-clipped importance ratios
+  from stored per-token logprobs, no KL/teacher; ruled legal as own-policy
+  logs); **#E090** — the carrier arm (exp092 from s832, funded by the 44.7 ≥ ~44
+  gate: 40-60 steps NOT 130, f9body removed, zero-pad carrier rows SCHEDULED at
+  ~10% so probe-solved rows are never dropped, failed rows at 2x multiplicity,
+  per-family stop-draw kill-switch, ≤ 4-epoch caps). **exp091 LAUNCHED
+  (04:23 UTC Dec 28)** — the smoke verified the no-generation replay path
+  (2.2s/step vs ~5-10 min on-policy; the bank assembled to exactly the dry-run
+  numbers and stored logprobs cover every sampled token; clip-frac 0.246/0.251
+  below the 0.35 stop-draw → lr stays 4e-5). **exp092 build in flight**: the
+  anchor10 re-band covers the peak window only (4,514 rows); the padded-emission
+  census re-derived at 195 distinct rows — and the s832 routing probe shows the
+  policy does NOT pass it (solved 104 / frontier 78 / stuck 13 — 46% of census
+  rows carry variance; 2/9 unpadded po_email emissions at s832 vs 0/72
+  pre-stage-9 and 18/18 at s910: the value-fidelity channel was degrading AT
+  the peak); batch-8 authoring live (s10c zero-pad carriers with the pad-flip
+  executed gate + four late-gain target families); the stop-draw patch
+  validated (10/10 dry-run battery; mutually exclusive with the replay patch,
+  so exp092 runs stop-draw + softcap only). **exp090 still trains toward s910**
+  (due ~09:00-11:00 UTC Dec 28, after this sync); its tree gates the
+  conditional SCPO sibling exp093 (also −5 ⇒ no sibling; less ⇒ launches
+  same-mix; flat+ ⇒ SCPO becomes exp092's primary) and the replay bank's
+  exp090 window.
 - **Reward-avenue audit (2026-12-25 ~18:45 UTC, prompted by the human):** the
   standing reward — dense per-assertion partial credit, episode-level — is
   confirmed load-bearing against the vault's literature (sparse terminal rewards
@@ -430,3 +477,21 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   slipped the s910 isolation read to ~09:00-11:00 UTC Dec 28; cycle 6 did
   NOT open. No new best — exp083 s650 (42.7%) holds; #E084's 45.7% single
   read stays unconfirmed; bar and gap unchanged (+16.3).
+- **2026-12-28 (midnight):** cycle 6 opened ahead of the slipped endpoint, on
+  the s832 confirmation. **New best confirmed: exp089 s832 two-run ~44.7**
+  (r9x 44.3 / r9x2 45.1) — dethrones exp083 s650's 42.7; the mid-stage peak of
+  the refuted retention arm is the standing checkpoint (gap +14.3). **#E084
+  complete: WEAK** — blend A two-run 45.1 (45.7/44.6; failed −9.1 rl*, pc
+  +0.015 rl*); NOT ≥ 46.3, so it stays a composable rider, not a base. The
+  cycle-6 fork: the oracle lives in the family (unions 54.7-56.1; the 9-arm
+  oracle 59.8 sits at/below the double-clear estimate) — family growth
+  required; the stage-9a collapse decomposed (value-fidelity drop / hidden
+  gradient-curriculum reallocation / decision-dose failure), all instrumented.
+  Pre-registered #E088 (3-way family blend), #E089 (own-trajectory replay —
+  exp091 LAUNCHED 04:23 UTC from s832 over the 954-group/7,632-rollout peak
+  bank; smoke: no generation, 2.2s/step, clip-frac ~0.25 < 0.35 stop-draw),
+  #E090 (the carrier arm exp092 — funded at 44.7 ≥ ~44; 48 steps not 130,
+  scheduled carriers, stop-draw kill-switch; build in flight: the s832 policy
+  fails the 195-row padded census at 46% variance carry). exp090's s910
+  isolation read due ~09:00-11:00 UTC Dec 28 gates the SCPO-sibling branch
+  (exp093). Register 85 → 88 entries.

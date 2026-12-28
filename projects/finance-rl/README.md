@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-27
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — credit mechanism works, mix still drags; the s910 isolation read slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
+last_edited: 2026-12-28
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 is the best confirmed; #E084 complete WEAK at two-run 45.1; #E088/#E089/#E090 pre-registered, exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
 ---
 
 # finance-rl — current status
@@ -21,17 +21,20 @@ into training prompts for probe-confirmed never-pass families (never eval prompt
 every hint row ships a no-hint twin). Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-27)
+## Status (2026-12-28)
 
-- **Current best — exp083 s650** (stage 6, "K-v2" construct mix; 130 steps from
-  exp081 s520; LoRA r16, lr 4e-5, pc reward; fully RL): **two-run 42.7% pass / 0.787
-  pc** — primary 42.9% / 0.789 / 115.0 failed-of-712, confirmation 42.6% / 0.784 /
-  116.6. Dev-50 44.2%, held-out-50 41.2%. SUPPORTED vs its own base: pass
-  +5.9*/+5.6* — the largest stage gain on record; never-pass conversions +1.56*/+1.33*
-  per block; ~16% of rollouts hit the 25-turn cap (search-cost frontier, flagged as
-  the next lever).
+- **Current best — exp089 s832** (the stage-9 retention arm's mid-stage checkpoint,
+  52 steps into the stage from exp085 s780; LoRA r16, lr 4e-5, pc reward; fully RL):
+  **two-run ~44.7% pass** — r9x 44.3% / 0.782 / 116.1 failed-of-712, r9x2 45.1% —
+  vs the base exp085 s780's 44.0 two-run (43.2 / 44.8): the mid-stage peak is real
+  and **CONFIRMED**, dethroning exp083 s650 (stage 6, "K-v2": 42.7% / 0.787;
+  SUPPORTED +5.9*/+5.6* vs its own base — the largest stage gain on record). The
+  stage endpoint refuted (s910 two-run 38.8, late-phase collapse), so s832 is a
+  checkpoint selection, not a stage verdict. Flag: s832 carries the value-fidelity
+  seed (2/9 unpadded po_email emissions on the padded-ID probe; 0/72 on pre-stage-9
+  arms) — instrumented as its own channel for #E090.
 - **Caveats:** all numbers are nine-block means on n=100 tasks (900 rollouts per run);
-  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+16.3 pts to
+  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+14.3 pts to
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. The
@@ -227,6 +230,34 @@ every hint row ships a no-hint twin). Full contract, constraints, open questions
   resubmitted from s832) slipped the s910 endpoint to ~09:00-11:00 UTC
   Dec 28; cycle 6 opens on that read. #E084's confirmation replicate stays
   queued behind the arms.
+- **Cycle 6 opened early (2026-12-28 ~01:05 UTC) on the s832 confirmation.**
+  The consolidation fork sharpened: the per-task oracle lives in the FAMILY —
+  union estimates 54.7-56.1 with the 9-arm oracle 59.8 at/below the ~61-62%
+  double-clear point — so family growth is required; stage 9a's collapse
+  decomposed into a value-fidelity drop (leading zeros), a hidden
+  gradient-curriculum reallocation, and decision-dose failure (all
+  instrumented now). #E084 completed WEAK (see the current-best bullet).
+  Three pre-registrations: **#E088** family blend (3-way s832 + scpo832 +
+  exp088 s780, zero training, r9f probe first); **#E089** own-trajectory
+  PG replay — **exp091 LAUNCHED 04:23 UTC Dec 28** from s832 (steps 833-880,
+  one chronological variance-prioritized pass over 954 stored groups / 7,632
+  own-policy rollouts from the exp085 s651-780 + exp089 s781-832 peak windows;
+  PPO-clipped importance ratios from stored per-token logprobs, no KL/teacher;
+  the smoke verified the no-generation path at 2.2s/step with clip-frac
+  0.246/0.251 under the 0.35 stop-draw, so lr stays 4e-5); **#E090** the
+  carrier arm (exp092 from s832 — funded by the 44.7 ≥ ~44 gate; 48 steps
+  NOT 130; f9body removed; zero-pad carrier rows SCHEDULED at 10% so
+  probe-solved rows are never dropped, failed rows at 2x multiplicity;
+  per-family stop-draw kill-switch + ≤4-epoch caps). exp092 build in flight:
+  anchor10 re-band on the peak window only (4,514 rows); the padded-emission
+  census re-derived at 195 distinct rows and the s832 probe reads solved 104 /
+  frontier 78 / stuck 13 — the value-fidelity channel was degrading AT the
+  peak; batch-8 authoring live (s10c zero-pad carriers with the pad-flip
+  executed gate + four late-gain target families). **exp090 (SCPO) still
+  trains toward s910** — the isolation read is due ~09:00-11:00 UTC Dec 28
+  (after this sync) and gates the conditional SCPO sibling exp093 (also −5 ⇒
+  no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes exp092's
+  primary).
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -245,22 +276,24 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp070 s195 | same data, lr 4e-5 | 31.6% / 32.9% | 0.725 / 0.732 | — |
 | exp071 s325 | staged RL, policy-aware data refresh | 34.9% / 33.3% | 0.738 / 0.730 | 147.6 / 150.7 |
 | exp080 s455 | stage 4: +K construct rows | 37.8% (37.3 / 38.3) | 0.727 | — |
-| **exp083 s650** | **stage 6: K-v2 — current best** | **42.7% (42.9 / 42.6)** | **0.787** | 115.0 / 116.6 |
-| exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 consolidation pilot — best single-read; WEAK, unconfirmed | 45.7% ±2.1 | 0.791 | 113.8 |
+| exp083 s650 | stage 6: K-v2 | 42.7% (42.9 / 42.6) | 0.787 | 115.0 / 116.6 |
+| **exp089 s832** | **stage-9 mid-stage peak (retention arm) — current best confirmed** | **~44.7% (44.3 / 45.1)** | 0.782 / — | 116.1 / — |
+| exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot — best two-run on record; WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
 | claude-sonnet-5 | reference (1 rollout per task) | 30.0% | 0.713 | 149 |
 
 Two nine-blocks of one checkpoint differ up to ~5 pts; single n=100 runs swing ±5-10
 pts and are never treated as signal. GLM-5.3's 59.0% headline is a
 single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 56.9% /
-0.839). The 45.7% merge read is a single pilot nine-block awaiting its confirmation
-replicate. The 12.7% → 42.7% arc spans 2026-12-18 → 12-24.
+0.839). The #E084 merge row carries its two nine-blocks (45.7 single / 44.6 replicate
+→ two-run 45.1, WEAK — a composable rider, not adopted as a base). The 12.7% → 44.7%
+arc spans 2026-12-18 → 12-27.
 
 ## Established findings
 
 Per-experiment evidence and detail: [findings.md](findings.md).
 
-- **Fully-RL works at 4B, and data construction is the lever.** 12.7% → 42.7% with zero
+- **Fully-RL works at 4B, and data construction is the lever.** 12.7% → 44.7% with zero
   teacher tokens in training. What moved it: carrier-dense implicit-pointer data (+pc),
   benchmark-strict omission verifiers + "report-only-findings" tasks (+pass), staged
   re-banding, and matched train/eval token budgets.
@@ -371,6 +404,15 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   spot preemption at step 839; it opens cycle 6. The per-task oracle
   (60.1% / 59.3% shrunk) sits at the bar — the consolidation fork now
   rides the credit variant and the queued #E084 replicate.
+- **Cycle 6 (2026-12-28, midnight sync): consolidation fork → family
+  growth.** s832 confirmed the best two-run (~44.7) and #E084 completed WEAK
+  (two-run 45.1 — a rider, not a base; its failed channel significantly
+  better). The oracle lives in the family (unions 54.7-56.1), so the fork
+  now runs: #E089 exp091 (own-trajectory replay) LIVE from s832; #E090
+  exp092 (the carrier arm) building — funded, 48 steps, scheduled
+  zero-pad carriers, stop-draw kill-switch; #E088 (3-way family blend)
+  probe-gated; exp090's s910 isolation read (due ~09:00-11:00 UTC Dec 28)
+  gates the SCPO-sibling branch (exp093). Gap +14.3 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

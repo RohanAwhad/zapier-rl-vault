@@ -1,14 +1,14 @@
 ---
-last_edited: 2026-12-27
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-27 (afternoon sync; #E087 exp090 mid-stage read — mechanism works, mix drags; s910 isolation slipped to Dec 28 after a spot preemption; #E084 replicate still queued)
+last_edited: 2026-12-28
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (midnight sync; cycle 6 opened early on the s832 confirmation — exp089 s832 two-run ~44.7 the best confirmed; #E084 complete WEAK; #E088/#E089/#E090 pre-registered — entry count 85 → 88; exp091 launched, exp092 building; exp090's s910 read due ~09:00-11:00 UTC Dec 28)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E087 span 2026-10-03 → 2026-12-27
+from the private append-only register. Ids #E001–#E090 span 2026-10-03 → 2026-12-28
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 85 recorded entries. Run ids (exp002–exp090) are the training/eval arms;
+there are 88 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -129,6 +129,9 @@ E required content, F required record. Eval protocol and decision rules:
 | #E085 | measurement | RUNNING (first) | Eval-logprob arbiter nine-blocks (exp085 s780 + exp083 s650 + exp088 s780; the stage-9 base decision is on the critical path): serving-side logprobs + a small trace patch, three primary nine-blocks; pre-registered rule ρ = S_fail/S_pass on named dev segments — ρ < 1.5 on ≥ 2/3 segments → CONFIDENT-WRONG (retention arm leads), ρ > 2.5 → NEVER-COMMITS (step-credit arm leads), else MIXED (both arms launch, per-family routing) | — (measurement) |
 | #E086 | exp089 | PLANNED | Stage-9 retention/consolidation arm (from exp085 s780, steps 781-910; conditional on #E084's read): flip9 construct replay 25-35% with per-task hold bars, previous-prompt replay 8-10%, mastered-prompt review ~2%, anchor9 50-60% with the soft cap on anchor9 only, scheduled doses (order matters); bars: two-run ≥ +5 vs exp085's 44.0 (or failed ≤ −15), noise-core ≥ +2 dev task-eq; guards R3 ≥ 12.7, R1 ≥ 2.1 floor, cap ≤ 12-16% | — (pending) |
 | #E087 | exp090 | PLANNED (behind offline gate) | SCPO-style new-progress step credit (same base/mix/steps as #E086): bounded additive credit on FAILED rollouts' per-token streams, rule-based sibling marking (no LLM in the reward path), episode channel stays pc; offline pre-crediting gate over the persisted 3-arm rollouts first (five readouts: sign-flip share ≥ 25%, zero ordering violations, re-credited read-step advantage ≥ 0, phantom census ≤ 5%, marking fidelity ≥ 90%); wrappers: binary-pass-keyed filter, ordering invariant, uniform-spread control, ALP solve-rate gate, R3 ≥ 0.9x | — (pending) |
+| #E088 | blend (3-way) | PLANNED | Family-blend consolidation, zero training — uniform 3-way average of exp089 s832 + exp090 s832 (scpo832) + exp088 s780 (the N-way averaging extension or the stacked-exact r'=48 form registered; the pairwise-round 2/3-1/3 fallback compounds truncation); bars: capture ≥ 50% of the 54.7-union's bank-covered exclusive wins, < 1/3 re-parks averaging default-NO; r9f probe first, r9c on ≥ 46; blend A's 44.6 replicate (< 46.3) means it does NOT become the blend base | — (pending) |
+| #E089 | exp091 | RUNNING | MRPD PG-only own-trajectory replay from exp089 s832 (steps 833-880, 48 steps): one chronological, never-shuffled, variance-prioritized pass over STORED own-policy rollouts (exp085 s651-780 + exp089 s781-832 PEAK WINDOW only; s833-910 excluded per registration; exp090's window conditional on its s910 tree; 954 groups / 7,632 rollouts, uniform 8-trace chunks), PPO clip 0.2 on stored-vs-current per-token logprob ratios, GRPO advantages recomputed from stored rewards, NO KL/teacher — ruled legal (own-policy logs); bars: two-run vs best confirmed at launch (SUPPORTED ≥ +5 or failed ≤ −15; rl-CI decides), union capture ≥ 50%, clear 45.7 task-level resampled; guards: per-window clip-frac stop-draw > 0.35, prev-canary (fixed 128-row mastered sample) fire at −0.03, mid-stage nine-block at 50% | — (launched 2026-12-28 04:23 UTC; smoke passed — no generation, 2.2s/step, clip-frac 0.246/0.251, bank matches the dry run exactly) |
+| #E090 | exp092 | RUNNING (build) | The carrier arm from exp089 s832 (steps 833-880, 40-60 steps NOT 130 — the registered response to the last-78-steps damage; funded by the s832 confirm 44.7 ≥ ~44): zero-pad carrier rows SCHEDULED at ~10% so probe-solved rows are never dropped (the stage-9 failure mode was the re-band removing mastered rows), probe-failed rows at 2x multiplicity, f9body REMOVED, one at-bar surface construct at 6%, four late-gain target families at 17% (≥ 100 rows each); per-family stop-draw kill-switch (za > 0.30 OR reward > 0.90 from step 1), ≤ 4-epoch participation caps, prev10 canary; bars: two-run ≥ 44.7, exchange rate ≥ 1:1 (≥ +2 dev task-eq conversions, ≤ 1 pt band loss), padded-ID probe 0, late-gain holds, HARM-W; the SCPO sibling (exp093) gates on exp090's s910 tree (also −5 ⇒ no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes primary) | — (build in flight: re-band done, batch-8 authoring + probe waves live, mix locked, stop-draw patch validated) |
 
 ## Experiment families
 
@@ -449,3 +452,72 @@ E required content, F required record. Eval protocol and decision rules:
   the **s910 isolation read slips to ~09:00-11:00 UTC Dec 28**; cycle 6
   opens then. #E084's r9c replicate stays queued. Entry count stays 85;
   rows above: #E087 RUNNING (mid-stage read in, endpoint pending).
+- **2026-12-28 (midnight):** cycle 6 opened early (~01:05 UTC) on the s832
+  confirmation rather than waiting for exp090's slipped endpoint. exp089's
+  mid-stage checkpoint s832 CONFIRMED: r9x2 **45.1%** → two-run **~44.7**
+  (44.3 / 45.1) — the best confirmed two-run (dethrones exp083 s650's 42.7);
+  #E086's REFUTED endpoint verdict stands (the s910 two-run 38.8 missed the
+  ≥ 49.0 adoption bar decisively), but its mid-stage peak is now the standing
+  checkpoint and the base for #E089/#E090. The fork sharpened: the per-task
+  oracle lives in the FAMILY (union estimates 54.7-56.1; the 9-arm oracle 59.8
+  sits at/below the ~61-62% double-clear point) — family growth required;
+  stage 9a's collapse decomposed into a value-fidelity drop (leading zeros),
+  a hidden gradient-curriculum reallocation, and decision-dose failure, all
+  instrumented. Entry count 85 → 88 (#E088 family blend, #E089 replay, #E090
+  carrier arm); run ids now exp002–exp093 (exp093 = the conditional SCPO
+  sibling, gated on exp090's s910 tree).
+- **2026-12-28 (midnight):** #E084 complete — blend A's confirmation replicate
+  read r9c **44.6% / 0.798 / 107.4** (pass +2.0 n.s. vs s650 r9c; pc +0.015
+  [rl +0.002, +0.027]*; failed −9.1 [rl −16.3, −1.9]*) → two-run **45.1** vs
+  s650's 42.7 (+2.4): **WEAK** (the pre-registered 43-46 band); NOT ≥ 46.3 →
+  blend A does NOT become the family-blend base — but the blend cuts assertion
+  failures significantly while pass moves modestly (the composite captures
+  partial credit where full-task pass doesn't flip yet). Standing two-runs:
+  blend A 45.1 (45.7 / 44.6), s832 ~44.7 (44.3 / 45.1), exp085 s780 44.0
+  (43.2 / 44.8), s650 42.7.
+- **2026-12-28 (midnight):** #E089 smoke PASSED + LAUNCHED — exp091 live
+  (04:23 UTC, dedicated 8xH100 lane, resumed from exp089 s832, steps 833-880):
+  the replay bank assembles to exactly the dry-run numbers (954 groups /
+  7,632 rollouts; 0 unusable — the stored logprobs cover every sampled token
+  in both windows); NO generation (2.2s/step vs ~5-10 min on-policy — the
+  teacher-forced forward pass is the whole step cost; steps 833-834 ship
+  exactly 20 bank groups each, chronological from the exp085 window);
+  clip-frac 0.246/0.251 and mismatch KL ~0.10 — BELOW the 0.35 stop-draw, so
+  lr stays 4e-5 (the clip is the control); clean exit + full checkpoint at
+  the smoke's end. Watchers armed: per-window clip-frac stop-draw, the
+  prev-canary chain (fixed 128-row mastered sample, baseline probe first),
+  mid-stage nine-block at s864, s880 decision reads r9f + r9c.
+- **2026-12-28 (midnight):** #E090 build in flight — exp092 (the carrier arm):
+  anchor10 re-band DONE on exp089's own s781-832 peak-window rollouts
+  (s833-910 excluded per registration; 4,514 rows: frontier 220 + unseen +
+  replay 44 + stuck 15, mastered OUT); the padded-emission census
+  re-derived at assembly = **195 DISTINCT rows** (the research's 360 counted
+  per-source attribution; f9body's 14 excluded with the family); the
+  padded-ID emission probe BUILT + VALIDATED (reproduces every registered
+  canary: 0/72 pre-stage-9 arms, 2/9 s832 po_email, 18/18 s910, 0/9 scpo832;
+  amendment logged — the research's intercompany cells used a narrower scan
+  than its own stated methodology; the probe's registered definition reads
+  2/9 r9x and 7/9 r9f there, the extra hits genuine). Probe wave A: the
+  195-row census on the s832 router reads solved 104 / frontier 78 / stuck
+  13 — the s832 policy does NOT pass the padded census (46% carry variance;
+  mean pc 0.81 frontier / 0.52 stuck) — the value-fidelity channel was
+  degrading AT the peak; subj10 (120 rows) → 68 routed (the at-bar construct
+  NOT mastered at s832, ~2.7 epochs at the 6% dose — inside the cap); batch-8
+  authoring live (s10c carriers 186 rows / 240 specs with the PAD-FLIP
+  executed gate — the gold run with every padded id replaced by its unpadded
+  variant must fail ≥ 1 scored check; s10v 90 rows at 45% yield — the void
+  construct's gold solve is genuinely hard; s10a/s10q re-running with
+  authoring-gate fixes; s10f healthy); the s10c probe reads solved 151 /
+  frontier 33 / stuck 2 — combined bite-gate 57% of carrier draws land on
+  variance-carrying rows (> 50%: the registered scheduled-retest form runs;
+  the variance-manufactured fallback NOT triggered). Mix LOCKED (6 sources,
+  ratios verified to sum 1.0: anchor10 56% with the soft cap / prev10 9%
+  protected / rev10 2% / carrier10 10% scheduled / subj10 6% / l10gain 17%);
+  the stop-draw kill-switch patch validated (10/10 dry-run battery + the
+  pytest subset at the pristine baseline; MUTUALLY EXCLUSIVE with the replay
+  patch at the same insertion points — exp092 runs stop-draw + softcap only).
+- **2026-12-28 (midnight) — status note:** #E087 (exp090) unchanged since the
+  afternoon sync: still training on the spot lane toward s910, the isolation
+  read due ~09:00-11:00 UTC Dec 28 (AFTER this sync); its tree gates exp093
+  and the replay bank's conditional exp090 window. devlogs.md unchanged since
+  the afternoon sync (5,652 lines).
