@@ -44,7 +44,11 @@ diversity-preserving replay archive, all abstract-verified);
 and the last two, ingested in the twelfth pass on 2026-12-28 (live-priority searches on the
 averaging-vs-replay consolidation fork and on dose floors for under-powered task-family
 launches: a moving-recipient merging-vs-distillation arithmetic and a recipe-level instance
-of checkpoint averaging as late-stage diversity retention, both abstract-verified);
+of checkpoint averaging as late-stage diversity retention, both abstract-verified),
+and the last three, ingested in the thirteenth pass on 2026-12-28 (a routed lead from the
+architectures pass — entropy-gradient-orthogonal policy projection for continual-RLVR
+retention — plus search finds on within-run forgetting measurement and
+suppression-triggered diversity replay, all abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1392,6 +1396,107 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   curriculum and averaging mechanics are the ingestible pieces; 8B/32B full-parameter, binary
   Lean verification, single-turn — not partial credit at LoRA scale.
 
+### Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement (L-IPG) (arXiv:2612.34288, 2026)
+
+- **Takeaway:** Diagnoses sequential-RLVR forgetting and exploration loss as *cross-task
+  entropy spillover*: across four models from the Qwen2.5 and Llama-3.2 families (1.5B to
+  7B), "fixed-prefix token-level entropy gradients align across arithmetic search,
+  grade-school math, science question answering and Python coding" — mean cross-domain
+  cosine similarity is "1.05 to 2.63 times higher in late transformer layers than in early
+  layers and reaches 0.668 in the final RMSNorm of Qwen2.5-1.5B" — related to radial logit
+  scaling and formalized as "a first-order cross-task entropy spillover law". L-IPG
+  "projects the policy gradient within each layer onto the subspace orthogonal to the
+  entropy gradient"; under a raw gradient step "the projection preserves conditional
+  entropy to first order while retaining a descent direction whenever the projected
+  gradient is nonzero", and it "requires neither replay data nor a reference policy".
+  Training Countdown-3 → GSM8K → ARC-Challenge in sequence (MBPP as an unseen coding
+  probe), final mean Pass@1 across the three training tasks improves "by 9.44 percentage
+  points on Qwen2.5-1.5B (95% CI [7.19, 11.75]), 9.77 on Qwen2.5-3B [7.03, 12.50] and 5.24
+  on Llama-3.2-3B [3.29, 7.26]" over GRPO, with gains over KL-regularized GRPO of "6.09 to
+  8.46 percentage points"; intervals use "a paired bootstrap over evaluation prompts with
+  one training seed per configuration" (abstract; routed lead from the architectures pass,
+  which registers it as the second published RL-side orthogonal projection in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md)).
+- **Applies to us?** **Direct for the retention menu — its first optimizer-side member:
+  neither replay, nor a retention term, nor checkpoint averaging.** The spillover law is a
+  mechanism-level account of the stage-7 zero-sum: one construct family's updates sharpen
+  modes on the others because the *entropy* gradients — not the reward gradients — align
+  across tasks, with alignment concentrating in late layers (our adapter coverage spans
+  attention/MLP/GatedDeltaNet across depth, so the per-layer form is the natural
+  transplant; the LoRA-rank projection of the adapter update onto the entropy-orthogonal
+  subspace is our build, untested anywhere). Constraint-clean by construction — no replay
+  data, no reference policy, the two channels our trainer already avoids — and it beats
+  KL-regularized GRPO (6.09-8.46), pricing the retention-term family (CPO/CoKL) it would
+  replace. Boundaries: single-turn binary-verifier tasks, parameterization unstated in the
+  abstract, one training seed per configuration, no multi-turn/partial-credit evidence. For
+  the authorized orthogonal-subspace specialist program, its protected direction is the
+  *entropy* gradient, not a champion's used directions — the champion-complement
+  composition stays locally novel (the loop-question verdict in lora-peft-for-rl.md
+  stands).
+
+### Beyond Chance: Measuring and Reducing Within-Task Forgetting in RLVR (AGN) (arXiv:2612.11064, 2026)
+
+- **Takeaway:** A measurement that "counts this within-task forgetting, while accounting
+  for the sampling error of prompt completions". Under Dr. GRPO at the default verl
+  learning rate it "detects no forgetting while validation accuracy makes the first 90% of
+  its gain, and most of the forgetting builds up after accuracy has plateaued"; a KL
+  penalty "holding the policy close to its plateau weights reduces forgetting but reduces
+  further learning just as much". Decomposing each optimizer step into expected update and
+  update noise (freezing Adam's second moment and varying the two independently) shows
+  "forgetting grows in proportion to the update-noise variance". The fixed-compute repair,
+  Adaptive Group Number (AGN), "moves answers from prompts that carry no gradient to
+  prompts that still carry learning signal to reduce the update noise, and estimates the
+  change in Adam's second moment to prevent Adam's renormalization from scaling the update
+  noise back up"; at three times the default learning rate it "removes two thirds of the
+  forgetting on Qwen3-0.6B and achieves 2.4 points higher accuracy on the validation set
+  under Dr. GRPO", and "also forgets less on Qwen3-1.7B and Llama-3.2-1B-Instruct, and
+  under PPO and DAPO" (abstract).
+- **Applies to us?** **Direct twice over — the stage-9 late-phase collapse gets a published
+  timing law and mechanism, and zero-variance reallocation gains a retention payoff beside
+  its efficiency payoff.** (a) Timing: forgetting concentrates *after* the accuracy plateau
+  — exactly the local s832-peak → s910-collapse shape (mid-stage peak confirmed, damage in
+  the last 78 steps) — and the sampling-error-corrected transition count is the
+  1→0/0→1 instrument ([arXiv:2510.17776](https://arxiv.org/abs/2510.17776)) with the error
+  bar our ±5-10-pt noise demands; plateau-detection becomes retention policy, not just
+  eval hygiene, so the checkpoint-every-20-30-steps rule gains a mechanism. (b) Mechanism:
+  update-noise variance, not the expected update, drives forgetting — a third named cause
+  beside the exposure and mixture-drift hypotheses cycle 6 instrumented, and one our
+  0.21-0.34 zero-advantage share feeds directly: AGN is the dynamic-sampling family's
+  zero-gradient reallocation with an Adam second-moment guard, so the pre-registered
+  binary-pass-keyed filter rule composes with it rather than competing. Caveats: 0.6B-1.7B
+  math models, single-turn binary rewards, Dr. GRPO/verl stack, and the KL-penalty null
+  (retention bought at equal learning cost) calibrates retention-term expectations
+  (CPO/CoKL) too.
+
+### Preserving Reasoning Diversity in RLVR via Adaptive Replay (TAR) (arXiv:2610.24236, 2026)
+
+- **Takeaway:** From "the perspective of finite-sample learning dynamics", "limited
+  on-policy rollouts can progressively suppress semantically distinct but equally rewarded
+  reasoning modes. Once a mode becomes sufficiently under-sampled, standard on-policy RLVR
+  rarely recovers it." TAR "constructs a compact memory bank of diverse base-model
+  solutions and selectively replays them through an adaptive mechanism that activates only
+  when stored behaviors are being suppressed during RLVR"; across six mathematical
+  reasoning benchmarks and two Qwen2.5 scales it "consistently achieves a better balance
+  between reasoning performance and diversity preservation than existing
+  diversity-preserving post-training methods, while substantially reducing the forgetting
+  of correct base-model solutions" (abstract).
+- **Applies to us?** **Partial — the dose-trigger design for the retention channel;
+  family-confirmatory to EliteReplay ([arXiv:2610.22290](https://arxiv.org/abs/2610.22290)),
+  with two ingestible pieces.** (a) The under-sampling irreversibility law is entrance
+  narrowing ([arXiv:2608.29188](https://arxiv.org/abs/2608.29188)) and pass@k erosion
+  ([arXiv:2607.20543](https://arxiv.org/abs/2607.20543)) restated as rollout dynamics — and
+  it sets a measurement cadence for any breadth guard: suppression must be caught before a
+  distinct read drops below the sampling floor, because on-policy recovery afterward is
+  rare (stage-boundary R3 reads may be too coarse; the 20-30-step checkpoint grid is the
+  natural monitoring window). (b) The dose fires on *measured suppression* rather than a
+  schedule — the reactive form of the tail-of-stage replay-share scheduling gap, and a
+  design input for the scheduled retest arm (#E090's fixed SCHEDULED share is the
+  blind-dose form; TAR's trigger is the measured form). Boundaries: the replayed objects
+  are base-model solutions consumed during RLVR — the same constraint-gray loss shape as
+  EliteReplay (own-trajectory ruling pending; base-lineage at source but supervised on
+  stored outputs) — single-turn math, binary rewards, Qwen2.5 scale; the suppression
+  detector itself is the transferable, constraint-clean part.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1674,6 +1779,22 @@ their seed verdicts; new finds are marked new.)
    in a multi-turn partial-credit agent — the #E084/#E088 ruling and the R3 readout stay
    locally decided.
 
+   **Addendum (2026-12-28 evening pass):** the repair menu now has an optimizer side.
+   Projecting each layer's policy gradient orthogonal to the entropy gradient removes the
+   cross-task entropy spillover that makes sequential training forget — +5.24-9.77 final
+   Pass@1 over GRPO with "neither replay data nor a reference policy" (L-IPG,
+   [arXiv:2612.34288](https://arxiv.org/abs/2612.34288), entry above) — the first member
+   that is neither data-side (replay/mixing), regularizer-side (KL/Fisher), nor merge-side
+   (averaging). The within-run layer gained its measurement-and-mechanism paper: forgetting
+   builds up *after* the accuracy plateau and grows in proportion to update-noise
+   variance, so plateau-past training is the hazard window and zero-gradient reallocation
+   doubles as a retention repair (AGN, [arXiv:2612.11064](https://arxiv.org/abs/2612.11064),
+   entry above). And the dose shape gained a measured-trigger form: fire retention replay
+   only on detected suppression, because under-sampled modes are rarely recovered
+   on-policy (TAR, [arXiv:2610.24236](https://arxiv.org/abs/2610.24236), entry above) —
+   reactive where ReMind, MemRetain, Prioritized Replay, and the scheduled retest arm are
+   scheduled or prioritized.
+
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
 ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
@@ -1716,6 +1837,12 @@ entry stays in the synthetic-data note.)
   credit remains ours.)*
   *(2026-12-27 evening: re-searched — dated null again; the newest curriculum postings are
   single-pool, self-evolving, or teacher-guided designs, and ResearchTree stays nearest.)*
+  *(2026-12-28 evening: re-searched curriculum/staged postings via the arXiv API after the
+  web-search backend rate-limited — dated null: the newest curriculum+GRPO postings are
+  single-pool, adaptive-cadence, or multi-pool designs (a margin-aware decision-boundary
+  curriculum for classification RLVR; a ZPD-tracked batch builder on visual sudoku; an
+  EXP3-bandit leader over model pools), none a staged-vs-single ablation at agent scale;
+  ResearchTree stays nearest, and the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1740,6 +1867,10 @@ entry stays in the synthetic-data note.)
   partial-credit statistics.)*
   *(2026-12-27 evening: re-searched — dated null; the newest curriculum postings train
   under binary, rubric, or LLM-judged rewards.)*
+  *(2026-12-28 evening: re-searched "partial credit" + curriculum directly — dated null:
+  one arXiv hit in total (a verifier-precision study of rejection-sampling
+  self-distillation, arXiv:2607.09709 — SFT-side and off-lens here), so still nothing
+  bands or selects by partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -1774,6 +1905,10 @@ entry stays in the synthetic-data note.)
   computed from its own rollout history, with solved/unsolved pools retested round-robin every
   10 steps; single-author binary-reward proof-of-concept at Qwen2.5-7B with self-reported
   late-stage fluctuation, so the partial-credit multi-turn cadence build stays ours.)*
+  *(2026-12-28 evening: re-searched — dated null for new estimator classes; the cadence
+  machinery in the new postings (margin-aware decision-boundary prioritization, ZPD-tracked
+  adaptive batches, EXP3 instruction-bandit leadership) is confirmatory to the registered
+  nine plus the generation-side forms, in off-lens domains.)*
 - **No published curriculum mechanism controls epoch exposure per task family.** Uniform
   sampling inside a stage lets small families accumulate many epochs while large ones see a
   fraction of one, and nothing in this literature tracked or capped that until SDO
@@ -1810,6 +1945,11 @@ entry stays in the synthetic-data note.)
    is owned by medical physics, and nothing publishes a minimum-dose requirement, a dose-floor
    estimator, or a launching-under-known-underpower protocol for curriculum task families; the
    ≥100-routed floors and their missed-floor fallback log stay locally designed.)*
+   *(2026-12-28 evening pass: re-searched exposure/dose control — one nearest neighbor
+   (TAR, arXiv:2610.24236, entry above): a retention dose activating on measured
+   suppression of stored behaviors rather than a schedule — per-mode and reactive, not
+   family-keyed; family-size-keyed budgets, late-phase rotation, and tail-of-stage
+   scheduling remain unpublished and locally novel.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -1937,6 +2077,14 @@ entry stays in the synthetic-data note.)
    diversity loss in a staged RL curriculum (arXiv:2508.03613, entry above). Neither measures
    reads-style breadth in a multi-turn partial-credit agent, and no averaging-vs-replay A/B
    exists — the R3 readout and the exp091-vs-blend-B ruling stay locally decided.)*
+   *(2026-12-28 evening pass: the menu's optimizer side is now published (L-IPG,
+   arXiv:2612.34288, entry above: per-layer entropy-orthogonal projection, no
+   replay/reference), and within-run forgetting has its measurement+mechanism paper (AGN,
+   arXiv:2612.11064, entry above: post-plateau timing, update-noise-variance law);
+   neither measures reads-style breadth in a multi-turn episode (Pass@1 retention +
+   unseen-domain transfer; single-turn mode diversity), so the R3 readout stays locally
+   novel — now with a gradient-projection lever, a sampling-error-corrected transition
+   counter, and a suppression trigger as further instrument templates.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -2052,5 +2200,28 @@ entry stays in the synthetic-data note.)
    (2610.14001) left unregistered — OPSD self-distillation territory, distillation-note queue;
    SALSA (2411.01798) left unregistered — RLHF soup reference, off-window. Dated null:
    dose-floor/minimum-dose/underpowered-launch estimators for curriculum task families.)*
+   *(2026-12-28 evening pass: all three new entries are abstract-verified from their arXiv
+   pages. Caveats — L-IPG (2612.34288) is a seven-day-old three-author preprint with one
+   training seed per configuration, parameterization unstated in the abstract, and
+   single-turn binary-verifier tasks; its baselines are plain and KL-regularized GRPO, not
+   any zero-variance-repaired variant. AGN (2612.11064) is 0.6B-1.7B math under Dr.
+   GRPO/verl defaults; what "moves answers" concretely does to rollout groups, and how the
+   Adam second-moment estimate is applied, need the full text before any local read. TAR
+   (2610.24236) leaves its replay loss shape unspecified in the abstract (the same
+   constraint-gray question as EliteReplay) and is single-turn math at Qwen2.5 scale; its
+   code link is empty in the abstract page. Search hygiene: MARPO (2612.20757) and
+   AdaC-GRPO (2610.13184) left unregistered — margin-aware classification RLVR and
+   ZPD-tracked visual-sudoku curricula, off-lens domains confirmatory to the registered
+   selection/cadence set; Stackelberg Alignment (2609.39076) left unregistered — EXP3
+   instruction-bandit allocation over multi-LLM pools learning from preference signals,
+   off-lens; "The Verifier is the Curriculum" (2607.09709) left unregistered —
+   verifier-precision pricing in rejection-sampling self-distillation, SFT-side
+   (synthetic-data/reward territory if ingested anywhere); OPDArena (2610.25651) left
+   unregistered here — it studies learning and forgetting under on-policy distillation and
+   finds students of RLVR-trained teachers retain prior capabilities where SFT-teacher
+   students incur greater loss, distillation-note territory and directly relevant to the
+   multi-teacher design routed there. Dated nulls: orthogonal/protected retention under
+   sequential arms beyond L-IPG (the arXiv sweep's other hits are classic control/comms
+   papers); partial-credit banding; staged-vs-single at our scale.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
