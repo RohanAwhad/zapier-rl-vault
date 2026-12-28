@@ -144,6 +144,20 @@ candidates were evaluated and flagged rather than entered (see Verification note
 ninth pass's dated opens stay open: no 25-turn partial-credit ablation, no
 identical-re-convergence report, and the reality-check full text stays blocked.*
 
+*Midday pass 2026-12-28 (thirteenth pass on this note): three further entries appended
+below the overnight set, each marked (midday) — same verification standard, abstract pages
+fetched this pass. Search priorities: the routed lead first — PreSO [2610.14001, left by
+the 2026-12-28 morning curriculum pass as "OPSD self-distillation territory,
+distillation-note queue"; that routing block's "pretraining-side merging" phrase belongs to
+its adjacent candidates, not to this paper] — then fresh self-distillation, warm-start × RL,
+and on-policy-distillation sweeps (the web-search bridge was rate-limited (429) again; arXiv
+API sweeps, the same fallback as the three prior passes). All three landed: the routed lead
+plus the representation-level family's agentic pole [PR-OPD 2609.36642] and the multistage
+SFT→RL pipeline theory that puts the first pro-persistence datapoint into the erasure
+bracket [2611.13276]. The ninth pass's dated opens stay open: no 25-turn partial-credit
+ablation, no identical-re-convergence report, and the reality-check full text stays blocked
+(re-fetched this pass — still no HTML for v1).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -2091,6 +2105,103 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   ALFWorld/ScienceWorld/WebShop benchmarks; model scales, LoRA status, and reward shape
   unstated in the abstract; no numbers; no venue listed.
 
+### PreSO: Privileged Representation Isolation for On-Policy Self-Distillation (arXiv:2610.14001, 2026) (midday)
+
+- **Takeaway:** The routed lead, verified. OPSD's dense supervision raises "a central
+  question: which privileged changes are worth distilling?" — answered with "cross-problem
+  recurrence as an empirical cue for potentially reusable guidance." Comparing "the
+  representation shifts induced by full solutions and compact hints," hint-induced shifts
+  "are more concentrated and directionally consistent across problems, and yield more
+  sustained downstream gains despite revealing less information." PreSO operationalizes both
+  ends: "At the source, PreSO uses compact hints to limit the solution-specific detail
+  entering the privileged shift. At the target, it estimates a leading low-rank subspace from
+  shifts pooled across related problems, projects the privilege-induced correction onto this
+  subspace, and adds it to the student's unprivileged representation to form the
+  representation-level distillation target." On five competition-level math benchmarks it
+  "consistently outperforms strong baselines across Qwen3-1.7B, 4B, and 8B, improving
+  average accuracy over the base model by 6.8, 9.0, and 10.0 points," and "attains the
+  highest final-checkpoint average at every model scale, with improvements that persist
+  through the end of training."
+- **Applies to us?** Yes — three imports. (a) The hint-vs-solution representation measurement
+  gives the diagnosis-not-demonstration law [2509.25666, 2606.11559, 2612.40749, 2612.17933]
+  its mechanism-level account: compact hints shift representations cross-problem-consistently
+  (reusable guidance) while full-solution shifts are problem-specific — so the granted hint
+  arm's content screen gains a third pre-registration signal beside EpiC's reflection contrast
+  [2612.40749] and E2L's gradient alignment [2611.32390]: cross-problem directional
+  consistency of the privileged shift. (b) Supervision allocation now has two published
+  principles — SAFER reallocates away from teacher-policy-agreement positions [2612.23791];
+  PreSO keeps only the cross-problem-recurrent component — both computable on our own traces
+  before any arm is funded; its persist-through-end-of-training result is the family's first
+  to sit against the over-training degradation pattern [2612.17319, 2612.23791], with the
+  isolation mechanism as the (unread) candidate explanation. (c) With PR-OPD below, the
+  distillation target moves from token distributions to representations — a new granularity
+  axis for the middle-path family. Constraint status: OPSD's privileged-context ruling class
+  (representation-level self-teacher loss); who authors the compact hints is unstated in the
+  abstract (NuRL's question+gold-answer form is the family default). Caveats: single-turn
+  competition math; Qwen3-4B included but no LoRA, agentic, or partial-credit evidence; no
+  venue listed (v2 2026-12-23).
+
+### PR-OPD: Privileged Representation On-policy Self-Distillation for Agentic Reinforcement Learning (arXiv:2609.36642, 2026) (midday)
+
+- **Takeaway:** The representation-level family's agentic pole. Token-probability
+  self-distillation in agents is questioned by two measured phenomena: "Invisible Advantage:
+  a skill in context lifts WebShop success from 42.2% to 56.2%, yet changes the probabilities
+  of fewer than a quarter of the sampled tokens," and "Much to Align: a skill changes the
+  hidden states of over 80% of response tokens, in a way that linear probes can trace back to
+  the specific skill." PR-OPD exploits this: "After a GRPO warm start, the policy writes a
+  hindsight skill for each trajectory, re-reads its own responses with that skill as a
+  stop-gradient teacher, and aligns its projected hidden states to the teacher's at every
+  layer alongside the reward objective, with no external skill library, separate teacher, or
+  inference overhead." On ALFWorld and WebShop with two backbones it "achieves the best
+  overall results in every setting, improving over GRPO by up to 4.7 points in ALFWorld
+  success and 14.0 points in WebShop accuracy."
+- **Applies to us?** Yes, three ways. (a) Invisible Advantage is a published mechanism warning
+  for every token-level readout in our stack: a 14-point success shift can ride on changes to
+  under a quarter of sampled-token probabilities — advantage-based and token-probability
+  credit (our step-credit arm #E087 included) can miss representational effects, and SAFER's
+  forced-continuation probe [2612.23791] inherits the same boundary: positions that change
+  outcomes need not be positions where token probabilities move. (b) The composition order is
+  the reverse of OPD-before-RL [2610.02781]: GRPO first, privileged self-distillation layered
+  on top — the middle path is now published in both orders — and the stop-gradient own-skill
+  teacher is GRSD's policy-native-reflection axis [2607.28076] at representation level.
+  (c) Together with PreSO [2610.14001], the strongest published signal that the
+  privileged-context benefit channel is representational first, token-level second. Constraint
+  status: OPSD's privileged-context ruling class (self-written hindsight skill; no external
+  teacher). Caveats: binary rewards, short-horizon ALFWorld/WebShop; backbones, LoRA status,
+  and reward composition unstated in the abstract; no venue listed; margins face the
+  reality-check bar [2610.19789].
+
+### An Analytical Model of Compute-limited Multistage Training Pipelines (arXiv:2611.13276, 2026; NeurIPS 2026) (midday)
+
+- **Takeaway:** An "analytically tractable high-dimensional model combining unsupervised
+  pretraining with a linear autoencoder, supervised fine-tuning (SFT) with noisy stepwise
+  labels, and reinforcement learning (RL) with sparse episodic rewards," yielding
+  "approximate low-dimensional learning dynamics that closely match simulations." Findings:
+  "finite pretraining data imposes a representation-dependent performance limit" (Bayes error
+  scaling "as the inverse square root of the pretraining sample ratio," the same exponent in
+  asymptotic SFT and RL errors); "SFT initialization shortens the initial RL plateau induced
+  by sparse rewards, an effect we also observe in OLMo-2 1B on GSM8K"; "Longer SFT warm starts
+  additionally improve asymptotic RL performance"; optimal three-stage compute allocation
+  "depends on supervision quality and total budget, with a non-monotonic dependence of the RL
+  compute share on budget"; and "a complementary compositional model shows how RL selectively
+  strengthens task-relevant pretrained skills while largely preserving unused skills."
+- **Applies to us?** Yes — the erasure bracket's first pro-persistence datapoint, plus two
+  transferable pieces. (a) "Longer SFT warm starts additionally improve asymptotic RL
+  performance" contradicts endpoint-insensitivity [2606.09059] and the content-discarding
+  account [2611.26756] inside its own regime — noisy stepwise SFT labels, sparse episodic RL
+  rewards — so the erasure question now splits by supervision quality: warm-start dose may
+  move the RL endpoint under weak supervision while gold-content SFT is discarded. If the
+  constraint is ever revisited, the pre-registration axis is dose × supervision quality
+  beside state-alignment [2602.01058]. (b) Plateau-shortening prices what a warm start would
+  buy our q≈0 band: speed-to-first-signal under sparse rewards — the same plateau the
+  zero-variance gate theory [2612.11691] describes as untouched-without-variance. (c) RL's
+  selective strengthening ("task-relevant pretrained skills while largely preserving unused
+  skills") is the compositional form of the restraint-can-track-capability reading, and the
+  allocation frame (supervision quality × budget, non-monotonic RL share) is a design
+  template for stage-9+ budget splits. Caveats: theory paper — linear-autoencoder model with
+  a single OLMo-2 1B GSM8K check; no agentic, LoRA, partial-credit, or multi-family evidence;
+  NeurIPS 2026 per the fetched page's comments field.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -2456,6 +2567,22 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   in-trajectory, restart-turn, hindsight — all four published, none at
   4B/LoRA/partial-credit/25-turn.
 
+- **(2026-12-28 midday pass) The privileged-context family gained a representation level —
+  and the erasure bracket a pro-persistence pole.** PR-OPD [2609.36642] and PreSO
+  [2610.14001] jointly relocate where privileged context acts: a self-written skill flips 14
+  points of WebShop success while changing under a quarter of sampled-token probabilities and
+  over 80% of hidden states (linear-probe-traceable), and compact hints induce
+  cross-problem-consistent representation shifts where full solutions do not — the benefit
+  channel is representational first, token-level second, so the token-level readouts our stack
+  relies on (advantages, residue-probe cells, forced-continuation probes, agreement-mass
+  shares) carry a published blind spot, and the content law gains its mechanism account
+  (cross-problem reusability is what makes hint-shaped context transfer). The multistage
+  theory [2611.13276] puts the first pro-persistence datapoint into the erasure bracket —
+  longer noisy-label SFT warm starts improve the asymptotic RL endpoint, splitting the
+  erasure question by supervision quality — and prices warm-start value for the q≈0 band as
+  plateau-shortening. None of the three is at 4B/LoRA/partial-credit/25-turn; every margin
+  faces the reality-check bar [2610.19789].
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -2499,6 +2626,12 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   teacher-guided OPD on ALFWorld/ScienceWorld/WebShop (pre-commitment selection, no RL
   arm, no warm-start ablation) — the exact 25-turn partial-credit ablation stays
   unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-28 midday pass): the sweeps' nearest-setting hits are
+  representation-level OPSD papers (PR-OPD [2609.36642] on ALFWorld/WebShop; PreSO
+  [2610.14001] at Qwen3-4B math) and the multistage warm-start theory [2611.13276] —
+  none runs the SFT-warm-start-vs-pure-RL ablation on a multi-turn partial-credit agent;
+  the exact 25-turn ablation stays unpublished; exp048/exp030 remains the closest
+  evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2646,6 +2779,13 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   (bf16 vs fp32 storage under identical compute, full-SFT configs; arXiv:2612.39602,
   surfaced and verified this pass, flagged not entered — SFT-domain);
   warm-start-vs-cold-start identical re-convergence itself stays unreported.*
+  *One-line update (2026-12-28 midday pass): the bracket gains its first pro-persistence
+  analytic datapoint — in a linear-autoencoder multistage model with noisy stepwise SFT
+  labels and sparse episodic RL rewards, SFT initialization shortens the initial RL plateau
+  and longer SFT warm starts improve the asymptotic RL endpoint (OLMo-2 1B GSM8K check;
+  arXiv:2611.13276), making endpoint-insensitivity [2606.09059] and content-discarding
+  [2611.26756] regime-dependent rather than universal claims; warm-start-vs-cold-start
+  identical re-convergence itself stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -2764,6 +2904,9 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   source") and the PDF yields no extractable text to this pipeline, so the ten-method list,
   model sizes, and LoRA status stay unread — every GRPO-margin claim above keeps the
   single-benchmark caveat until a readable source appears.
+  *One-line update (2026-12-28 midday pass): re-fetched this pass — still no HTML for v1
+  and no v2 has appeared; the ten-method list, model sizes, and LoRA status stay unread,
+  and the single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -2813,6 +2956,15 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   LoRA status, and reward shape unstated. Neither touches 4B/LoRA/partial-credit/25-turn
   — the local replication gap is unchanged, and the ninth pass's three opens stay open
   (the ablation, the identical-re-convergence report, the reality-check full text).
+
+- *(2026-12-28 midday pass, new)* Transfer unknowns on this pass's three entries: PreSO's
+  hint author is unstated in the abstract (ground-truth-derived hints are the family
+  default) and its evidence is single-turn competition math at Qwen3-1.7B/4B/8B with LoRA
+  unstated; PR-OPD's two backbones, LoRA status, and reward shape are unstated (binary
+  success metrics) and its margins face the reality-check bar [2610.19789]; the multistage
+  theory [2611.13276] is a linear-autoencoder model with a single OLMo-2 1B GSM8K check.
+  None of the three touches 4B/LoRA/partial-credit/25-turn — the local replication gap is
+  unchanged, and the ninth pass's three opens stay open.
 
 ## Verification notes
 
@@ -3042,3 +3194,37 @@ identical-re-convergence report, and the reality-check full text stays blocked.*
   flags (2612.36522, 2612.33985, 2612.34850, 2612.38821, 2612.36528) and the
   evening-pass routed leads SkipStop [2612.25461] and Teaching through Trajectories
   [2612.10449].
+
+- Midday pass 2026-12-28: all three new entries verified against arXiv abstract pages
+  fetched this pass (2610.14001 v2, 2609.36642 v1, 2611.13276 v1); quotes are taken directly
+  from those pages. Neither PreSO nor PR-OPD lists a venue; 2611.13276 is "Accepted at
+  NeurIPS 2026" per its comments field. The routed lead [2610.14001] was left by the
+  2026-12-28 morning curriculum pass as "OPSD self-distillation territory, distillation-note
+  queue"; that pass's "pretraining-side merging" phrase describes its adjacent candidates
+  (MaP, ScheduleFree+), not PreSO. The web-search bridge was rate-limited (429) on the
+  attempt; the searches ran as arXiv API sweeps (self-distillation × cs.CL; warm-start × RL
+  × cs.CL/cs.LG; on-policy distillation, all categories), the same fallback as the three
+  prior passes. The reality-check full-text re-fetch [2610.19789] is still blocked (no HTML
+  for v1). Surfaced via the sweeps, evaluated, and not registered: the multi-teacher OPD
+  benchmark [2612.36522] and GMOPD [2612.32062] (multi-teacher consolidation —
+  glm-qwen-recipes territory per the standing routing), SingVL [2612.33738] (VLM specialist
+  consolidation, same territory), MedKgSD [2612.32340] (KG-privileged OPSD for medical-MLLM
+  continual learning — off-domain; its token-selective entropy calibration refines the
+  allocation axis already carried by the SAFER/CS-OPD flags), MedPreceptor [2612.36143]
+  (medical consultation supervisor — off-lens), AgenticDoc [2612.34107] (document parsing —
+  off-lens), CueDuet [2612.36528] (speech — off-lens), MP-OPD/Raster-200k [2612.38821]
+  (VLM — off-lens), MIND [2612.22303] (mental-state corpus — off-lens), the 2KB KV-cache
+  token [2612.40502] and DStreamer [2612.04814] (serving/speculative-decoding systems),
+  SIEVE [2612.39601] and GenEAES [2612.33064] (off-lens, previously excluded), MARL-CD
+  [2612.21466] (causal discovery) and DexScale [2612.04162] (robot-learning infra) —
+  off-lens, and the soft-prompt interference theory [2612.40580] (previously flagged: no LM
+  training results). Checked and excluded as already registered or cross-registered: VIVID
+  [2612.38171], Jupiter [2612.35406], CoSD [2612.35151], SAFER [2612.23791], MinCPSD
+  [2612.17933], CoCo-Alpha [2612.23219], the automatisation paper [2612.17319], the
+  gradient analysis [2612.40441], the pass@k theory [2612.33415], PREACT [2612.38783],
+  HI-OPD [2612.37194], WorldOPD [2612.33946], PATH-GRPO [2612.32529], CAFT [2610.19367],
+  OPD Before RL [2610.02781], the storage-precision paper [2612.39602], the
+  Experts-Generalists-Distillation study [2612.36734], PACE [2612.23090], IPD [2612.10844],
+  SkipStop [2612.25461], Teaching through Trajectories [2612.10449], and MiniCPM5-1B
+  [2612.33985]; the prior passes' off-lens exclusions re-surfaced unchanged (2612.36752,
+  2612.36607, 2612.36593, 2612.34548, 2612.34353).
