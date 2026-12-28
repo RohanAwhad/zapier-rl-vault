@@ -884,6 +884,90 @@ budgets), real 100-task set held out as the transfer test throughout.
   partial-credit multi-tool agents, no transfer accounting. Registered for
   the mechanism vocabulary, not the numbers.
 
+### SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs (arXiv:2610.31062, 2026)
+
+- **Takeaway:** The benchmark-scale instance of the constraint-externalization
+  pole: "compiles a policy into an executable program of neural predicates
+  executed by small models, deterministic extractors, and code that composes
+  their outputs," optimized jointly with its training data "using adversarial
+  generation of counterexamples that target where the program deviates from
+  the policy." Evaluated "against prompt optimization, task decomposition,
+  and workflow generation methods" on real-world policy tasks "evaluated
+  over multi-turn transcripts and tool-call trajectories," it achieves "the
+  highest average accuracy across tasks and models," and "programs optimized
+  with the weakest executor transfer to other models without further
+  optimization" with "substantially more stable predictions."
+- **Applies to us?** Partially — the fourth independent statement that
+  prompt-carried constraints are the weak carrier (after Feedback-That-
+  Backfires' measured instruction null, CAPO's constraint encoding, and
+  StateGate's gates), now at benchmark scale rather than single-task
+  existence proof: compiled deterministic-plus-neural composition beats
+  prompt-optimization baselines for enforcement. Two imports: adversarial
+  counterexample generation against the enforcement program is the same
+  shape as our verifier-hardening program (couples to
+  [reward-design.md](reward-design.md)); and the cross-model transfer of
+  compiled programs without re-optimization is the gate-side counterpoint
+  to PromptBridge's Model Drifting — constraints outside the prompt survive
+  a model swap where prompts do not. Boundary: monitor-side policy
+  enforcement over agent behavior, not task-agent execution shaping — no
+  turn caps, no partial-credit agents, no prompt search under budget.
+
+### The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search (arXiv:2611.19037, 2026)
+
+- **Takeaway:** The harm-side audit of the reflection channel: "LLM critics
+  increasingly steer iterative search in agentic AutoML, prompt optimization,
+  and self-refinement — evaluated for whether they help, but rarely for
+  whether they can hurt." A four-arm audit plus controlled fault injection
+  isolates the critic's marginal effect: "a naive 8B critic drives search
+  below the no-critic random-search floor on 7 of 8 tabular datasets, losing
+  up to 0.245 AUC in the worst case." Mechanism: "non-directional errors are
+  nearly costless under best-so-far search, whereas directional errors
+  consume finite search opportunities," with a necessary condition "q(m-1) >
+  β, not a deployment certificate." Repairs (an observable validation gate,
+  a learned detector) reduce but do not guarantee preserving the no-critic
+  baseline. KDD 2027 Research track; releases CRITFAULT.
+- **Applies to us?** Yes — the audit protocol era-06's reflection channel
+  never had. The era measured reflection over zero-score rollouts
+  accumulating guardrails (a critic hurting) but never isolated the
+  reflection arm against a no-critic floor; the four-arm marginal-effect
+  design and directional-error fault injection are the off-the-shelf
+  controls any reopened per-assertion ablation should adopt, and the
+  directional-vs-non-directional taxonomy sharpens why sample-specific
+  reflection noise is the dangerous kind — it steers the search, not just
+  wobbles it. Boundary: tabular AutoML loops, not agentic rollouts; 8B
+  critics, no 4B subject; the q(m-1) > β condition is explicitly not a
+  deployment certificate.
+
+### Simplicity Goes Far: Auditing Prompt Optimizers with Demonstration-Conditioned Prompt Search — DCPS (arXiv:2611.22605, 2026)
+
+- **Takeaway:** The mechanism-attribution audit the selection-audit cluster
+  lacked: optimizers "share a generate-and-select step; without controlling
+  for it, reported gains may conflate the contributions of optimizer
+  mechanisms and larger sampling budgets." DCPS repurposes APE as the
+  control — it "freezes the generator, conditions it on randomly sampled
+  demonstrations, scores candidates on validation data, and keeps the best —
+  no learned update, reflection, or evolution." It "replaces Proximal Policy
+  Optimization (PPO) in StablePrompt, matching classification accuracy
+  within 0.5 pp at roughly one-third the measured cost" and "matches GEPA's
+  macro accuracy on GPT-4.1-mini while using 55% fewer rollouts at 32%
+  lower measured API cost on average." Task-dependent: "proposal and
+  selection recover much of heavier optimizers' performance on structured
+  and instruction-following tasks, while additional mechanisms retain
+  advantages in some open-ended and reasoning-heavy settings." Recommends
+  benchmarking optimizers against generate-and-select controls.
+- **Applies to us?** Yes — it re-attributes the family of val gains era-06
+  credited to GEPA's machinery: on structured, verifiable task classes
+  (ours), a budget-matched generate-and-select control recovers much of what
+  reflective search reports, so exp10's +15.9%-rel val gain admits the
+  cheaper explanation — sampling budget plus selection under noise —
+  consistent with the polish-not-signal verdict the selection audits already
+  forced. It also names the missing control arm for any reopened line: run
+  DCPS beside the reflection columns before crediting decomposition.
+  Caveats: single-author preprint, no venue listed; DSPy compound pipelines
+  and API subject models, not 25-turn agents; validation-set scoring is
+  in-distribution accounting, so the decomposed-feedback transfer residue is
+  untouched.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1045,6 +1129,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   so all three dated residues hold: decomposed-feedback transfer
   single-source, prompt-opt-under-cap unstudied, 4B/25-turn unstated.
 
+- **Eleventh pass (2026-12-27 night): the audit cluster gained its
+  mechanism-attribution control, the reflection channel its harm audit, and
+  the externalization pole its benchmark instance.** DCPS
+  (arXiv:2611.22605, full entry above) shows a frozen-generator
+  generate-and-select control — "no learned update, reflection, or
+  evolution" — matches GEPA on structured tasks at lower cost: reported
+  optimizer gains conflate mechanism with sampling budget, which
+  re-attributes exp10's val gain to the step every optimizer shares and
+  adds the control arm any reopened line must run. The Critic Can Hurt
+  (arXiv:2611.19037, full entry above) prices the reflection channel
+  against a no-critic floor — a naive critic drives search below random on
+  7/8 datasets, and directional errors are the costly kind — the audit
+  design era-06's guardrail-accumulating reflection never had. SCOPE
+  (arXiv:2610.31062, full entry above) upgrades StateGate's single-task
+  existence proof to a benchmark: compiled predicate programs beat
+  prompt-optimization baselines for enforcement and transfer across models
+  without re-optimization — constraints outside the prompt survive model
+  swaps where prompts drift (the PromptBridge counterpoint). All three
+  dated residues hold: decomposed-feedback transfer single-source,
+  prompt-opt-under-cap unstudied, 4B/25-turn unstated.
+
 ## Open questions / gaps (updated 2026-12-27)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1108,6 +1213,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     transfer) — still single-source; the sweep's fresh December postings
     resolve to already-ingested optimizers and off-lens domains. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-27 night (eleventh pass):* re-searched (three arXiv API
+    sweeps — recency, transfer/overfitting shape, multi-turn/agentic
+    shape) — still single-source for held-out transfer; the pass's new
+    entries all use in-distribution accounting (DCPS scores candidates on
+    validation data; the critic-harm audit is a search-loop audit; SCOPE
+    enforces rather than optimizes for transfer). The local per-assertion
+    ablation on the real set remains the reopener, now with the DCPS
+    control and the four-arm critic audit as required arms.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1182,6 +1295,18 @@ budgets), real 100-task set held out as the transfer test throughout.
     deterministic runtime gates, but studies neither turn caps nor prompt
     optimizers under them; prompt optimization under a hard turn cap and
     any 4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-27 night (eleventh pass):* dated null on both again — the
+    sweeps surface only already-ingested papers and off-lens hits (a
+    white-box attention-manipulation threat model, arXiv:2612.39943,
+    matched only via "adversarial prompt optimization"; a risk-certified
+    guardrail prompt selector, arXiv:2611.20156 — security domain, same
+    ruling as the injection-depth study; a VLM prompt-allocation paper,
+    arXiv:2611.29336). SCOPE (arXiv:2610.31062, full entry above)
+    evaluates over "multi-turn transcripts and tool-call trajectories" but
+    is monitor-side enforcement — it neither optimizes prompts under a cap
+    nor studies budget-capped flailing; prompt optimization under a hard
+    turn cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1195,6 +1320,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     (arXiv:2610.02015 — drift is worst on tasks beyond base capability and cannot be
     constrained without paying reward). The local check (score the seed prompt on base
     vs the best checkpoint) is now literature-motivated, not just hygiene.
+  - *2026-12-27 night (eleventh pass):* adjacent evidence only — SCOPE
+    (arXiv:2610.31062, full entry above) shows compiled constraint
+    programs "transfer to other models without further optimization," the
+    gate-side counterpoint to PromptBridge's prompt drifting; the local
+    base-vs-adapter prompt check remains unrun.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
@@ -1419,3 +1549,23 @@ budgets), real 100-task set held out as the transfer test throughout.
   MAS-PromptBench entry). Surfaced and already ingested or owned
   elsewhere: AnchorOpt, PS-Harness, Decision Models, ProPO, UPO, IPD,
   DualBO, Copula, STextGrad, E2L, GEPA-Curator.
+- Eleventh pass (2026-12-27 night): three new full entries verified
+  against their arXiv abstract pages (arXiv:2610.31062, submitted
+  2026-10-22, cs.AI, two authors; arXiv:2611.19037, submitted 2026-11-14,
+  cs.LG, KDD 2027 Research track; arXiv:2611.22605, submitted 2026-11-17,
+  cs.AI, single-author, no venue listed; all quotes from those pages). Web
+  search rate-limited (429) on both attempts, so the pass ran three arXiv
+  API sweeps instead (abs:"prompt optimization" sorted by submission date;
+  × overfitting/held-out/generalization/transfer; × multi-turn/tool
+  agent/agentic — the API itself rate-limited twice and needed 60-75s
+  backoffs). Abstract-verified and judged out: Inference-Time Attention
+  Manipulation (arXiv:2612.39943, ICLR 2027 — white-box attention-steering
+  safety threat model; matched the query only via "adversarial prompt
+  optimization"), Risk-certified prompt optimization for LLM-as-a-judge
+  guardrails (arXiv:2611.20156 — α-constrained system-prompt selection
+  with distribution-free certification for injection/leakage/disclosure
+  guardrails; the certification instrument is adjacent to the selection
+  audits but the domain and objective class are off-lens), and GPrompt
+  (arXiv:2611.29336 — VLM text/visual prompt-parameter allocation, cs.CV).
+  All other fresh hits were already ingested or judged out in earlier
+  passes; E2L (arXiv:2611.32390) remains owned by the distillation note.
