@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-27
+last_ingested: 2026-12-28
 seed: none
 ---
 
@@ -132,6 +132,17 @@ through Trajectories → the hint arm's internalization mechanism), and one fetc
 off-lens (an anti-distillation defense). The ninth pass's dated opens stay open: no
 25-turn partial-credit ablation, no identical-re-convergence report, and the reality-check
 full text stays blocked.*
+
+*Overnight pass 2026-12-28 (twelfth pass on this note): two entries appended below the
+evening set, each marked (overnight) — same verification standard, abstract pages fetched
+this pass (the web-search bridge was rate-limited (429) again; the searches ran as arXiv
+API sweeps over self-distillation, warm-start × RL, and on-policy distillation, the same
+fallback as the two prior passes). The routed lead from the 2026-12-27 evening methodology
+pass landed — the OPD pass@k theory [2612.33415] — plus one fresh sweep find, the
+pre-commitment placement point for multi-turn OPD [2612.38783]. Seven further sweep
+candidates were evaluated and flagged rather than entered (see Verification notes); the
+ninth pass's dated opens stay open: no 25-turn partial-credit ablation, no
+identical-re-convergence report, and the reality-check full text stays blocked.*
 
 ## Papers
 
@@ -2011,6 +2022,75 @@ full text stays blocked.*
   math/code/function-calling; scales and training stages unnamed; no agentic, LoRA, or
   partial-credit evidence.
 
+### Theoretical Analysis of On-Policy Distillation: Generalization and Pass@k (arXiv:2612.33415, 2026) (overnight)
+
+- **Takeaway:** The routed lead (via the 2026-12-27 evening methodology pass). Theory of
+  OPD's generalization and pass@k with matching bounds: "a uniform finite-sample upper
+  bound relating distillation error to empirical training loss, sample size, student
+  description length, and the shift in prefix distributions between training and
+  evaluation," plus a complementary lower bound that "quantifies the unavoidable error
+  from unobserved prefixes" and "recovers the same dependence on sample size and
+  distribution shift"; the student-teacher Pass@k gap carries upper and lower bounds that
+  "match in order when KL error is small." The load-bearing result: "an exact KL proximal
+  update can reduce distillation error and improve Pass@1 while lowering Pass@k," with the
+  mechanism that "teacher preferences can suppress correct responses on harder prompts,
+  while gains on easier prompts raise Pass@1 but contribute little at larger sampling
+  budgets." Synthetic experiments verify the theory; experiments on LLMs "support the
+  practical relevance."
+- **Applies to us?** Yes, three ways. (a) The amplification-vs-erosion debate now has its
+  distillation-side proof: the pole this note tracks as the constraint's strongest
+  alternative (dense teacher supervision) is shown to trade Pass@1 against Pass@k via the
+  same hard-prompt suppression the RLVR side measured [2504.13837, 2507.14843] and the
+  pass@k-inversion entry names (arXiv:2607.20543, curriculum-and-staged-rl.md) — so
+  erosion of rare hard-prompt successes is a property of *both* poles, and the
+  middle-path family is not exempt: a self-teacher is still a teacher preference that can
+  suppress the student's rare correct responses on hard prompts (our reading — the
+  theory's teacher is external), and the family's small-KL regime (a conditioned copy of
+  the student) is exactly where the Pass@k-gap bounds are tightest. Any
+  privileged-context arm therefore inherits a hard-band pass@k readout (the #E079
+  residue-probe cells are the instrument) beside the effort-matching, breadth,
+  cross-input, contrast, and agreement-mass duties. (b) The prefix-distribution-shift
+  term makes state-locality [2605.22731] a measured error quantity — the thing PEAR
+  reweights [2602.01058] and PREACT (below) shapes at training time. (c) SAFER's
+  agreement-drift [2612.23791] gains its theory-grade reading: KL proximal updates push
+  supervision mass toward positions that cannot change outcomes. Caveats: theory paper
+  (45 pages) with synthetic and LLM experiments; single-author group; no agentic,
+  multi-turn, partial-credit, or LoRA evidence; teacher-based framing throughout.
+
+### Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation (PREACT) (arXiv:2612.38783, 2026) (overnight)
+
+- **Takeaway:** States multi-turn OPD's state-corruption problem — "student action errors
+  can alter the environment and undermine the conditions for effective supervision at
+  later turns" — and fixes it at a new placement point: "At each turn, the student
+  proposes several candidate responses, and a fixed teacher selects one for execution
+  before its action reaches the environment. Only the selected response is retained for
+  distillation and appended to the interaction history with the resulting observation."
+  So "selecting a response before execution shapes not only the current supervision
+  target but also the states in which subsequent learning occurs," extending "teacher
+  guidance from supervising individual responses to shaping the interactions that produce
+  future training data, while keeping the student as the sole source of responses." On
+  "ALFWorld, ScienceWorld, and WebShop," PREACT "can improve student task performance
+  across multiple model scales and under different initialization settings" (no numbers
+  in the abstract; code released).
+- **Applies to us?** Partially — teacher-based OPD (illegal as recipe), but it completes
+  the guidance-placement taxonomy with a fourth point: before action commitment (PREACT),
+  beside in-trajectory causal steps [CD-OPD 2612.08461], teacher-chosen restart turns
+  [PATH-GRPO 2612.32529, synthetic-data note], and hindsight pivots [PIVOT 2609.35303,
+  HINT 2606.11559]. Two transferable reads. (a) The diagnosis is the compounding-drift
+  warning [Guided-OPD 2606.15912, curriculum note] restated for distillation: a wrong
+  action changes the environment's responses, so later-turn supervision lands in states
+  the optimal policy would never visit — in our world a wasted channel probe or an error
+  response consumes one of 25 turns and re-shapes every later context, and supervision
+  placed after that point trains on the corrupted history. (b) State-shaping as a
+  training-time dial operationalizes PEAR's alignment axis [2602.01058]: rather than
+  reweighting fixed data, choose which student trajectories generate the future's
+  training states. Constraint status: teacher selection from student candidates is
+  selection-only, teacher-derived supervision (the rejection/RFT family) —
+  pending-ruling territory — and its cost shape (per-turn candidate sets plus a teacher
+  pass) multiplies rollout cost our loop cannot carry. Caveats: short-horizon
+  ALFWorld/ScienceWorld/WebShop benchmarks; model scales, LoRA status, and reward shape
+  unstated in the abstract; no numbers; no venue listed.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -2359,6 +2439,23 @@ full text stays blocked.*
   on our own traces. None of the four is at LoRA/partial-credit/25-turn; every margin
   faces the reality-check bar [2610.19789].
 
+- **(2026-12-28 overnight pass) The erosion trade is now proven on both poles — and the
+  middle path inherits it.** The OPD theory [2612.33415] proves what the RLVR side had
+  only measured: an exact KL proximal update can improve Pass@1 while lowering Pass@k,
+  because "teacher preferences can suppress correct responses on harder prompts" while
+  easy-prompt gains "contribute little at larger sampling budgets" — hard-prompt erosion
+  arriving from the dense-supervision direction, the mirror of the RLVR leash
+  [2507.14843] and pass@k inversion (arXiv:2607.20543, curriculum note). Three
+  consequences. (a) A dense middle-path arm is not exempt from the amplification account:
+  the self-teacher family's pre-registration stack gains a hard-band pass@k readout (the
+  #E079 residue-probe cells are the instrument), and its small-KL regime is where the
+  theory's Pass@k-gap bounds bite hardest. (b) The prefix-shift bound makes
+  state-locality a measured error term — PEAR reweights it [2602.01058], PREACT shapes
+  it at commitment time [2612.38783], and any granted arm must report it. (c) The
+  guidance-placement taxonomy is now complete enough to design against: pre-action,
+  in-trajectory, restart-turn, hindsight — all four published, none at
+  4B/LoRA/partial-credit/25-turn.
+
 ## Open questions / gaps
 
 - No paper in this pass ablates SFT-warm-start vs pure RL on a multi-turn, partial-credit
@@ -2398,6 +2495,10 @@ full text stays blocked.*
   hard-band comparison where SFT collapses and diagnosis-guided frozen-self supervision
   converts pass@4 2→13/41 (single-turn math, no RL warm-start arm) — the exact 25-turn
   partial-credit ablation stays unpublished; exp048/exp030 remains the closest evidence.*
+  *One-line update (2026-12-28 overnight pass): PREACT [2612.38783] adds multi-turn
+  teacher-guided OPD on ALFWorld/ScienceWorld/WebShop (pre-commitment selection, no RL
+  arm, no warm-start ablation) — the exact 25-turn partial-credit ablation stays
+  unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -2703,6 +2804,16 @@ full text stays blocked.*
   granted hint arm (#E081) needs — flagged for the hint-arm design; not entered
   (teacher-based, math/visual reasoning).
 
+- *(2026-12-28 overnight pass, new)* Transfer unknowns on this pass's two entries: the
+  pass@k theory [2612.33415] is theory-plus-synthetic/LLM evidence with no agentic,
+  multi-turn, partial-credit, or LoRA data, and its suppression mechanism is established
+  for teacher-based OPD — whether a self-teacher (a conditioned copy) suppresses
+  hard-prompt successes the same way is exactly the untested middle-path question its
+  readout duty covers; PREACT [2612.38783] reports no numbers and leaves model scales,
+  LoRA status, and reward shape unstated. Neither touches 4B/LoRA/partial-credit/25-turn
+  — the local replication gap is unchanged, and the ninth pass's three opens stay open
+  (the ablation, the identical-re-convergence report, the reality-check full text).
+
 ## Verification notes
 
 - All quotes are from arXiv pages fetched 2026-12-24: abstracts for every entry; full text
@@ -2898,3 +3009,36 @@ full text stays blocked.*
   RL [2610.02781], GAPD [2605.29584], the storage-precision paper [2612.39602], OASIS
   [2612.30186], and the midday pass's off-lens exclusions, which re-surfaced unchanged
   (2612.39601, 2612.36752, 2612.36607, 2612.36593, 2612.34548, 2612.34353).
+
+- Overnight pass 2026-12-28: both new entries verified against arXiv abstract pages
+  fetched this pass (2612.33415 v1, 2612.38783 v1); quotes are taken directly from those
+  pages; neither lists a venue. 2612.33415 was the routed lead the 2026-12-27 evening
+  methodology pass left "for that pass" (benchmarks-and-eval-methodology.md). The
+  web-search bridge was rate-limited (429) on the attempt; the searches ran as arXiv API
+  sweeps (self-distillation × cs.CL; warm-start × RL × cs.CL; on-policy distillation, all
+  categories), the same fallback as the two prior passes. Surfaced via the sweeps,
+  evaluated, and not registered: TRSD [2612.08430] (trust-region-constrained SDFT for
+  continual adaptation — SFT-domain, no RL arm; its heavy-tailed teacher-student
+  divergence finding is flagged as a loss-shape caution for the self-teacher family),
+  CS-OPD [2612.36722] (calibrated set supervision for OPD negative feedback at
+  Qwen3-Base 0.6B/1.7B — teacher-based loss-shape refinement, math-only), BluePen
+  [2612.17625] (privileged-critique self-distillation for multi-turn user-questioning —
+  user-interaction territory, tool-use-training), ZGCM-1.5-27B [2612.09708] (open 27B
+  post-training recipe whose rollout-time-skills finding touches the deployment-stripped
+  skill axis — glm-qwen-recipes territory), SOFT [2612.25816] (test-time fast-weights
+  self-distillation for speech — off-lens), CasePlay [2610.24952] (medical self-play RL —
+  off-lens), and the soft-prompt multi-teacher OPD interference theory [2612.40580] (no
+  LM training results; multi-teacher consolidation is glm-qwen-recipes territory).
+  Checked and excluded as already registered or cross-registered: IPD [2612.10844]
+  (prompt-optimization compact pointer; small-model-capacity cut-candidate), PACE
+  [2612.23090] (curriculum full entry), PATH-GRPO [2612.32529], CAFT [2610.19367], OPD
+  Before RL [2610.02781], GAPD [2605.29584], HI-OPD [2612.37194], WorldOPD [2612.33946],
+  Jupiter [2612.35406], CoSD [2612.35151], the automatisation paper [2612.17319], the
+  gradient analysis [2612.40441], VIVID [2612.38171], SAFER [2612.23791], MinCPSD
+  [2612.17933], CoCo-Alpha [2612.23219], the storage-precision paper [2612.39602], and
+  the Experts-Generalists-Distillation recipe study [2612.36734] (glm-qwen-recipes); the
+  prior passes' off-lens exclusions re-surfaced unchanged (2612.39601, 2612.33064,
+  2612.36752, 2612.36607, 2612.36593, 2612.34548, 2612.34353), as did their not-fetched
+  flags (2612.36522, 2612.33985, 2612.34850, 2612.38821, 2612.36528) and the
+  evening-pass routed leads SkipStop [2612.25461] and Teaching through Trajectories
+  [2612.10449].
