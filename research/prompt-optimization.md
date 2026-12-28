@@ -968,6 +968,79 @@ budgets), real 100-task set held out as the transfer test throughout.
   in-distribution accounting, so the decomposed-feedback transfer residue is
   untouched.
 
+### RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv:2612.41450, 2026)
+
+- **Takeaway:** The beyond-prompts surface gets its held-out benchmark:
+  "At each round, an agent uses task trajectories to revise its
+  open-source Pi harness, while the model weights remain fixed. If a
+  harness revision improves performance on training tasks, it replaces
+  the current harness" — and "unlike most prior work, we evaluate the
+  final harness on held-out tasks" (seven models, 100 tasks across
+  Terminal, Environment Learning, Software Engineering, and Science;
+  RSI lift = "the final harness's held-out score minus the initial
+  harness's held-out score"). "Claude Opus 5 achieves an RSI lift of
+  +8.33 percentage points (pp) across all held-out tasks. However, for
+  GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves
+  on Science training tasks but loses 8.33 pp on held-out tasks, and
+  cross-domain transfer varies across source-target pairs."
+- **Applies to us?** Yes — this note's central question moved from prompt
+  to harness and scaled to a benchmark: revisions selected on training
+  tasks, transfer read on held-out tasks, and the outcome is
+  model-dependent — one frontier model's self-revisions transfer,
+  another's are train-positive/held-out-negative, i.e. the exp10/exp021
+  failure shape appearing as a boundary condition (which model, which
+  gate), not a constant. Weights stay fixed, so the loop is
+  constraint-legal. It also instantiates PRISM's closing warning —
+  report the reliability of the chosen harness beside its lift — as
+  cross-model variance, and extends the selection-audit cross-model
+  non-replication warning (arXiv:2611.40858) from prompts to harnesses.
+  Boundaries: seven models with only two named (both frontier; no
+  small-model arm), a Pi harness rather than a 25-turn partial-credit
+  agent, held-out tasks within and across the benchmark's own domains
+  rather than a disjoint real benchmark, and no seed/CI detail in the
+  abstract. Fresh posting (2026-12-24).
+
+### Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177, 2026)
+
+- **Takeaway:** The verifier-side member the selection-audit cluster
+  lacked. In a controlled testbed, "coding agents rewrite their own
+  system prompt over four generations on a task stream in which half of
+  the problems carry a visible test that contradicts the specification";
+  the gate is either the visible tests or "a full, correct suite it
+  never sees." In a pre-registered replication with gpt-5.6-luna,
+  "prompts selected by the hidden suite violated the specification on
+  24.3 percentage points fewer problems than prompts selected by the
+  visible tests, in all five fresh seeds," and "when the optimizer and
+  the gate used labels from different verifiers, violations followed the
+  labels of the gate." Under every verifier the agent proposed a
+  prohibition against test-specific code; "the visible-test gate mostly
+  rejected it, since a prompt that stops fitting the wrong test loses
+  visible-test score," while deleting the prohibition "raised violations
+  to the level of visible-verifier prompts." Gate arithmetic: "a gate
+  with two or three correct tests per problem did about as well as the
+  hidden suite, and one wrong test in the full suite removed the
+  advantage." Honest caveats: "much of the overall improvement also
+  appears with shuffled labels," and two other models "show no clear
+  effect" (a third: 5.0 points, not significant). The audit: score "a
+  prompt with and without its prohibition" before deployment. Findings
+  of AAMAS 2027.
+- **Applies to us?** Yes — the mechanism-level account of why era-06's
+  selection failed and what a selection signal must survive: the gate's
+  labels, not the optimizer's intent, decide what survives, so a
+  validation signal whose tests mismatch the specification (our
+  synthetic val with ~zero negative assertions) rejects the generalizing
+  prompt — the one that stops fitting the val's idiosyncrasies loses
+  val score — and keeps specification-violating ones. Two direct
+  couplings: the one-wrong-test sensitivity prices the 712-assertion
+  audit before any prompt-selection reuse of eval labels, and the
+  ±prohibition audit is a cheap pre-deployment gate check in the
+  reward-hacking-legibility family (arXiv:2611.35282). The
+  shuffled-labels caveat is the invariance caution arXiv:2609.01615
+  formalized — part of the measured "improvement" is label-independent.
+  Boundaries: coding testbed with planted contradicting tests, frontier
+  optimizer models, single-author (but peer-reviewed, AAMAS 2027
+  Findings), no 25-turn agents, no partial credit.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1150,6 +1223,29 @@ budgets), real 100-task set held out as the transfer test throughout.
   dated residues hold: decomposed-feedback transfer single-source,
   prompt-opt-under-cap unstudied, 4B/25-turn unstated.
 
+- **Thirteenth pass (2026-12-28 afternoon): the beyond-prompts surface
+  gained its held-out benchmark, and the selection audits their
+  verifier-side member.** RSIBench (arXiv:2612.41450, full entry above)
+  puts the PRISM/AnchorOpt/PS-Harness surface under a transfer protocol
+  — harness self-revision with weights fixed, accepted on training-task
+  improvement, scored on held-out tasks — and finds the outcome
+  model-dependent: +8.33 pp held-out for one frontier model,
+  train-positive/held-out-negative for another, with cross-domain
+  variance. That converts era-06's negative transfer from anomaly to
+  boundary condition — the same protocol succeeds or fails by model and
+  gate quality, which is what the reopeners list already conditions on.
+  Rewriting Their Own Rules (arXiv:2612.36177, full entry above) names
+  the gate mechanism: violations follow the gate's labels, a gate
+  corrupted by specification-contradicting tests rejects the
+  generalizing prohibition, and one wrong test removes a correct gate's
+  advantage — pricing the assertion audit as a prerequisite for any
+  prompt-selection reuse of eval labels. The turn-cap residue gained
+  its second mechanism paper (arXiv:2612.35787, gap one-liner below):
+  repeated wrong answers in history are followed with form- and
+  order-dependent probability, and correcting/deleting them removes most
+  later errors where rejection instructions do little — the
+  failure-record rewrite surface again, now measured at up to 72B.
+
 ## Open questions / gaps (updated 2026-12-28)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1227,6 +1323,16 @@ budgets), real 100-task set held out as the transfer test throughout.
     sweep resolves to already-ingested or off-lens items, so
     held-out-transfer evidence remains single-source (2610.12601). The
     local per-assertion ablation on the real set remains the reopener.
+  - *2026-12-28 afternoon (thirteenth pass):* re-searched (the
+    phrase-anchored recency sweep showed nothing new; an abs:"system
+    prompt" vocabulary sweep surfaced two phrase-hidden candidates) —
+    held-out-transfer evidence for prompt/harness optimization now has
+    a second benchmark-scale source, but on the model axis rather than
+    the feedback-granularity axis: RSIBench (arXiv:2612.41450, full
+    entry above) finds harness-revision transfer model-dependent. The
+    decomposed-feedback transfer claim stays single-source (2610.12601);
+    the local per-assertion ablation on the real set remains the
+    reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1319,6 +1425,21 @@ budgets), real 100-task set held out as the transfer test throughout.
     optimization, VQA capability diagnosis, e-commerce
     generative-engine optimization); prompt optimization under a hard
     turn cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
+  - *2026-12-28 afternoon (thirteenth pass):* dated null on
+    prompt-opt-under-cap again — but the flailing cluster gained its
+    second mechanism paper: open-weight models up to 72B follow a
+    repeated wrong answer in history with form- and order-dependent
+    probability ("the same wrong content is followed far more as an
+    answer to the question than as a statement"; after four identical
+    wrong answers Qwen2.5 and Gemma-3 models of 7B and larger repeat at
+    ~0.9 or above, the larger Llama models do not), and "correcting or
+    deleting wrong answers removes most later errors; a user's
+    rejection does little against a repeated one" (arXiv:2612.35787) —
+    deletion and correction middleware over instruction, the same
+    boundary as Feedback-That-Backfires, measured on error-following
+    rather than call-repetition. Prompt optimization under a hard turn
+    cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
@@ -1610,3 +1731,35 @@ budgets), real 100-task set held out as the transfer test throughout.
   an audio-visual textual-interface APO study (arXiv:2610.20085,
   cs.AI/eess.AS). All other hits were already ingested or judged out in
   earlier passes.
+- Thirteenth pass (2026-12-28 afternoon): two new full entries verified
+  against their arXiv abstract pages (arXiv:2612.41450, submitted
+  2026-12-24, cs.CL, 62 authors, no venue listed; arXiv:2612.36177,
+  submitted 2026-12-22, cs.AI/cs.SE, single author, Findings of AAMAS
+  2027; all quotes from those pages). One inline gap citation verified
+  against its abstract page (arXiv:2612.35787, v1 2026-12-21, v2
+  2026-12-24, cs.CL/cs.LG, two authors, no venue listed). Web search
+  rate-limited (429) again, so the pass ran three arXiv API sweeps:
+  abs:"prompt optimization" sorted by submission date (newest hit still
+  arXiv:2612.39943, submitted 2026-12-23 — nothing new on the
+  phrase-anchored surface since the twelfth pass); a cat:cs.CL recency
+  check that surfaced the 2026-12-24 announcement batch and RSIBench;
+  and an abs:"system prompt" recency sweep that caught the two
+  phrase-hidden candidates (2612.36177, 2612.35787 — sweeps anchored on
+  "prompt optimization" cannot match their vocabulary). Abstract-verified
+  via the API feed and judged out: SkillWeave (arXiv:2612.41207 —
+  skill-library/knowledge-base evolution from conversational feedback
+  logs with no success oracle; a deployed-agent surface our
+  verifier-rewarded synthetic class lacks), the decision-model
+  judge-bias audit (arXiv:2612.41429 — biases of trained decision
+  models, evaluation-side; benchmarks-note territory, not
+  optimization), and the system-prompt sweep's off-lens hits (prompt
+  leakage protection 2612.32338, transcript checking 2612.37918,
+  dedicated memory writers 2612.37536, stale repository context
+  2612.33355, TwinEnv-Bench 2612.28863, the web-agent
+  helpful/harmless benchmark 2612.39754, and the security cluster).
+  The cs.CL announcement batch's remaining hits resolved to coding-agent
+  recovery, clarification timing (same ruling as arXiv:2611.18905), and
+  benchmark/user-interaction domains owned by other notes or off-lens.
+  Routing note: RSIBench is also an agent benchmark; the
+  benchmark-landscape pass may want its benchmark-side reading — the
+  optimization-transfer reading is registered here.
