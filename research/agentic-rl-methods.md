@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: private loop literature note
 ---
 
@@ -99,6 +99,19 @@ tool-use-training.md), PEARL and OMA (fresh-sweep finds), plus four compacts
 in the registry below. The CRR full text was read, closing the decision-point
 selection rule queue item (folded into its entry). The finds' relevance and the dated
 gap updates are in the gaps below.
+A fifteenth pass (2026-12-29 overnight) delivered the routed leads the 2026-12-28
+night tools pass left here — SLCA-GRPO (arXiv:2609.29050) and IAPO
+(arXiv:2608.24588), both fetched and verified at abstract level — and evaluated the
+candidate pair a prior attempt at this pass surfaced: TRACE self-guidance
+(arXiv:2612.14890, fetched and verified; its acronym collides with three registered
+TRACEs, flagged in the entry) and AF-OPD (arXiv:2612.33416, fetched and verified —
+registered in reward-design.md, which owns the abstention/restraint axis, alongside
+the routed counterfactual-database verifier-hardening find, arXiv:2611.34363). Three
+honest arXiv-API searches after the web-search backend rate-limited again (fresh
+GRPO postings, credit assignment × tool agents, reward hacking × verifiable rewards)
+added RICA (the sweeps' one new full entry) plus two compacts (KPop, DiPO) in the
+registry below. The step-credit × data-mix and averaging-axis re-searches are dated
+nulls; the updates are in the gaps below.
 
 ## Papers
 
@@ -1039,6 +1052,131 @@ gap updates are in the gaps below.
   own rollouts), PPO-based, search-agent domains, scale/LoRA unstated in the abstract;
   the critic regularization form needs the full text before any ruling.
 
+### SLCA-GRPO — Segment-Locked Credit Assignment for Tool-Calling RL ([arXiv:2609.29050](https://arxiv.org/abs/2609.29050), 2026) (new, overnight 2026-12-29; routed from tool-use-training.md)
+
+- **Takeaway:** Tool-calling rollouts interleave "structured tool invocations with
+  user-facing natural language summaries," and GRPO's indiscriminate broadcast of a
+  "homogeneous trajectory-level scalar advantage to all tokens" lets "gradient noise
+  from summary generation leak into tool-decision tokens, causing cross-segment
+  credit misattribution and brittle optimization." SLCA "decouples advantage
+  estimation at the structural segment level within a single group of rollouts,
+  without requiring additional rollouts from intermediate states" and — supported by
+  Hierarchical Rewards (HierR) — "routes execution advantages to tool tokens and
+  preference advantages to summary tokens, eliminating advantage contamination (the
+  dominant cross-segment credit misattribution channel) within each policy update,"
+  with a Schema-Guided LLM Simulator (SGLS) as training infrastructure. On a 7B
+  backbone it "accelerates convergence and outperforms standard GRPO, ToolPO, and
+  RLTR by +2.53 pp on in-domain evaluation, +1.36 pp on the Berkeley Function-Calling
+  Leaderboard (BFCL), and +9.15 pp on τ²-Bench under the same training budgets,
+  achieving higher accuracy with reduced tool redundancy and costs."
+- **Applies to us?** Applies — the segment-locked split is the published instance
+  this note's tool-token credit-geometry cluster (TACA's tool-token imbalance,
+  DelTA's formatting-token dilution, EGPO's centered action scores in
+  tool-use-training.md) diagnosed without: our rollouts are exactly heterogeneous
+  (tool-call JSON vs natural-language turns), so summary-turn gradient noise does
+  leak onto decision tokens under our uniform broadcast. Two design datapoints: the
+  split happens inside one rollout group (no branching, no extra rollouts — our
+  16-rollout groups unchanged), and the summary-token channel is routed a
+  *preference* advantage — its reward source is unspecified in the abstract and joins
+  the full-text queue (an LLM-judged preference component would be the standing
+  ruling family; an execution-scored one is clean). As magnitude routing it must
+  still clear the uniform-spreading control (arXiv:2609.02417) at matched
+  concentration. Caveats: 7B, parameterization unstated, SGLS simulator
+  infrastructure we do not need (our deterministic mock world), ten authors,
+  41 pages.
+
+### IAPO — Influence-Aware Policy Optimization for Credit Assignment in Multi-Turn Service Agents ([arXiv:2608.24588](https://arxiv.org/abs/2608.24588), 2026; rev. v3 2026-12-12) (new, overnight 2026-12-29; routed from tool-use-training.md)
+
+- **Takeaway:** "Relevant task information often unfolds over time rather than being
+  fully specified at the initial prompt" — users clarify or revise goals while tool
+  responses feed later decisions, so "a final reward alone cannot indicate which
+  actions contributed to resolving the task." Where recent methods use "comparative
+  evidence from other trajectories or resampled continuations, or on separately
+  constructed step-level learning signals," IAPO reads what the completed rollout
+  already records: each rollout becomes "a typed influence-dependency graph over
+  trainable agent actions, with user and tool observations serving as evidence," and
+  "support-use and failed-use structure" becomes routing weights that "redistribute
+  the same trajectory-level advantage." Qwen3-4B/8B "demonstrate superior performance
+  over multi-turn RL baselines across three service-agent benchmarks: τ²-Bench,
+  UserBench, and AgentChangeBench," with BFCL-v4 Multi-Turn confirming the gains "do
+  not compromise multi-turn function-calling performance."
+- **Applies to us?** Applies — the nearest published cousin of the #E087 gate's
+  assertion-state-diff marking: the graph is built from the trajectory's own recorded
+  evidence (no judge and no extra rollouts in the abstract's description), the
+  redistribution routes weights over the *same* trajectory-level advantage (the
+  RLPgR/TACE sign-preserving family rather than additive shaping), and its evidence
+  nodes are tool observations (our reads) and user turns (the carrier allusion
+  surface) — support-use vs failed-use routing is GCA's sub-outcome correction in
+  graph form, at our model class. Caveats: no headline numbers in the abstract,
+  service-agent benchmarks with simulated users rather than deterministic assertion
+  suites, parameterization/LoRA unstated, and the graph-construction procedure (edge
+  typing, whether an LLM pass builds it) is the full-text read before any transplant.
+
+### TRACE (self-guidance) — One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance ([arXiv:2612.14890](https://arxiv.org/abs/2612.14890), 2026; AAAI 2027) (new, overnight 2026-12-29)
+
+⚠️ Acronym collision, now four-way: this TRACE (trajectory shaping via in-context
+self-guidance) is unrelated to the turn-level-credit TRACE (arXiv:2607.13988, entry
+above), the capability-targeted-training TRACE (arXiv:2604.05336,
+synthetic-data-and-environments.md), and the contamination-effects TRACE
+(arXiv:2612.13256, benchmarks-and-eval-methodology.md) — cite by arXiv ID, never by
+acronym alone.
+
+- **Takeaway:** "When all rollouts for a prompt fail and receive the same reward,
+  GRPO assigns each trajectory zero relative advantage" — the all-fail dead zone.
+  TRACE's repair is rollout-side and teacher-free: on selected training trajectories
+  "the policy uses its own drafts to refine its actions, so TRACE needs no teacher or
+  reference solution," and "GRPO uses the reward from the completed trajectory to
+  train the policy only on the actions it took." The draft-refine loop shrinks the
+  all-fail share ("about 25% of prompts yielded only failed trajectories near step
+  150 under TRACE, compared with 40% under GRPO" in one FrozenLake run) and pays for
+  its own drafting time (+9.2 points validation after one hour, five seeds). At
+  evaluation "the agent acts directly in a single pass." Final success over GRPO:
+  +12.8 percentage points on FrozenLake, 7.5-12.5 across the four BFCL v4 splits,
+  and 12.5-15.0 across the three τ²-Bench domains.
+- **Applies to us?** Strongly — a constraint-clean all-fail repair in the never-pass
+  pool's exact shape: the policy's own drafts act as in-context guidance (the
+  NuRL/SAGE self-hint family the hint ruling granted), the drafts stay out of the
+  loss ("trains the policy only on the actions it took"), and the eval surface is
+  unchanged (single pass, no drafts). It de-zeroes all-fail groups by manufacturing
+  better rollouts rather than filtering, resampling, or replaying — a fifth operation
+  beside filter (DAPO), pre-generation selection (TSC), posterior banding (RIDGE),
+  and replayed own groups (POPO) — and our deterministic world runs it at zero
+  environment cost. τ²-Bench domains are our benchmark family. Caveats: the
+  draft-refine selection rule and loss accounting need the full text (what "selected
+  training trajectories" means; whether the final actions are on-policy
+  draft-conditioned), no partial-credit composite in any domain, scales unstated in
+  the abstract, two authors.
+
+### RICA — Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning ([arXiv:2612.42666](https://arxiv.org/abs/2612.42666), 2026) (new, overnight 2026-12-29)
+
+- **Takeaway:** On-policy self-distillation "provides denser feedback by rescoring
+  student actions under privileged context such as task skills," but "teacher
+  preference alone does not establish whether an action advanced the task." RICA
+  "learns from past outcomes when to trust local teacher-student signals":
+  "RetroBank fits a compact sequence model to recent successful and failed
+  trajectories," "forward-backward smoothing estimates turn-level credit" from a
+  completed trajectory and its outcome, and "CreditLens then measures each decision
+  token's influence on that same credit estimate through exact local posterior
+  reweighting"; the resulting weights "scale policy advantages while preserving their
+  sign, requiring no intermediate labels or extra rollouts." On ALFWorld, WebShop,
+  and SearchQA across Qwen3-4B and Qwen3-8B it "improves over GRPO and strong
+  self-distillation baselines, reaching 79.7% ALFWorld success (+11.5 points over
+  GRPO) and 88.2 WebShop Score at 8B," with 4B ablations showing "gains from outcome
+  calibration, terminal conditioning, and token weighting."
+- **Applies to us?** Partially — the outcome-gating idea is the piece this note's
+  privileged-signal entries lack (AgentOPSD, CrEST, iStar trust their teacher signal
+  everywhere; RICA learns *when* to trust it from realized outcomes — ADRS's
+  return-association gate, fitted to the policy's own bank instead of a teacher
+  gate), and the RetroBank + forward-backward smoothing estimator is a
+  sign-preserving, marking-free turn-credit route at our model class. But the core
+  signal is OPSD's privileged-context rescoring — the constraint-banned pole needing
+  the standing ruling — so as published it is not buildable here; the clean fragment
+  is the retrospective own-outcome bank and the outcome-conditioned trust gate,
+  which could gate any legal step-credit arm (DARS's annotation trust, SCPO's
+  sibling matching) without touching its signal. Caveats: privileged context is
+  teacher-shaped "task skills," binary-success domains, the RetroBank fitting
+  details and CreditLens reweighting join the full-text queue, nine authors.
+
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
 - **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
@@ -1905,6 +2043,43 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   exact base model. Off-lens domain (advertising/user-memory construction, SFT base,
   dense rewards); registered for the decoupling rule, not the domain.
 
+### Also ingested this pass (2026-12-29 overnight, compact — routed DiPO fragment + engine-mismatch sweep)
+
+- **KPop — Bounding Token Divergence to Unlock Stable Reinforcement Learning for
+  Large Language Models** (arXiv:[2612.42394](https://arxiv.org/abs/2612.42394),
+  2026) — The IcePop successor for the train–rollout engine mismatch REINFORCE-K
+  diagnoses ("separate inference and training engines that, despite sharing
+  identical weights, assign different token-level probabilities due to
+  floating-point non-determinism and stochastic expert routing"): analysis shows
+  "any constant ratio threshold over-masks low-probability tokens because the softmax
+  partition function attenuates perturbations for frequent tokens while leaving rare
+  tokens disproportionately vulnerable," so KPop "replaces the fixed ratio window
+  with a symmetric binary KL divergence criterion" that "naturally widens its
+  tolerance at low token probability and tightens it at high probability." Dense and
+  MoE math arms "retain significantly more rare-token gradient signal than existing
+  methods while improving both training stability and final evaluation accuracy."
+  **For the async cluster:** the heteroscedastic masking upgrade for our own
+  engine-mismatch dial — the collapse monitor (arXiv:2612.39594) watches the
+  train–rollout logprob mismatch train-side, and KPop prices the mask side: a fixed
+  ratio window taxes exactly the rare decision tokens that carry step-credit signal,
+  so any masking the async caps impose should be heteroscedastic, not constant.
+  Math domain; MoE-heavy.
+- **DiPO — Disentangled Perplexity Policy Optimization for Fine-grained
+  Exploration-Exploitation Trade-Off** (arXiv:[2604.13902](https://arxiv.org/abs/2604.13902),
+  2026; rev. v2 2026-12-12; routed by the 2026-12-28 night tools pass) —
+  Perplexity-keyed sample-space banding: "a perplexity space disentangling strategy
+  that divides the sample space into distinct exploration (high perplexity) and
+  exploitation (low perplexity) subspaces," with "bidirectional reward allocation
+  ... with a minimum impact on verification rewards"; evaluated on mathematical
+  reasoning and function calling (no numbers in the abstract). **For the
+  zero-variance cluster:** a fifth selection-side key beside pass rate (Tool-R1's
+  banding), predicted splits (TSC), posterior variance (RIDGE), and
+  uncertainty-consistency (arXiv:2601.22595) — perplexity is computable
+  pre-generation and maps onto our never-pass pool (high-perplexity,
+  exploration-subspace) vs mastered rows (low-perplexity, exploitation-subspace),
+  the #E090 scheduled-retest logic in a different key. Function-calling arm is the
+  domain neighbor; abstract-level only, v2 revision history unread.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -2117,6 +2292,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   outcome-multiplicity/objective-mass audit is a free config-level check on our
   row-materialized trainer that should run before the next pc-shaping readout is
   trusted.)*
+  *(Overnight 2026-12-29: the step-credit × data-mix re-search ran again — zero
+  arXiv hits on the exact query family, and the process-reward × data-mixture
+  sweep's only return is an MLLM perception paper (arXiv:2610.37471, off-lens) — so
+  the dated null stands and the s910 endpoint read stays the only incoming datapoint
+  on the isolation. The credit-assignment menu grew around the residual instead:
+  SLCA-GRPO (entry above) is the segment-locked tool-token routing instance, IAPO
+  the evidence-graph routing instance at Qwen3-4B, TRACE self-guidance the
+  rollout-side all-fail de-zeroing, and RICA the outcome-gated privileged pole —
+  none touches the LoRA × pc-anchor composition, which stays ours under live test.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2149,6 +2333,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   weight dial for any future averaging-axis literature watch. The literature claim
   is unchanged: same-run checkpoint averaging under verifiable rewards stays
   untested in print.)*
+  *(Overnight 2026-12-29: re-searched — "checkpoint averaging"+GRPO and "checkpoint
+  merging"+RL return zero arXiv hits again — the dated null stands; same-run
+  LoRA-checkpoint averaging under verifiable rewards stays untested in print, and
+  the local weight-curve reads belong to the sync passes.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -2234,6 +2422,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   pass's entries: GEMTA's manifold-geometry computation (how the reasoning-segment
   geometry is measured), PAC's value-space-smoothing critic form, OMA's accounting
   equations, and ECHO's judge rubric.)*
+  *(Overnight 2026-12-29: joining the queue — SLCA's hierarchical-reward source
+  (what scores the summary-token preference advantage), IAPO's graph-construction
+  procedure (edge typing, LLM involvement), TRACE's draft-refine selection rule and
+  loss accounting, and RICA's RetroBank fitting plus CreditLens reweighting.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -2280,4 +2472,20 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   textual-realization divergence second-order — revisit if response-text credit
   ever lands), and TSBPO (arXiv:2610.41697: tree-branch budget allocation +
   tree-aware step credit; ARPO/AEPO-adjacent, three-author v2 with corrected
-  claims).)*
+   claims).)*
+  *(Overnight 2026-12-29 additions: searched and left unregistered with routing
+  reasons — the frozen-LLM RL framework (arXiv:2612.31743: RL over prompts, memory,
+  retrieval, routing, and orchestration without weight access — harness-side
+  optimization, off the weight-space program, routes conceptually to the
+  prompt-optimization pass), SwitchPoint (arXiv:2612.44306: mid-training
+  strategy-switch decisions on Qwen3-0.6B GSM8K — pipeline-orchestration meta,
+  off-lens), the information-seeking post-training survey (arXiv:2611.14149 — a
+  capability map around six information-seeking behaviors, no method), global-to-
+  local summarization advantage redistribution (arXiv:2612.43805 — TACE's
+  factorization in an off-lens domain), and the small-LM multi-label RL null
+  (arXiv:2612.43771 — single-turn classification). FoFBench (arXiv:2612.40708:
+  unsafe goal-seeking when legitimate reward acquisition is blocked) routes to the
+  benchmarks pass, ACE (arXiv:2612.40227: code-execution-anchored self-evolving
+  problem generation) to the synthetic-data pass, and Sharpen-OPSD
+  (arXiv:2612.42559) / MemDist (arXiv:2612.44208) are OPSD-family members routed
+  to the distillation pass.)*
