@@ -206,6 +206,26 @@ training of pointer-following allusion-reading, breadth-retention
 coupling, recovery-at-our-scale — returned nothing again; dated nulls in
 the gaps. The note holds at 57.
 
+Ingestion pass 17 (2026-12-29, afternoon): +2 entries marked **(new)** —
+SecondChance (an error-recovery benchmark whose checkpoints come from agents'
+own failed attempts on τ²-bench, BFCL, and AppWorld, resumed under four
+assistance conditions with correction, completion, compliance, state
+preservation, durability, and cost scored separately — the recovery cluster's
+eval-side member) and When Local Progress Misleads (the premature-completion
+mechanism: local progress and successful-but-wrong-effect actions drive early
+completion claims through a steerable residual-stream direction, plus a
+reachability-judgment framework for tasks the available tools cannot
+complete). Three arXiv API search rounds (recent function/tool-calling
+listings; a breadth/diversity sweep; an implicit-constraint/underspecified/
+recovery round — the web-search backend rate-limited again) returned
+otherwise registered, cross-registered, or off-lens items; routing reasons in
+the gaps. Both new entries were verified against their arXiv abstract pages
+on 2026-12-29. The dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
+breadth-retention coupling, recovery-at-our-scale — returned nothing again
+(SecondChance is eval-side, not training); dated nulls in the gaps. The note
+holds at 59.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -1297,6 +1317,41 @@ the gaps. The note holds at 57.
   executor reads another. Their parse-once-then-normalize recommendation is the
   right shape for our reward pipeline.
 
+### SecondChance: Benchmarking Reliable Error Recovery in AI Agents (arXiv:2611.31586, 2026) (new)
+
+- **Takeaway:** "Existing recovery benchmarks mostly inject faults, involve no
+  user and score whether the task is eventually completed, so they cannot show
+  whether an agent undid its own silent error, told the user, or faced an
+  error that could not be fixed." SecondChance builds "an error checkpoint
+  dataset and evaluation harness" whose errors are natural — they "come from
+  agents' own task attempts in τ^2-bench, BFCL and AppWorld" — and resumes
+  different agents "from the same checkpoints under one of four conditions: no
+  assistance, an error notice, the error location, or repair guidance,"
+  measuring "error correction, task success, policy compliance, preservation
+  of environment state, repair durability and cost" (12 models, 5,760
+  continuations). Recovery is rare: "the best model completes only 16% of
+  recoveries unaided and 27% with repair guidance," and "correcting is not
+  recovering" — with repair guidance, Llama-3.3-70B "corrects 26% of τ^2
+  errors but completes none," and "40 of 84 successful AppWorld continuations
+  leave the error in place."
+- **Applies to us?** Directly, as the recovery cluster's eval-side complement.
+  (a) Natural-error checkpoints from the agents' own failed attempts are a
+  third error feed beside Bench2Robust's controlled injection and
+  Fission-GRPO's on-policy execution errors — and checkpoint-resume is exactly
+  what our deterministic mock world runs for free, so a local
+  SecondChance-style probe (resume from each failed turn, score correction,
+  completion, state preservation, and durability separately) prices recovery
+  behavior on existing traces without new training. (b) The
+  correcting-vs-recovering split is the sharpest published framing of the
+  empty-success misread: a continuation can complete the task while leaving
+  the error in place, so completion-only scoring mislabels unrecovered errors
+  as successes — external validation for scoring per-assertion state changes
+  over terminal pass. (c) The four assistance conditions (none / notice /
+  location / guidance) pre-package the dosage axis any recovery-dose or
+  hint-dose design must sweep. Caveats: eval-only, no training; 12 largely
+  frontier models, not a 4B RL policy; no partial-credit rewards; the
+  τ²/BFCL/AppWorld error mix may not transfer to finance mock-world failures.
+
 ### TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents (arXiv:2611.40947, 2026) (new)
 
 - **Takeaway:** "Penalizing search costs during training reduces call
@@ -1389,6 +1444,38 @@ the gaps. The note holds at 57.
   ruling as Anchored Feedback (scored against reference outcomes, never
   trained on reference traces). Backbones and LoRA-vs-full unstated in the
   abstract.
+
+### When Local Progress Misleads: Reachability Judgment and Premature Completion in Tool-Calling Language Models (arXiv:2612.17897, 2026) (new)
+
+- **Takeaway:** Asks "whether models can use interaction histories and context
+  to make reachability judgments when a task cannot be completed with the
+  available tools," with "a controlled framework for evaluating early
+  reachability judgments when required operations are missing or available
+  actions do not fulfill the user's goal." Finds that "local progress in
+  multi-step tool chains leads models to claim completion before the goal is
+  reached, and a successful action with the wrong effect does the same." A
+  completion direction estimated "in the residual stream from complete tool
+  chains alone" is "an intervenable link in feature space between local
+  success and early completion commitment": strengthening it "makes models
+  claim completion even when a missing step is in plain view," and suppressing
+  it "reduces premature claims in multi-step chains while leaving genuine
+  completion intact."
+- **Applies to us?** Directly, on the completion side of the restraint axis.
+  (a) The named mechanism — local progress plus a successful-but-wrong-effect
+  action driving premature completion claims — is the empty-success misread's
+  decision-side mechanism published: the call executed, the goal is unmet, and
+  the policy commits to done anyway; our per-assertion partial credit is the
+  scoring-side guard against exactly this, and the paper localizes where the
+  commitment forms. (b) The steering result is inference-time and training-free
+  (the same ruling class as T-Lens's withholding and ParamBench's reranking),
+  so a premature-completion probe over our turn-cap and early-answer traces is
+  a cheap eval-side diagnostic where hidden-state access exists at serving
+  time. (c) Reachability judgment — required operations missing, the task
+  cannot be completed — is Bench2Robust's abstain arm restated as a mechanism
+  question (detect infeasibility before acting), and its controlled framework
+  is a mock-world authoring pattern for infeasible twin tasks. Caveats: model
+  scale and backbone unstated in the abstract; diagnostic/steering study with
+  no RL training; no partial-credit multi-turn setting; full text unread.
 
 ### Active Tool Discovery and Retrieval for LLM Agents: From Relevance to Execution (arXiv:2612.22756, 2026) (new)
 
@@ -1707,6 +1794,12 @@ the gaps. The note holds at 57.
   token-level contrasts over paired states, cutting no-tool hallucination
   from 62.2% (outcome-only) to 56.1% on Qwen3-8B; the mirror direction (our
   breadth collapse) stays untrained in print.
+  *Update (pass 17):* the completion side now has its mechanism — local
+  progress and successful-but-wrong-effect actions drive premature completion
+  claims through a steerable residual-stream direction (arXiv:2612.17897,
+  full entry above): the empty-success misread's decision-side handle, and a
+  candidate terminal mechanism for our breadth loss (the episode ends before
+  other channels are tried) — untested, but probeable on existing traces.
 - **Eval noise is a documented field-wide property.** The ICML 2026
   effectiveness/efficiency paper independently reaches our protocol conclusions:
   single runs are unreliable, and the sensitivity sources are enumerable (seed,
@@ -1884,6 +1977,12 @@ the gaps. The note holds at 57.
   constraint-banned (frozen self-teacher, privileged context), so the
   adoptable fragments are environmental: inject silent drifts with known
   ground truth, and gate any recovery credit to drift-detected turns.
+  *Update (pass 17):* SecondChance (arXiv:2611.31586, full entry above) adds
+  the eval-side measurement layer — natural-error checkpoints resumed under
+  four assistance conditions, with correction, completion, state preservation,
+  and durability scored separately ("correcting is not recovering"; 40 of 84
+  successful continuations leave the error in place) — the recovery instrument
+  our per-assertion traces can replicate at zero training cost.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -2633,3 +2732,49 @@ the gaps. The note holds at 57.
   Cards (2612.27947), the cross-agent pass_X@k estimator (2611.08666), and
   TIO (2612.35696 — re-verified against its abstract page this pass; the
   routing from the architectures pass was redundant).
+
+- **Pass-17 remainder (2026-12-29, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (nearest
+  unchanged from pass 16: SPADER on the reward side in tool-use RL;
+  AOVO/SPaRK/DoF stay the conditioning/reward-side nearest); RL training of
+  pointer-following allusion-reading (ImpRIF/TTExplore remain nearest; Flag
+  or Proceed, arXiv:2612.18640, studies the escalation route an agent uses to
+  reach a human — harness design, not environment-side reading, and our loop
+  has no operator channel); any breadth mechanism tied to retention across
+  stage transitions; training-side interruption- or execution-error recovery
+  inside a partial-credit multi-turn agent at small scale (SecondChance,
+  arXiv:2611.31586, now a full entry above, is the new eval-side nearest —
+  natural-error checkpoints, correcting-vs-recovering split; Fission-GRPO
+  stays the nearest RL-native instance; TRIAL's model scales still unread).
+  Searched and left unregistered with routing reasons: MCP-Web
+  (arXiv:2612.19621 — JSON-vs-code and one-tool-vs-many interface comparison
+  at 42k-385k-token schema scale; our per-task schemas are small and fixed,
+  and Action-Space Shaping already registers the factoring-causality
+  result), State-Grouped Task Memory (arXiv:2612.16239 — checklist
+  state-grouping cuts rereads after history clearing; our episodes retain
+  history, and the repeat-after-failure repair cluster lives in
+  [prompt-optimization.md](prompt-optimization.md)), jina-decision-v1
+  (arXiv:2612.23866 — a closed-decision head model for guardrail and
+  tool-permission choices; the inference-time decoupling family is already
+  registered via IFFC and DM-Call in the pass-14/15 remainders), Healthcare
+  AI GYM (arXiv:2605.02943 — medical agentic RL documenting tool-use erosion
+  alongside length explosion, with a constraint-banned self-distillation
+  repair; the training-time tool-collapse datapoint is already carried by
+  Diversity Over Frequency), KV-Cheese (arXiv:2612.22802 — learned KV
+  eviction for long-horizon tool agents; the SpillKV class, architectures
+  pass), Less Is More (arXiv:2612.24511 — agent-runtime engineering
+  retrospective; off-lens), NavRSI (arXiv:2612.25663 — multi-objective
+  Pareto-frontier harness RSI; routes to the harness-optimization cluster in
+  [prompt-optimization.md](prompt-optimization.md) beside the registered
+  AnchorOpt), and Learning to Program Retrievals (arXiv:2610.24854 —
+  programmatic search-primitive composition with distillation-based program
+  mutation; retrieval-domain PTC, already covered at the paradigm level by
+  ProgAgent). Tool Marks (2612.43650), ALET (2612.39880), ALSW (2612.38889),
+  Same Agent, Different Conclusion (2612.34839), BRIT (2612.32892), Strategy
+  of Inquiry (2612.10285), Cooperation Bench (2612.15271), RUA-R1
+  (2612.41437), SpillKV (2612.24831), AnchorOpt (2612.25069), Locked at the
+  Entrance (2608.29188), BudgetMix (2611.06483), ECHO (2610.16027),
+  SYNTHAGENT (2601.22511), TRUST (2606.06976), Randomized Objectives
+  (2606.03962), and Depth Before Breadth (2611.24697) surfaced again and are
+  already registered, cross-registered, or routed with reasons in earlier
+  pass remainders — not re-added.
