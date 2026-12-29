@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: none
 ---
 
@@ -172,6 +172,21 @@ December MOPD cluster that earlier passes had deferred as "glm-qwen-recipes terr
 this pass claims the OPD-mechanics angle here (routing note in Verification notes) and
 answers the question in a dedicated section below. All nine landed; the ninth pass's dated
 opens stay open.*
+
+*Overnight pass 2026-12-29 (fifteenth pass on this note): eight further entries appended
+below the evening set, each marked (overnight) — same verification standard, abstract
+pages/feeds fetched this pass. Search priorities: the three routed leads first — OPHD
+[2612.08251, left by the tools pass with an explicit routing note], Sharpen-OPSD
+[2612.42559], and MemDist [2612.44208] [both routed by the 2026-12-29 overnight RL pass]
+— all three verified and landed; then fresh self-distillation / on-policy-distillation /
+warm-start × RL sweeps (the web-search bridge was rate-limited (429) again; arXiv API
+sweeps, the same fallback as the five prior passes). The December 26-28 stratum was
+productive beyond the routed leads: the advantage sign-vs-magnitude decomposition
+[2612.44503], the fork/lock supervision-source rule [2612.42611], the first 4B/LoRA OPSD
+training-dynamics study [2612.42562], the async advantage-freshness rule [2612.42984],
+and the merge-side module-composition fit [2612.44671]; the warm-start × RL sweep is a
+dated null (only already-registered or off-lens hits). The ninth pass's dated opens stay
+open.*
 
 ## Papers
 
@@ -2430,6 +2445,263 @@ opens stay open.*
   the self-distillation reality check [2610.19789]). Caveats: method list / domains /
   sizes unread (release pending); no partial-credit; TPU-side infrastructure.
 
+### OPHD: Off-Policy Hindsight Distillation (arXiv:2612.08251, 2026) (overnight)
+
+- **Takeaway:** OPD "requires a teacher trained in a separate run and a second set of
+  student rollouts, roughly doubling training cost"; OPHD instead "obtains a dense signal
+  within a single GRPO run. A teacher trains with GRPO as usual, while the student
+  generates no rollouts of its own and instead replays the teacher's batches in order,
+  with importance weighting to correct for the off-policy data. At fixed intervals, the
+  teacher checkpoint is frozen as a look-ahead teacher that has already trained on the
+  batches the student replays. This teacher scores every token with a bounded, normalized
+  advantage that can train the student on its own or shape the verifiable task reward
+  without reversing its sign." The multi-domain extension (MOPHD) runs "one online teacher
+  per domain": on Qwen3-8B across instruction following, search QA, and τ²-bench, MOPHD
+  improves mean accuracy "+3.2 points (9% relative) over GRPO and +2.0 points (5%
+  relative) over multi-teacher OPD, at 1.15x GRPO's training time versus 1.99x for MOPD";
+  single-teacher verifier-shaped OPHD "improves τ²-bench multi-turn tool use by +8.5
+  points (28% relative) over GRPO in mixed-domain training at 1.19x its cost." OPHD is "a
+  drop-in replacement for GRPO that requires no pre-trained teacher to get dense rewards."
+- **Applies to us?** Yes — direct for the OPD-3T design, on four axes. (a) The teacher is
+  a same-run GRPO twin — an own RL parent, so the dense signal is constraint-legal by the
+  amended ban with "no pre-trained teacher" anywhere in the loop. (b) The verifier-shaped
+  mode composes the family's sign-preservation law [GRSD 2607.28076; RLSD 2604.03128]
+  with a legal teacher signal — and it is the multi-turn arm: +8.5 τ²-bench multi-turn
+  tool use at Qwen3-8B is a direct counter-datapoint to the MOPD benchmark's "severe
+  degradation on multi-turn agentic tasks" warning [2612.36522], so multi-turn
+  instability is form-dependent, not intrinsic to dense signals. (c) MOPHD prices the
+  multi-teacher variant at 1.15x GRPO vs MOPD's 1.99x — removing the student-rollout set
+  is the cost lever OPD-3T's P(~+5) pricing must beat. (d) The look-ahead teacher is a
+  new mechanism in the family: distillation from a later-checkpoint own teacher that has
+  already seen the data the student replays — the off-policy state-alignment axis [PEAR
+  2602.01058] handled by importance weighting instead of student rollouts. Residual for
+  OPD-3T: our parents are already-frozen checkpoints, so the online-teacher variant means
+  training a live twin rather than reusing the parents. Caveats: Qwen3-8B with LoRA
+  unstated; τ²-bench binary success, not partial credit; single paper, no venue listed;
+  the compact in [tool-use-training.md](tool-use-training.md) cross-references this entry.
+
+### A Few Advantage Signs Can Make or Break On-Policy Distillation (arXiv:2612.44503, 2026) (overnight)
+
+- **Takeaway:** "Stronger teachers can yield worse OPD outcomes than weaker ones across
+  domains and model families," traced "to a few opposite advantage signs between the
+  teachers": "swapping only signs between the two teachers swaps their OPD outcomes," yet
+  "in most domains, the student still improves when we flip nearly half of the effective
+  teacher's signs at random." Conversely, "the student can retain nearly all of the OPD
+  gain when we keep only the signs at the 20% of positions with the largest advantage
+  magnitudes from effective teachers and flip the rest"; at these critical positions "the
+  two teachers often assign opposite advantage signs to the same token," and "replacing
+  the ineffective teacher's signs with those of the effective teacher only at critical
+  positions where they disagree closes nearly 90% of the OPD performance gap. Even simply
+  masking these updates with opposite signs can turn a drop in student performance into a
+  substantial gain with the same teacher." The reference problem — "identifying which
+  updates to mask remains difficult without a reference" — resolves via the student's own
+  history: "the student's own early reinforcement learning (RL) checkpoint provides a
+  useful reference, and starting OPD from it yields further gains when we mask updates
+  that oppose earlier RL at critical positions. Thus, what a student learns through early
+  RL can also guide how it learns from a stronger teacher in OPD."
+- **Applies to us?** Direct — the OPD-3T masking rulebook, published three days before
+  the design's evaluation window. (a) The sign-vs-magnitude decomposition is the
+  advantage-side twin of the gradient-norm concentration [2612.40441]: gains live in sign
+  decisions at high-magnitude positions, so a multi-teacher arm pre-registers a
+  position-level sign-agreement read (where do the parents disagree, and at what advantage
+  magnitude?) — computable from our own rollout data before any distillation run is
+  funded. (b) GMOPD's teacher-strengthening paradox [2612.32062] gets its mechanism: a
+  stronger teacher flips signs at critical positions, so OPD-3T parent choice is
+  sign-agreement at high-magnitude positions, not strength. (c) The own-early-RL-checkpoint
+  reference generalizes Merge-Guided MOPD's merge-as-reference guard [2612.28478]: start
+  the student from its own RL lineage and mask teacher updates that oppose it — the
+  negative-advantage erosion guard our champion-blend student needs exactly on families
+  where it already beats a parent. Caveats: teacher-based OPD (design intel, not recipe);
+  scales, domains, and parameterization unstated in the abstract; no agentic,
+  partial-credit, or LoRA evidence; no venue listed.
+
+### When to Use the Solution: Preserving Exploration in On-Policy Self-Distillation for Reasoning Models [FS-OPSD] (arXiv:2612.42611, 2026) (overnight)
+
+- **Takeaway:** Solution-conditioned OPSD supervision may not be appropriate "at every
+  reasoning state, particularly when model is still exploring competing continuations,"
+  and "uniformly applying such supervision can degrade performance in thinking mode."
+  Measurement: "solution conditioning frequently changes unprivileged self-teacher's
+  leading candidate at high-entropy fork states, whereas the leading candidate is usually
+  preserved at low-entropy lock states." FS-OPSD therefore "separates the decision of
+  when to use privileged supervision from how to shape supervision targets": source
+  selection applies "unprivileged self-teacher at forks and privileged self-teacher at
+  locks," plus target reshaping "to balance weights of selected source." Across five
+  thinking models and three math benchmarks: gains "in averaged avg@16 up to 8.26% over
+  vanilla OPSD and up to 2.36% over corresponding base models."
+- **Applies to us?** Yes — the privileged-context family's allocation axis gains its
+  uncertainty-conditioned member, beside SAFER's agreement-mass reallocation [2612.23791]
+  and PreSO's cross-problem recurrence [2612.14001]: privileged supervision is applied
+  where the policy is already committed (low-entropy locks) and withheld where it is still
+  exploring (high-entropy forks). Two consequences. (a) It confirms SCOUT-OPD's
+  teacher-unreliability localization [2612.21617] from the repair side: high-entropy
+  prefixes are exactly where privileged conditioning flips the leading candidate — so any
+  hint- or feedback-conditioned arm (#E081 family) inherits a pre-registration readout:
+  hint-induced leading-candidate flips at fork states are the exploration-inhibition
+  signature to watch, and EpiC's reflection-contrast duty [2612.40749] gains its
+  entropy-gated placement rule. (b) The fork/lock gate is computable from our own
+  persisted logprobs before any arm is funded — the cheapest allocation instrument in the
+  family. Caveats: single-turn math on thinking models; scales unstated; no agentic, LoRA,
+  or partial-credit evidence; no venue listed.
+
+### Pointwise KL Clipping and Late-Training Drift in On-Policy Self-Distillation (arXiv:2612.42562, 2026) (overnight)
+
+- **Takeaway:** "OPSD's gains are fragile: accuracy improves for about a hundred steps
+  and then falls." Training "Qwen3-1.7B and 4B with LoRA on competition math" yields two
+  load-bearing properties. First, "the published loss caps every term of its per-token KL
+  divergence. In our measurements the cap hits the teacher's preferred token at more than
+  a third of positions, and there it reverses the training signal: the student is pushed
+  away from that token. Yet replacing the cap's backward rule with one that keeps the
+  signal makes the student 5 to 7 points worse, so how the cap passes gradient matters."
+  Second, "as accuracy falls, the weights drift steadily in one direction instead of
+  oscillating, moving past a better point. A smaller learning rate chosen on held-out
+  problems largely avoids the decline and raises the final 1.7B score from 38.1 to 41.0;
+  at that rate, none of the interventions we test helps." Reporting audit: "Half of the
+  twelve recent papers we examined report the best checkpoint on the test set, which
+  hides the decline. We recommend reporting the final checkpoint at a learning rate
+  chosen on held-out data."
+- **Applies to us?** Yes — the middle-path family's first training-dynamics study at our
+  exact parameterization class (Qwen3-4B, LoRA, per-token KL to a conditioned
+  self-teacher), with four imports. (a) The ~100-step peak-then-decline is the
+  over-training degradation pattern [2612.17319, 2612.23791] now measured under LoRA —
+  any local dense-signal arm pre-registers peak-checkpoint capture, and the reporting
+  audit is published backing for our beats-final-checkpoint readouts [2609.36569,
+  2605.18852, benchmarks note]: test-set best-checkpoint reporting hides exactly this
+  decline. (b) The cap-reversal paradox is a loss-shape caution: the clipping cap
+  reverses the training signal at >1/3 of positions yet "fixing" it costs 5-7 points —
+  the cap is load-bearing stabilization, so loss-shape modifications need their own
+  ablation rather than porting (the TRSD heavy-tail flag's neighbor [2612.08430,
+  flagged not entered]). (c) The late-training drift — steady one-directional movement
+  past a better point — is the low-pass-filter drift mechanism [2601.04537,
+  lora-peft-for-rl.md] measured inside OPSD, with the held-out-chosen LR as the
+  published avoidance; couples to our lr 4e-5 and any dense-signal arm's LR sweep.
+  Caveats: single-author, single-turn competition math; no agentic, multi-turn, or
+  partial-credit evidence; no venue listed.
+
+### LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation (arXiv:2612.42984, 2026) (overnight)
+
+- **Takeaway:** "Asynchronous on-policy distillation removes the straggler waits of
+  training a student model on its own rollouts with teacher feedback, but stale rollouts
+  destabilize reverse-KL learning." Across "60 math runs and 64k-context multi-turn
+  agents using one teacher score per token," comparing "keeping the student probability
+  live inside the advantage against rebuilding rollout KV caches after weight updates":
+  "the advantage baseline, not the KV cache, governs stability. Blending the stale rollout
+  baseline (α=0) with the live trainer baseline (α=1) yields an exact gradient
+  decomposition: any α<1 repels the student from the sampling policy, while α>1 adds a
+  stabilizing anchor toward it. Off-policy drift drops 569× across α=1 on non-thinking
+  math (stabilizing by α=0.5 on thinking math), whereas stale baselines cause delayed
+  oscillation and heavy length truncation. Rebuilding KV caches gives no reliable gain at
+  α=1 and fails to prevent instability or truncation bloat at α=0. Retaining KV caches
+  with live baselines... matches synchronous distillation while running 2.19×–2.25×
+  faster on math and 6.06×–6.31× faster on 64k agents."
+- **Applies to us?** Partially — the OPD-side staleness rule for the async trainer any
+  local dense-signal arm would run on: keep the baseline live (α≥1) and do not pay for KV
+  rebuilds — the failure signatures (delayed oscillation, truncation bloat) join the
+  pre-registration stack beside the async collapse monitor [2612.39594,
+  agentic-rl-methods.md], and the α>1 stabilizing anchor is a config-level dial if
+  staleness ever bites. The 64k-context multi-turn agents in the eval set are the nearest
+  horizons-class datapoint in the family. Caveats: infrastructure-flavored teacher-score
+  mechanics; scales and model families unstated in the abstract; no partial-credit or
+  25-turn evidence; single paper, no venue listed.
+
+### ModuleFit: Preserving Module Composition in Model Merge (arXiv:2612.44671, 2026) (overnight)
+
+- **Takeaway:** "Existing merging methods still fall well short of the experts they
+  combine and remain less competitive than training-based integration such as
+  multi-teacher on-policy distillation (MOPD)." The finding: "the composition of modules
+  within each decoder layer is critical: resetting one projection of an expert to its
+  base weights barely changes its scores, whereas resetting a whole component causes a
+  huge drop." ModuleFit "merges layer by layer: it fits each linear projection in closed
+  form, then the attention and feed-forward components in turn, and finally the full
+  decoder block, using only a few hundred unlabeled prompts per expert. Merging six
+  Qwen3.5-9B experts, Modulefit reaches 98.9% of the experts' specialist average while
+  retaining 96.9% of the base model's general capability," with an open merging benchmark
+  (MergeBench-VL) released alongside.
+- **Applies to us?** Medium-high — the merge side of the consolidation channel gains its
+  ceiling datapoint, against the MOPD cluster's collapse numbers [2606.30406: Param-Merge
+  (average) 0.328 normalized] and our own dilution ladder (blend B 44% headroom capture
+  at two parents, 28% at three; M2's 64% exclusive-wins): module-composition-aware fitting
+  reaches 98.9% of the specialist average at Qwen3.5-9B, so the merge-vs-MOPD gap is a
+  method property, not a law — and #E091's untested third algorithm (DARE) now has a
+  fourth candidate beside it (the averaging cluster in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md) owns the recipe side; this entry
+  cross-references it). The one-projection-vs-whole-component asymmetry is also a
+  parity-gate upgrade: per-projection reset sensitivity is a finer instrument than the
+  per-module energy pre-flight for locating which merged components carry which parent's
+  wins. Caveats: SFT/specialist fine-tuned experts at 9B full-parameter, not RLVR LoRA
+  adapters; merging, not same-run checkpoint averaging; no verifiable-reward or agentic
+  evidence; no venue listed.
+
+### MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training (arXiv:2612.44208, 2026) (overnight)
+
+- **Takeaway:** Recursive agentic post-training that "internalizes the agent's own
+  experience into its weights autonomously, selectively, and efficiently": a frozen
+  parent "accumulates a memory bank and then serves as a memory-assisted teacher with
+  retrieved memories"; Selection retains "only advantage trajectories, i.e., teacher
+  trajectories on tasks where the teacher outperforms the parent"; Distillation removes
+  "retrieved memories... from these trajectories, and a memory-free student is trained on
+  them via offline supervised fine-tuning," replacing "the parent only if it passes
+  validation." Theory: the selection step "favors higher returns among valid teacher
+  trajectories" and clarifies "when a memory-free student can surpass its memory-assisted
+  teacher in the distillation step." Result: "MemDist consistently outperforms the
+  strongest baseline by 7.9-9.9 percentage points in average test success rate on
+  ALFWorld, WebShop, ScienceWorld, and AutomationBench with three Qwen3.5 models (9B,
+  27B, and 35B-A3B)," using "50-74% fewer total GPU-hours than GRPO and 61-76% fewer than
+  SEED."
+- **Applies to us?** Yes — the cluster's first AutomationBench datapoint at our model
+  family: a published Qwen3.5 agentic post-training result on our benchmark family, so
+  its GRPO-relative margins and cost ratios are external calibration for what the
+  banned pole buys there (the recipe is offline SFT on own memory-assisted trajectories —
+  HSL's form [2607.04235]; the design laws are not banned). (a) Advantage-trajectory
+  selection — distil only where the memory-assisted teacher beats the parent — is SPOD's
+  erosion guard [2610.25034] applied at the trajectory level, and it is the recursion-form
+  answer to our negative-advantage problem: a student that already beats a parent on a
+  family skips that family's trajectories entirely. (b) Memory-stripped training with
+  validation-gated replacement ("replaces the parent only if it passes validation") is
+  the deployment hygiene our champion-selection discipline mirrors, and the
+  surpass-your-memory-assisted-teacher theory is the internalization question [2612.10449,
+  flagged not entered] in recursion form. (c) The memory bank is external machinery at
+  teacher time only — the training-free-recursion/weights axis our replay arm measured
+  from the other side (#E089: 43.0 vs the blend's 46.83). Caveats: 9B-35B
+  full-parameter (not 4B/LoRA); binary success metrics; the SFT-form step means every
+  margin prices the banned pole, not the middle path, and faces the reality-check bar
+  [2610.19789]; single paper, no venue listed.
+
+### Sharpen-OPSD: Future-Mass-Guided On-Policy Self-Distillation from Sharpened Distributions (arXiv:2612.42559, 2026) (overnight)
+
+- **Takeaway:** "Raising the probabilities of complete responses under a frozen base
+  model to a power can improve reasoning without reference solutions, verifiers, or
+  external teachers"; on-policy power distillation "aims to reproduce this sharpened
+  distribution in a single autoregressive pass, removing the need for search at
+  inference." The block-boundary difficulty: a candidate block's exact probability depends
+  on "the sum of the powered probabilities of all valid continuations, which we call
+  future mass," and "ignoring this term can favor locally likely prefixes that are
+  difficult to extend and misweight the blocks used for distillation." The forward KL from
+  the sequence-level power distribution "decomposes exactly over block boundaries";
+  Sharpen-OPSD estimates the future-mass factor online "by short-horizon importance
+  sampling under the frozen base model," with the same estimate guiding "ancestor
+  selection and weights the student-generated blocks along surviving lineages." On 183
+  problems from five mathematics competitions it "achieves the highest mean pass@1 on all
+  three backbones, Qwen3-4B-Base, Qwen3-8B-Base, and Qwen2.5-Math-7B," improving "on the
+  base models by 10.69 to 11.75 percentage points and outperform[ing] both
+  verifier-supervised GRPO and OPPD without lookahead" (OPPD is not registered here; the
+  comparison is quoted, not evaluated).
+- **Applies to us?** Partially — the teacher-free pole's newest member: the teacher is
+  the frozen base under power reweighting (EpiC's frozen-self class [2612.40749]; no
+  references, no verifiers, no external model — constraint-clean by construction). Two
+  transferable pieces. (a) Future mass is a horizon-aware valuation — "will this prefix
+  extend to a valid continuation" — the same quantity SPLICE's continuation valuation and
+  PIVOT's pivot-step analysis operationalize [2611.34777, 2609.35303]: inside our
+  deterministic world, short-horizon continuation counts are a free branch-from-turn
+  readout for the never-pass pool, and "locally likely prefixes that are difficult to
+  extend" is the turn-level credit trap named at block level. (b) The amplification
+  account gains its purest objective: the teacher is by construction a sharpened version
+  of the base's own distribution — no new information enters — yet pass@1 rises 10.69-11.75
+  and beats verifier-supervised GRPO; the pass@k readout duty [2511.16231, 2612.33415]
+  applies before any sharpening-style signal is credited with learning. Caveats:
+  single-turn competition math on Base checkpoints (not post-trained, not LoRA); 183
+  problems; particle-parallel extension is rollout machinery our loop lacks; no agentic
+  or partial-credit evidence; no venue listed.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -2824,10 +3096,40 @@ opens stay open.*
   and the routed-beats-mixture fit measurement [2612.11322]. Teacher provenance shapes
   retention — RLVR-teacher students retain where SFT-teacher students lose [2610.25651] —
   and >95% recovery with no systematic forgetting is the multi-teacher expectation
-  [2612.13544]. Erosion is the live risk even single-teacher: per-token KL deletes
-  successful student modes the teacher disfavours [2610.25034]. The locally-novel cells —
-  discrete-mode same-domain parents, overlapping-state disagreement,
-  LoRA/GRPO/partial-credit at 4B — are decomposed in the Loop question section below.
+   [2612.13544]. Erosion is the live risk even single-teacher: per-token KL deletes
+   successful student modes the teacher disfavours [2610.25034]. The locally-novel cells —
+   discrete-mode same-domain parents, overlapping-state disagreement,
+   LoRA/GRPO/partial-credit at 4B — are decomposed in the Loop question section below.
+
+- **(2026-12-29 overnight pass) The OPD-mechanics menu filled in from the update side —
+  and the OPD-3T design laws are now publishable as a set.** OPHD [2612.08251] proves the
+  cost objection to dense signals is form-dependent: a same-run look-ahead RL teacher
+  scoring replayed batches needs no second rollout set (MOPHD 1.15x GRPO vs MOPD's
+  1.99x), and its verifier-shaped mode is the multi-turn arm (+8.5 τ²-bench at Qwen3-8B)
+  — the direct counter to the MOPD benchmark's multi-turn degradation warning
+  [2612.36522]. The advantage-signs decomposition [2612.44503] relocates the erosion
+  problem to sign decisions at high-magnitude positions: keep those signs and flip the
+  rest with near-full retention, and the student's own early-RL checkpoint is the masking
+  reference — Merge-Guided MOPD's guard [2612.28478] generalized and made free. FS-OPSD
+  [2612.42611] adds the when-rule (privileged supervision at low-entropy locks, withheld
+  at high-entropy forks); the KL-clipping study [2612.42562] adds the stability rules
+  (~100-step peak-then-decline under LoRA at Qwen3-4B; the clipping cap is load-bearing
+  even where it reverses the signal; held-out-chosen LR avoids the late drift) and the
+  reporting audit (test-set best-checkpoint reporting hides the decline); LiveOPD
+  [2612.42984] adds the staleness rule (live baselines, α≥1; KV rebuilds do not buy
+  stability). The consolidation channel's merge side raises its ceiling in the same
+  window: module-composition fitting reaches 98.9% of the specialist average at
+  Qwen3.5-9B [2612.44671], so the merge-vs-MOPD gap is a method property — the D1-vs-D2
+  portfolio race stays open with both channels improved. MemDist [2612.44208] prices the
+  banned pole on our benchmark family (AutomationBench, Qwen3.5 9B-35B, 7.9-9.9 points
+  over the strongest baseline at 50-74% fewer GPU-hours than GRPO) and contributes the
+  trajectory-level erosion guard: distil only where the teacher beats the parent.
+  Sharpen-OPSD [2612.42559] contributes the future-mass valuation (prefix quality is
+  continuation value — the branch-from-turn readout our deterministic world runs free)
+  and the amplification account's purest form: a power-sharpened base teacher with no new
+  information beats verifier-supervised GRPO, so the hard-band pass@k duty [2612.33415]
+  gates any sharpening-style credit. None of the eight is at
+  4B/LoRA/partial-credit/25-turn; every margin faces the reality-check bar [2610.19789].
 
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
@@ -2962,6 +3264,12 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    [2612.28478] runs MOPD at Qwen3-4B from a merged initialisation (single-turn domain
    specialists) — the exact 25-turn partial-credit ablation stays unpublished;
    exp048/exp030 remains the closest evidence.*
+   *One-line update (2026-12-29 overnight pass): OPHD [2612.08251] adds a
+   dense-signal-vs-GRPO comparison on τ²-bench multi-turn tool use at Qwen3-8B (+8.5,
+   verifier-shaped) and MemDist [2612.44208] adds an AutomationBench datapoint at
+   Qwen3.5 9B+ (SFT-form recursion, no RL-warm-start arm) — the exact 25-turn
+   partial-credit ablation stays unpublished; exp048/exp030 remains the closest
+   evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -3244,6 +3552,10 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   *One-line update (2026-12-28 midday pass): re-fetched this pass — still no HTML for v1
   and no v2 has appeared; the ten-method list, model sizes, and LoRA status stay unread,
   and the single-benchmark caveat stands.*
+  *One-line update (2026-12-29 overnight pass): re-fetched this pass — still v1 only
+  with no HTML (the abstract's "all eleven trained methods" reads as the ten methods
+  plus GRPO itself); the method list, model sizes, and LoRA status stay unread, and the
+  single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -3332,6 +3644,25 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   [2610.02781], GAPD [2605.29584]); the MoE × distillation × policy sweep surfaced only
   recipe reports and off-domain hits; the teacher-disagreement sweep's one on-lens find
   (SPOD [2610.25034]) was registered and the rest were off-lens or already registered.
+
+- *(2026-12-29 overnight pass, new)* Transfer unknowns on this pass's eight entries:
+  OPHD is Qwen3-8B with parameterization unstated and τ²-bench binary success; the
+  advantage-signs study leaves scales, domains, and LoRA unstated; FS-OPSD is single-turn
+  math on thinking models with scales unstated; the KL-clipping study is single-author
+  single-turn competition math at Qwen3-1.7B/4B LoRA; LiveOPD leaves scales and families
+  unstated; ModuleFit merges full-parameter SFT-style experts at 9B (not RLVR LoRA
+  adapters); MemDist is 9B-35B full-parameter with binary success metrics; Sharpen-OPSD
+  is single-turn math on Base checkpoints (183 problems, OPPD baseline unregistered).
+  None touches 4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged,
+  and the ninth pass's three opens stay open (the ablation, the identical-re-convergence
+  report, the reality-check full text).
+
+- *(2026-12-29 overnight pass, new)* Dated null: the warm-start × RL sweep surfaced only
+  already-registered papers (PATH-GRPO [2612.32529], CAFT [2610.19367], OPD Before RL
+  [2610.02781], GAPD [2605.29584]) and off-lens hits (SIEVE [2612.39601], GenEAES
+  [2612.33064], DStreamer [2612.04814], CasePlay [2610.24952], Abstract-CoT [2604.22709],
+  GeoSVG-RL [2605.25447], plus pre-2025 dialogue/translation hits) — no fresh
+  warm-start/erasure material in the stratum.
 
 ## Verification notes
 
@@ -3644,3 +3975,43 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   [2610.19789] (full text still blocked as of the midday re-fetch); the prior passes'
   off-lens exclusions re-surfaced unchanged (2612.39601, 2612.36752, 2612.36607, 2612.36593,
   2612.34548, 2612.34353, CueDuet [2612.36528], MP-OPD [2612.38821], MIND [2612.22303]).
+
+- Overnight pass 2026-12-29: all eight new entries verified against arXiv abstract
+  pages/feeds fetched this pass (2612.08251 v1, 2612.44503 v1, 2612.42611 v1, 2612.42562
+  v1, 2612.42984 v1, 2612.44671 v1, 2612.44208 v1, 2612.42559 v1); quotes are taken
+  directly from those pages/feeds; none lists a venue. The three routed leads: OPHD was
+  left by the tools pass with an explicit routing note (its compact stays in
+  [tool-use-training.md](tool-use-training.md) and cross-references this entry), and
+  Sharpen-OPSD [2612.42559] / MemDist [2612.44208] were routed by the 2026-12-29
+  overnight RL pass ([agentic-rl-methods.md](agentic-rl-methods.md)). The web-search
+  bridge was rate-limited (429) on the attempt; the searches ran as arXiv API sweeps
+  (self-distillation, all categories; on-policy distillation, all categories; warm-start
+  × RL × cs.CL), the same fallback as the five prior passes. The reality-check re-fetch
+  [2610.19789] is still v1 with no HTML. Surfaced via the sweeps, evaluated, and not
+  registered: CroTab [2612.43552, AAAI 2027 — cross-rendering self-distillation for table
+  reasoning; its content-surface binding/repair reading routes to the synthetic-data pass
+  (gap 3 owner; the depreciation 0/9 readout), and it is not a warm-start/RL-composition
+  paper]; MMHealAgent / When Tools Drift [2612.38997 — drift-gated context-contrastive
+  self-distillation for multimodal agents; tool-drift recovery routes to the tools pass];
+  GoodRUA [2612.44628 — robot-use agents; its zero-variance rollout-budget allocation and
+  corrective-OPD cold-start route to agentic-rl-methods]; ReDAPT [2612.44397 —
+  architecture conversion to looped transformers via SFT+OPD; off-lens: architecture
+  surgery with an SFT first stage]; RICA [2612.42666 — already registered by the
+  2026-12-29 overnight RL pass]; d3LLM-v2 [2612.44293 — diffusion LLM, off-architecture];
+  ShiftMind [2612.44685 — NMR chemistry]; TCR [2612.44457 — diffusion policies];
+  Duet-OPD [2612.42664 — VLM dual-teacher]; ForeRoute [2612.43259 — visual token
+  routing]; MF-OPD [2612.41128 — flow VLAs]; FlexVLMs [2612.40807 — streaming VLM];
+  Driving-OPD [2612.38396 — driving VLA]; CacheFlow [2612.38695 — diffusion];
+  MP-OPD/Raster-200k [2612.38821 — VLM, previously excluded]; ReferAnything [2612.42564 —
+  visual grounding]; HyperPrune [2612.42791 — visual token pruning]; Mochi 2 [2612.44398 —
+  robot world models]; OmniZPD [2612.36580 — omni-modal token compression]; P2C
+  [2612.36752 — streaming video, previously excluded]; RAWD [2612.36909 — driving VLAs];
+  Unlocking What MLLMs Already See [2612.42597 — VLM hallucination]; multi-objective
+  alignment self-distillation [2612.38087 — alignment/unlearning]; Hessian
+  self-distillation [2612.36853 — chemistry]; and OpenMapTrust [2612.40468 — geospatial].
+  The storage-precision paper [2612.39602] re-surfaced and stays flagged in the erasure
+  gap, not entered (SFT-domain). Checked and excluded as already registered or
+  cross-registered: PATH-GRPO [2612.32529], CAFT [2610.19367], OPD Before RL [2610.02781],
+  GAPD [2605.29584], HI-OPD [2612.37194], PREACT [2612.38783], the gradient analysis
+  [2612.40441 v2], the soft-prompt interference theory [2612.40580], VIVID [2612.38171],
+  and the prior passes' off-lens exclusions, which re-surfaced unchanged.
