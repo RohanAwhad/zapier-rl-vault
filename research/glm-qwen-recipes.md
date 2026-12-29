@@ -10,7 +10,7 @@ seed: private loop literature note
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
 benchmark (`limited_zapier` per-task named tools, 25 turns). Fully-RL constraint — no SFT,
 no distillation, no preference tuning; stronger models only author/validate/filter tasks.
-Best 47.67% (two-run nine-block; +11.3 gap to the 59.0% bar) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
+Best 49.06% (two-run nine-block; +9.94 gap to the 59.0% bar) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
 Pain points: 42/100 never-pass carrier tasks (deciding rule lives in a message the request
 only alludes to), restraint-vs-completion trade-off, epoch-timestamp decoding,
 zero-GRPO-variance deterministic failures, search-breadth collapse (channels tried

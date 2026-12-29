@@ -10,7 +10,7 @@ seed: none
 GLM-5.3-authored synthetic AutomationBench-style finance tool-agent tasks, evaluated on the
 real 100-task / 712-assertion benchmark (per-task named tool surfaces, 25 turns). No SFT, no
 distillation, no preference tuning — stronger models may only author/validate/filter tasks.
-Current best 47.67% pass (two-run nine-block; +11.3 gap to the 59.0% bar) vs GLM-5.3 reference 59.0% single-run / 56.9%
+Current best 49.06% pass (two-run nine-block; +9.94 gap to the 59.0% bar) vs GLM-5.3 reference 59.0% single-run / 56.9%
 nine-block. Pain points this topic speaks to: 42/100 never-pass "carrier" tasks,
 restraint-vs-completion trade-off, zero GRPO variance on deterministic single-check failures,
 search-breadth collapse (3.19 → 1.56 channels tried), entropy decay (0.46 → 0.31), eval noise

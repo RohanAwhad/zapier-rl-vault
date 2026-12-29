@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-29
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (morning sync; #E091 round 2 COMPLETE — the weight sweep brackets the peak: m4 0.6/0.4 two-run 47.56 inside single-read noise of M2, m5 0.8/0.2 46.56, m2b (B+scpo832 0.7/0.3) 46.33 → the scpo pairing direction CLOSED, m6 (B-heavy 3-way) 47.44 a 0.06 near-miss below the 47.5 r9c bar with the highest exclusive-wins capture 83% but the smallest aggregate amplification 13.8% — M2 47.67 stands, the weight axis is saturated at nine-block resolution, round 3 holds M2 and applies the 0.7/0.3 recipe to new parents as they land; exp090's s910 went STABLE 04:22 UTC but its confirmation eval died on an eval-lane collision — the isolation verdict did NOT land, exp093 routing still open; exp092 moved boxes: the 8-GPU training pool's placement broke for the workspace, so the carrier arm trains directly on the A100 eval box from s832 → s880, live, ETA ~11:00-15:00 UTC; no new best; register 89 entries unchanged; devlogs 5,749 → 5,764 lines)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (afternoon sync; #E090 VERDICT — the carrier arm SUPPORTED on every registered bar: exp092 s880 two-run 49.06 (r9f 49.56/0.810/99.3 — the highest read and lowest failed on record; r9c 48.56/0.804/102.7; +5.2*/+3.4* vs its s832 base) = THE NEW CHAMPION, superseding M2's 47.67; zero unpadded emissions on both nine-blocks — the value-fidelity channel fixed; R3 12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive; gap +9.94. #E087 PARTIAL — exp090 s910 r9f 41.1, +2.5 over its plain-GRPO sibling: the credit recovered ~half the mix's damage, both stage-9-mix arms below base, NOT adopted, SCPO banked as validated machinery; its re-fired r9c still finishing, exp093 routing open. #E092 champion-blend probes (exp092 0.7 ⊕ M2/B/s832 0.3) RUNNING — any r9f ≥ 50 takes the replicate; cycle 7 starts when they read; devlogs unchanged at 5,764 lines; register 89 → 90 entries)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -14,11 +14,36 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
 
 ## Baseline (as of 2026-12-29)
 
-- Current best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
+- Current best: **#E090 exp092 s880 — the carrier arm** (stage 10, 48 steps
+  from exp089 s832; fully RL): two-run **49.06%** — r9f 49.56% / 0.810 /
+  99.3 failed-of-712 (the highest read and lowest failed count on record),
+  r9c 48.56% / 0.804 / 102.7 — **the new champion** (+1.39 over M2's
+  47.67), task-level significant vs its base on both nine-blocks (pass
+  +5.2 [+2.1, +8.4]* / +3.4*, both rollout-level CIs excluding 0; pc
+  +0.028*; failed −16.8/−5.0), with **zero unpadded emissions on both
+  nine-blocks** — the value-fidelity channel FIXED. ALL registered guards
+  met: R3 12.96 ≥ 12.7 (breadth restored +3.66*), R1 6.00 ≥ 2.1
+  (enumeration tripled +3.22*), DATE decode 93.9% (+8.1 — the epoch-ladder
+  gains extended), cap 1%, exchange strongly positive (the first arm ever
+  to convert AND reduce failures simultaneously) — **SUPPORTED, the biggest
+  single-stage gain since stage 6 (+6.2)**: the cycle-6 design pattern
+  (scheduled zero-pad carriers + per-family stop-draw kill-switches +
+  short-run + the dose law) validated end-to-end. The compounding move is
+  live: **#E092 champion-blend probes RUNNING** — exp092 0.7 ⊕ {M2, blend
+  B, s832} 0.3, SVD r16, gates all pass (c3's 0.00151 recon the best on
+  record), the drift diagnostics spanning aligned (0.9996 row-space cosine
+  vs exp092's delta for the s832 pairing) vs divergent (0.978-0.979 for
+  the older lineage) parents; any r9f ≥ 50 takes the immediate replicate,
+  a diluting read (< 49.5) pauses the merge program and the training
+  program from the new champion leads; cycle 7 starts when the champion
+  blends read.
+- Previous best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
   0.3; SVD rank-16, zero training cost): two-run **47.67%** — r9f 48.67% /
   0.806 / 100.2 failed-of-712 (cap 1.3% — the fast lane; the highest single
-  read on record), r9c 46.67% / 0.800 / 103.9 — **the new champion** (+0.84
-  over blend B's 46.83), task-level significant on both nine-blocks (vs the
+  read on record at the time), r9c 46.67% / 0.800 / 103.9 — the champion
+  through the morning sync (+0.84 over blend B's 46.83; now the challenger
+  parent in the running #E092 probes), task-level significant on both
+  nine-blocks (vs the
   s650 base: pass +5.8*/+4.1*, pc +0.024*/+0.017*, failed −15.9*/−12.7*; vs
   s832 r9f: +4.33 [+2.09, +6.57]*), with the lowest failure counts on record
   and the first 2-way blend to beat BOTH parents' records (+2.22 vs B r9f,
@@ -64,7 +89,9 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   loses bank_fee_analysis 5→0); blend C (s650 + exp085) WEAK at 44.89 — the
   sibling pair re-expresses overlap. Averaging's ceiling: ~+4.1 of the ~17-pt
   oracle headroom.
-- Best single-lineage checkpoint: **exp089 s832** (the stage-9 retention arm's
+- **exp089 s832 — the carrier arm's base** (best single-lineage checkpoint
+  until its 48-step continuation exp092 s880 took the slot at 49.06): the
+  stage-9 retention arm's
   mid-stage peak — stage endpoint refuted, peak confirmed): two-run **~44.7%**
   (r9x 44.3% / 0.782 / 116.1; r9x2 45.1%) vs base exp085 s780's 44.0;
   dethroned exp083 s650 (stage 6, "K-v2": 42.7% / 0.787). The #E084 pilot
@@ -75,7 +102,7 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   Untrained base: 12.7% / 0.411.
 - References (same protocol): GLM-5.3 nine-block 56.9% / 0.839 (its single run was
   59.0% / 0.835); Claude Sonnet 5 (1 rollout) 30.0% / 0.713.
-- Gap: **+11.3 pts** to 59.0. Both nine-blocks must clear the bar, so the point
+- Gap: **+9.94 pts** to 59.0. Both nine-blocks must clear the bar, so the point
   estimate must reach ~61-62%.
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
@@ -704,3 +731,27 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   exp089 s832 → s880 — live with 256 inflight rollouts and all six stage-10
   sources loaded, ETA ~11:00-15:00 UTC. No new best — M2 47.67 holds; gap
   +11.3 unchanged. Register 89 entries; devlogs 5,764 lines.
+- **2026-12-29 (afternoon):** the carrier arm broke through — **#E090
+  exp092 s880 = the NEW CHAMPION at 49.06 two-run** (r9f 49.56/0.810/99.3 —
+  the highest read and lowest failed on record; r9c 48.56/0.804/102.7;
+  +5.2*/+3.4* vs its s832 base, both rollout-level CIs excluding 0):
+  SUPPORTED on every registered bar — zero unpadded emissions on both
+  nine-blocks (the value-fidelity channel fixed), R3 12.96 (breadth
+  restored +3.66*), R1 6.00 (enumeration tripled), DATE decode 93.9%
+  (+8.1), cap 1%, exchange strongly positive (the first arm to convert AND
+  reduce failures) — the biggest single-stage gain since stage 6; the
+  cycle-6 design pattern (carriers + kill-switches + short-run + the dose
+  law) validated end-to-end. **#E087 read PARTIAL:** exp090's s910 r9f
+  41.1 (−2.1 n.s. vs the base exp085 s780 but +2.5 over its plain-GRPO
+  sibling exp089 — the SCPO credit recovered ~half the mix's damage; prev9
+  held 0.968 vs 0.879, credit_limit 7/9 vs 2/9); both stage-9-mix arms fell
+  below the base, so the mix was the dominant problem; NOT adopted — the
+  algorithm is banked as validated machinery for a healthy mix; its
+  re-fired r9c was still finishing at sync, so exp093's conditional still
+  routes on the two-run. **#E092 (the champion blends) RUNNING:** exp092
+  0.7 ⊕ {M2, blend B, s832} 0.3 — any r9f ≥ 50 takes the replicate; a
+  diluting read (< 49.5) pauses the merge program. Cycle 7 (the OPD-3T /
+  ORTHOSPEC portfolio race) starts when the champion blends read.
+  Standings: **exp092 s880 49.06 > M2 47.67 > B 46.83 > family 46.28 >
+  s832 44.7 > exp085 44.0 > s650 42.7**; oracle 59.8; **gap +9.94**.
+  Register 89 → 90 entries (#E092); devlogs unchanged (5,764 lines).

@@ -7,7 +7,7 @@ last_ingested: 2026-12-29
 
 **Project lens:** LoRA-tune Qwen3.5-4B with online GRPO on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (per-task named tools, 25 turns), best 47.67% pass vs 59.0% reference (+11.3 gap). FULLY-RL:
+benchmark (per-task named tools, 25 turns), best 49.06% pass vs 59.0% reference (+9.94 gap). FULLY-RL:
 no SFT, no distillation, no preference tuning. Pain points: never-pass carrier tasks,
 restraint-vs-completion, timestamp decoding, zero-variance rollouts, search-breadth
 collapse, entropy decay, eval noise. Full lens in [README.md](README.md).

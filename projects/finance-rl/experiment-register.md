@@ -1,14 +1,14 @@
 ---
 last_edited: 2026-12-29
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (morning sync; #E091 round 2 complete — the weight sweep brackets the peak: m4 0.6/0.4 two-run 47.56 inside single-read noise of M2, m5 46.56, m2b (B+scpo832 0.7/0.3) 46.33 closes the scpo pairing direction, m6 (B-heavy 3-way) 47.44 a 0.06 near-miss below the 47.5 r9c bar — M2 47.67 stands as champion + family-blend base, weight axis saturated; exp090's s910 eval died on an eval-lane collision — verdict not landed, exp093 routing open; exp092 trains directly on the A100 eval box after the training pool's placement broke, live, ETA s880 ~11:00-15:00 UTC; entry count stays 89 — no new #E registrations; devlogs 5,749 → 5,764 lines)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (afternoon sync; #E090 VERDICT — the carrier arm SUPPORTED on every registered bar: exp092 s880 two-run 49.06 (r9f 49.56/0.810/99.3 — the highest read and lowest failed on record; r9c 48.56/0.804/102.7; +5.2*/+3.4* vs its s832 base) = THE NEW CHAMPION over M2's 47.67; zero unpadded on both nine-blocks, R3 12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive; #E087 PARTIAL — exp090 s910 r9f 41.1, +2.5 over its GRPO sibling, NOT adopted, SCPO banked, r9c re-fired and finishing, exp093 routing open; #E092 champion-blend probes pre-registered and RUNNING — entry count 89 → 90; devlogs unchanged at 5,764 lines)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E091 span 2026-10-03 → 2026-12-28
+from the private append-only register. Ids #E001–#E092 span 2026-10-03 → 2026-12-29
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 89 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
+there are 90 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -133,6 +133,7 @@ E required content, F required record. Eval protocol and decision rules:
 | #E089 | exp091 | RUNNING | MRPD PG-only own-trajectory replay from exp089 s832 (steps 833-880, 48 steps): one chronological, never-shuffled, variance-prioritized pass over STORED own-policy rollouts (exp085 s651-780 + exp089 s781-832 PEAK WINDOW only; s833-910 excluded per registration; exp090's window conditional on its s910 tree; 954 groups / 7,632 rollouts, uniform 8-trace chunks), PPO clip 0.2 on stored-vs-current per-token logprob ratios, GRPO advantages recomputed from stored rewards, NO KL/teacher — ruled legal (own-policy logs); bars: two-run vs best confirmed at launch (SUPPORTED ≥ +5 or failed ≤ −15; rl-CI decides), union capture ≥ 50%, clear 45.7 task-level resampled; guards: per-window clip-frac stop-draw > 0.35, prev-canary (fixed 128-row mastered sample) fire at −0.03, mid-stage nine-block at 50% | — (launched 2026-12-28 04:23 UTC; smoke passed — no generation, 2.2s/step, clip-frac 0.246/0.251, bank matches the dry run exactly) |
 | #E090 | exp092 | RUNNING (build) | The carrier arm from exp089 s832 (steps 833-880, 40-60 steps NOT 130 — the registered response to the last-78-steps damage; funded by the s832 confirm 44.7 ≥ ~44): zero-pad carrier rows SCHEDULED at ~10% so probe-solved rows are never dropped (the stage-9 failure mode was the re-band removing mastered rows), probe-failed rows at 2x multiplicity, f9body REMOVED, one at-bar surface construct at 6%, four late-gain target families at 17% (≥ 100 rows each); per-family stop-draw kill-switch (za > 0.30 OR reward > 0.90 from step 1), ≤ 4-epoch participation caps, prev10 canary; bars: two-run ≥ 44.7, exchange rate ≥ 1:1 (≥ +2 dev task-eq conversions, ≤ 1 pt band loss), padded-ID probe 0, late-gain holds, HARM-W; the SCPO sibling (exp093) gates on exp090's s910 tree (also −5 ⇒ no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes primary) | — (build in flight: re-band done, batch-8 authoring + probe waves live, mix locked, stop-draw patch validated) |
 | #E091 | merges (M1a/M1b/M2/M3) | RUNNING | Merge-exploration portfolio (the GPU-free direction, pre-registered under directive #3 as the high-priority race lane): round-1 r9f probes on champion blend B — M1a B+s832 uniform 0.5/0.5, M1b B+scpo832 uniform 0.5/0.5, M2 B+s832 B-weighted 0.7/0.3, M3 B+s832+scpo832 TIES-merge (sign-consensus + magnitude trim, a new mode in the averaging script); unexplored dimensions: weighted blends, 2-way pairings, merge ALGORITHM (naive SVD-average vs TIES vs DARE); any r9f ≥ 47.5 advances to r9c, > 48 triggers immediate r9c and becomes the family-blend base; ~4 CPU merges + 4 eval-lane hours, ZERO training GPU | — (round-1 probes in flight) |
+| #E092 | merges (C1/C2/C3) | RUNNING | Champion-blend probes — the #E091 round-3 compounding move applied to the new champion: exp092 s880 (0.7, the heavy parent) ⊕ {M2, blend B, exp089 s832} (0.3), all SVD rank-16; the drift diagnostics span the aligned-vs-divergent axis in one round (row-space cosine vs exp092's delta: 0.9996 for C3, nearly collinear, vs 0.978-0.979 for C1/C2, divergent lineages); gates all PASS and better than the #E091 family's (C3's 0.00151 recon the best on record); decision rules pre-registered: any blend r9f ≥ 50 → IMMEDIATE r9c (the >48 trigger extended against the 49.06 two-run champion), best blend becomes the family-blend base candidate; a diluting read (r9f < 49.5) says the champion's wins are self-contained — the merge program PAUSES and the training program (from the new champion) leads; CPU merges + sequential eval-lane nine-blocks, ZERO training GPU; padded-ID probe per blend (the champion's 0-unpadded property must survive) | — (probes in flight) |
 
 ## Experiment families
 
@@ -744,3 +745,34 @@ E required content, F required record. Eval protocol and decision rules:
   rollouts and all six stage-10 sources loaded, ETA ~11:00-15:00 UTC.
   devlogs.md 5,749 → 5,764 lines. Entry count stays 89; no new #E
   registrations.
+- **2026-12-29 (afternoon) — #E090 VERDICT: the carrier arm SUPPORTED on every
+  registered bar; exp092 s880 = THE NEW CHAMPION at 49.06 two-run.** r9f
+  49.56/0.810/99.3 failed (the highest read and lowest failed count on
+  record) + r9c 48.56/0.804/102.7; pass +5.2 [+2.1, +8.4]* / +3.4* vs the
+  base exp089 s832 (both rollout-level CIs exclude 0); pc +0.028*; failed
+  −16.8/−5.0. **Zero unpadded emissions on BOTH nine-blocks** — the
+  value-fidelity channel fixed; the registered guards: R3 12.96 ≥ 12.7
+  (breadth restored +3.66* vs the base's 9.29), R1 6.00 ≥ 2.1 (enumeration
+  tripled +3.22*), DATE decode 93.9% (+8.1), cap 1% (≤ 12-16%), exchange
+  strongly positive (the first arm to convert AND reduce failures) — the
+  biggest single-stage gain since stage 6; the cycle-6 design pattern
+  (scheduled carriers + kill-switches + short-run + the dose law) validated
+  end-to-end. The compounding move fires: exp092 s880 is the new blend
+  parent (0.7 champion / 0.3 challenger). **#E087 (SCPO) PARTIAL:** exp090
+  s910 r9f 41.1/0.779/114.4 — −2.1 n.s. vs the base exp085 s780 but +2.5
+  over its plain-GRPO sibling exp089 (38.6): the credit recovered ~half the
+  mix's damage (prev9 0.968 vs 0.879; credit_limit 7/9 vs 2/9; the
+  read-conditional protection boundary held to the endpoint); both
+  stage-9-mix arms below the base → the data was the dominant problem; NOT
+  adopted; the SCPO algorithm banked as validated machinery for a HEALTHY
+  mix (the cycle-7 OPD-3T / ORTHOSPEC arms may compose it). The r9c
+  replicate re-fired cleanly and was still finishing at sync — the two-run
+  sets the PARTIAL band and still routes the exp093 conditional (also −5 ⇒
+  no sibling; less ⇒ same-mix; flat+ ⇒ SCPO becomes primary). **#E092
+  pre-registered + RUNNING** (the champion blends: exp092 0.7 ⊕ M2 / blend
+  B / s832 0.3; ≥ 50 r9f takes the immediate replicate; < 49.5 dilution
+  read pauses the merge program). Standings: exp092 s880 49.06 > M2 47.67 >
+  B 46.83 > family 46.28 > s832 44.7 > exp085 44.0 > s650 42.7; oracle
+  59.8; **gap +9.94**. Cycle 7 (the portfolio race) starts when the
+  champion blends read. devlogs.md unchanged (5,764 lines). Entry count
+  89 → 90 (#E092).

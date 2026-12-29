@@ -222,6 +222,17 @@ usernames, or credentials. Sanitize before writing.
    test still rides exp090's credit variant. Averaging, meanwhile, moved the
    field: blend B 46.83 two-run SUPPORTED (new best) — the consolidation
    half of the fork is paying where the dose half is not.
+   *Update (2026-12-29 afternoon sync):* the first local decoupling datapoint
+   landed — the carrier arm (#E090) converted AND restored breadth
+   simultaneously: exp092 s880 two-run 49.06 (+5.2*/+3.4* over its s832
+   base) with R3 breadth 12.96 vs the base's 9.29 (+3.66*), enumeration R1
+   tripled to 6.00, cap 1%, and failing counts DOWN −16.8/−5.0 — the
+   exchange rate strongly positive for the first time (stage 7's zero-sum
+   ran 1:2.3 against). The dose-law design (only the at-bar surface
+   construct + scheduled zero-pad carriers + the anchor re-band, ≤ 4-epoch
+   caps, stop-draw kill-switches) is what separated it from the refuted
+   retention mix; whether the decoupling generalizes past one stage is the
+   open question cycle 7 inherits.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
@@ -343,6 +354,21 @@ usernames, or credentials. Sanitize before writing.
    exp092, un-queued by a broken training-pool placement (20+ zero-minute
    placement failures), now trains directly on the A100 eval box from s832
    → s880 (live; ETA ~11:00-15:00 UTC).
+   *Update (2026-12-29 afternoon sync):* both reads landed. (1) The isolation
+   read: exp090's s910 r9f **41.1% / 0.779 / 114.4** — −2.1 n.s. vs the
+   base exp085 s780, **+2.5 over its plain-GRPO sibling exp089 (38.6)**:
+   the SCPO credit recovered ~half the mix's damage (prev9 held 0.968 vs
+   0.879; credit_limit 7/9 vs 2/9; the read-conditional protection
+   boundary held to the endpoint), and both stage-9-mix arms sit below the
+   base — the data mix was the dominant problem. #E087 reads PARTIAL, NOT
+   adopted; the algorithm is banked as validated machinery for a healthy
+   mix (the cycle-7 arms may compose it). The re-fired r9c was still
+   finishing at sync — the two-run sets the PARTIAL band and still routes
+   the exp093 conditional (also −5 ⇒ no sibling; less ⇒ same-mix; flat+ ⇒
+   SCPO becomes primary). (2) The carrier sibling broke through: exp092
+   s880 = **49.06 two-run, the new champion** (see the zero-sum entry
+   above) — the strongest local evidence yet that the mix, not the credit,
+   was stage 9a's failure mode.
 
 ## 2026-12-28 — Two new directions from the human: multi-teacher on-policy distillation from RL parents, and orthogonal-subspace specialization
 - **Question:** (1) Has anyone distilled MULTIPLE RL-trained teachers into one student where each teacher holds a DISCRETE mode (not a continuous skill level) — does per-token KL to multiple teachers preserve the modes or average them away? What resolves teacher disagreement on the same state (routing? per-task gating? mixture-of-experts distillation)? (2) For orthogonal-subspace LoRA training (Sculpting Subspaces arXiv:2504.07097, O-LoRA arXiv:2310.14152, OSRM arXiv:2505.22934): has anyone used it for RL (GRPO/RLVR) rather than SFT — constraining the POLICY-GRADIENT updates to the orthogonal complement of a champion's used directions? Does the orthogonality constraint survive RL's advantage-weighted updates?

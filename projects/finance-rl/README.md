@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-29
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (morning sync; #E091 round 2 complete — the weight sweep brackets M2's peak: m4 0.6/0.4 two-run 47.56 inside noise, m5 46.56, m2b 46.33 closes the scpo pairing direction, m6 (B-heavy 3-way) 47.44 a 0.06 near-miss below the 47.5 r9c bar — M2 47.67 stands, weight axis saturated, round 3 holds M2 and applies 0.7/0.3 to new parents; exp090's s910 eval died on an eval-lane collision — verdict not landed, exp093 routing open; exp092 trains directly on the A100 eval box after the training pool's placement broke, ETA s880 ~11:00-15:00 UTC; no new best; devlogs 5,749 → 5,764; register 89 entries)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (afternoon sync; #E090 VERDICT — the carrier arm SUPPORTED on every registered bar: exp092 s880 two-run 49.06 (r9f 49.56/0.810/99.3 — the highest read and lowest failed on record; r9c 48.56/0.804/102.7; +5.2*/+3.4* vs its s832 base) = THE NEW CHAMPION over M2's 47.67; zero unpadded on both nine-blocks, R3 12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive; gap +9.94. #E087 PARTIAL — exp090 s910 r9f 41.1, +2.5 over its GRPO sibling, NOT adopted, SCPO banked; r9c re-fired and finishing, exp093 routing open. #E092 champion-blend probes (exp092 0.7 ⊕ M2/B/s832 0.3) RUNNING, ≥ 50 r9f takes the replicate; cycle 7 starts when they read; devlogs unchanged at 5,764; register 89 → 90)
 ---
 
 # finance-rl — current status
@@ -25,11 +25,35 @@ RL-trained checkpoints. Full contract, constraints, open questions:
 
 ## Status (2026-12-29)
 
-- **Current best — #E091 M2, the weighted blend** (champion blend B 0.7 ⊕
+- **Current best — #E090 exp092 s880, the carrier arm** (stage 10, 48 steps
+  from exp089 s832; fully RL): **two-run 49.06% pass** — r9f 49.56% /
+  0.810 / 99.3 failed-of-712 (the highest read and lowest failed count on
+  record), r9c 48.56% / 0.804 / 102.7 — **the new champion** (+1.39 over
+  M2's 47.67): task-level significant vs its base on both nine-blocks (pass
+  +5.2 [+2.1, +8.4]* / +3.4*, both rollout-level CIs excluding 0; pc
+  +0.028*; failed −16.8/−5.0), with **zero unpadded emissions on both
+  nine-blocks** — the value-fidelity channel s832 carried is FIXED. ALL
+  registered guards met: R3 12.96 ≥ 12.7 (breadth restored +3.66*), R1
+  6.00 ≥ 2.1 (enumeration tripled +3.22*), DATE decode 93.9% (+8.1 — the
+  epoch-ladder gains extended), cap 1% (≤ the 12-16% bar), exchange
+  strongly positive (the first arm ever to convert AND reduce failures
+  simultaneously) — **SUPPORTED, the biggest single-stage gain since stage
+  6 (+6.2)**: the cycle-6 design pattern (scheduled zero-pad carriers +
+  per-family stop-draw kill-switches + short-run + the dose law) is
+  validated end-to-end. The compounding move is live: **#E092
+  champion-blend probes RUNNING** — exp092 0.7 ⊕ {M2, blend B, s832} 0.3,
+  SVD r16, gates all pass (c3's 0.00151 recon the best on record), the
+  drift diagnostics spanning aligned (0.9996 row-space cosine vs exp092's
+  delta for the s832 pairing) vs divergent (0.978-0.979) parents; any r9f
+  ≥ 50 takes the immediate replicate, a diluting read (< 49.5) pauses the
+  merge program and the training program from the new champion leads;
+  cycle 7 starts when the champion blends read.
+- **Previous best — #E091 M2, the weighted blend** (champion blend B 0.7 ⊕
   exp089 s832 0.3, SVD rank-16; zero training cost): **two-run 47.67% pass** —
   r9f 48.67% / 0.806 / 100.2 failed-of-712 (cap 1.3%, the fast lane; the
-  highest single read on record), r9c 46.67% / 0.800 / 103.9 — **the new
-  champion** (+0.84 over blend B's 46.83): task-level significant on both
+  highest single read on record at the time), r9c 46.67% / 0.800 / 103.9 —
+  the champion through the morning sync (+0.84 over blend B's 46.83; now
+  the challenger parent in the running #E092 probes): task-level significant on both
   nine-blocks vs the s650 base (pass +5.8*/+4.1*, pc +0.024*/+0.017*, failed
   −15.9*/−12.7*) and vs s832 (+4.33 [+2.09, +6.57]* r9f), the lowest failure
   counts on record, the first 2-way blend to beat BOTH parents' records, and
@@ -70,7 +94,9 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   intercompany_invoice 7/9 beyond both parents; loses bank_fee_analysis 5→0).
   Blend C (s650 + exp085) WEAK at 44.89 — sibling-parent pairs re-express overlap
   instead of adding wins.
-- **Best single-lineage checkpoint — exp089 s832** (the stage-9 retention arm's
+- **exp089 s832 — the carrier arm's base** (best single-lineage checkpoint
+  until its 48-step continuation exp092 s880 took the slot at 49.06): the
+  stage-9 retention arm's
   mid-stage checkpoint, 52 steps into the stage from exp085 s780; LoRA r16,
   lr 4e-5, pc reward; fully RL): **two-run ~44.7% pass** — r9x 44.3% / 0.782 /
   116.1 failed-of-712, r9x2 45.1% — vs the base exp085 s780's 44.0 two-run
@@ -80,11 +106,12 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   two-run 38.8, late-phase collapse), so s832 is a checkpoint selection, not a
   stage verdict. Flag: s832 carries the value-fidelity seed (2/9 unpadded
   po_email emissions on the padded-ID probe; 0/72 on pre-stage-9 arms) —
-  instrumented as its own channel for #E090. The #E084 pilot blend A completed
+  instrumented as its own channel for #E090, and fixed there (0 unpadded
+  on both of exp092 s880's nine-blocks). The #E084 pilot blend A completed
   WEAK at two-run 45.1 (45.7 / 44.6 / 0.798 / 107.4) — a composable rider with
   a significantly better failed channel, not a base.
 - **Caveats:** all numbers are nine-block means on n=100 tasks (900 rollouts per run);
-  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+11.3 pts to
+  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+9.94 pts to
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. The
@@ -425,6 +452,33 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   on the A100 eval box (2 train + 2 infer GPUs, coexisting with the exp090
   evals) from exp089 s832 → s880 — live with 256 inflight rollouts and all
   six stage-10 sources loaded; ETA s880 ~11:00-15:00 UTC.
+- **Cycle 6 afternoon (2026-12-29, ~12:00-17:30 UTC reads) — the carrier arm
+  is the new champion.** #E090's verdict: exp092 s880 two-run **49.06**
+  (49.56 r9f / 0.810 / 99.3 failed — the highest read and lowest failed on
+  record; 48.56 r9c / 0.804 / 102.7) — SUPPORTED on every registered bar
+  (+5.2*/+3.4* vs the s832 base, both rollout-level CIs excluding 0; zero
+  unpadded emissions on both nine-blocks — the value-fidelity channel
+  fixed; R3 12.96 breadth restored, R1 6.00 enumeration tripled, DATE
+  decode 93.9%, cap 1%, exchange strongly positive — the first arm to
+  convert AND reduce failures; the biggest single-stage gain since stage
+  6, validating the cycle-6 design pattern end-to-end). **#E087 read
+  PARTIAL:** exp090's s910 r9f **41.1** (−2.1 n.s. vs the base exp085
+  s780; +2.5 over its plain-GRPO sibling exp089 — the credit recovered
+  ~half the mix's damage; prev9 0.968 vs 0.879, credit_limit 7/9 vs 2/9;
+  the read-conditional protection boundary held to the endpoint); both
+  stage-9-mix arms below the base → the data was the dominant problem;
+  NOT adopted — the SCPO algorithm is banked as validated machinery for a
+  healthy mix (the cycle-7 arms may compose it); its re-fired r9c was
+  still finishing at sync, and the two-run sets the PARTIAL band — the
+  exp093 conditional still routes on it. **#E092 pre-registered and
+  RUNNING** — the champion-blend probes (exp092 0.7 ⊕ M2 / blend B / s832
+  0.3, SVD r16; gates all pass, c3's 0.00151 recon the best on record;
+  drift diagnostics span aligned (0.9996) vs divergent (0.978-0.979)
+  lineages): any r9f ≥ 50 takes the immediate replicate; a diluting read
+  (< 49.5) says the champion's wins are self-contained — the merge
+  program pauses and the training program from the new champion leads.
+  Cycle 7 (the OPD-3T / ORTHOSPEC portfolio race) starts when the
+  champion blends read. Gap +9.94 to 59.0.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -446,7 +500,8 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp083 s650 | stage 6: K-v2 | 42.7% (42.9 / 42.6) | 0.787 | 115.0 / 116.6 |
 | exp089 s832 | stage-9 mid-stage peak (retention arm) — best single-lineage checkpoint | ~44.7% (44.3 / 45.1) | 0.782 / — | 116.1 / — |
 | exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot ("blend A") — WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
-| **blend B ⊕ s832 (0.7/0.3, B-weighted)** | **#E091 M2 — current best; weighted blend; family-blend base** | **47.67% (48.67 / 46.67)** | 0.806 / 0.800 | 100.2 / 103.9 |
+| **exp092 s880 (carrier arm)** | **#E090 — current best; stage-10 carrier arm from s832; the new blend parent** | **49.06% (49.56 / 48.56)** | 0.810 / 0.804 | 99.3 / 102.7 |
+| blend B ⊕ s832 (0.7/0.3, B-weighted) | #E091 M2 — previous best; the champion blend, now #E092's challenger parent | 47.67% (48.67 / 46.67) | 0.806 / 0.800 | 100.2 / 103.9 |
 | exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg) | #E084 extension ("blend B") — previous best; SUPPORTED; the base M2 builds on | 46.83% (46.44 / 47.22) | 0.795 / 0.797 | 107.6 / 106.4 |
 | blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — SUPPORTED vs s650; does NOT beat blend B | 46.28% (47.22 / 45.33) | 0.803 / 0.799 | 102.3 / 105.0 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
@@ -458,10 +513,13 @@ single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 5
 0.839). The merge rows carry their nine-blocks: blend A WEAK (45.7/44.6 → 45.1, a
 composable rider); blend B SUPPORTED (46.44/47.22 → 46.83); the #E088 3-way's
 two-run landed at 46.28 (47.22/45.33) — task-level significant over s650 but
-not over blend B; and #E091's weighted blend M2 took the champion slot at 47.67
-(48.67/46.67) — task-level significant over the s650 base on both nine-blocks.
-The 12.7% → 47.67% arc spans 2026-12-18 → 12-29; the last two steps are adapter
-averaging of fully-RL arms (uniform, then B-weighted), not training.
+not over blend B; #E091's weighted blend M2 took the champion slot at 47.67
+(48.67/46.67); and #E090's carrier arm took it at 49.06 (49.56/48.56 — the
+highest read and lowest failed on record; task-level significant over its
+s832 base on both nine-blocks). The 12.7% → 49.06% arc spans
+2026-12-18 → 12-29: staged RL to ~44.7, adapter averaging of fully-RL arms
+(uniform, then B-weighted) to 47.67, then a 48-step carrier-arm stage back
+above every blend.
 
 ## Established findings
 
@@ -629,6 +687,21 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   (the training pool's placement broke for the workspace), ETA s880
   ~11:00-15:00 UTC — its decision reads land Dec 29 evening. Gap +11.3 to
   59.0.
+- **Cycle 6 (2026-12-29, afternoon sync): the carrier arm is the new
+  champion.** #E090's verdict: exp092 s880 two-run **49.06** (49.56 r9f /
+  0.810 / 99.3 failed — the highest read and lowest failed on record;
+  48.56 r9c / 0.804 / 102.7) — SUPPORTED on every registered bar
+  (+5.2*/+3.4* vs the s832 base; zero unpadded on both nine-blocks; R3
+  12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive —
+  the first arm to convert AND reduce failures; the biggest single-stage
+  gain since stage 6). #E087 read PARTIAL (exp090's s910 r9f 41.1: −2.1
+  n.s. vs base, +2.5 over its GRPO sibling — the credit recovered ~half
+  the mix's damage; both stage-9-mix arms below base; NOT adopted, SCPO
+  banked; the re-fired r9c still finishing — exp093's conditional routes
+  on the two-run). **#E092 (the champion blends) RUNNING** — exp092 0.7 ⊕
+  {M2, blend B, s832} 0.3; any r9f ≥ 50 takes the replicate, a diluting
+  read (< 49.5) pauses the merge program. Cycle 7 (the OPD-3T / ORTHOSPEC
+  portfolio race) starts when the champion blends read. Gap +9.94 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

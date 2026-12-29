@@ -13,10 +13,10 @@ verdict judged against the project lens below. Ingestion protocol lives in the v
 
 LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (limited_zapier per-task named tools, 25 turns). Current best 47.67% pass
-(two-run nine-block, #E091 M2 — a B-weighted 0.7/0.3 average of the #E084-extension
-blend B and exp089 s832; blend B's uniform 46.83; best single-lineage checkpoint
-exp089 s832 ~44.7) vs
+benchmark (limited_zapier per-task named tools, 25 turns). Current best 49.06% pass
+(two-run nine-block; #E090 exp092 s880 — the stage-10 carrier-arm checkpoint
+trained from exp089 s832; the champion blend #E091 M2 47.67; blend B's uniform
+46.83) vs
 GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
 
 - **FULLY-RL constraint:** no SFT, no distillation, no preference tuning — stronger
@@ -990,7 +990,7 @@ release posts / repository documentation in
 ## Ranked gaps — what to ingest next
 
 Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B, which
-requires converting never-pass tasks (+11.3 pts to the bar, ~61-62% point estimate) —
+requires converting never-pass tasks (+9.94 pts to the bar, ~61-62% point estimate) —
 and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
@@ -1214,6 +1214,19 @@ sync), and 2026-12-28 (afternoon sync).
      normalization; simulated-user masking off our user-free loop). The
      step-credit × data-mix re-search is a dated null again; the re-fired s910
      read stays the only incoming isolation datapoint.
+     *Update (2026-12-29 afternoon sync — local read):* the re-fired isolation
+     read landed — exp090 s910 r9f **41.1 / 0.779 / 114.4** (−2.1 n.s. vs the
+     base exp085 s780; **+2.5 over its plain-GRPO sibling exp089's 38.6** —
+     the SCPO credit recovered ~half the mix's damage: prev9 held 0.968 vs
+     0.879, credit_limit 7/9 vs 2/9, and the read-conditional protection
+     boundary held to the endpoint). Both stage-9-mix arms sit below the
+     base, so the data mix was the dominant problem; #E087 reads PARTIAL,
+     NOT adopted, and the algorithm is banked as validated machinery for a
+     healthy mix (the cycle-7 arms may compose it). The r9c replicate
+     re-fired cleanly and was still finishing at sync — the two-run sets
+     the PARTIAL band and still routes the exp093 conditional, so the
+     step-credit × data-mix interaction keeps exactly one incoming
+     datapoint.
 2. **Breadth-vs-conversion decoupling inside a stage** (gates stage-8 design and the
    blocking-ask decision; routed to the
    [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) pass — stage/data-mix
@@ -1578,6 +1591,14 @@ sync), and 2026-12-28 (afternoon sync).
      grounding and moderation papers only, none date or timestamp decoding
      in tool outputs under RL. The fragmentation pre-check and the
      epoch-surface exposure frame stand unchanged.
+     *Update (2026-12-29 afternoon sync — local read):* the registered repair
+     read — #E090's carrier arm trained the value-fidelity channel back to
+     zero: exp092 s880 reads **0 unpadded emissions on BOTH nine-blocks**
+     (r9f 49.56 / r9c 48.56; the s832 2/9 seed did not express anywhere),
+     and DATE decode holds **93.9% (+8.1)** — the epoch-ladder gains
+     extended through the stage-10 mix. Both digit-format-fidelity surfaces
+     (dates + padded IDs) are now trained clean in one 48-step stage; the
+     fragmentation pre-check stays registered for any future surface.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -1886,6 +1907,18 @@ sync), and 2026-12-28 (afternoon sync).
      mechanics already registered, no AutomationBench-family eval
      (rationale in the note's gaps). Re-checks null: the Qwen3.5 text TR
      and Cascade-3 TR stay absent/pending.
+     *Update (2026-12-29 midday frontier-recipes pass, connective fold):*
+     benchmaxxing now has its published price on our exact benchmark family
+     — ZGCM-1.5-27B (arXiv:2612.09708, glm-qwen-recipes.md) constructs
+     training tasks from AutomationBench failures and reports 40.00 → 50.08
+     strict Pass@1 at 27B (SFT-family, so it prices the demonstration pole,
+     not the fully-RL family): benchmark-targeted gains cost >2× tool calls
+     on FrontierFinance (49.36 → 129.69) with context-exhaustion failures,
+     fall BELOW base on TerminalWorld and BankerToolBench (our eval class —
+     any benchmark-targeted gain needs the held-out finance readout beside
+     it), and its evaluator-shift ablation (single-suite specialist −12.87
+     below base after a rubric update; mixtures +8.6) is the strongest
+     published support yet for mixed task families over specialization.
 9. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
    (rank-1 trajectory evidence at Qwen3-4B); what is missing is effective-vs-nominal
    rank under GRPO spectral concentration, rank × LR sweeps under RL,
@@ -2141,6 +2174,24 @@ sync), and 2026-12-28 (afternoon sync).
      no RL/LoRA evidence; the linear-attention × RLVR and LoRA × GRPO
      re-sweeps returned only registered or off-lens entries (dated nulls),
      and the 25-turn/712-assertion readout stays ours.
+     *Update (2026-12-29 afternoon sync — local read):* the weight recipe
+     fired on a new parent and the champion slot moved back to a trained
+     checkpoint — #E090's exp092 s880 read two-run **49.06** (r9f 49.56 /
+     0.810 / 99.3 — the highest read and lowest failed on record; r9c
+     48.56 / 0.804 / 102.7; +5.2*/+3.4* vs its s832 base with both
+     rollout-level CIs excluding 0; zero unpadded emissions on both runs;
+     all registered guards met — R3 12.96 breadth restored, R1 6.00
+     enumeration tripled, exchange strongly positive). M2 (47.67) demotes
+     to the challenger parent, and #E092's champion-blend probes are
+     RUNNING with pre-registered rules: any r9f ≥ 50 takes the immediate
+     replicate; a diluting read (< 49.5) pauses the merge program and the
+     training program from the new champion leads. The C-sweep's drift
+     diagnostics span the aligned-vs-divergent axis in one round
+     (row-space cosine vs exp092's delta: 0.9996 for the s832 pairing,
+     0.978-0.979 for the older-lineage pairings) — the first round where
+     the weight recipe and the lineage-geometry axis are both measured.
+     DESA's untested refinements (retention floors, spectral
+     reallocation) carry to the new base.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -2217,6 +2268,22 @@ sync), and 2026-12-28 (afternoon sync).
     honest training null (the two rewards disagreed on only 5-7% of rollouts; one
     seed reverses signs) says the verifier-truth-gap screen must size the expected
     disagreement before paying for copies.
+    *Update (2026-12-29 afternoon sync):* two connective folds. (1) The
+    registered local read landed — exp092's endpoint met the 0-unpadded
+    bar on BOTH nine-blocks (the value-fidelity channel fixed end-to-end
+    by the scheduled carrier dose: failed census rows re-drawn at 2x
+    multiplicity, probe-solved rows never dropped), so the padded-ID probe
+    graduates from mid-training detection instrument to a standing
+    acceptance gate on every blend and checkpoint read. (2) SecondChance
+    (arXiv:2611.31586, tool-use-training.md) supplies the scoring-semantics
+    validation this gap's charter assumes: "correcting is not recovering" —
+    40 of 84 successful continuations leave the error in place, so
+    completion-only scoring mislabels unrecovered errors as successes, the
+    published external validation for scoring per-assertion state changes
+    (our dense pc reward) over terminal pass; its checkpoint-resume
+    protocol (four assistance conditions, correction/completion/state
+    preservation/durability scored separately) is a zero-training recovery
+    probe our deterministic mock world replicates from existing traces.
 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
