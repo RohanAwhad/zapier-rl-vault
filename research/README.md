@@ -96,7 +96,8 @@ synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the
 2026-12-27 overnight, morning, and evening passes, the 2026-12-28 pass, the
-2026-12-28 morning pass, the 2026-12-28 evening pass, and the 2026-12-29 pass.
+2026-12-28 morning pass, the 2026-12-28 evening pass, and the 2026-12-29 pass,
+and the 2026-12-29 morning pass.
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -183,10 +184,10 @@ papers one-line (seed + 2026-12-26 evening, 2026-12-27 morning, 2026-12-28
 overnight, 2026-12-28 midday, 2026-12-28 evening, and 2026-12-29 overnight
 passes),
 [synthetic-data-and-environments.md](synthetic-data-and-environments.md)
-carries ~91 further papers as compact entries (seed + 2026-12-24 evening pass +
+carries ~95 further papers as compact entries (seed + 2026-12-24 evening pass +
 2026-12-25 overnight, morning, and afternoon passes + 2026-12-26 overnight,
 morning, and evening passes + the 2026-12-27 overnight, morning, and evening
-passes + the 2026-12-28 pass + the 2026-12-28 morning and evening passes + the 2026-12-29 pass),
+passes + the 2026-12-28 pass + the 2026-12-28 morning and evening passes + the 2026-12-29 pass + the 2026-12-29 morning pass),
 [prompt-optimization.md](prompt-optimization.md) carries 9 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
