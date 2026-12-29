@@ -208,6 +208,25 @@ RIDE [2609.36484], ZPPO [2606.18216], SelfSCRIBE [2612.34439], and SparseOPD
 or off-lens hits). The ninth pass's dated opens stay open (the reality-check full text
 re-fetched this pass — still v1, no HTML).*
 
+*Evening pass 2026-12-29 (seventeenth pass on this note): thirteen further entries
+appended below the midday set, each marked (evening) — same verification standard,
+abstract pages fetched this pass. Search priorities: the two routed leads first —
+the marginal-value study's distillation half [2611.07639, routed by the midday
+methodology pass, which registered its protocol half in
+benchmarks-and-eval-methodology.md; this pass registers the SFT-vs-RL
+regime-routing verdict and the systematic-residuals mechanism here, cross-referenced
+not duplicated] and Agent Learning via Early Experience [2510.08558, routed by the
+evening synthetic-data pass: own-interaction-data supervision] — then the
+sixteenth pass's queue of eleven unfetched finds, fetched and registered in full:
+the vanishing-signals study [2610.11247], RetireOPD [2609.20784], the rollout-scorer
+gap paper [2610.28586], the critique-conditioned scorer [2610.13744], EDGE
+[2608.21946], ICSD [2608.14945], OmniOPD [2606.01476], Direct-OPD [2607.05394],
+NSD [2609.11699], the SDPO/OPSD audit [2610.18613], and the contrastive
+worse-teachers paper [2612.15491] — the queue is empty. One honest arXiv API sweep
+over fresh self-distillation/on-policy-distillation postings returned only
+already-registered or off-lens hits (dated null; the one pass@k-adjacent find is
+judged out in the gaps). The ninth pass's dated opens re-date below.*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -3019,6 +3038,413 @@ re-fetched this pass — still v1, no HTML).*
   signal — constraint-legal, and free for us as base-vs-adapter). Accepted to ICLR
   2027 per the comments field. Caveats: no multi-turn/partial-credit/LoRA evidence.
 
+### Measuring the Marginal Value of Verifier-Based RL Beyond Supervised Fine-Tuning (arXiv:2611.07639, 2026) (evening)
+
+- **Takeaway (distillation half; the protocol half is registered in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md) and not
+  duplicated here):** On gpu-train-debug — 1,877 deterministic diagnosis tasks
+  graded by "a programmatic verifier with partial credit, and calibrated so that a
+  mid-tier model scores in a 0.60 to 0.75 band" — the pre-registered marginal-value
+  read is that "SFT accounted for most of the available improvement, while
+  verifier-based RL produced only modest additional gains under distribution
+  shift": the pilot's "1,200 gold demonstrations nearly solved the benchmark (SFT
+  0.785 on the hard split), while 15 steps of GRPO from the base model did not move
+  it (0.314 vs 0.311 base)"; at the pre-registered 60-step scale, "no detectable
+  improvement in-distribution (+0.22 points, 95% CI [-0.06, +0.51])" beside "+0.33
+  points on a held-out OOD split, CI [+0.02, +0.68]". Mechanism: "The residual
+  errors SFT leaves are mostly systematic, identical across samples, which likely
+  reduces the within-group learning signal available to GRPO."
+- **Applies to us?** Yes — the SFT-vs-RL hinge's first same-study datapoint under a
+  partial-credit programmatic verifier (our reward class), and the regime-routing
+  rule it supports is demonstration-coverage: where a demonstration set nearly
+  solves the domain, the SFT stage captures most of the improvement and the RL
+  stage's in-distribution marginal value is null. Three imports. (a) For the
+  constraint: our never-pass pool sits in the opposite regime — no legal
+  demonstration set comes close to solving the carrier tasks (our own RL moved
+  12.7 → 49.06 where their base GRPO did not move at all), so their null does not
+  price our arm; any future constraint-relaxation argument must first show the pool
+  is demonstration-coverable, which is exactly what the amplification debate says
+  it is not [2504.13837]. (b) The systematic-residuals mechanism is a pre-registered
+  risk for OPD-3T's distillation-to-RL handoff: any init (distillation phase, blend,
+  or strong warm start) that leaves errors "identical across samples" manufactures
+  the zero-within-group-variance regime for the subsequent GRPO — measure
+  within-group outcome variance at the handoff, not only mean pass. (c) Their
+  cold-start arm confirming the pilot at the full horizon composes with the
+  protocol-half template (benchmarks note). Caveats: single-turn diagnosis tasks,
+  not multi-turn tool agents; unnamed mid-tier base; GRPO at one deliberately small
+  pre-registered scale, so the null is about that regime; gold demonstrations are
+  teacher tokens (constraint-banned as recipe); two-author v1.
+
+### Agent Learning via Early Experience (arXiv:2510.08558, 2025; v3 2026; ICML 2026) (evening)
+
+- **Takeaway:** Names the middle-ground paradigm between expert-SFT and RL:
+  "early experience: interaction data generated by the agent's own actions, where
+  the resulting future states serve as supervision without reward signals." Two
+  strategies: "implicit world modeling, which uses collected states to ground the
+  policy in environment dynamics," and self-reflection, where the agent "learns from
+  its suboptimal actions to improve reasoning and decision-making." Across "eight
+  diverse environments and multiple model families" both "consistently improve
+  effectiveness and out-of-domain generalization," and "in environments with
+  verifiable rewards, our results provide promising signals that early experience
+  offers a strong foundation for subsequent reinforcement learning, making it a
+  practical bridge between imitation learning and fully experience-driven agents."
+- **Applies to us?** Yes — the own-experience supervision paradigm registered as a
+  class: no teacher tokens, no demonstrations, supervision derived from the agent's
+  own action→state pairs. Three reads. (a) It is SELF's environmental-feedback
+  modeling [2610.11384] without the hindsight conditioning — next-state grounding
+  as the objective; the constraint ruling it needs is the self-trace-replay class
+  (supervised objectives on own interaction data), not a new ruling axis. (b) The
+  "strong foundation for subsequent reinforcement learning" finding is the erasure
+  bracket's first *experience-derived* warm-start claim: a warm start made of the
+  policy's own visited states (PEAR's alignment axis [2602.01058] made constructive)
+  is predicted to persist where exp048's off-policy content warm start was erased —
+  pre-registerable as the state-locality discriminator if a distillation phase ever
+  enters the pipeline. (c) The OOD-generalization gains are the axis our
+  synthetic→real transfer cares about. Caveats: "promising signals" is hedged;
+  model families/scales and the eight environments are unnamed in the abstract;
+  no partial-credit multi-turn tool-agent setting; the training is SFT-form on own
+  data, so the replay-as-supervision ruling governs adoption.
+
+### Weak-to-Strong Generalization via Direct On-Policy Distillation [Direct-OPD] (arXiv:2607.05394, 2026; v3 2026-12-27) (evening)
+
+- **Takeaway:** Weak-to-strong alternative to re-running RL on every new model:
+  "run RL on a smaller model where rollouts are cheaper, then reuse what that RL run
+  learned." "Directly distilling the post-RL weak teacher is not enough, because
+  the teacher's final policy mixes useful RL gains with the limitations of the
+  smaller model." Direct-OPD "compares the post-RL teacher with its own pre-RL
+  reference and treats their log-ratio as a dense implicit reward for the student" —
+  "the checkpoint pair tells us which actions RL made the weak model more or less
+  likely to take, and Direct-OPD applies that signal on the stronger student's own
+  on-policy states." It "boosts Qwen3-1.7B from 49.2% to 58.2% on AIME 2024 in just
+  4 hours on 8 A100 GPUs," "outperforms step-matched direct RL and enables the
+  sequential composition of multiple policy shifts," showing "RL outcomes can be
+  reused across model scales as implicit reward signals, not merely as final models
+  to imitate."
+- **Applies to us?** **Direct — the OPD-3T loss form published in its most
+  constraint-legal shape.** (a) The teacher signal is the parent's own RL-induced
+  shift (post-RL vs pre-RL log-ratio), which by construction excludes the parent's
+  base limitations; our pre-RL reference is the shared base every parent forked
+  from, so parent-vs-base log-ratio as a dense advantage on student states is the
+  same object as our LoRA deltas read in output space — RIDE's representation-space
+  residual [2609.36484] in log-ratio form, and Waypoint-OPD's policy-shift
+  distillation [2610.21601] without the waypoint gate (composable with it). (b)
+  "Sequential composition of multiple policy shifts" is multi-teacher OPD-3T in the
+  shift form: shifts compose rather than interfere, the empirical counterpoint the
+  pooled-KL interference theory [2612.40580] lacked — though their composition is
+  sequential (one shift, then the next), not parallel-on-one-state, so the
+  overlapping-state cell stays open. (c) Their direction is weak→strong; ours is
+  same-scale parent→student, the reachable-by-construction case [2612.11322].
+  Caveats: math reasoning; a cost argument (beats step-matched RL), not a
+  capability-boundary argument; no LoRA/partial-credit/agentic evidence; v3 read.
+
+### RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning (arXiv:2609.20784, 2026) (evening)
+
+- **Takeaway:** Two findings about agentic OPD: "privileged information alone does
+  not always make a teacher reliable, and the benefit of teacher supervision is
+  stage-dependent." RetireOPD "first optimizes a decoupled, skill-conditioned
+  teacher with environment rewards and then trains a skill-free student jointly
+  with RL and OPD," with "Adaptive Retirement: the student drops the teacher on its
+  own once their discrepancy stops shrinking and it reaches a target fraction of the
+  teacher's success rate, after which training proceeds with RL alone." Across
+  "Qwen2.5 models from 1.5B to 7B," it "improves ALFWorld success rate over RL
+  baseline by 14.1% to 18.8% and WebShop accuracy by 11.8% to 19.0%, and surpasses
+  its own skill-conditioned teacher in every setting."
+- **Applies to us?** Yes — OPD-3T's schedule law: the distillation weight should be
+  self-retiring on the student's own convergence signals (student-teacher
+  discrepancy stops shrinking; student reaches a target fraction of teacher
+  success), not a fixed mix. Composes with HI-OPD's dynamic imitation weight
+  [2612.37194], the withdrawal-schedule family [2612.30147, 2604.02268, 2609.37898],
+  and the ~100-step peak-then-decline stability result [2612.42562] — retirement is
+  the schedule-side answer to overshoot/erosion [2610.25034]: past the point where
+  parent signal helps, keeping it trains the student against its own winning modes.
+  "Stage-dependent benefit" also warns that a fixed-weight parent signal (our
+  blend-weight analog) has a use-by date in *training* space even where the merged
+  weights persist. For us the parents are already-frozen checkpoints, so the
+  decoupled-teacher-training half does not map; the retirement half does, per
+  family: retire a parent's signal on families where the student has caught up
+  (MemDist's advantage-trajectory selection [2612.44208] is the trajectory-level
+  form). Caveats: Qwen2.5 full-parameter at short horizons; binary success metrics;
+  no LoRA/partial-credit evidence; no venue listed.
+
+### OmniOPD: Logit-Free On-Policy Distillation via Speculative Verification (arXiv:2606.01476, 2026) (evening)
+
+- **Takeaway:** Standard OPD "requires direct access to the teacher's token-level
+  logits," and the token-level signal "is brittle, depending on a narrow overlap of
+  plausible next tokens between teacher and student, and prone to amplifying
+  degenerate patterns such as repetition loops." OmniOPD replaces it with "a
+  logit-free, chunk-level supervision signal": "Monte Carlo rollouts that
+  approximate the teacher's local preferences through a continuous semantic
+  similarity metric over multi-token chunks," concentrated "via a peak-entropy
+  scheduler that audits the student only at its high-uncertainty reasoning forks,"
+  with "a Dirichlet-Multinomial Bayesian prior and a base-model KL anchor" that
+  "bound the variance of discrete sampling and prevent policy collapse across
+  unaudited tokens." It surpasses standard OPD "by up to +28.64% on math," and with
+  black-box teachers "achieves an additional +9.54% relative on math over its
+  open-weight teacher counterpart, advancing the student past the performance of
+  self-exploratory RL."
+- **Applies to us?** Partially — the black-box-teacher half is constraint-banned
+  (external teachers), and our parents expose logits anyway; three mechanics
+  transfer. (a) The brittleness diagnosis localizes where any per-token parent KL
+  is noise: positions with narrow teacher-student next-token overlap — our
+  same-base parents maximize overlap (the reachable case [2612.11322]), so the
+  warning bites hardest for exactly the cross-family teachers the constraint
+  already bans. (b) The peak-entropy scheduler *contradicts* FS-OPSD's fork/lock
+  rule [2612.42611]: OmniOPD audits only at high-uncertainty forks; FS-OPSD
+  withholds privileged supervision at forks and applies it at locks. Both are
+  published; any selective-supervision arm must pre-register which side of the fork
+  it lands on — the disagreement is now a named design split, not an oversight.
+  (c) The base-model KL anchor across unaudited tokens is a config-level collapse
+  guard for any sparse-supervision design (pairs with LiveOPD's α>1 anchor
+  [2612.42984]). Caveats: math benchmarks; Monte Carlo rollout scoring is rollout
+  machinery our loop lacks; no LoRA/partial-credit/agentic evidence; no venue
+  listed; v2 read.
+
+### Capable Teacher, Myopic Scorer: Reward-Free Teacher Repair for Agentic On-Policy Distillation [R2S] (arXiv:2610.28586, 2026) (evening)
+
+- **Takeaway:** Names the "rollout-scorer gap" in agentic OPD: "the teacher rates
+  each token without seeing where the episode ends, so its scores let through the
+  safe, delaying moves that outcome-based RL would punish with zero reward, a
+  penalty agentic OPD lacks." Evidence: "From the states where the student departs
+  most from the teacher, the teacher's own takeovers still finish the task, yet the
+  student trained on its token scores keeps running out of turns." R2S repairs the
+  scorer before distillation: mine high-disagreement states from the untrained
+  student, run teacher takeovers from them, keep the states where "enough takeovers
+  pass a reward-free check such as consensus or an LLM judge," and fine-tune the
+  teacher to give its "takeover-informed scores on every assistant token from the
+  divergence turn onward, without the takeover in context." Across "three
+  environments, two teachers and four students," R2S wins "all twelve
+  teacher-student-environment cells, by 12.8 success points on average over the
+  best of them in each cell."
+- **Applies to us?** Yes — the sharpest published caution for OPD-3T's per-token-KL
+  loss form: parent token preferences are myopic about episode outcome, so they
+  reward safe delaying moves that our 25-turn outcome verifier punishes — the
+  turn-cap/soft-cap interaction (#E077) seen from the supervision side, and a
+  candidate mechanism for our f9 late-stage lengthening (delay-mode survival under
+  dense signal). The design fork it forces: per-token parent KL (MOPD's PG form
+  [2606.30406]) carries the rollout-scorer gap; verifier-shaped advantage (OPHD
+  [2612.08251]) does not, because the verifier sees the outcome — pre-register
+  which signal owns late-turn low-progress trajectories. The repair is teacher-side
+  fine-tuning (our parents are frozen; not adoptable directly), but the readout is:
+  measure whether parent-favored tokens on turn-cap trajectories are delay-moves
+  the verifier fails. Caveats: two-author v1; environments/scales unnamed; the
+  repair-stage check uses an LLM judge (rubric-scoring ruling territory); no
+  LoRA/partial-credit evidence; no venue listed.
+
+### A Privileged Teacher That Only Scores Cannot Search: Critique-Conditioned On-Policy Self-Distillation for Reasoning (arXiv:2610.13744, 2026; FLLMPT workshop, NeurIPS 2026) (evening)
+
+- **Takeaway:** Tests whether OPSD's scoring signal "actually contains corrective
+  credit": using gold error spans in student rollouts, "the two signals consumed by
+  self-distillation objectives, the full-distribution KL and the token log-ratio,"
+  are tested "for two properties: whether they localize errors and whether they push
+  probability away from erroneous student tokens. They exhibit neither of these
+  properties nor can they reliably distinguish correct from incorrect rollouts
+  within the same problem." The failure is structural: "locating an error in a
+  reasoning trace is itself a search problem, while a scoring teacher is never
+  explicitly asked to perform that search. The same model, with the same privileged
+  information, localizes errors substantially better when allowed to generate a
+  critique." Critique-conditioned scoring "localizes errors, is corrective within
+  error spans, and shifts probability toward tokens that initiate backtracking such
+  as 'Wait', 'But', and 'Actually'"; the critique is also useful "in cold-start
+  GRPO, where it provides an advantage signal on prompts for which verifiable
+  rewards alone provide none."
+- **Applies to us?** Yes, three ways. (a) A mechanism-grade challenge to the
+  scoring-form entries in the OPD-3T menu: KL/log-ratio scoring does not localize
+  errors even under privileged information — scoring is not searching — so
+  per-token parent KL is predicted to carry non-corrective mass (this composes with
+  ICSD's measured 60.1% objective-opposed mass [2608.14945] and R2S's
+  rollout-scorer gap [2610.28586] into a three-paper diagnosis of the same
+  failure). (b) Critique-conditioning is HINT's diagnosis law [2606.11559] applied
+  to the scorer rather than the teacher context — the granted hint arm's OPSD
+  shape, and squarely the pending rubric/privileged-context ruling class (the
+  critique generator is the model itself). (c) The cold-start GRPO use — a
+  critique-derived advantage on prompts "for which verifiable rewards alone provide
+  none" — is a published zero-variance-group repair shape for our all-fail
+  families, ruling-pending like every privileged-context member. Caveats:
+  single-turn reasoning; workshop paper; no numbers in the abstract; no
+  agentic/LoRA/partial-credit evidence.
+
+### Trust Is Not Enough: Influence Calibration for On-Policy Self-Distillation in Agentic RL [ICSD] (arXiv:2608.14945, 2026; AAAI 2027) (evening)
+
+- **Takeaway:** In agentic OPSD, "existing methods allocate this supervision mainly
+  by teacher trust, but trust does not reveal whether emphasizing a token supports
+  the current policy objective. We call this the trust-utility mismatch." ICSD
+  "measures the first-order response of its importance-weighted RL surrogate
+  contribution to a teacher-directed output perturbation," with "batch-adaptive
+  calibration [that] converts this non-stationary signal into a bounded relative
+  score, falls back to SDAR when its direction is ambiguous, and exactly preserves
+  SDAR's composite auxiliary mass within each action turn" — "detached weights
+  [that] affect only the distillation loss and require no additional model pass."
+  Across ALFWorld, WebShop, and Search-QA under GRPO and GiGPO, two families,
+  1.5B-7B, it beats trust-only SDAR on all matched aggregate metrics ("at 7B, it
+  reaches 96.1% ALFWorld success and a 93.1 WebShop score"), and frozen-batch
+  analyses show it "reduces teacher-supported mass assigned to objective-opposed
+  tokens from 60.1% to 37.8% and raises cosine compatibility with the RL gradient
+  by 0.192."
+- **Applies to us?** Yes — the allocation axis's influence-based member: SAFER
+  reallocates away from teacher-policy-agreement positions [2612.23791]; E2L
+  screens candidate experience by gradient alignment [2611.32390]; ICSD weights
+  each supervised token by its measured first-order influence on the RL surrogate —
+  the same utility criterion made per-token, detached, and free of extra model
+  passes. The 60.1% number is the pre-registered readout any OPD-3T run carries:
+  what share of parent-supported mass is objective-opposed, computable on our own
+  traces before the run is funded. Composes with SDAR [2605.15155] as its declared
+  fallback. Caveats: short-horizon benchmarks; binary success metrics; the
+  influence measure assumes an RL surrogate is running beside the distillation loss
+  (our configuration); no LoRA/partial-credit evidence; AAAI 2027 per the comments
+  field.
+
+### Why On-Policy Distillation Sometimes Fails: Vanishing Learning Signals (arXiv:2610.11247, 2026) (evening)
+
+- **Takeaway:** Failure-mechanism study: "OPD with larger-scale teachers exhibits
+  early loss plateaus, with an average final loss reduction of 25.1% after 200
+  updates, compared with 96.2% for self-RL teachers, obtained by further
+  reinforcement learning (RL) training of the initial student." Training-log
+  diagnostics "associate these plateaus with an early decline in a gradient-based
+  learning-signal proxy while substantial loss remains." A "local recovery
+  guarantee for teachers sufficiently close to the initial student in a shared
+  parameterization under regularity conditions" offers "a conditional explanation
+  for the success of self-RL teachers." Across runs: "small relative parameter
+  changes (0.025-0.098%) and high similarity between the student's representations
+  before and after OPD (linear CKA >0.98 across layers)" — "limited representation
+  adaptation may contribute to learning-signal collapse, a hypothesis that remains
+  to be tested."
+- **Applies to us?** Yes — the teacher-choice law with a loss-dynamics account:
+  larger-scale teachers plateau (the learning signal vanishes early), self-RL
+  teachers — same-init, RL-trained, exactly our parents' class — keep reducing
+  loss; the recovery guarantee formalizes MOPD's same-origin stability requirement
+  [2606.30406] and the manifold-fit result [2612.11322] as a condition on
+  teacher-student proximity in a shared parameterization. Two diagnostics transfer
+  free: watch the gradient-based learning-signal proxy early (loss plateaus lag
+  behind it), and read representation movement (CKA >0.98 with tiny parameter
+  change couples to PR-OPD's invisible-advantage warning [2609.36642] from the
+  failure side — signal that moves nothing representational vanishes). Caveats:
+  50-page single-group paper; code/math domains; idealized continuous-time
+  analysis with the representation hypothesis self-flagged untested; no
+  agentic/LoRA/partial-credit evidence; no venue listed.
+
+### Does Self-Distillation Improve Reasoning? (arXiv:2610.18613, 2026) (evening)
+
+- **Takeaway:** Audits the two canonical methods: "We revisit two representative
+  methods, Self-Distillation Policy Optimization (SDPO) and On-Policy
+  Self-Distillation (OPSD), across code, science, tool use, and math reasoning
+  tasks. We find that their reported gains do not consistently generalize to unseen
+  problems and are largely explained by overfitting or transferring existing
+  reasoning behavior, rather than effectively using privileged information.
+  Moreover, self-distillation gradients show weak alignment with policy gradients
+  that directly optimize expected reward, questioning whether they provide an
+  effective direction for policy improvement." Across Qwen3 1.7B-14B and OLMo-3-7B:
+  "effectively leveraging privileged information to improve reasoning remains an
+  open challenge."
+- **Applies to us?** Yes — the counterweight audit for the constraint-legal
+  middle-path cluster, at our model family: where the reality check [2610.19789]
+  audited ten agentic self-distillation methods against GRPO on agent benchmarks,
+  this audits the two named primitives the cluster builds on (SDPO [2601.20802],
+  OPSD [2601.18734]) with E2L's gradient-alignment criterion [2611.32390]
+  and finds the alignment weak and the gains in-distribution-heavy. Three
+  consequences. (a) Any feedback-conditioned/privileged-context arm must report
+  held-out-problem gains beside in-distribution gains, and a gradient-alignment
+  read beside the margin. (b) The weak-alignment finding is further evidence for
+  the RL-backbone designs (GRSD/RLSD sign preservation [2607.28076, 2604.03128];
+  OPHD's verifier-shaped mode [2612.08251]) over pure-OPSD objectives. (c) For
+  OPD-3T the audited configuration differs — their teachers are privileged
+  self-copies, not RL parents — so the audit does not indict the D1 design, but its
+  instrument transfers wholesale. Caveats: single-group v1, 33 pages; tool use is
+  in the task set but single-turn; no LoRA/partial-credit evidence.
+
+### EDGE: Experience-Distillation for Guided Exploration in Agentic Reinforcement Learning (arXiv:2608.21946, 2026; EMNLP 2026 Main) (evening)
+
+- **Takeaway:** "Reusable exploration patterns embedded in interaction trajectories
+  are largely discarded after a single policy update," and inference-time
+  experience retrieval "appl[ies] experiences without accounting for the policy's
+  evolving capability and create[s] persistent dependencies on external retrieval."
+  EDGE "treats retrieved experiences as temporary training-time scaffolds and
+  progressively internalizes their benefits into the parametric policy": it
+  "partitions each rollout group into experience-conditioned and experience-free
+  trajectories to estimate and admit only positive marginal gains without extra
+  sampling, then distills the induced behavior into the base policy via a
+  reverse-KL objective on its own empirical support," with "a co-evolutionary
+  experience bank [that] further synthesizes guidance from emerging failure modes
+  and prunes obsolete entries as the policy evolves." Across embodied, web, and
+  search-QA tasks it "improves over strong RL baselines by up to 12.5 points and
+  remains effective without inference-time scaffolds or a proprietary reflector."
+- **Applies to us?** Yes — the experience-bank family's RL-composed internalization
+  member. (a) The in-group counterfactual gate — experience-conditioned vs
+  experience-free trajectories inside one GRPO group, "without extra sampling" — is
+  the cheapest published form of the counterfactual-lift gate [2612.21469,
+  HintTrees], transplantable to any #E081-family hint/experience arm at zero extra
+  rollouts (our deterministic world makes the contrast exact). (b)
+  Internalize-then-strip is VIVID's/CoCo-Alpha's eval-stripping hygiene
+  [2612.38171, 2612.23219] with the distillation step made explicit — a reverse-KL
+  objective on the policy's own empirical support, i.e. the OPSD ruling class. (c)
+  Bank pruning as the policy evolves instantiates COGENT's capability-mismatch law
+  [2612.30374] and answers the ReplayBank's obsolescence question (#E089's parked
+  reuse routes). "Without... a proprietary reflector" = self-side guidance
+  authoring. Caveats: embodied/web/search-QA; scales unstated; binary rewards; no
+  LoRA/partial-credit evidence.
+
+### Negative Self-Distillation: Learning to Reason by Avoiding Flaws [NSD] (arXiv:2609.11699, 2026) (evening)
+
+- **Takeaway:** Diagnosis: OPSD "can severely degrade the performance of LLMs on
+  complex reasoning tasks: By forcing the student to imitate an artificially
+  confident reasoning trace conditioned on privileged information, OPSD inadvertently
+  suppresses expressions of uncertainty and penalizes the exploratory, self-corrective
+  behaviors required to solve challenging problems." NSD inverts the objective: "the
+  model itself generate[s] a question-specific negative condition (eg, acting as a
+  'careless reasoner') and pushes the student's distribution away from this
+  self-generated negative teacher," with "a dynamic gating mechanism that
+  automatically identifies and isolates reasoning-critical tokens, ensuring gradient
+  updates target only behavioral flaws while preserving the model's linguistic
+  priors" (indiscriminate penalization of flawed-reasoning tokens "risks
+  catastrophically degrading the model's foundational language capabilities").
+  "NSD consistently outperforms OPSD and other label-free, self-bootstrapping
+  reinforcement learning (RL) baselines."
+- **Applies to us?** Partially — two imports. (a) The harm channel: OPSD suppresses
+  uncertainty expression and self-corrective behavior — the third named OPSD harm
+  beside thinking collapse [2612.17319] and search curtailment [2612.19153]; the
+  effort-matching pre-registration stack for any dense-signal arm gains an
+  uncertainty-expression readout (does conditioned confidence displace hedging on
+  the hard band?). (b) The negative pole: a self-generated, negatively-steered
+  teacher with token-gated divergence is constraint-clean (no gold answers, no
+  external model) and maps onto our all-fail families — diverge from the trace's
+  own failure mode, the diagnosis-shaped law inverted into an objective. Pairs with
+  the contrastive worse-teachers paper [2612.15491] as the negative-teacher family;
+  the token-gating against linguistic-prior damage is the reusable guard. Caveats:
+  single-turn reasoning; no numbers in the abstract; no agentic/LoRA/partial-credit
+  evidence; no venue listed.
+
+### Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers (arXiv:2612.15491, 2026) (evening)
+
+- **Takeaway:** Contrastive distillation "trains a student policy using a reward
+  defined by the log-probability gap between two teacher policies"; prior
+  approaches contrast "a task-specific, RL-trained teacher with a base policy."
+  This paper instead contrasts "a strong teacher with a negatively steered version
+  of itself, using a natural-language description encouraging undesirable
+  behaviors" — removing "the need for task-specific RL training." Findings:
+  "steering the negative teacher toward incorrect or non-rigorous reasoning
+  substantially improves the reward's training effectiveness, whereas positive
+  steering using privileged information or behavioral descriptions yields only
+  marginal gains"; "negative steering consistently achieves higher success rates
+  than positive steering." The design criterion: the Steering-Success Rate ("the
+  probability that a completion from the steered policy is preferred over (for
+  positive steering) or dispreferred to (for negative steering) one from the base
+  policy") tracks training effectiveness, and is "related to the converged student's
+  win rate over its KL-regularized reference policy under certain conditions."
+- **Applies to us?** Partially — design intel for the contrastive loss form. (a)
+  Our legal configuration inverts theirs: our strong pole IS a task-specific RL
+  teacher (the parents), so their headline move (steer the negative pole instead of
+  training the positive one) solves a problem we do not have. What transfers is the
+  reliability criterion: contrastive-reward effectiveness follows the negative
+  pole's steering success, i.e. the worse teacher's reliability is the design dial
+  (pairs with NSD's gated negative teacher [2609.11699] and EpiC's contrast
+  [2612.40749]). (b) The log-prob-gap-between-two-policies reward is an
+  alternative to per-token KL that is erosion-free by construction — the student is
+  pushed *away from* a steered failure mode rather than *toward* any teacher's
+  mode, so no parent's winning modes are eroded (the SPOD failure [2610.25034]
+  cannot arise); a parent-vs-steered-self contrast is constraint-clean (own models
+  only) and a candidate OPD-3T loss form. Caveats: "Work in progress" per the
+  comments field; math reasoning; KL-regularized-reference theory; no
+  agentic/LoRA/partial-credit evidence.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -3479,6 +3905,39 @@ re-fetched this pass — still v1, no HTML).*
   instrument. None of the ten is at 4B/LoRA/partial-credit/25-turn; every margin
   faces the reality-check bar [2610.19789].
 
+- **(2026-12-29 evening pass) The scoring half of the OPD-3T menu met a three-paper
+  diagnosis, the loss form gained its most legal shape, and the SFT-vs-RL hinge
+  gained a partial-credit-verifier datapoint.** Three entries converge on one
+  finding from different sides: the KL/log-ratio signals OPD consumes do not carry
+  corrective credit — they neither localize errors nor distinguish correct from
+  incorrect rollouts even under privileged information [2610.13744], 60.1% of
+  teacher-supported mass is objective-opposed [2608.14945], and per-token scores
+  let through the delay-moves outcome rewards would punish (the rollout-scorer gap)
+  [2610.28586] — scoring is not searching, so any per-token parent-KL arm
+  pre-registers an influence/alignment readout, and verifier-shaped advantage
+  [2612.08251] is the form that escapes the critique. Direct-OPD [2607.05394]
+  supplies the constraint-legal loss shape: the parent's own RL-shift
+  (post-RL vs pre-RL log-ratio) as a dense implicit reward on student states —
+  same object as our LoRA deltas in output space — with sequential shift
+  composition as the multi-parent form; RetireOPD [2609.20784] adds the schedule
+  law (self-retiring teacher signal), and the vanishing-signals study [2610.11247]
+  the teacher-choice law with a recovery guarantee for close, same-parameterization
+  teachers — our parents' class, in their favourable regime. On the hinge: the
+  marginal-value study [2611.07639] prices the banned pole under our exact reward
+  class (a programmatic partial-credit verifier) and routes by demonstration
+  coverage — where demos nearly solve the domain, SFT wins in-distribution and RL
+  adds only under shift — while its systematic-residuals mechanism warns that any
+  strong init (a distillation phase included) can manufacture the
+  zero-within-group-variance regime for the GRPO that follows. The counterweights:
+  the SDPO/OPSD audit [2610.18613] (gains in-distribution-heavy, gradients weakly
+  aligned with policy gradients at Qwen3 scale) and OmniOPD's published
+  contradiction of FS-OPSD on where selective supervision belongs (forks vs locks).
+  Early experience [2510.08558] names the own-interaction-state paradigm whose
+  "strong foundation for subsequent RL" is the erasure bracket's first
+  experience-derived persistence claim. None of the thirteen is at
+  4B/LoRA/partial-credit/25-turn; every margin faces the reality-check bar
+  [2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -3626,6 +4085,12 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    [2610.02179] — none runs the SFT-warm-start-vs-pure-RL ablation on a multi-turn
    partial-credit agent; the exact 25-turn ablation stays unpublished;
    exp048/exp030 remains the closest evidence.*
+   *One-line update (2026-12-29 evening pass): the marginal-value study [2611.07639]
+   is the nearest-yet neighbor on the reward-class axis — a pre-registered
+   SFT-vs-GRPO marginal-value comparison under a programmatic partial-credit
+   verifier (single-turn diagnosis tasks; SFT-dominant in-distribution, RL gains
+   only under shift) — but it is not multi-turn, so the exact 25-turn partial-credit
+   ablation stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -3791,6 +4256,11 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    neighbour — it re-initializes the student from the original weights each round and
    re-derives behaviour by OPD (inheritance without weight warm-start) — but the
    warm-start-vs-cold-start identical re-convergence itself stays unreported anywhere.*
+   *One-line update (2026-12-29 evening pass): the queue's eleven papers add no
+   init-swap or re-convergence report (Direct-OPD [2607.05394] transfers shifts
+   without weight warm-starts; early experience [2510.08558] claims persistence
+   qualitatively), so warm-start-vs-cold-start identical re-convergence stays
+   unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -3916,9 +4386,13 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   with no HTML (the abstract's "all eleven trained methods" reads as the ten methods
   plus GRPO itself); the method list, model sizes, and LoRA status stay unread, and the
   single-benchmark caveat stands.*
-  *One-line update (2026-12-29 midday pass): re-fetched this pass — still v1 with no
-  HTML (the direct HTML route 404s); the method list, model sizes, and LoRA status stay
-  unread, and the single-benchmark caveat stands.*
+   *One-line update (2026-12-29 midday pass): re-fetched this pass — still v1 with no
+   HTML (the direct HTML route 404s); the method list, model sizes, and LoRA status stay
+   unread, and the single-benchmark caveat stands.*
+   *One-line update (2026-12-29 evening pass): re-fetched this pass — still v1 with
+   no HTML; the abstract's "all eleven trained methods" phrasing is confirmed by the
+   re-fetch, but the method list, model sizes, and LoRA status stay unread, and the
+   single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -4058,12 +4532,51 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   weak-to-strong OPD [2607.05394], negative self-distillation [2609.11699], "Does
   self-distillation improve reasoning?" [2610.18613], and "Let's Fail Step by Step"
   [2612.15491, contrastive distillation with reliable worse teachers].
+  *Update (2026-12-29 evening pass): all eleven fetched, verified against their
+  arXiv abstract pages, and registered as full entries above — the queue is
+  empty.*
 
 - *(2026-12-29 midday pass, new)* Dated null: the warm-start × RL sweep surfaced only
   already-registered papers (PATH-GRPO [2612.32529], CAFT [2610.19367], PR-OPD
   [2609.36642], the multistage theory [2611.13276]) and off-lens hits (SIEVE
   [2612.39601], GenEAES [2612.33064], CasePlay [2610.24952], plus pre-2025 and
   non-LLM hits) — no fresh warm-start/erasure material in the stratum.
+
+- *(2026-12-29 evening pass, new)* Transfer unknowns on this pass's thirteen
+  entries: the marginal-value study [2611.07639] is single-turn diagnosis under a
+  pc verifier with an unnamed mid-tier base at one pre-registered GRPO scale;
+  early experience [2510.08558] leaves its eight environments, model families,
+  and scales unnamed in the abstract and trains SFT-form on own data; Direct-OPD
+  [2607.05394] is math-only with the direction weak→strong (not same-scale
+  siblings); RetireOPD [2609.20784] is Qwen2.5 full-parameter at short horizons
+  and trains its teacher with environment rewards (our parents are frozen);
+  OmniOPD [2606.01476] is math with banned black-box-teacher arms and Monte Carlo
+  rollout machinery; R2S [2610.28586] leaves environments/scales unnamed and
+  repairs a teacher we would keep frozen; the critique-conditioned scorer
+  [2610.13744] is a single-turn workshop paper; ICSD [2608.14945] is
+  short-horizon binary-reward under GRPO/GiGPO; the vanishing-signals study
+  [2610.11247] is a 50-page single-group code/math paper with its representation
+  hypothesis self-flagged untested; the SDPO/OPSD audit [2610.18613] is
+  single-turn across its four task families; EDGE [2608.21946] leaves scales
+  unstated with binary rewards; NSD [2609.11699] reports no numbers; the
+  contrastive worse-teachers paper [2612.15491] is "work in progress." None of
+  the thirteen touches 4B/LoRA/partial-credit/25-turn — the local replication
+  gap is unchanged, and the ninth pass's three opens stay open.
+
+- *(2026-12-29 evening pass, new)* Dated null: the one honest fresh-postings sweep
+  (arXiv API, self-distillation/on-policy-distillation, descending) returned only
+  already-registered papers (SparseOPD, ReAscent, ModuleFit, GoodRUA, the
+  advantage-signs study, MemDist, CroTab, LiveOPD, RICA, FS-OPSD, the KL-clipping
+  study) and off-lens hits (video embeddings, NMR chemistry, robot world models,
+  VLM hallucination, visual grounding, audiovisual generation, diffusion policies).
+  Judged out from the sweep: the Speed-Accuracy-Diversity trilemma [2612.41707 —
+  diffusion LMs; its "unregularized RL and entropy-penalized self-distillation
+  raise single-shot Pass@1 by pruning diversity" is the amplification account's
+  dLLM datapoint, off-architecture for us and carried in kind by the leash
+  [2507.14843], pass@k inversion (arXiv:2607.20543), and the OPD theory
+  [2612.33415]] and SVG-OPD [2612.42597 — VLM hallucination domain; its
+  self-verification-as-privileged-context shape is carried in kind by EpiC/HINT/
+  MinCPSD].
 
 ## Verification notes
 
@@ -4460,3 +4973,36 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   [2611.13276], the storage-precision paper [2612.39602], PIVOT [2609.35303], OPAL
   [2609.31947, lora-peft-for-rl.md], and OpenFrogNano [2612.14924,
   glm-qwen-recipes.md].
+
+- Evening pass 2026-12-29: all thirteen new entries verified against arXiv
+  abstract pages fetched this pass (2611.07639 v1, 2510.08558 v3, 2607.05394 v3,
+  2609.20784 v2, 2606.01476 v2, 2610.28586 v1, 2610.13744 v1, 2608.14945 v2,
+  2610.11247 v1, 2610.18613 v1, 2608.21946 v2, 2609.11699 v1, 2612.15491 v1);
+  quotes are taken directly from those pages. Venue claims: early experience is
+  "ICML 2026" per its comments field; ICSD is "Accepted at AAAI 2027" per its
+  comments field; EDGE is "Accepted to EMNLP 2026 (Main Conference)" per its
+  comments field; the critique-conditioned scorer is "Accepted as an oral at the
+  FLLMPT workshop, NeurIPS 2026" per its comments field; the contrastive
+  worse-teachers paper carries "Work in progress" in its comments field; none of
+  the other eight lists a venue. Routed-lead provenance: the marginal-value
+  study's distillation half was routed by the 2026-12-29 midday methodology pass
+  (its protocol half is the full entry in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md); this
+  pass fetched the same abstract independently and registers only the
+  regime-routing verdict and systematic-residuals mechanism, cross-referenced);
+  early experience [2510.08558] was routed by the 2026-12-29 evening
+  synthetic-data pass ("distillation-pass territory; left unregistered here").
+  The eleven queue entries were fetched from their arXiv pages in three batches.
+  The reality-check re-fetch [2610.19789] is still v1 with no HTML. The one
+  honest sweep ran against the arXiv API (self-distillation/on-policy
+  distillation, descending, top-25); its judged-out items are logged in the gaps.
+  Checked and excluded as already registered or cross-registered: RICA
+  [2612.42666, agentic-rl-methods], GoodRUA [2612.44628, agentic-rl-methods],
+  MemDist [2612.44208], Sharpen-OPSD [2612.42559], FS-OPSD [2612.42611], the
+  KL-clipping study [2612.42562], LiveOPD [2612.42984], the advantage-signs
+  study [2612.44503], ModuleFit [2612.44671], SparseOPD [2612.45180], ReAscent
+  [2612.45062], CroTab [2612.43552, synthetic-data], SDAR [2605.15155], OPSD
+  [2601.18734], SDPO [2601.20802], EpiC [2612.40749], HINT [2606.11559], and
+  GRSD [2607.28076]. Nickname checked: this paper's EDGE [2608.21946] is
+  unrelated to the registered EDGE acronym family in other notes; cited by arXiv
+  ID where ambiguous.
