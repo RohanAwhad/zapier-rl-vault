@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-28
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 + #3 (portfolio race); #E091 merge-exploration portfolio pre-registered, RUNNING FIRST; entry count 88 → 89; exp090's s910 read slipped to ~18:00-20:00 UTC; devlogs unchanged 5,730 lines)
+last_edited: 2026-12-29
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (midnight sync; #E091 round 1 complete — M2 (blend B 0.7 ⊕ s832 0.3) 47.67 two-run (48.67 r9f / 46.67 r9c) the new champion, beats blend B's 46.83; round-2 weight curve single-peaked at 0.7/0.3; TIES parked at 45.33 with the energy-based ties gate amended in; entry count stays 89 — no new #E registrations; exp090's s910 due ~05:30 UTC Dec 29, not landed; exp092 queued ~11h behind it, reads ~13:00 UTC; devlogs 5,730 → 5,749 lines)
 ---
 
 # finance-rl — experiment register
@@ -661,3 +661,54 @@ E required content, F required record. Eval protocol and decision rules:
   stays open. #E090 (exp092, carrier) QUEUED behind exp090's resume (the 8-GPU
   lane holder; waiting ~3h at ~14:50 UTC) — the mid-stage + s880 decision reads
   land tonight. devlogs.md unchanged (5,730 lines).
+- **2026-12-28 (evening):** #E091 round 1 COMPLETE — the WEIGHTED blend breaks
+  through. Four registered merge probes (CPU merges + A100 DP-4 nine-blocks, two
+  lanes, zero training GPU): **M2 B(+)s832 0.7/0.3 = 48.67 r9f / 0.806 / 100.2 →
+  r9c 46.67 / 0.800 / 103.9 → 47.67 two-run — the NEW CHAMPION** (beats blend
+  B's 46.83 by +0.84; the highest single read on record; failed 100.2/103.9 the
+  lowest; cap 1.3% the fast lane; task-level significant on both nine-blocks:
+  +5.8*/+4.1* vs the s650 base, pc +0.024*/+0.017*, failed −15.9*/−12.7*; vs
+  s832 r9f +4.33 [+2.09, +6.57]*; vs B +2.22 n.s. — the first 2-way blend to
+  beat BOTH parents' records). M1a (B(+)s832 uniform) 47.00 / 0.804 / 102.8;
+  M1b (B(+)scpo832 uniform) 45.33 / 0.788 / 112.4 (scpo's complementarity real —
+  dept_expense_rollup + vendor_1099_prep kept + two beyond-both-parents wins
+  (financial_close_checklist 5/9, xero_bill_entry 5/9) — but uniform dilutes the
+  aggregate; cap 12.7%); M3 (3-way TIES, density 0.5, r16) **45.33 ±1.72 /
+  0.799 / 105.6 → TIES does NOT become the default** (sign-consensus trims
+  interference AND union: 50% exclusive-wins capture vs m2's 64%, 9.7% aggregate
+  headroom; cap 4.0%). GATE AMENDMENT (logged): the svd-mode gate pair is
+  structurally inapplicable to TIES (element-wise trim+election makes the delta
+  intrinsically high-rank); the rank-48 replication (m3r48, merged + banked, NOT
+  evaluated) keeps energy 0.9612 at 3x rank vs 0.9588 at r16 — the 0.20
+  Frobenius gap is the algorithm's shape, so the amended ties gate is
+  energy-based (ties_energy16 ≥ 0.90 hard block, recon reported not gated; m3
+  passed at 0.9588; the original gate had auto-blocked its eval ~5 min).
+  Dilution measured at the 2-way: m2 keeps 4/4 B-exclusive wins
+  (intercompany_invoice 8/9, intercompany_balance_recon 7/9,
+  xero_bank_reconcile 7/9, wave_freelance_invoice 6/9) + s832's
+  financial_close_checklist (B 3→6) and credit_limit (B 9→7) with ZERO B-win
+  losses on either read; uniform m1a loses B's qb_void +
+  intercompany_balance_recon; s832 exclusives lost only vendor_1099_prep +
+  forex_gain_loss. Union arithmetic (3-parent union 53.67, best parent B 46.44,
+  headroom 7.22): m2 +2.22 = 30.8%; m1a +0.56 = 7.7%; m1b −1.11 = −15.4%;
+  exclusive-wins m2 7/11 = 64%, m1b 7/11 = 64%, m1a 5/12 = 42%. Round-2 weight
+  curve (B+s832): 0.5/0.5 47.00 / 0.6/0.4 48.11 / **0.7/0.3 48.67 (the peak)** /
+  0.8/0.2 46.56 — clean single peak; the two-run champion stands; TIES PARKED;
+  DARE untested; m2b (B(+)scpo832 0.7/0.3) + m6 (the B-heavy 3-way) still
+  running. Ops: ~4.6 + 0.5 A100 lane-hours; merges CPU-only; recon on all four
+  svd arms (0.0065-0.0075) better than blend B's own 0.0189.
+- **2026-12-29 (midnight) — status note:** exp090 (#E087, SCPO) still trains
+  toward s910 — s892 at ~22:30 UTC Dec 28, slowed to ~23 min/step on late-stage
+  long episodes; the s910 isolation read (due ~05:30 UTC Dec 29) had NOT landed
+  at sync and still routes the conditional SCPO sibling exp093 (also −5 ⇒ no
+  sibling; less ⇒ same-mix; flat+ ⇒ SCPO becomes exp092's primary) and the
+  replay bank's exp090 window. exp092 (#E090, carrier) QUEUED ~11h behind
+  exp090 on the contended 8-GPU pool (vacation capacity gone: only 3 dedicated
+  H100s free, another team holds lanes) — places when exp090 finishes; decision
+  reads ~13:00 UTC Dec 29. The cycle-7 new-directions research is designed and
+  ranked: D1 OPD-3T (owner-routed multi-teacher distillation from our RL
+  parents; P(≥+5) ~0.30-0.40) + D2 ORTHOSPEC (orthogonal specialists on the
+  merged base with the churn-replication control; P ~0.20-0.35) — both enter
+  cycle 7 alongside the merge program; neither alone clears 59.0 twice. devlogs.md
+  5,730 → 5,749 lines (the #E091 round-1 evening entry). Entry count stays 89;
+  no new #E registrations.

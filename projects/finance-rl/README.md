@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-28
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 (multi-teacher on-policy distillation from own RL parents + orthogonal subspaces) and #3 (portfolio race; merging HIGH PRIORITY); #E091 merge-exploration portfolio pre-registered and RUNNING FIRST; exp090's s910 read slipped to ~18:00-20:00 UTC; exp092 queued behind it, reads tonight; devlogs unchanged 5,730 lines; register 89 entries)
+last_edited: 2026-12-29
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (midnight sync; #E091 round 1 complete — M2 (blend B 0.7 ⊕ s832 0.3) 47.67 two-run (48.67 r9f / 46.67 r9c) the new champion, beats blend B's 46.83; round-2 weight curve single-peaked at 0.7/0.3 (47.00/48.11/48.67/46.56); TIES parked at 45.33 — the SVD-average stays; the >48 family-blend-base gate fired on M2; M2b + the B-heavy 3-way running; exp090's s910 due ~05:30 UTC Dec 29, not landed at sync; exp092 queued ~11h behind it, reads ~13:00 UTC; D1 OPD-3T + D2 ORTHOSPEC designed for cycle 7; devlogs 5,730 → 5,749; register 89 entries)
 ---
 
 # finance-rl — current status
@@ -23,9 +23,28 @@ families (never eval prompts; every hint row ships a no-hint twin), and per the
 RL-trained checkpoints. Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-28)
+## Status (2026-12-29)
 
-- **Current best — #E084-extension blend B** (uniform 0.5/0.5 SVD-rank-16 average
+- **Current best — #E091 M2, the weighted blend** (champion blend B 0.7 ⊕
+  exp089 s832 0.3, SVD rank-16; zero training cost): **two-run 47.67% pass** —
+  r9f 48.67% / 0.806 / 100.2 failed-of-712 (cap 1.3%, the fast lane; the
+  highest single read on record), r9c 46.67% / 0.800 / 103.9 — **the new
+  champion** (+0.84 over blend B's 46.83): task-level significant on both
+  nine-blocks vs the s650 base (pass +5.8*/+4.1*, pc +0.024*/+0.017*, failed
+  −15.9*/−12.7*) and vs s832 (+4.33 [+2.09, +6.57]* r9f), the lowest failure
+  counts on record, the first 2-way blend to beat BOTH parents' records, and
+  the >48 r9f family-blend-base gate FIRED. The weight dimension dominates —
+  the round-2 sweep is a clean single peak (0.5/0.5 47.00; 0.6/0.4 48.11;
+  **0.7/0.3 48.67**; 0.8/0.2 46.56), confirming the DESA-shaped
+  budget-allocation direction pre-registered against the #E088 dilution read.
+  Capture: keeps 4/4 B-exclusive wins (intercompany_invoice 8/9,
+  intercompany_balance_recon 7/9 — the very task uniform loses —
+  xero_bank_reconcile 7/9, wave_freelance_invoice 6/9) plus s832's
+  financial_close_checklist (B 3→6) and credit_limit (B 9→7), ZERO B-win
+  losses on either read; 7/11 = 64% exclusive-wins, 30.8% of the 2-way
+  headroom. Round 2 continues (M2b = B+scpo832 0.7/0.3; the B-heavy 3-way);
+  TIES parked (M3 45.33 ±1.72); DARE untested.
+- **Previous best — #E084-extension blend B** (uniform 0.5/0.5 SVD-rank-16 average
   of the two stage-8 sibling arms exp085 s780 + exp088 s780; zero training cost):
   **two-run 46.83% pass** — r9f 46.44% / 0.795 / 107.6 failed-of-712 (cap 4.2%),
   r9c 47.22% / 0.797 / 106.4 (cap 3.1%) — **SUPPORTED** under the pre-registered
@@ -34,8 +53,9 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   cycle task-level significant vs exp083 s650 on BOTH nine-blocks (pass
   +3.56*/+4.67*, pc +0.013*, failed −10.1*). It does NOT clear blend A's strict
   adoption bar (>45.7 task-level resampled; margin +1.72, n.s. on every pairing) —
-  B is the best checkpoint on record and the **family-blend base** (≥46.3) for
-  #E088, not a stage-recipe member. The mixture-not-union geometry persists at
+  B held the champion slot through the cycle-6 afternoon and is the
+  **family-blend base** (≥46.3) the #E091 merges build on, not a stage-recipe
+  member. The mixture-not-union geometry persists at
   its broadest capture yet (keeps exp085's restraint wins + exp088's unlocks +
   intercompany_invoice 7/9 beyond both parents; loses bank_fee_analysis 5→0).
   Blend C (s650 + exp085) WEAK at 44.89 — sibling-parent pairs re-express overlap
@@ -54,7 +74,7 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   WEAK at two-run 45.1 (45.7 / 44.6 / 0.798 / 107.4) — a composable rider with
   a significantly better failed channel, not a base.
 - **Caveats:** all numbers are nine-block means on n=100 tasks (900 rollouts per run);
-  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+12.2 pts to
+  two runs of one checkpoint differ up to ~5 pts pass. Gap to the goal: **+11.3 pts to
   59.0**, and both nine-blocks must clear the bar, so the point estimate must reach
   ~61-62%. 42/100 tasks have never passed in 18 rollouts (static ceiling 58% < bar), so
   the gap must close through never-pass conversion, not near-miss polishing. The
@@ -340,6 +360,31 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   exp090's s910 isolation read slipped to ~18:00-20:00 UTC (exp093 routing open);
   exp092 sits queued behind exp090's resume — its mid-stage + s880 decision reads
   land tonight.
+- **Cycle 6 evening → midnight (2026-12-28 ~21:30 UTC → 2026-12-29 00:00 ET) — the
+  weighted blend breaks through.** #E091 round 1 read all four arms: **M2 (B 0.7 ⊕
+  s832 0.3) 48.67 r9f — the highest read on record — confirmed at 46.67 r9c →
+  47.67 two-run, the new champion** (above); M1a (B+s832 uniform) 47.00; M1b
+  (B+scpo832 uniform) 45.33 (scpo's complementarity is real — dept_expense_rollup
+  + vendor_1099_prep kept plus two beyond-both-parents wins — but uniform dilutes
+  the aggregate; its slow-rollout policy ran 12.7% max-turns); M3 (3-way TIES,
+  density 0.5) 45.33 ±1.72 → **TIES does NOT become the default** (sign-consensus
+  trims interference — failed 105.6, pc 0.799 — but trims the union too: 50%
+  exclusive-wins capture vs m2's 64%; the rank-48 replication proves the 0.20
+  Frobenius gap is the algorithm's shape, not a serving artifact — the ties gate is
+  now energy-based, ties_energy16 ≥ 0.90, recon reported not gated). Round 2's
+  weight curve: 0.5/0.5 47.00 / 0.6/0.4 48.11 / **0.7/0.3 48.67 (peak)** / 0.8/0.2
+  46.56 — a clean single peak; the two-run champion stands; M2b and the B-heavy
+  3-way still running. All merges CPU + eval-lane only (~5 A100 lane-hours, zero
+  training GPU). exp090 (SCPO) at s892 — ~23 min/step on late-stage long episodes
+  — its s910 isolation read due ~05:30 UTC Dec 29 had NOT landed at sync and still
+  routes the conditional SCPO sibling (exp093); exp092 (the carrier arm) sits
+  queued ~11h behind exp090 on the contended 8-GPU pool (vacation capacity gone:
+  3 dedicated H100s free, another team holds lanes) — places when exp090 finishes,
+  decision reads ~13:00 UTC. The cycle-7 new-directions research is designed and
+  ranked: D1 OPD-3T (owner-routed multi-teacher distillation from our own RL
+  parents; P(≥+5) ~0.30-0.40) and D2 ORTHOSPEC (orthogonal specialists on the
+  merged base; P ~0.20-0.35) — both join the merge program in cycle 7; neither
+  alone clears 59.0 twice (family growth stays required).
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -361,7 +406,8 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp083 s650 | stage 6: K-v2 | 42.7% (42.9 / 42.6) | 0.787 | 115.0 / 116.6 |
 | exp089 s832 | stage-9 mid-stage peak (retention arm) — best single-lineage checkpoint | ~44.7% (44.3 / 45.1) | 0.782 / — | 116.1 / — |
 | exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot ("blend A") — WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
-| **exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg)** | **#E084 extension ("blend B") — current best; SUPPORTED; family-blend base** | **46.83% (46.44 / 47.22)** | 0.795 / 0.797 | 107.6 / 106.4 |
+| **blend B ⊕ s832 (0.7/0.3, B-weighted)** | **#E091 M2 — current best; weighted blend; family-blend base** | **47.67% (48.67 / 46.67)** | 0.806 / 0.800 | 100.2 / 103.9 |
+| exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg) | #E084 extension ("blend B") — previous best; SUPPORTED; the base M2 builds on | 46.83% (46.44 / 47.22) | 0.795 / 0.797 | 107.6 / 106.4 |
 | blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — SUPPORTED vs s650; does NOT beat blend B | 46.28% (47.22 / 45.33) | 0.803 / 0.799 | 102.3 / 105.0 |
 | GLM-5.3 | reference ceiling | 56.9% | 0.839 | 86.6 |
 | claude-sonnet-5 | reference (1 rollout per task) | 30.0% | 0.713 | 149 |
@@ -370,18 +416,20 @@ Two nine-blocks of one checkpoint differ up to ~5 pts; single n=100 runs swing �
 pts and are never treated as signal. GLM-5.3's 59.0% headline is a
 single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 56.9% /
 0.839). The merge rows carry their nine-blocks: blend A WEAK (45.7/44.6 → 45.1, a
-composable rider); blend B SUPPORTED and the standing best (46.44/47.22 → 46.83);
-the #E088 3-way's two-run landed at 46.28 (47.22/45.33) — task-level significant
-over s650 but not over blend B, so the champion holds. The
-12.7% → 46.83% arc spans 2026-12-18 → 12-28; the last step is adapter averaging
-of two fully-RL arms, not training.
+composable rider); blend B SUPPORTED (46.44/47.22 → 46.83); the #E088 3-way's
+two-run landed at 46.28 (47.22/45.33) — task-level significant over s650 but
+not over blend B; and #E091's weighted blend M2 took the champion slot at 47.67
+(48.67/46.67) — task-level significant over the s650 base on both nine-blocks.
+The 12.7% → 47.67% arc spans 2026-12-18 → 12-29; the last two steps are adapter
+averaging of fully-RL arms (uniform, then B-weighted), not training.
 
 ## Established findings
 
 Per-experiment evidence and detail: [findings.md](findings.md).
 
 - **Fully-RL works at 4B, and data construction is the lever.** 12.7% → 44.7%
-  single-lineage (46.83 by averaging two fully-RL arms) with zero
+  single-lineage (47.67 by averaging fully-RL arms — uniform, then B-weighted)
+  with zero
   teacher tokens in training. What moved it: carrier-dense implicit-pointer data (+pc),
   benchmark-strict omission verifiers + "report-only-findings" tasks (+pass), staged
   re-banding, and matched train/eval token budgets.
@@ -518,6 +566,18 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   (four merge probes — weighted blends and TIES) runs first. exp090's s910
   isolation read slipped to ~18:00-20:00 UTC — exp093's conditional still routes on
   it; exp092's decision reads land tonight. Gap +12.2 to 59.0.
+- **Cycle 6 (2026-12-29, midnight sync): the weighted blend is the champion.**
+  #E091's M2 (blend B 0.7 ⊕ s832 0.3) read **47.67 two-run** (48.67/46.67 — the
+  highest read and lowest failed on record; task-level significant over the s650
+  base on both nine-blocks; the >48 family-blend-base gate fired) and round 2's
+  weight curve confirms 0.7/0.3 as the peak (47.00/48.11/48.67/46.56 across the
+  0.5→0.8 B-weight sweep); TIES parked at 45.33 (the energy-based ties gate
+  amended in; DARE untested); M2b and the B-heavy 3-way still running. exp090's
+  s910 isolation read (due ~05:30 UTC Dec 29) had not landed at sync — the
+  exp093 conditional still routes on it; exp092 (carrier) queued ~11h behind it
+  on the contended pool, reads ~13:00 UTC. Cycle 7 runs the portfolio race with
+  the designed D1 OPD-3T and D2 ORTHOSPEC alongside the merge program. Gap
+  +11.3 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

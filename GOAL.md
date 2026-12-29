@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-28
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-28 (afternoon sync; #E088 verdict — family blend 46.28 two-run, SUPPORTED vs s650 but beat-B missed, blend B 46.83 stays champion; #E089 verdict — replay arm REFUTED at 43.0 two-run; directive amendments #2 (multi-teacher on-policy distillation from own RL parents + orthogonal subspaces) and #3 (portfolio race; merging HIGH PRIORITY); #E091 merge-exploration portfolio pre-registered and RUNNING FIRST; exp090's s910 read slipped to ~18:00-20:00 UTC; exp092 queued behind it, reads tonight; devlogs unchanged 5,730 lines; register 89 entries)
+last_edited: 2026-12-29
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (midnight sync; #E091 round 1 complete — M2 (blend B 0.7 ⊕ s832 0.3) 47.67 two-run (48.67 r9f / 46.67 r9c) the NEW CHAMPION, beats blend B's 46.83; round-2 weight curve single-peaked at 0.7/0.3 (47.00 / 48.11 / 48.67 / 46.56); M1a 47.00, M1b 45.33, M3 TIES 45.33 parked — the SVD-average stays; the >48 family-blend-base gate fired on M2; M2b + the B-heavy 3-way still running; exp090's s910 due ~05:30 UTC Dec 29, not yet landed at sync; exp092 queued ~11h behind it, reads ~13:00 UTC; D1 OPD-3T + D2 ORTHOSPEC designed and ranked for cycle 7; devlogs 5,730 → 5,749 lines; register 89 entries unchanged)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -12,9 +12,27 @@ rate** on the real AutomationBench Finance-100 benchmark under the locked eval p
 a checkpoint whose all-100 nine-block pass is **> 59.0% on a primary AND a fresh
 confirmation nine-block** (independent eval runs of the same checkpoint).
 
-## Baseline (as of 2026-12-28)
+## Baseline (as of 2026-12-29)
 
-- Current best: **#E084-extension blend B** — the uniform 0.5/0.5 SVD-rank-16
+- Current best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
+  0.3; SVD rank-16, zero training cost): two-run **47.67%** — r9f 48.67% /
+  0.806 / 100.2 failed-of-712 (cap 1.3% — the fast lane; the highest single
+  read on record), r9c 46.67% / 0.800 / 103.9 — **the new champion** (+0.84
+  over blend B's 46.83), task-level significant on both nine-blocks (vs the
+  s650 base: pass +5.8*/+4.1*, pc +0.024*/+0.017*, failed −15.9*/−12.7*; vs
+  s832 r9f: +4.33 [+2.09, +6.57]*), with the lowest failure counts on record
+  and the first 2-way blend to beat BOTH parents' records (+2.22 vs B r9f,
+  n.s.). The weight dimension dominates: the round-2 sweep is a clean single
+  peak — 0.5/0.5 47.00, 0.6/0.4 48.11, **0.7/0.3 48.67 (peak)**, 0.8/0.2
+  46.56 — confirming the DESA-shaped budget-allocation direction
+  pre-registered against the #E088 dilution read. Capture: keeps 4/4
+  B-exclusive wins + s832's financial_close_checklist (B 3→6) and
+  credit_limit (B 9→7), ZERO B-win losses on either read (uniform loses
+  qb_void + intercompany_balance_recon); 7/11 = 64% exclusive-wins, 30.8% of
+  the 2-way headroom. The >48 r9f gate FIRED → **M2 is the family-blend
+  base**; M2b (B + scpo832 0.7/0.3) and the B-heavy 3-way run as round 2
+  continues. TIES parked (M3 45.33 ±1.72); DARE untested.
+- Previous best: **#E084-extension blend B** — the uniform 0.5/0.5 SVD-rank-16
   average of the two stage-8 sibling arms (exp085 s780 + exp088 s780; zero
   training cost): two-run **46.83%** (r9f 46.44 ±2.96 / 0.795 / 107.6
   failed-of-712, cap 4.2%; r9c 47.22 ±2.36 / 0.797 / 106.4, cap 3.1%) —
@@ -24,8 +42,9 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   cycle task-level significant vs s650 on BOTH nine-blocks, with the lowest
   failed counts on record. The strict adoption bar vs blend A (>45.7
   task-level resampled) is NOT met (+1.72 two-run, n.s. on every pairing) —
-  B is the best checkpoint on record and the family-blend base (≥46.3), not a
-  stage-recipe member. Mixture-not-union persists at the broadest capture yet
+  B held the champion slot through the cycle-6 afternoon and is the
+  family-blend base (≥46.3) the #E091 merges build on, not a stage-recipe
+  member. Mixture-not-union persists at the broadest capture yet
   (keeps both parents' wins and exceeds both on intercompany_invoice 7/9;
   loses bank_fee_analysis 5→0); blend C (s650 + exp085) WEAK at 44.89 — the
   sibling pair re-expresses overlap. Averaging's ceiling: ~+4.1 of the ~17-pt
@@ -41,7 +60,7 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   Untrained base: 12.7% / 0.411.
 - References (same protocol): GLM-5.3 nine-block 56.9% / 0.839 (its single run was
   59.0% / 0.835); Claude Sonnet 5 (1 rollout) 30.0% / 0.713.
-- Gap: **+12.2 pts** to 59.0. Both nine-blocks must clear the bar, so the point
+- Gap: **+11.3 pts** to 59.0. Both nine-blocks must clear the bar, so the point
   estimate must reach ~61-62%.
 - Pass is concentrated: 42/100 tasks never pass (18-rollout bands); exceeding 59%
   requires converting never-pass tasks, not polishing near-misses. GLM solves ~half of
@@ -621,3 +640,33 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   exp092 queued behind exp090's resume — decision reads land tonight. No new best —
   blend B 46.83 holds; gap +12.2. Register 88 → 89 entries; devlogs unchanged
   (5,730 lines).
+- **2026-12-29 (midnight):** the weighted blend breaks through — **#E091 round 1
+  complete: M2 (B 0.7 ⊕ s832 0.3) 47.67 two-run** (r9f 48.67 / 0.806 / 100.2 —
+  the highest read on record; r9c 46.67 / 0.800 / 103.9) **= the NEW CHAMPION**,
+  beating blend B's 46.83 (+0.84) with the lowest failure counts on record and
+  the first 2-way blend to beat both parents; the >48 r9f family-blend-base gate
+  FIRED on M2. M1a (B+s832 uniform) 47.00; M1b (B+scpo832 uniform) 45.33
+  (scpo's complementarity real but uniform dilutes); M3 (3-way TIES, density
+  0.5) 45.33 ±1.72 — **TIES parked** (sign-consensus trims interference AND
+  union: 50% vs m2's 64% exclusive-wins; the rank-48 replication proves the
+  0.20 Frobenius gap is the algorithm's shape — the ties gate is now
+  energy-based, ties_energy16 ≥ 0.90); the SVD-average stays; DARE untested.
+  The dilution mechanism is measured at the 2-way: B-heavy weighting keeps 4/4
+  B-exclusive wins plus s832's financial_close + credit_limit with zero
+  B-win losses, while uniform loses qb_void + intercompany_balance_recon — the
+  weight dimension dominates (DESA's budget-allocation direction confirmed).
+  Round 2's weight curve is a clean single peak: 0.5/0.5 47.00 / 0.6/0.4 48.11 /
+  **0.7/0.3 48.67** / 0.8/0.2 46.56 — the two-run champion stands; M2b and
+  the B-heavy 3-way still running. exp090 (SCPO) at s892 (~23 min/step,
+  late-stage long episodes) — the s910 isolation read due ~05:30 UTC Dec 29
+  had NOT landed at sync; it still routes the conditional SCPO sibling
+  (exp093). exp092 (the carrier arm) queued ~11h behind exp090 on the
+  contended 8-GPU pool (vacation capacity gone; 3 dedicated H100s free,
+  another team holds lanes) — places when exp090 finishes, reads ~13:00 UTC.
+  The cycle-7 new-directions designs are done and ranked: D1 OPD-3T
+  (owner-routed multi-teacher distillation from our RL parents; P(≥+5)
+  ~0.30-0.40) and D2 ORTHOSPEC (orthogonal specialists on the merged base;
+  P ~0.20-0.35) — both enter cycle 7 alongside the merge program; neither
+  alone clears 59.0 twice (family growth stays required). Standings:
+  **M2 47.67 > B 46.83 > family 46.28 > A 45.11 > s832 44.7 > s650 42.7**;
+  the 9-arm oracle 59.8; gap +11.3. Register 89 entries; devlogs 5,749 lines.

@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-28
+last_edited: 2026-12-29
 ---
 
 # Research — literature index
@@ -13,9 +13,10 @@ verdict judged against the project lens below. Ingestion protocol lives in the v
 
 LoRA-tune Qwen3.5-4B with online GRPO (prime-rl) on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (limited_zapier per-task named tools, 25 turns). Current best 46.83% pass
-(two-run nine-block, the #E084-extension blend B — a 0.5/0.5 average of two
-fully-RL sibling arms; best single-lineage checkpoint exp089 s832 ~44.7) vs
+benchmark (limited_zapier per-task named tools, 25 turns). Current best 47.67% pass
+(two-run nine-block, #E091 M2 — a B-weighted 0.7/0.3 average of the #E084-extension
+blend B and exp089 s832; blend B's uniform 46.83; best single-lineage checkpoint
+exp089 s832 ~44.7) vs
 GLM-5.3 reference 59.0% single-run / 56.9% nine-block.
 
 - **FULLY-RL constraint:** no SFT, no distillation, no preference tuning — stronger
@@ -908,7 +909,7 @@ release posts / repository documentation in
 ## Ranked gaps — what to ingest next
 
 Ranked by coupling to the open goal — beat GLM-5.3's 59.0% with a fully-RL 4B, which
-requires converting never-pass tasks (+12.2 pts to the bar, ~61-62% point estimate) —
+requires converting never-pass tasks (+11.3 pts to the bar, ~61-62% point estimate) —
 and to the open questions in [GOAL.md](../GOAL.md), numbered Q1-Q7 there. Q1 (bar:
 59.0% flat vs 56.9% nine-block mean) is a human decision, not an ingestion gap; the
 items below serve Q2-Q7 and the never-pass conversion requirement. Items and sub-lines
@@ -1267,6 +1268,21 @@ sync), and 2026-12-28 (afternoon sync).
     distribution and the eval-task distribution diverge at the family level,
     so retention doses that hold training-canaries can still reallocate eval
     wins.
+    *Update (2026-12-29 midnight sync — local read):* the replay arm's verdict is
+    two-run-confirmed — #E089 read 43.0 (r9f 42.4 / r9c 43.7) against its base's
+    44.0, and the averaging side rose again the same evening (#E091's weighted
+    blend M2 47.67 champion), so the consolidation-channel ordering is now
+    measured at three points at our scale: weighted-average > uniform-average >
+    replay-training. The banked ReplayBank's registered reuse routes
+    (replay-from-a-blend, family-growth replay) stay the menu's parked members.
+    The evening curriculum pass's two new mechanism members gained their local
+    placement: AGN's update-noise-variance law (arXiv:2612.11064) is a fourth
+    named collapse cause beside the three cycle 6 instrumented — exp090, still
+    training past its mid-stage shape with lengthening late-stage episodes
+    (~23 min/step at s892), is the live hazard window, while exp092's 48-step
+    cap is the registered avoidance; L-IPG (arXiv:2612.34288) enters the
+    cycle-7 portfolio as the optimizer-side retention member — neither
+    data-side (replay/mixing), regularizer-side, nor merge-side.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1917,6 +1933,23 @@ sync), and 2026-12-28 (afternoon sync).
      DESA's budget-equalization + retention floors are the registered
      pre-flight for #E091's weighted blends (M2 runs B-heavy 0.7/0.3; TIES is
      round 1's M3, DARE stays the untested third algorithm).
+     *Update (2026-12-29 midnight sync — local read):* the weighted-blend read
+     landed and confirms DESA's budget-allocation direction at the 2-way —
+     #E091 round 1: M2 (B 0.7 ⊕ s832 0.3) read 48.67 r9f / 46.67 r9c → **47.67
+     two-run, the new champion** (+0.84 over blend B; the highest read and
+     lowest failed on record; the first 2-way blend to beat both parents;
+     task-level significant over the s650 base on both nine-blocks), while
+     uniform m1a (47.00) loses exactly the dilution-predicted B wins and TIES
+     m3 (45.33 ±1.72) trims the union along with the interference (50% vs
+     m2's 64% exclusive-wins) — the SVD-average stays the default, DARE
+     untested. Round 2's weight curve is a clean single peak (0.5/0.5 47.00,
+     0.6/0.4 48.11, **0.7/0.3 48.67**, 0.8/0.2 46.56): uniform 1/N allocation
+     is measurably not the optimum — the weight axis is the deciding
+     dimension, exactly the update-energy heterogeneity DESA registers; its
+     retention-floor and spectral-reallocation components stay the untested
+     refinements. The >48 family-blend-base gate fired on M2 (it is now the
+     merge base for the family); M2b (B+scpo832 0.7/0.3) and the B-heavy 3-way
+     run as round 2 continues.
  10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
@@ -1972,6 +2005,18 @@ sync), and 2026-12-28 (afternoon sync).
     hacking 36.9% → 0.06%, held-out Pass@8 21.7% → 46.7%, beating static
     hardening; the published form of running must-fail-probe repairs without
     stopping the training loop.
+    *Update (2026-12-29 midnight sync — local read):* the online-repair design
+    law now has its registered local shape — the padded-ID emission probe
+    (built and validated this cycle: every registered canary reproduces —
+    0/72 pre-stage-9, 2/9 s832 r9x po_email, 18/18 at the retention arm's
+    collapsed s910 endpoint, 0/9 scpo832) is the mid-training detection
+    instrument, and the carrier arm's carrier10 source keeps rewards unchanged
+    while the failing census rows are re-drawn (probe-failed rows at 2x
+    multiplicity, solved rows at 1x scheduled retest, the zero-advantage
+    filter as a conditional gradient) — the data-side form of repairing
+    without stopping the loop, with the stop-draw kill-switch (re-weight to
+    the anchor, never halt) as the run-level guard. exp092 is queued behind
+    exp090; its reads land ~13:00 UTC Dec 29.
 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
@@ -2373,3 +2418,15 @@ sync), and 2026-12-28 (afternoon sync).
     at 4B, and the MOPD benchmark warns of "severe degradation on multi-turn agentic
     tasks" (arXiv:2612.36522) — the paired nine-block stays the deciding readout; no
     student-as-MoE form exists (GMOPD's rank gate is nearest).
+    *Update (2026-12-29 midnight sync — local read):* the stakes line moved —
+    the consolidation frontier now reads weighted-average (M2 47.67 champion;
+    64% exclusive-wins at B-heavy 0.7/0.3 with zero B-win losses) >
+    uniform-average (blend B 46.83) > replay (43.0), so the champion the
+    distillation student must beat — and the natural merge-init candidate
+    (arXiv:2612.28478) — is now the weighted blend, not blend B. The cycle-7
+    designs are registered and ranked: D1 OPD-3T (owner-routed multi-teacher
+    distillation from the RL parents; P(≥+5) ~0.30-0.40) and D2 ORTHOSPEC
+    (orthogonal specialists on the merged base with the churn-replication
+    control; P ~0.20-0.35), both entering cycle 7 alongside the merge program
+    under the portfolio race — neither alone clears 59.0 twice (family growth
+    stays required).
