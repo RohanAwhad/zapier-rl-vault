@@ -1167,6 +1167,76 @@ budgets), real 100-task set held out as the transfer test throughout.
   over logged single-turn optimizer runs, all "calls priced alike" (not
   25-turn rollouts), no agents, no 4B subject.
 
+### NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses (arXiv:2612.25663, 2026)
+
+- **Takeaway:** Frames harness optimization as Agent RSI — improving agents
+  "through iterative harness modifications without updating model weights" —
+  under "multiple competing objectives, including task utility, safety, token
+  consumption, and tool-call cost." The closed loop uses "the evolving Pareto
+  frontier to dynamically guide search, improving underperforming objectives
+  while exploring under-covered trade-off regions," plus NavSkill, "a
+  lightweight, evolving skill base that distills per-objective experience
+  from previous successes and failures to guide targeted hook modifications
+  while preserving previous gains." Across "four agent benchmarks and five
+  backbone models under matched optimization token budgets" it "outperforms
+  representative baselines in both best-harness overall score and Pareto
+  frontier hypervolume, while exhibiting strong cross-benchmark
+  generalization and robustness to alternative proposers and agent
+  harnesses."
+- **Applies to us?** Yes — the multi-objective axis (MOPrompt, MO-CAPO,
+  MO-GEPA) arrives on the harness surface this note already owns
+  (PRISM/AnchorOpt), with our pain points inside the objective set: token
+  consumption and tool-call cost are the turn-budget axis made a first-class
+  search objective rather than a clamp — the MOPrompt verdict ("length
+  belongs in the objective") at harness scale, with MO-GEPA's
+  cost-objective-nearly-free finding as the prior. NavSkill's per-objective
+  experience distillation is a decomposed-feedback form, but the transfer
+  claim is cross-benchmark generalization of the search, not a
+  feedback-granularity ablation — the 2610.12601 residue stays
+  single-source. Weights fixed throughout (constraint-legal). Boundaries:
+  benchmarks and backbones unnamed in the abstract (no 4B or
+  partial-credit agent stated), no turn caps, safety is an objective our
+  attacker-free worlds lack, and hypervolume accounting is benchmark-level,
+  not per-dimension transfer. Fresh posting (2026-12-16); routed here by
+  the 2026-12-29 tools pass, after the 2026-12-27 landscape pass had judged
+  it out from the benchmark lens as one of the harness/RSI systems papers
+  over already-registered suites — the objective-set and transfer content
+  is what that lens could not carry.
+
+### SEAMS: Harness Self-Evolution with Adaptive Modification Scope (arXiv:2612.44407, 2026)
+
+- **Takeaway:** Names the scope problem in harness self-evolution: "a fixed,
+  predefined modification scope can easily exceed the evolver's capabilities
+  or restrict its ability to explore new opportunities as the harness
+  evolves." SEAMS "jointly evolves the harness and its modification scope"
+  in three stages — "atomic decomposition defines fine-grained editable
+  targets," "initial probe selects an initial modification scope through
+  independent probes," and "scope-adaptive self-evolution freezes or
+  unfreezes components in response to editing feedback and repair needs."
+  Across three backbone models it "improves Terminal-Bench 2.1 Pass@1 by
+  3.37-4.49 percentage points over the strongest evaluated baseline,
+  maintains its advantage under matched optimization token budgets, and
+  yields more stable evolution trajectories," and "without further
+  adaptation, the evolved harnesses also outperform all evaluated baselines
+  on out-of-distribution SWE-bench Verified tasks."
+- **Applies to us?** Yes, twice. (1) Adaptive scope is the TextReg
+  capacity-cost/scope-narrowness diagnostic made operational at harness
+  level: which components the optimizer may edit is itself evolved against
+  editing feedback, where era-06's analog (GEPA rewriting the whole prompt)
+  had scope fixed at "everything" — and the PRISM routing question (which
+  surface to edit) gains an automated answer beside AnchorOpt's backward
+  localization. (2) The OOD line is a clean held-out-transfer datapoint on
+  the harness surface — evolved on Terminal-Bench, transferred to SWE-bench
+  Verified without further adaptation — which beside RSIBench's
+  model-dependence and NavRSI's cross-benchmark claim makes harness
+  transfer a boundary-condition question (model, scope policy, objective
+  set), the same shape as era-06's prompt-level verdict. Boundaries: three
+  unnamed backbones (no 4B stated), terminal/coding tasks rather than
+  partial-credit multi-tool agents, token budgets rather than turn caps.
+  Fresh posting (2026-12-28); surfaced by the agent-harness vocabulary
+  sweep — phrase-anchored "prompt optimization" queries cannot match its
+  vocabulary.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1406,6 +1476,30 @@ budgets), real 100-task set held out as the transfer test throughout.
   residues hold: decomposed-feedback transfer single-source,
   prompt-opt-under-cap unstudied, 4B/25-turn unstated.
 
+- **Sixteenth pass (2026-12-29 afternoon): the routed lead landed, and the
+  harness-optimization cluster gained its multi-objective member, its
+  scope-adaptive member, and a benchmark-family datapoint.** NavRSI
+  (arXiv:2612.25663, full entry above) puts the Pareto frontier to work on
+  the harness surface — MO-GEPA's objective machinery applied to prompt and
+  hook edits under matched token budgets, claiming cross-benchmark
+  generalization; SEAMS (arXiv:2612.44407, full entry above) makes the
+  modification scope itself adaptive (freeze/unfreeze editable components
+  against editing feedback) and reports OOD transfer (Terminal-Bench to
+  SWE-bench Verified, no further adaptation); RSI-Galaxy (arXiv:2612.41368,
+  compact below) contributes the cluster's first AutomationBench datapoint
+  (+6.33 pp, weights fixed) with its SFT internalization stage
+  constraint-banned and routed to the distillation note. Read with
+  RSIBench's model-dependence, held-out transfer on the harness surface is
+  now a boundary-condition question (which model, which scope policy, which
+  objective set) — the same shape as era-06's prompt-level verdict, now
+  with three method-scale answers the reopeners protocol can check. The
+  phrase-anchored recency and transfer/overfitting sweeps were null
+  (nothing newer than Constant Share on the "prompt optimization" surface);
+  the "system prompt"/agent-harness vocabulary sweep — the thirteenth
+  pass's lesson applied — surfaced all three. Dated residues hold:
+  decomposed-feedback transfer single-source, prompt-opt-under-cap
+  unstudied, 4B/25-turn unstated.
+
 ## Open questions / gaps (updated 2026-12-29)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1506,6 +1600,17 @@ budgets), real 100-task set held out as the transfer test throughout.
     accepted reflective edits' trigger repairs are largely rerun noise — a
     required control arm for the reopener, not a second transfer source.
     The local per-assertion ablation on the real set remains the reopener.
+  - *2026-12-29 afternoon (sixteenth pass):* re-searched (the web-search
+    backend rate-limited again; three arXiv API sweeps — phrase-anchored
+    recency, the transfer/overfitting cross, and an agent-harness
+    vocabulary sweep) — still single-source for the feedback-granularity ×
+    held-out claim. NavRSI's NavSkill (arXiv:2612.25663, full entry above)
+    adopts per-objective experience distillation as its guidance signal but
+    reports cross-benchmark generalization of the search, not a granularity
+    ablation; the harness surface now carries heterogeneous transfer
+    accounting (model-dependent per RSIBench, cross-benchmark per NavRSI,
+    OOD per SEAMS) with feedback granularity varied nowhere. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1627,6 +1732,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     sweep's fresh hits are agent testing, safety reassessment, and
     observational-policy domains); prompt optimization under a hard turn
     cap and any 4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-29 afternoon (sixteenth pass):* dated null on both again — the
+    vocabulary sweep's harness-RSI postings price tool-call cost inside the
+    objective (NavRSI) or cut median turns as a byproduct of bounded
+    evolution (RSI-Galaxy, 1.67x), but none studies prompt optimization
+    under a hard turn cap, and NavRSI's five and SEAMS's three backbone
+    models are unnamed in their abstracts (no 4B/25-turn evidence); prompt
+    optimization under a hard turn cap and any 4B/25-turn prompt-optimization
+    evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1731,6 +1844,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   scaffold structure beats free-form reasoning. Our call format is
   benchmark-pinned, so it informs any future harness/middleware ablation
   (the PRISM/AnchorOpt surface), not prompt search.
+
+- Compact pointer added 2026-12-29 (afternoon pass): RSI-Galaxy
+  (arXiv:2612.41368) — recursive harness evolution in three coupled
+  stages: a Fixed Main Loop with five selectively activated modules
+  (Prompt, Plan, Tool, Memory, Compact) optimized "per task via a bounded
+  Generate → Analyze → Evolve loop"; an MCP-service task galaxy (10,000+
+  tasks); and train-time harness distillation converting "diverse,
+  high-efficiency passing traces - including hard cases unreachable by
+  static retries" into one general agent via SFT. Two on-lens datapoints:
+  plug-and-play evolution atop ReAct lifts AutomationBench "+6.33 pp" on a
+  frontier model with weights fixed (the harness-optimization cluster's
+  first AutomationBench datapoint), and bounded evolution lifts
+  training-pool coverage from "52.4%" to "79.5%" while "cutting median
+  turns 1.67× (40 → 24)" — harness evolution as coverage expander and turn
+  reducer. The Internalize stage is SFT-form (constraint-banned as a
+  recipe; the method half routes to
+  [distillation-and-warm-start.md](distillation-and-warm-start.md), per the
+  2026-12-28 frontier-recipes pass's judged-out surfacing), and the
+  abstract does not state the train/test accounting behind the
+  AutomationBench read. Sequencing-axis compact (eXTC family: evolved
+  scaffold, then weights), registered for the datapoints, not adoptability.
 
 ## Verification notes
 
@@ -1989,3 +2123,32 @@ budgets), real 100-task set held out as the transfer test throughout.
   task-change safety reassessment (arXiv:2612.44404 — safety domain), and
   observational-data treatment-policy evaluation (arXiv:2612.42624 —
   matched the sweep only via the "system prompt" phrase; off-lens).
+
+- Sixteenth pass (2026-12-29 afternoon): two new full entries verified
+  against their arXiv abstract pages (arXiv:2612.25663, submitted
+  2026-12-16, cs.AI/cs.CL, nine authors, no venue listed; arXiv:2612.44407,
+  submitted 2026-12-28, cs.AI, three authors, no venue listed; all quotes
+  from those pages). One compact pointer verified the same way
+  (arXiv:2612.41368, submitted 2026-12-24, cs.AI, eleven authors; the
+  2026-12-28 frontier-recipes pass's judged-out surfacing in
+  glm-qwen-recipes.md is cross-referenced there). Web search rate-limited
+  (429) on the first batch, so the pass ran three arXiv API sweeps:
+  abs:"prompt optimization" sorted by submission date (newest on-phrase
+  posting still Constant Share, 2026-12-28 — nothing new since the
+  fifteenth pass); the overfitting/held-out/generalization/transfer cross
+  (no new on-lens hits); and an abs:"system prompt" OR abs:"agent harness"
+  OR abs:"harness optimization" vocabulary sweep, which surfaced SEAMS,
+  RSI-Galaxy, and the judged-out items below. Abstract-verified via the API
+  feed and judged out: Cyrene (arXiv:2612.42782 — policy-compliance harness
+  under context compaction; rule externalization plus argument enforcement
+  is the constraint-externalization pole already carried by StateGate/SCOPE,
+  and our episodes do not compact), CrossCraft (arXiv:2612.41397 —
+  cross-carrier composition attacks on pluggable harnesses; security),
+  MiniDots (arXiv:2612.42491 — personal-agent harness design comparison, no
+  optimization methodology), CoMATE (arXiv:2612.38711 — test-time
+  cross-trajectory memory consolidation; memory design, not optimization),
+  DexHarness (arXiv:2612.42300 — robotics), and the sweep hits already
+  judged out in earlier passes (AgentGo 2612.44623, the task-change safety
+  study 2612.44404, transcript checking 2612.37918, dedicated memory
+  writers 2612.37536, the web-agent benchmark 2612.39754, the
+  observational-policy framework 2612.42624).
