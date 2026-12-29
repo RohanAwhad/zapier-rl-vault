@@ -1936,6 +1936,12 @@ entry stays in the synthetic-data note.)
    BWT-guided scheduler beats both joint training and model merging (arXiv:2507.14783,
    entry above) — but neither is a stage-boundary ablation at ≤8B LoRA multi-turn
    partial credit; the restart-control arm remains ours.)*
+   *(2026-12-29 morning: re-swept recent curriculum×GRPO/RLVR postings via the
+   arXiv API (the web-search backend rate-limited again) — dated null: the
+   newest posting in the space remains RLRS (2026-12-14, registered), and
+   every other hit is registered or already left unregistered in earlier
+   passes (MARPO, AdaC-GRPO, MGE-PO, KuaFu-Credit, VSR, Stackelberg); the
+   restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1964,6 +1970,11 @@ entry stays in the synthetic-data note.)
   one arXiv hit in total (a verifier-precision study of rejection-sampling
   self-distillation, arXiv:2607.09709 — SFT-side and off-lens here), so still nothing
   bands or selects by partial-credit statistics.)*
+  *(2026-12-29 morning: re-searched "partial credit" × curriculum/difficulty/band —
+  dated null again: two hits total, a pre-registered SFT-vs-verifier-RL
+  marginal-value study with a partial-credit programmatic verifier
+  (arXiv:2611.07639, distillation/eval territory) and a VLM rubric-credit
+  method (arXiv:2608.25580) — neither bands or selects by pc statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2059,6 +2070,10 @@ entry stays in the synthetic-data note.)
     graded rewards so the pc analogue exists. It is domain-granular VQA with no exposure
     caps, so per-family keying, late-phase rotation, and tail-of-stage scheduling
     remain unpublished and locally designed.)*
+    *(2026-12-29 morning: re-swept allocation/exposure postings in the same API
+    round — dated null; RLRS stays the newest and nearest published form, and
+    nothing adds family-keyed exposure caps, late-phase rotation, tail-of-stage
+    scheduling, or a minimum-dose estimator.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2199,6 +2214,11 @@ entry stays in the synthetic-data note.)
     synergistic, an agent domain included — but it has no weighting axis, no replay arm,
     and no same-lineage sibling averaging, so the averaging-vs-replay A/B, the weight
     curve, and the reads-breadth readout stay locally decided.)*
+    *(2026-12-29 morning: re-searched merging/averaging × RLVR for the weighting
+    axis — dated null again: every on-lens hit is already registered (DESA,
+    PSA, the sparsity curse, the moving-recipient arithmetic), and none
+    selects parent weights for merged same-lineage checkpoints; the weight
+    curve stays locally run.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -2357,5 +2377,34 @@ entry stays in the synthetic-data note.)
     axes (nothing publishes parent-weight selection for merged RLVR checkpoints — the
     weight curve stays locally run); averaging-vs-replay A/B (nothing new);
     partial-credit banding (nothing new).)*
+    *(2026-12-29 morning pass: null — no entries added; the note holds at 77.
+    Three arXiv API search rounds after the web-search backend rate-limited
+    (a recent curriculum×GRPO/RLVR sweep; a "partial credit"×banding round; a
+    merging/averaging×RLVR round); all descriptions quoted from the API
+    abstracts fetched this pass. Search hygiene: COGENT (2612.30374) left
+    unregistered — co-evolves a privileged-information generator with student
+    feedback for on-policy self-distillation (outcome-calibrated hint
+    selection with a multiplicative leakage-robustness ladder; the effective
+    PI type shifts as student capability grows); its transfer channel is the
+    OPSD channel whose ruling lives in
+    [distillation-and-warm-start.md](distillation-and-warm-start.md), so it
+    is a routed lead for the distillation pass, not an entry here. The
+    verifier-RL marginal-value study (2611.07639) left unregistered — a
+    pre-registered, fully reproducible SFT-vs-GRPO comparison on a
+    partial-credit programmatic verifier where SFT dominates
+    in-distribution and RL adds only under distribution shift; SFT-vs-RL
+    regime-routing evidence for the distillation pass. ArgGYM (2609.38409)
+    left unregistered — a procedural RLVR-compatible defeasible-reasoning
+    environment with curriculum configurations, training Qwen3.5-4B;
+    benchmarks/synthetic-data territory. Off-lens, left unregistered:
+    TopoVerus (2611.13627, formal proof-repair curriculum), V-Rubrics
+    (2608.25580, VLM rubric partial credit), OneModel (2612.16518,
+    industrial query parsing), DLaR (2611.33962, latent-reasoning
+    stochasticity curriculum), the document-extraction confidence
+    curriculum (2611.30119), I2C-GRPO (2611.17534, DDoS-triage checklist
+    rewards), and the data-centric financial post-training report
+    (2609.10113). Dated nulls: staged-vs-single at our scale;
+    partial-credit banding; family-keyed exposure caps and dose floors;
+    consolidation weighting axes.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
