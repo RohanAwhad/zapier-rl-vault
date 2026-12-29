@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -1116,6 +1116,50 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   (distillation-adjacent setting), attention-only LoRA, single-turn math,
   workshop paper — weight accordingly.
 
+### How Long Can a Delta-Rule Memory Keep a Changing Fact? ([arXiv:2612.43991](https://arxiv.org/abs/2612.43991), 2026) (new, 2026-12-29)
+
+- **Takeaway:** Delta-rule layers (DeltaNet, Gated DeltaNet) "store facts in
+  one matrix that every token erases a little and rewrites." Left alone, the
+  mean half-life of what a head writes is "at most about 0.69 d/b tokens for
+  independent, identically distributed tokens, for key dimension d and mean
+  write strength b, whatever the keys and the keep gate" (4d/b for dependent
+  tokens in stationary text), and the mean per-token update "ranks the
+  half-lives of the heads within each of five public checkpoints with rank
+  correlation 0.898 to 0.993." For changing facts, "a value copied from read
+  to write collects the interference of every read," with an exact count of
+  how many changes a value is guaranteed to survive under bounded read
+  strength and interference; a value "snapped to the nearest valid value at
+  each change survives any number of changes if every read error stays below
+  a threshold" (logarithmic width suffices for snapping where copying needs
+  linear). Empirically, a small trained Gated DeltaProduct memory "fails after
+  about 2000 to 2500 updates even with longer training texts," per-step value
+  correction carries it to 16,000, and "on a Gated DeltaNet memory neither the
+  unmodified memory nor the codes learn the task, while the network lasts in
+  all ten."
+- **Applies to us?** **Yes — the GDN cluster's first survival arithmetic,
+  aimed at exactly the carrier mechanism.** (a) The rule written into the
+  state at an early turn is a "fact" whose survival is bounded per head by
+  ≈0.69·d/b (i.i.d.) or 4d/b (stationary text) tokens — so whether a carrier
+  rule can in principle survive from its message to the turn that needs it is
+  computable per head from write-strength statistics, a free pre-check that
+  composes with the cluster's existing instruments (Kwen's
+  overwrite-before-query interference is the discrete-write companion to this
+  continuous per-token erosion; the alphaXiv chunk-boundary drift metric is
+  the training-side readout). (b) Read-interference is a second decay channel
+  the cluster lacked: every re-read of the rule degrades it, and our agents
+  re-read state through tool calls, so late-episode rule re-reads arrive
+  pre-eroded. (c) The head-ranking statistic (mean per-token update predicts
+  half-life at ρ 0.898-0.993) makes the check cheap — no half-life
+  measurement needed. (d) The state-tracking failure (an uncorrected GDN
+  memory never learns the task) is a capacity datum against the
+  latent-capacity reading (2611.32969 above) and beside Delta-Softmax's
+  rank-ceiling counterpoint: capacity is architecture- and
+  correction-conditional, which keeps the repair frame training-signal-side
+  for us (their corrections are architecture-side). Caveats: single-author
+  preprint; idealised-memory theory plus small trained memories (Gated
+  DeltaProduct, a GDN memory), not shipped hybrid LLMs under RL; the five
+  public checkpoints are unnamed in the abstract (flagged); no LoRA, no RL.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1295,6 +1339,20 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   OSRM) supply the projection mechanics, the protected-set estimator, and the
   mergeable-by-construction template. The champion-complement composition and
   its conversion readout stay ours (loop-question section below).
+
+- **(Early-morning pass 2026-12-29) The GDN cluster gained its survival
+  arithmetic — the carrier mechanism now has a per-head budget check.**
+  2612.43991 (full entry above) bounds how long a fact written into a
+  delta-rule state survives — half-life ≈0.69·d/b tokens i.i.d., 4d/b in
+  stationary text, ranked per head by the cheap mean-per-token-update
+  statistic — and adds read-interference as a second decay channel beside
+  Kwen's discrete overwrite. For the carrier pool this makes the
+  "rule-written-early-then-lost" story quantitative: whether a head can hold
+  the deciding rule from its message to the turn that needs it is now a
+  computable pre-check, not a guess, and the state-tracking failure (an
+  uncorrected GDN memory never learns the task) keeps the cluster honest
+  about capacity being correction-conditional. None of it is RL or LoRA
+  evidence — the 25-turn/712-assertion readout stays ours.
 
 ## Loop question (2026-12-28): orthogonal-subspace LoRA training under RL
 
@@ -1515,6 +1573,17 @@ LLM post-training.
   (already a full entry above). Recurrent-layer-target rank/LR guidance,
   intruder dimensions under RL, and RL-side long-run dynamics on a shipped
   hybrid — the 25-turn/712-assertion readout — all stay ours.)*
+  *(Early-morning pass 2026-12-29: re-searched via the arXiv API ("Gated
+  DeltaNet" phrase + linear-attention × RL sweeps) — one new mechanism
+  member registered (2612.43991, full entry above: fact-survival half-life
+  arithmetic, read-interference, and a GDN state-tracking failure); the
+  sweep's other GDN hits are serving/speculative-decoding systems papers
+  (TreeStack 2612.44947, TurboDecode 2612.43779, PlateauTree 2612.40521,
+  BLoCS-GDN 2612.27978, the Uno self-drafting trainer 2612.33910,
+  StreamDelta 2612.28013, Varve KV-tiering 2612.22581) — infra, not
+  training dynamics. Recurrent-layer-target rank/LR guidance, intruder
+  dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
+  the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1715,3 +1784,28 @@ LLM post-training.
   a full entry because its stage-transition framing belongs to
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), and this note
   carries its geometry claim in the loop-question section above.
+
+- **Early-morning-pass leftovers (2026-12-29):** the routed
+  Clover-35B-A3B-Preview lead
+  ([arXiv:2611.24636](https://arxiv.org/abs/2611.24636); abstract fetched
+  this pass; routed from the 2026-12-29 frontier-recipes pass, which judged
+  out its recipe half) is judged out for the GDN cluster too. It is a
+  pretraining-side technical report of a 35B-A3B block-diffusion MoE whose
+  GDN content is an architecture design — "recurrent memory of previously
+  generated context" combined with bidirectional intra-block attention, with
+  "historical memory readout compet[ing] with current-block tokens in a
+  shared softmax" and a zero-initialized right-context convolution branch —
+  evaluated only through agent scores and serving throughput; no RL, no
+  fine-tuning, no LoRA, and no state-degradation or failure mechanism, so
+  there is nothing here for the training-side questions this cluster tracks,
+  and HALO (2612.33231, one-liner above) already carries the
+  block-diffusion-GDN category with the failure claim. The pass's other
+  sweeps (LoRA × GRPO, thinking tokens × RL) surfaced only registered,
+  cross-registered, or off-lens items — TIO (2612.35696) is a full entry in
+  [tool-use-training.md](tool-use-training.md), the hidden-curricula
+  response-demand study (2612.09666) in
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md), the GRPO-vs-RFT
+  controlled comparison (2610.25812) in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
+  and the small-GRPO-judge (2612.33182) and behaviour-checker (2612.11061)
+  papers remain off-lens flags from the 2026-12-28 evening pass.
