@@ -113,6 +113,19 @@ added RICA (the sweeps' one new full entry) plus two compacts (KPop, DiPO) in th
 registry below. The step-credit × data-mix and averaging-axis re-searches are dated
 nulls; the updates are in the gaps below.
 
+A midday pass (2026-12-29) delivered the two routed leads — GoodRUA
+(arXiv:2612.44628, routed by the overnight distillation pass) and AutoForge/ERPO
+(arXiv:2512.22857, routed by the morning synthetic-data pass, which carried the
+environment half) — both fetched and verified, GoodRUA's full text read for the
+allocator mechanics; both register as compacts below (GoodRUA's layout-bucketed
+quota sampler is on-lens for #E090; AutoForge's pooled-std normalization is mostly
+inert for our un-normalized stack, and the routing closes). Three honest arXiv-API
+searches after the web-search backend rate-limited again (fresh GRPO postings,
+credit assignment × tool agents, the step-credit × data-mix re-run) added the two
+full entries marked (new, midday 2026-12-29): the credit-resolution fidelity
+theory and ProCAP's compliance-capped turn credit. The step-credit × data-mix
+re-search is a dated null again; the updates are in the gaps below.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -1177,6 +1190,82 @@ acronym alone.
   teacher-shaped "task skills," binary-success domains, the RetroBank fitting
   details and CreditLens reweighting join the full-text queue, nine authors.
 
+### The Fidelity-Resolution Principle: When Fine-Grained Credit Helps or Hurts Reinforcement Learning ([arXiv:2612.24328](https://arxiv.org/abs/2612.24328), 2026) (new, midday 2026-12-29)
+
+- **Takeaway:** Fine-grained credit "assum[es] denser feedback accelerates
+  learning," but "this advantage depends on the fidelity of the value estimator at
+  the resolution of credit assignment, and no universal accuracy threshold
+  determines when finer credit helps." In controlled MDPs "the advantage of
+  localized credit reverses as transition-value fidelity ρ_ΔV decreases; at
+  ρ_ΔV = 0.05 it is significantly worse than critic-free outcome-level training in
+  all eight environments" — with two error properties, not correlation, governing
+  the reversal: persistence ("errors fixed throughout training do not average away
+  and can bias the gradient") and structure ("errors shared across states the
+  estimator treats alike nearly double the fidelity fine-grained credit needs to
+  pay off," ρ_ΔV ≈ 0.39 → 0.77). Using the GAE parameter λ as the resolution dial,
+  "the optimal λ shifts toward coarser credit as fidelity decreases in all eight
+  environments." On mathematical reasoning, "a learned critic with state-value
+  correlation 0.52 reaches a transition-value correlation of only 0.106," below the
+  crossover range; broad Monte Carlo branching "needs 3.2-29.7 times as many
+  interactions as critic-free training" in stochastic tabular worlds. Rule:
+  "credit resolution should not exceed the fidelity the estimator can support at
+  that resolution."
+- **Applies to us?** Strongly — the theory paper the turn-level menu lacked, and
+  the missing explanation for the uniform-spreading control (arXiv:2609.02417,
+  lora-peft-for-rl.md): uniform spreading wins there because it is the
+  coarse-credit default that stays safe when fidelity at resolution is low, and any
+  per-turn/step-credit arm (#E087's family, exp090's live channel) is a bet that
+  its marker's fidelity clears the crossover at the resolution it assigns credit.
+  The offline gate's marking-fidelity readout (98.2% fidelity, 62.7% sign-flip
+  share) is exactly the ρ_ΔV-style pre-flight this law prescribes — fidelity at
+  the assigned resolution, not aggregate accuracy, decides whether fine-grained
+  credit beats outcome-level — and the persistence/structure split warns that a
+  marker whose errors are systematic (shared assertion handlers across construct
+  families) needs roughly double the fidelity of one with independent errors. It
+  also reads FOLIA's early-turn noise finding as the fidelity-starved regime, and
+  its coarser-is-safer shift is the prior against any token-level reweighting arm
+  (ARG/DelTA family) whose tagger fidelity is unmeasured. Caveats: controlled MDPs
+  plus math reasoning (no multi-turn tool agents), five authors, and the GAE/λ
+  framing assumes a critic-family estimator our critic-free stack approximates via
+  marking — how ρ_ΔV is measured outside its controlled MDPs joins the full-text
+  queue.
+
+### ProCAP — Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning ([arXiv:2611.37624](https://arxiv.org/abs/2611.37624), 2026) (new, midday 2026-12-29)
+
+- **Takeaway:** Turn-level process rewards "reduc[e] each turn to a single score
+  or label," blurring "a fundamental distinction: an action can advance a subgoal
+  while simultaneously violating core task requirements." ProCAP decomposes
+  turn-level credit into "multidimensional behavioral assessment" over three
+  "separate, non-exclusive dimensions" — Compliance with task constraints,
+  Adaptation to available information, and Progress beyond the current state —
+  operationalized by "a frozen LLM judge that assigns categorical turn-level
+  labels" paired "with programmatic checks for execution errors and repeated
+  failures," aggregated by "an explicit attribution layer" into "bounded turn
+  credits, directly capping credit whenever Compliance or execution fails," and
+  combined with GRPO's outcome advantages. "Across AppWorld, ClawGym, and
+  PinchBench at 4B and 9B scales, ProCAP yields consistent gains, outperforming
+  GRPO by 4.1 and 9.9 points and the strongest process-reward baseline by 5.9 and
+  5.4 points in overall average score."
+- **Applies to us?** Applies — the restraint-vs-completion coupling made
+  estimator-side at our model class: the Compliance dimension carries its own cap
+  (a violating turn cannot buy back credit with progress), the multidimensional
+  form of the binary history-level violation penalty #E076 tests and a published
+  answer to AF-OPD's mixed-failure-group question (compliance failures are capped
+  rather than averaged into the group signal). The Adaptation dimension is the
+  carrier-read axis (did the turn use the information that decided the task) —
+  GCA's sub-outcome correction in judge form — and the Progress dimension is
+  SCPO's new-progress credit as one axis among three rather than the whole signal.
+  Constraint split as usual: the frozen-judge labeling is the HCAPO/ECHO
+  standing-ruling family, while the programmatic execution-error/repeated-failure
+  checks and the bounded capped aggregation are executable, and our assertion
+  state-diff could instantiate all three dimensions without the judge. Caveats:
+  the hard cap is DARS's λ=∞ caution moved to the compliance axis (its own sweep
+  found soft attenuation beating hard masking on the dependency axis — the cap's
+  hardness is a pre-register, not a default), judge-labeled compliance on
+  AppWorld-family benchmarks, parameterization unstated in the abstract, six
+  authors, and the attribution-layer aggregation equations join the full-text
+  queue.
+
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
 - **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
@@ -2080,6 +2169,72 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the #E090 scheduled-retest logic in a different key. Function-calling arm is the
   domain neighbor; abstract-level only, v2 revision history unread.
 
+### Also ingested this pass (2026-12-29 midday, compact — routed leads)
+
+- **GoodRUA — A Practical Recipe for Efficient Post-Training of Robot-Use
+  Agents** (arXiv:[2612.44628](https://arxiv.org/abs/2612.44628), 2026; routed by
+  the 2026-12-29 overnight distillation pass; full text read) — Under binary
+  terminal rewards, GRPO's mixed-group yield collapses at both tails: "all-success
+  rollout groups waste computational resources on already-mastered layouts, while
+  all-failure groups provide no learning signal, causing exploration to stall."
+  Dynamic quota sampling partitions training layouts into four buckets keyed on
+  the latest realized student win count k(s) (medium 1≤k≤G−2, near-saturation
+  k=G−1, coverage k∈{G, unsampled}, all-fail k=0), dispatches integer per-bucket
+  quotas with per-layout cooldowns, an explicit cross-bucket fallback cost,
+  per-task caps, and recent-window diversity re-ranking — "increases the
+  proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37×
+  speedup in rollout collection and a 2.42× speedup in overall online training"
+  and +6.50 points over the filtering-and-downweighting baseline at matched
+  updates. Two measured laws matter for us: the k=1 vs k=7 asymmetry (69.32% vs
+  51.90% empirical yield against identical symmetric mixed-group predictions) —
+  realized last-group win counts beat smoothed probability estimates as the
+  banding key — and the bucket-yield stratification (medium 80.62% vs coverage
+  31.75%), the allocation-side form of our 0.21-0.34 zero-advantage share. Its
+  corrective on-policy distillation ("a teacher provides corrections at
+  intermediate states of unsuccessful student trajectories," action-masked,
+  replay-verified, decoupled from group rewards) is the SPLICE/PATH-GRPO
+  constraint-banned family — unprivileged-teacher and replay-verification are the
+  new details, but teacher tokens still enter the loss, so it registers as the
+  banned pole (TRACE self-guidance stays the legal counterpart). **For #E090:**
+  the four-bucket scheduler with cooldown-constrained coverage quotas and
+  reserve-budget all-fail probing is the published, quantified instance of
+  "mastered rows are never routed out" + "failed rows probed at reserved quota" —
+  the closest published mechanical template for the carrier arm's scheduling, and
+  a published allocation-vs-filtering config diff at matched updates (the
+  comparison our own config diff still lacks at multi-turn partial credit).
+  Caveats: robot manipulation with VLMs, binary terminal rewards, SFT
+  initialization, 27B backbone, three authors, 9 pages; group-consistent visual
+  augmentation is off-lens.
+- **AutoForge / ERPO — Automated Environment Synthesis for Agentic Reinforcement
+  Learning** (arXiv:[2512.22857](https://arxiv.org/abs/2512.22857), 2025; routed
+  by the 2026-12-29 morning synthetic-data pass, which carried the environment
+  half and passed the algorithm half here; full text read) — ERPO extends GRPO
+  four ways for multi-environment agentic RL: user-centered rollouts with a
+  simulated user, interleaved thinking retention, masking of trajectories where
+  the simulated user erred (MEU, an LLM-as-judge filter keeping user-fault
+  failures out of advantage and loss), and environment-level advantage
+  estimation — "we extend the native GRPO's group-level advantage estimation to
+  an environment-level formulation, which effectively mitigates the impact of
+  outlier samples on the standard deviation": the mean stays group-level, the
+  std is pooled across all questions of an environment
+  (A = (R − mean(group))/std(environment)), motivated by group-level std
+  estimates being "unstable and overly sensitive to outliers, particularly when
+  the group size is small or the return distribution is heavy-tailed."
+  **For our stack:** mostly inert as published — we run un-normalized (Dr. GRPO)
+  advantages, so there is no std to stabilize, and the phantom-advantage audit
+  already names std-normalization itself as the collapse channel under shaped
+  rewards; the pooled-std form is the stabilize-the-normalization alternative for
+  any future normalized arm (composing with TACE's S1, which stays on the study
+  list) and the named estimator shape an S-axis profiles-per-task pool (#E076)
+  would need if rollouts ever spanned profiles of one task. MEU has no analogue
+  in our user-free deterministic loop (defective-authored-task risk is handled at
+  authoring time, and online environment repair, arXiv:2611.32037, owns the
+  training-time half). The synthesis half (tool-DAG task blueprinting, binary
+  final-state-equality rewards) is carried in kind by EnvFactory/AWM per the
+  routing note, and the pipeline is SFT-cold-start as published; τ/τ²/VitaBench
+  evaluations, 30B-A3B backbone, 13 authors. The routing closes: nothing here
+  displaces registered machinery.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -2301,6 +2456,19 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the evidence-graph routing instance at Qwen3-4B, TRACE self-guidance the
   rollout-side all-fail de-zeroing, and RICA the outcome-gated privileged pole —
   none touches the LoRA × pc-anchor composition, which stays ours under live test.)*
+  *(Midday 2026-12-29: the step-credit × data-mix re-search ran again — the query
+  family still returns zero on-lens hits, the only new return a voice-agent
+  system framework (arXiv:2612.41890) whose SFT-data-composition ablations are
+  not the interaction measurement — so the dated null stands and the re-fired
+  s910 read stays the only incoming datapoint on the isolation. The menu around
+  the residual gained its resolution law and its restraint-capped member — the
+  Fidelity-Resolution Principle (arXiv:2612.24328, entry above) makes marker
+  fidelity at the assigned credit resolution the load-bearing pre-flight (the
+  offline gate's 98.2% marking-fidelity readout is the ρ_ΔV-style check, and
+  systematic shared-handler marking errors need roughly double the fidelity of
+  independent ones), and ProCAP (arXiv:2611.37624, entry above) adds the
+  compliance-capped turn-credit form at 4B — neither touches the LoRA ×
+  pc-anchor composition, which stays ours under live test.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2426,6 +2594,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   (what scores the summary-token preference advantage), IAPO's graph-construction
   procedure (edge typing, LLM involvement), TRACE's draft-refine selection rule and
   loss accounting, and RICA's RetroBank fitting plus CreditLens reweighting.)*
+  *(Midday 2026-12-29: joining the queue — ProCAP's attribution-layer
+  aggregation equations (how Compliance/Adaptation/Progress combine into bounded
+  turn credits) and the Fidelity-Resolution Principle's crossover estimator (how
+  ρ_ΔV is measured outside its controlled MDPs).)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -2489,3 +2661,29 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   problem generation) to the synthetic-data pass, and Sharpen-OPSD
   (arXiv:2612.42559) / MemDist (arXiv:2612.44208) are OPSD-family members routed
   to the distillation pass.)*
+  *(Midday 2026-12-29 additions: searched and left unregistered with routing
+  reasons — UrbanSDF (arXiv:2612.42497, ICLR 2027: executable derivation
+  certificates separating derivation faithfulness from outcome correctness plus
+  Conditional-Dual GRPO — the certificate construction and its
+  faithful-among-correct readout corroborate GCA's grounding gap and IAPO's
+  evidence graphs rather than adding a mechanism, its supervision stages are
+  constraint-banned as published, and the domain is urban spatial reasoning),
+  MemForage (arXiv:2612.23512, AAAI 2027: abstention/redundancy/consolidation
+  reward shaping for memory-foraging dialogue QA — all three components are
+  registered shapes and the memory-retrieval domain is off-lens), MemLoop
+  (arXiv:2612.41569: loop-index-grouped GRPO for long-video understanding — the
+  turn-level menu's grouping idea in an off-lens VLM domain), the image-model
+  variety-debt study (arXiv:2612.44956: reward tuning collapsing distinct-correct
+  images at k=8 with pass@8 held — the RE-pass@k cluster's phenomenon measured
+  in text-to-image), GRPO-MMS (arXiv:2612.43436: composite
+  format/authenticity/scene rewards for multimodal scam detection — registered
+  reward-decomposition territory in an off-lens domain), and Chronicle
+  (arXiv:2612.41890: voice-agent framework whose Predicate-Graph process rewards
+  plus sibling-branching counterfactual replay is registered-machinery territory;
+  noted in the step-credit null above). ReAscent (arXiv:2612.45062: on-policy
+  distillation from the model's own RL predecessor between GRPO rounds to reset
+  the acquisition/forgetting balance — the own-RL-parent distillation form the
+  amended constraint legalizes) routes to the distillation pass, and Lookout
+  (arXiv:2611.38531: observation-editing protocol showing ALFWorld success
+  cannot distinguish perceiving agents from routine-followers) routes to the
+  benchmarks pass.)*

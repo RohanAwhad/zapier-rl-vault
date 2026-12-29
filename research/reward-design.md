@@ -75,6 +75,14 @@ The estimator-side finds of the same sweeps are registered in agentic-rl-methods
 (SLCA-GRPO, IAPO, TRACE self-guidance, RICA full entries; KPop, DiPO compacts). The
 #E077, restraint, step-credit, and audit gap updates are below.*
 
+*Midday pass (2026-12-29): the fresh-GRPO sweep (arXiv API, after the web-search
+backend rate-limited again) surfaced one reward-side entry — FAPO (arXiv:2612.43545),
+the feasibility-class sign-channel split the restraint and composite-reward clusters
+lacked — plus two estimator-side finds registered in agentic-rl-methods.md (the
+Fidelity-Resolution Principle and ProCAP, which owns the credit-assignment cluster)
+and the routed GoodRUA/AutoForge compacts there. The step-credit × data-mix
+re-search is a dated null again; the updates are in the gaps below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -329,6 +337,16 @@ The estimator-side finds of the same sweeps are registered in agentic-rl-methods
 - **Takeaway:** Text-to-SQL RL "pays a query when its result matches the reference on one database," but "a wrong query can match by luck when the data lack the rows that expose its bug." The counterfactual-database (CF) reward "also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form)." On 1,302 synthetic audit questions the strict form "lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well." The controlled GRPO training comparison (a 3.35B model, three seeds per arm) is honestly negative in-domain: "training on the mean form did not improve in-domain accuracy (8.4% vs. 11.7%), because the two rewards disagreed on only 5-7% of rollouts"; +1.6 on Spider; "one seed reverses both signs, so single-seed reward comparisons mislead."
 - **Applies to us?** Strongly, on both halves. The instrument: our synthetic mock worlds are databases, and the CF trick is the cheapest published must-fail probe generator the assertion-audit gap prescribes — run the 712 assertions against a few hidden, code-generated perturbed copies of the mock DB where assertion-relevant rows differ, and lucky-match passes (the state-guessing shortcut arXiv:2604.15149 isolates) stop scoring; "rejecting 0 of 2,847 correct" is a measured false-positive safety the IPT-style isomorphic variants lacked, and family-blind generation means the perturbation generator needs no task knowledge. The caution: CF and single-DB rewards disagreed on only 5-7% of rollouts and training moved accordingly — hardening pays exactly where the verifier gap is, so the verifier-truth-gap screen (arXiv:2612.20932) must size the expected disagreement before paying for copies; the seed-reversal line re-dates the single-seed rule our paired nine-block discipline already enforces. Caveats: text-to-SQL single-episode domain, 3.35B, three-author short paper.
 
+### FAPO — Feasibility Before Optimality: Feasibility-Aligned Policy Optimization for End-to-End LLM-Based Combinatorial Optimization ([arXiv:2612.43545](https://arxiv.org/abs/2612.43545), 2026) (new, midday 2026-12-29)
+
+⚠️ Acronym collision: this FAPO (feasibility-aligned policy optimization) is unrelated
+to the prompt optimizer FAPO registered in
+[prompt-optimization.md](prompt-optimization.md) — cite by arXiv ID, never by acronym
+alone.
+
+- **Takeaway:** In combinatorial optimization, "constraints determine whether a solution is valid, while the objective evaluates quality among valid solutions," but GRPO's within-group normalization over a reward that mixes the two "can produce misaligned updates: feasible solutions may receive negative advantages, whereas infeasible ones may receive positive advantages." FAPO "separates feasible and infeasible samples into two advantage channels," assigning "positive advantages to feasible solutions and negative advantages to infeasible ones, with objective quality and constraint-violation severity controlling their respective magnitudes." For groups with no feasible samples it adds "feasible target augmentation, which repairs parseable infeasible outputs into evaluator-verified feasible targets and weights their training losses by structural overlap with the source outputs." On five NP-hard problems at 7B it "improves greedy-decoding feasibility over a matched GRPO baseline on all problems" and attains "100% empirical feasibility on all five evaluated test sets under Best-of-8 decoding, while maintaining competitive objective quality."
+- **Applies to us?** Strongly, as the estimator-side form of two standing pre-registrations. (a) The sign-inversion diagnosis is the restraint axis's missing articulation: our pc composite mixes completion quality with violation-adjacent components in one group-normalized reward, so a compliant-but-poor rollout can take a negative advantage against a violating-but-pc-rich sibling — the exact inversion AF-OPD's mixed-failure-group question names and the abstention-collapse law (arXiv:2608.00301) predicts from the group-normalization side. FAPO's channel split (class-anchored signs; severity and quality carry only magnitudes) is a published design alternative for #E076's twin readout beside the additive binary penalty, and it implements Prism-GRPO's every-success-outranks-failure invariant as a hard two-channel split — read against the phantom-advantage audit: the pass/violation predicate, not the pc spread, carries the sign. (b) Feasible-target augmentation is a new zero-variance-cluster operation (the cluster is registered in agentic-rl-methods.md): repair-based splice targets on all-infeasible groups — the never-pass pool's shape — with overlap-weighted losses localizing the fit; whether the repair operator is programmatic (constraint-clean) or model-generated (the PATH-GRPO ruling family) is the full-text read before any never-pass arm borrows it. Caveats: NP-hard CO domain with hard feasibility predicates, 7B, four authors, Best-of-8 headline rather than greedy, and the two-channel split composes with — does not replace — the binary-pass-keyed filter.
+
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
 - **Takeaway:** Survey proposing the Proxy Compression Hypothesis: reward hacking "arises from the interaction of objective compression, optimization amplification, and evaluator–policy co-adaptation," manifesting as "verbosity bias, sycophancy, hallucinated justification, benchmark overfitting" and evaluator manipulation, with evidence that "seemingly benign shortcut behaviors can generalize into broader forms of misalignment." Mitigations are organized by which of the three dynamics they intervene on.
@@ -557,6 +575,16 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   dominate the all-fail twin groups, and does the violation penalty's ternary
   structure invert signs in mixed-failure groups? — not the method. LoRA ×
   per-assertion partial credit stays unreplicated.)*
+  *(Midday 2026-12-29: FAPO (arXiv:2612.43545, entry above) adds the estimator-side
+  half of the twin pre-registration — joint group normalization over feasible and
+  violating rollouts can invert designed penalty signs ("feasible solutions may
+  receive negative advantages, whereas infeasible ones may receive positive
+  advantages"), and its two-channel split (violation class anchors the sign,
+  severity carries only magnitude) is the published alternative to the additive
+  binary penalty the twin design currently tests. The never-pass half of the same
+  paper repairs all-infeasible groups into evaluator-verified targets with
+  overlap-weighted losses — the splice family's evaluator-side form, cross-registered
+  to the zero-variance cluster in agentic-rl-methods.md.)*
 - **Conditional turn-budget shaping (loop question, 2026-12-24 evening pass: partially answered; 2026-12-25 overnight pass adds the published mirror + the risk mechanism):** the failing-only conditional form (#E077's R = pc − β·ramp(turns) on failing rollouts) is *still unpublished* — that condition remains locally novel. New overnight evidence sharpens the design from both sides: arXiv:2612.23441 shows the outcome-conditioned penalty works only on the correct side (penalize-correct: 26% shorter, accuracy held; penalize-all: collapse to 3-token outputs while reward rises — the penalty became the only within-group variance in all-fail groups), and ALP (arXiv:2506.05256) shows per-prompt solve-rate gating keeps hard prompts unhindered while easy ones pay — the missing safeguard for #E077's riskiest arm (never-pass tasks with uniform pc). Pre-registered #E077 checks now: RLVP's four rules, the sigmoid ramp (2610.28409), a solve-rate gate on β, and the random-reward control for the collapse signature (reward rising while lenient accuracy falls). arXiv:2612.23441's formatting-sensitivity caution (42 vs 6.6 points under strict vs lenient scoring) also applies to our assertion-strictness debates. *(Midday 2026-12-26:)* the failing-only condition now has a token-level published instance — ARG (arXiv:2612.11646, agentic-rl-methods note) reweights only mixed-group failures (successes, zero-advantage groups, and parse failures stay uniform) with exact mean-one conservation, so by construction it avoids both the all-fail collapse mechanism (flat invariance) and sign-flips; it is the mean-preserving form of the span-credit idea, not an additive penalty. *(Morning 2026-12-27:)* the routed Hydra system (arXiv:2612.35149, compact in agentic-rl-methods.md) contributes a published fragment to the penalty-composition half: "pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut short by cost penalties" — i.e., the tied-group filter is load-bearing exactly where a cost penalty would otherwise be the only within-group variance; #E077's failing-only ramp inherits the same two guards (filter keyed on task outcome, penalty priced on one scale) and its novelty is unchanged.
   *(Overnight 2026-12-29: CAPS (arXiv:2612.43236, entry above) is the nearest
   published neighbor yet — its audit quantifies the collapse risk (charge-all
@@ -612,6 +640,19 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   (SLCA-GRPO, IAPO, TRACE self-guidance, RICA) are registered in
   agentic-rl-methods.md and none touches the rule-based-marking × LoRA × pc-anchor
   residual, which stays ours.)*
+  *(Midday 2026-12-29: the step-credit × data-mix re-search is a dated null again —
+  the sweep's only returns are the previously-judged MLLM perception paper
+  (arXiv:2610.37471) and a voice-agent system framework (arXiv:2612.41890) whose
+  SFT-data-composition ablations are not the interaction measurement — so the
+  re-fired s910 endpoint read stays the only incoming datapoint on the isolation.
+  The fidelity question around the residual gained its theory paper
+  (Fidelity-Resolution Principle, arXiv:2612.24328, registered in
+  agentic-rl-methods.md): marker fidelity at the assigned credit resolution, not
+  aggregate accuracy, decides whether fine-grained credit beats outcome-level, and
+  systematic marking errors need roughly double the fidelity of independent ones —
+  the #E087 offline gate's 98.2% marking-fidelity readout is the pre-flight this
+  law prescribes, and the rule-based-marking × LoRA × pc-anchor residual stays
+  ours under live test.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
