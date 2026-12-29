@@ -69,7 +69,8 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-26 morning, midday, and night architectures passes, and the
 2026-12-27 early-morning, midday, and evening architectures passes, and the
 2026-12-28 morning architectures pass, and the 2026-12-28 midday
-architectures pass;
+architectures pass, and the 2026-12-28 evening architectures pass
+(null);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27

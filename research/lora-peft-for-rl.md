@@ -1510,6 +1510,11 @@ LLM post-training.
   hybrid). Recurrent-layer-target rank/LR guidance, intruder dimensions
   under RL, and RL-side long-run dynamics on a shipped hybrid — the
   25-turn/712-assertion readout — all stay ours.)*
+  *(Evening pass 2026-12-28: re-searched via the arXiv API (linear
+  attention × RLVR) — dated null; the query returns exactly one hit, OPAL
+  (already a full entry above). Recurrent-layer-target rank/LR guidance,
+  intruder dimensions under RL, and RL-side long-run dynamics on a shipped
+  hybrid — the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1559,7 +1564,10 @@ LLM post-training.
   a blended champion (#E084 pre-flight instruments), the
   consistently-signed-vs-champion overlap check (2605.12207's falsifier), and
   whether a complement-constrained specialist converts never-pass tasks or
-  only preserves the champion.
+  only preserves the champion. *(Evening pass 2026-12-28: re-searched
+  orthogonal-subspace × RL via the arXiv API — dated null; the query's two
+  hits are both already registered here (Weight-Space Geometry 2606.23740,
+  IN-RIL 2505.10442), so the composition stays unclaimed.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
