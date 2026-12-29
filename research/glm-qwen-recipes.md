@@ -1310,6 +1310,97 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   ours; a September release that predates and was missed by the recent
   sweeps (surfaced by this pass's lineage sweep).
 
+### ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training (arXiv:2612.09708, 2026; ZGCM Team; routed lead)
+
+- **Takeaway:** A fully open model post-trained from Qwen3.8-27B by
+  "benchmaxxing: using public benchmarks to diagnose capability gaps and
+  guide post-training on newly constructed tasks screened for
+  contamination." Environment–Task RSI "iteratively convert[s] model
+  failures into new executable tasks and environments" whose verified
+  successful trajectories supervise SFT across twelve benchmark families
+  (DeepSWE, Terminal-Bench, GDPval, AutomationBench, FrontierFinance,
+  Toolathlon, Workspace-Bench, APEX-Agents, and four more). AutomationBench
+  rises 40.00 → 50.08 Pass@1 (second among its sub-400B comparisons, behind
+  Nanbeige4.3-33B's 56.33; GLM-5.2 reads 26.17 on the same strict-Pass@1
+  public references); held-out gains on ALE, OfficeQA-Pro V2, HLE, and
+  SWE-bench Pro, but the model "falls below the base model on TerminalWorld
+  and BankerToolBench." The named price: "higher benchmark scores can come
+  at the expense of user experience with longer reasoning, redundant tool
+  calls, and failures to deliver before the context window runs out" —
+  FrontierFinance's rubric gain (48.37 → 59.02) more than doubles mean tool
+  calls per task (49.36 → 129.69).
+- **Full text (read this pass):** The recipe is SFT-family end to end — no
+  RL stage appears anywhere (grep-verified; RL enters only as future
+  direction: "user corrections and verifiable task outcomes can inform
+  rewards for reinforcement learning"). Training is full-parameter (FP8
+  mixed precision, FSDP over parameters/gradients/optimizer states on 64
+  GPUs, 262,144-token sequences, vision encoder and merger frozen; no
+  LoRA/PEFT mention) over 23,996 examples / 481.98M supervised tokens.
+  Supervision comes from three rollout routes — direct teacher distillation
+  (DeepSeek-V4.1-Flash, Qwen3.8-Max), skill-assisted teacher distillation
+  (Qwen3.8-Flash with SkillOpt-Lite procedural skills), and skill-assisted
+  self-distillation (the base model, multiple skills per dataset) — with
+  skill text "excluded from student training inputs and ... not provided
+  during evaluation": "rollout-time skills improve both teacher
+  distillation and self-distillation without being required at inference"
+  (Finding 2). Finding 1 prices teacher choice: "successful demonstrations
+  reduced student performance on some datasets, motivating dataset-specific
+  teacher selection and short training checks." The AutomationBench
+  appendix is the closest published neighbor to our own dataset-gen:
+  original tasks seed variants with "more variants to seeds that
+  DeepSeek-V4.1-Flash solved and Qwen3.8-27B failed"; variants "preserve
+  the source task's allowed tool set, core workflow dependencies, and key
+  constraints while revising business evidence, entities, numerical values,
+  and expected outcomes"; graders are validated by injecting errors into
+  the correct final state (changed recipient, omitted supplier, overwritten
+  protected note — each must be rejected); trajectory selection prefers the
+  same-family teacher, "then fewer assistant turns and shorter token
+  sequences"; and contamination screens flag exact request matches,
+  13-consecutive-word overlaps, initial-state identity, and source
+  record-identifier retention. Two ablations matter beyond the recipe:
+  benchmark-specific experts beat mixtures where particular tools and
+  scoring rules dominate (Toolathlon-Verified +10.20) but fall 12.87 points
+  below the base model when the evaluator updates (APEX-Agents 1.0 → 1.1)
+  while mixtures gain +8.56/+8.67 — "diverse task mixtures therefore favor
+  reusable capabilities over evaluator-specific strategies" (Finding 7);
+  and transfer runs "less effectively to low-level terminal interaction and
+  domain-specific financial workflows with strict end-to-end evaluation"
+  (Finding 4). An AI agent autonomously optimized the training pipeline for
+  a 3.23× training speedup; MXFP4 quantization-aware post-training gives
+  3.16× faster inference. Weights, training data, environments, and
+  infrastructure code are released.
+- **Applies to us?** High (lineage record + benchmark-family datapoint;
+  recipe constraint-banned). The first registered recipe that both builds
+  training tasks from AutomationBench failures and reports AutomationBench
+  gains, and every construction mechanic is transplantable into our
+  constraint-legal pipeline — failure-weighted seeding of variants
+  (teacher-solves/student-fails = our weak/strong solvability band),
+  evidence-revising variants that preserve tool set and workflow
+  dependencies, near-miss grader validation, and turn/length-preferring
+  trajectory selection; only the SFT-on-teacher-trajectories stage is
+  banned, and this entry prices it at +10.08 Pass@1 from a 27B base.
+  Qwen3.8-27B gains its second registered recipe use (after PRIME) and its
+  first demonstration-side one; Qwen3.8-Max and Qwen3.8-Flash appear here
+  for the first time. Three cautions are direct lens hits:
+  FrontierFinance's tool-call doubling is the published budget price of
+  benchmark-targeted training on exactly the workflow class our 25-turn cap
+  manages; the TerminalWorld/BankerToolBench regressions warn that
+  benchmaxxed gains fail to carry into "domain-specific financial workflows
+  with strict end-to-end evaluation" — our eval class, so held-out finance
+  readouts belong beside any targeted gain; and Finding 7 is the strongest
+  published argument yet for mixed task families over per-benchmark
+  specialization. The rollout-time-skills axis (skills live in the sampler,
+  stripped before training, absent at eval) is the SFT-family form of the
+  hint-authoring machinery — the deployment-stripped-skill half that routed
+  this entry here stays anchored in
+  [distillation-and-warm-start.md](distillation-and-warm-start.md); the
+  benchmaxxing/evaluator-shift audit half is benchmarks-note territory.
+  Caveats: 27B multimodal base, full-parameter, strict Pass@1 protocol (not
+  our 712-assertion partial credit — numbers not comparable to ours);
+  single-team self-reported gains; the sub-400B lineage scores (AREX-2-27B,
+  Nanbeige4.3-33B, Ornith-1.5-122B, Naive-N0.5-Flash, Nex-N2.5-Pro) are
+  table-reported only.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1557,6 +1648,26 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   counterpart, from the lineage sweep. Re-checks both null: the Qwen3.5
   text TR stays absent and Cascade-3's TR stays pending.
 
+- **(2026-12-29 midday pass) Benchmaxxing lands on our benchmark family —
+  with its budget price named.** ZGCM-1.5-27B (arXiv:2612.09708, routed;
+  full entry above) is the first registered recipe that constructs training
+  tasks from AutomationBench failures and reports on AutomationBench:
+  40.00 → 50.08 strict Pass@1 at 27B from Qwen3.8-27B, via SFT on
+  failure-seeded, evidence-revising variants — constraint-banned as a
+  recipe, so it prices the demonstration pole instead of contesting the
+  fully-RL family (still six). Two cautions transfer intact:
+  benchmark-targeted gains cost >2× tool calls on FrontierFinance (49.36 →
+  129.69) with context-exhaustion failures — the published form of the
+  budget axis our 25-turn cap manages — and gains "fall below the base
+  model" on TerminalWorld and BankerToolBench, i.e. "domain-specific
+  financial workflows with strict end-to-end evaluation": our eval class,
+  so any benchmark-targeted gain needs the held-out finance readout beside
+  it. Its evaluator-shift ablation (per-benchmark expert −12.87 below base
+  after a rubric update; mixtures +8.6) is the strongest published support
+  yet for mixed task families over specialization — the same axis as the
+  joint-vs-expert RL finding (arXiv:2612.36734), now with an
+  eval-robustness mechanism attached.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1628,6 +1739,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; the newest matches are Dec-28
   third-party papers) — still all third-party uses of the models. Watch
   stays at minimal.
+  **Still absent as of 2026-12-29 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; the newest matches are Dec-28
+  third-party papers) — still all third-party uses of the models. Watch
+  stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1679,6 +1794,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   re-dates.
   **Re-checked (2026-12-29 pass; official page):** still pending — "A
   technical report with full details on our data curation and model
+  training will be released soon." verbatim; the arXiv query ("Cascade-3"
+  AND "Nemotron") still returns zero entries. The watch re-dates.
+  **Re-checked (2026-12-29 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
   training will be released soon." verbatim; the arXiv query ("Cascade-3"
   AND "Nemotron") still returns zero entries. The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
@@ -1761,6 +1880,14 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   lineage TRs (the sweep's new hits are inference/serving, market-reaction,
   and safety-audit papers plus DSec, registered above); the K3.1 full TR
   stays the open read.
+  **Re-checked (2026-12-29 midday pass):** re-search null again — the
+  Kimi/GLM/DeepSeek-V5 arXiv sweep surfaces only third-party kernels,
+  systems, and market-reaction papers plus the registered Kimi K3 TR; no
+  K3.1 arXiv TR, no DeepSeek V5, no GLM-5.5, no Qwen3.5 text TR. ZGCM's
+  comparison table adds first AutomationBench-family numbers for
+  non-tracked sub-400B lineages (AREX-2-27B 32.17, Nanbeige4.3-33B 56.33,
+  Ornith-1.5-122B 21.33, Naive-N0.5-Flash 30.58, Nex-N2.5-Pro 38.17) —
+  table-reported only. The K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1863,6 +1990,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (grep-verified: no LoRA mention in the report), so the fully-RL family
   still numbers six and the curve still has exactly one LoRA point
   (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
+  **Update (2026-12-29 midday pass):** the routed ZGCM-1.5-27B lead
+  (arXiv:2612.09708) is SFT-family (trajectory SFT; no RL stage,
+  grep-verified) and full-parameter (FSDP; no LoRA mention), so the
+  fully-RL family still numbers six and the curve still has exactly one
+  LoRA point (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -2028,3 +2160,26 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   loss-of-control safety evaluation (benchmarks-note territory). No
   fully-RL small-model recipes surfaced; the DPPO-vs-GRPO local run and
   the LoRA replication point stay the family's missing local pieces.
+
+- **The 2026-12-29 midday pass: both re-checks null; the routed lead
+  registered.** Both standing re-checks null (Qwen3.5 text TR absent — the
+  arXiv "Qwen3.5" sweep's newest hits are still Dec-28 third-party papers;
+  Cascade-3's own TR still pending on the official page, sentence
+  verbatim, the arXiv query zero). The routed ZGCM-1.5-27B lead
+  (arXiv:2612.09708; the distillation note's standing
+  glm-qwen-recipes routing — "rollout-time-skills finding ... deployment-
+  stripped skill axis") is fetched, full-text-verified, and registered as a
+  full entry: an AutomationBench-targeted, failure-driven SFT recipe on
+  Qwen3.8-27B with the benchmaxxing over-reasoning/tool-call-cost
+  accounting; SFT-family, so the fully-RL family is unchanged at six.
+  Three honest sweeps (a no-SFT/fully-RL phrase query, a cs.CL
+  technical-report listing, a Kimi/GLM/DeepSeek lineage sweep; the
+  web-search backend rate-limited again, so the sweeps ran on the arXiv
+  API plus direct fetches) surfaced nothing further registerable: the
+  no-SFT query's newest hits are a Nov-19 VLM-navigation study and older
+  off-lens items, the technical-report listing's newest RL-adjacent item is
+  still the judged-out FactorLLM1.0 (arXiv:2612.41077) beside the
+  registered INTELLECT-4 and previously judged-out Nex N3-266B-Base /
+  speech reports, and the lineage sweep returns third-party matches only.
+  No new fully-RL small-model recipes; the DPPO-vs-GRPO local run and the
+  LoRA replication point stay the family's missing local pieces.
