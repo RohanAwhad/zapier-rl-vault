@@ -55,8 +55,9 @@ evening methodology pass, the 2026-12-26 evening landscape pass, the
 landscape pass, the 2026-12-27 evening methodology pass, the
 2026-12-27 evening landscape pass (null), the 2026-12-28
 early-morning methodology pass, the 2026-12-28 landscape pass, the
-2026-12-28 midday methodology pass, and the 2026-12-28 midday
-landscape pass (null);
+2026-12-28 midday methodology pass, the 2026-12-28 midday
+landscape pass (null), and the 2026-12-28 evening methodology pass
+(null);
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, the 2026-12-27
@@ -2101,6 +2102,16 @@ sync), and 2026-12-28 (afternoon sync).
     pair-exact state-flip auditing). Still ours: ρ/components from our
     traces, q per stage gate, TOST margins, the crossed-seed multi-turn pc
     run, and UGCS-under-pc (dated nulls again).
+    *Update (2026-12-28 evening methodology pass):* dated null — three
+    arXiv-listing-API search rounds (checkpoint selection × RL,
+    agent-evaluation statistics, pass@k × evaluation; the web-search backend
+    rate-limited) surfaced only already-registered or previously-judged-out
+    entries, with the new hits off-domain (robot-policy pass@k checkpoint
+    selection arXiv:2611.01565, dLLM repair-chain inter-trajectory
+    dependence arXiv:2612.28808, blinded AI-agent reanalysis
+    arXiv:2612.38654), so ρ/components from our traces, q per stage gate,
+    TOST margins, the crossed-seed multi-turn pc run, and UGCS-under-pc all
+    stay ours (dated nulls again).
 12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
