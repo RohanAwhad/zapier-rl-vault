@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: private loop literature note
 ---
 
@@ -49,6 +49,11 @@ and the last three, ingested in the thirteenth pass on 2026-12-28 (a routed lead
 architectures pass — entropy-gradient-orthogonal policy projection for continual-RLVR
 retention — plus search finds on within-run forgetting measurement and
 suppression-triggered diversity replay, all abstract-verified);
+and the last three, ingested in the fourteenth pass on 2026-12-29 (consolidation-ordering
+and family-allocation searches prompted by the live weighted-blend consolidation read and
+the queued dose-floor launch: a mix-vs-merge paradigm comparison, a backward-transfer-
+guided task scheduler, and a resource-constrained domain-allocation rule, all
+abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1497,6 +1502,76 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   stored outputs) — single-turn math, binary rewards, Qwen2.5 scale; the suppression
   detector itself is the transferable, constraint-clean part.
 
+### To Mix or To Merge: Toward Multi-Domain Reinforcement Learning for Large Language Models (arXiv:2602.12566, 2026)
+
+- **Takeaway:** The first paradigm-level A/B of the two multi-domain RLVR training patterns:
+  "mixed multi-task RLVR and separate RLVR followed by model merging" — "most of the works
+  did not provide a detailed comparison and analysis about these paradigms." Across "math,
+  coding, science, instruction following, and agent" domains with open-source datasets:
+  "RLVR across domains exhibits small mutual interferences, and reasoning-intensive domains
+  have mutually synergistic effects"; mechanisms analyzed "from the perspectives of
+  information constraints, model prediction behavior and self-verification" (abstract; v4
+  2026-09; code released).
+- **Applies to us?** **Direct for the staged-vs-joint open — the published mix-vs-merge fork
+  our consolidation ordering sits downstream of.** Cross-domain interference — the standard
+  rationale for isolating stages — is measured small, and reasoning-heavy domains synergize:
+  paradigm-level evidence that our construct-family stages lose little by mixing and that
+  the boundary lever is data composition, not isolation. Boundaries that keep the local fork
+  ours: no weighting axis, no replay arm, and its merge channel is a full specialist merge
+  rather than a same-lineage sibling average — the averaging-vs-replay A/B and the weight
+  curve stay locally decided (cross-register with the averaging cluster in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md) and the moving-recipient arithmetic,
+  arXiv:2612.17722, entry above). Models, scale, and reward types unstated in the abstract.
+
+### Omni-Thinker: Scaling Multi-Task RL in LLMs with Hybrid Reward and Task Scheduling (arXiv:2507.14783, 2025)
+
+- **Takeaway:** Multi-task RL across "structured reasoning and open-ended generation" with a
+  scheduler that "orders tasks according to accuracy backward transfer (BWT), reducing
+  forgetting and improving multi-task performance": "gains of 6.2% over joint training and
+  12.4% over model merging" across four domains. Hybrid rewards "integrate rule-based
+  verifiable signals with preference-based evaluations from an LLM-as-a-Judge," and "simple
+  assumptions on accuracy transfer yield accurate predictions of curriculum outcomes, with
+  entropy dynamics explaining deviations due to generative tasks" (abstract; v3 2025-09).
+- **Applies to us?** **Direct for the cadence gap — a tenth estimator family, and the
+  sequencing null's first published boundary condition.** Ordering is keyed to measured
+  backward transfer (the 1→0/0→1 transition quantity, arXiv:2510.17776) rather than
+  difficulty, so ordering pays where the objective is forgetting reduction — refining, not
+  contradicting, the registered difficulty-ordering null (Rethinking E2H) — and the
+  transfer-assumption planning rule is a cheap between-stage mix planner. Its comparison
+  points price both sides of the consolidation fork at once (scheduled ordering beat joint
+  training *and* model merging in its setup). Constraint split: the LLM-as-judge preference
+  half of the hybrid reward is excluded under our extensional-verifier design; the BWT
+  scheduler is separable and constraint-clean (accuracy transitions only). Scale and model
+  families unstated in the abstract.
+
+### RLRS: Resource-Constrained Sampling for Long-Tailed Multi-Domain RLVR (arXiv:2612.22677, 2026)
+
+- **Takeaway:** Training-resource allocation between "data-rich head domains and data-scarce
+  tail domains": controlled single-domain experiments characterize "each domain's response to
+  prompt diversity and continued optimization" — "some domains achieve most of their gains
+  with few distinct prompts and limited optimization, while others benefit from greater
+  diversity and continued training" — and "sampling domains in proportion to their size or
+  with equal probability overlooks these differences in learning potential." RLRS "allocates
+  training resources according to online estimates of domain learning potential," and within
+  each domain "estimates prompt utility from mean absolute rollout advantages and samples
+  higher-utility prompts more frequently," "strengthen[ing] prompt prioritization" as the
+  estimates become more reliable; consistent gains "in overall accuracy over strong
+  curriculum baselines" on long-tailed multi-domain VQA (abstract).
+- **Applies to us?** **Direct for the family-keyed exposure gap — the nearest published form
+  of both missing pieces.** (a) The single-domain dose-response characterization is a
+  published minimum-dose probe: domains measurably differ in how many distinct prompts and
+  how much continued optimization they need — the estimator shape the dose-floor launch
+  design wanted for its routed family floors (ours are construct families inside one
+  domain, not VQA domains, so the adaptation is ours). (b) Allocation keyed to measured
+  learning potential, against both size-proportional and uniform defaults, is the first
+  published challenge to the two defaults the gap names; nothing yet keys the budget to
+  family size or caps exposure per family. (c) The within-domain prioritizer scores prompts
+  by mean absolute rollout advantage — an advantage-magnitude estimator that, unlike
+  ω = p(1−p) (arXiv:2601.02648, entry above), is defined under graded rewards and so
+  transplants to partial credit directly. Caveats: vision-language VQA, reward type
+  unstated in the abstract, and no exposure caps, late-phase rotation, or tail-of-stage
+  scheduling (dated nulls below).
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1795,6 +1870,18 @@ their seed verdicts; new finds are marked new.)
    reactive where ReMind, MemRetain, Prioritized Replay, and the scheduled retest arm are
    scheduled or prioritized.
 
+   **Addendum (2026-12-29 overnight pass):** the fork's upstream paradigm question now
+   has its published A/B — mixed multi-task RLVR vs separate-then-merge across five
+   domains including agents finds "small mutual interferences" and reasoning-domain
+   synergy (To Mix or To Merge, [arXiv:2602.12566](https://arxiv.org/abs/2602.12566),
+   entry above) — and ordering gains its first retention-keyed scheduler: tasks ordered
+   by measured backward transfer beat both joint training (+6.2%) and model merging
+   (+12.4%) (Omni-Thinker, [arXiv:2507.14783](https://arxiv.org/abs/2507.14783), entry
+   above). Neither touches the local fork — sibling-checkpoint averaging with a weight
+   axis vs a one-pass replay dose at multi-turn partial credit — so the locally measured
+   ordering (weighted-average > uniform > replay) stands, now bracketed by published
+   paradigm-level evidence that isolation is not the load-bearing choice.
+
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
 ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
@@ -1843,6 +1930,12 @@ entry stays in the synthetic-data note.)
   curriculum for classification RLVR; a ZPD-tracked batch builder on visual sudoku; an
   EXP3-bandit leader over model pools), none a staged-vs-single ablation at agent scale;
   ResearchTree stays nearest, and the restart-control arm remains ours.)*
+   *(2026-12-29 overnight: the consolidation fork's paradigm-level comparison now exists —
+   To Mix or To Merge (arXiv:2602.12566, entry above) prices cross-domain interference
+   small with reasoning-domain synergy across five domains including agents, and a
+   BWT-guided scheduler beats both joint training and model merging (arXiv:2507.14783,
+   entry above) — but neither is a stage-boundary ablation at ≤8B LoRA multi-turn
+   partial credit; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1909,6 +2002,13 @@ entry stays in the synthetic-data note.)
   machinery in the new postings (margin-aware decision-boundary prioritization, ZPD-tracked
   adaptive batches, EXP3 instruction-bandit leadership) is confirmatory to the registered
   nine plus the generation-side forms, in off-lens domains.)*
+   *(2026-12-29 overnight: a tenth family — BWT-guided ordering (Omni-Thinker,
+   arXiv:2507.14783, entry above): tasks ordered by measured accuracy backward transfer,
+   +6.2% over joint training and +12.4% over model merging, with transfer-assumption
+   planning of curriculum outcomes; ordering keyed to retention rather than difficulty,
+   so the difficulty-sequencing null gains its first boundary condition. Hybrid
+   binary/judge rewards, scale unstated — the partial-credit multi-turn cadence build
+   stays ours.)*
 - **No published curriculum mechanism controls epoch exposure per task family.** Uniform
   sampling inside a stage lets small families accumulate many epochs while large ones see a
   fraction of one, and nothing in this literature tracked or capped that until SDO
@@ -1950,6 +2050,15 @@ entry stays in the synthetic-data note.)
    suppression of stored behaviors rather than a schedule — per-mode and reactive, not
    family-keyed; family-size-keyed budgets, late-phase rotation, and tail-of-stage
    scheduling remain unpublished and locally novel.)*
+    *(2026-12-29 overnight pass: the nearest published form landed — RLRS
+    (arXiv:2612.22677, entry above) allocates between head and tail domains by measured
+    learning potential (against both size-proportional and uniform defaults),
+    characterizes each domain's prompt-diversity/optimization dose response in
+    controlled single-domain runs — the first published dose-floor-style probe — and
+    prioritizes prompts by mean absolute rollout advantage, an estimator defined under
+    graded rewards so the pc analogue exists. It is domain-granular VQA with no exposure
+    caps, so per-family keying, late-phase rotation, and tail-of-stage scheduling
+    remain unpublished and locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2085,6 +2194,11 @@ entry stays in the synthetic-data note.)
    unseen-domain transfer; single-turn mode diversity), so the R3 readout stays locally
    novel — now with a gradient-projection lever, a sampling-error-corrected transition
    counter, and a suppression trigger as further instrument templates.)*
+    *(2026-12-29 overnight pass: the paradigm-level mix-vs-merge A/B is now published
+    (arXiv:2602.12566, entry above) — cross-domain interference small, reasoning domains
+    synergistic, an agent domain included — but it has no weighting axis, no replay arm,
+    and no same-lineage sibling averaging, so the averaging-vs-replay A/B, the weight
+    curve, and the reads-breadth readout stay locally decided.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -2223,5 +2337,25 @@ entry stays in the synthetic-data note.)
    multi-teacher design routed there. Dated nulls: orthogonal/protected retention under
    sequential arms beyond L-IPG (the arXiv sweep's other hits are classic control/comms
    papers); partial-credit banding; staged-vs-single at our scale.)*
+    *(2026-12-29 overnight pass: all three new entries are abstract-verified from their
+    arXiv pages. Caveats — To Mix or To Merge (2602.12566) leaves models, scale, reward
+    types, and the overall paradigm winner unstated in the abstract (the interference
+    finding is quoted; v4 carries a released codebase, so the winner read is one full
+    text away); Omni-Thinker (2507.14783) is a 2025-07 paper with scale and model
+    families unstated, and its hybrid reward's LLM-as-judge preference half is
+    constraint-excluded; RLRS (2612.22677) is vision-language VQA with reward type
+    unstated and its dose-response characterization at domain granularity, not
+    construct-family. Search hygiene: RcRL (2611.06244) left unregistered — a
+    rubric-criteria curriculum combined with pairwise preferences in non-verifiable
+    domains; preference-shaped objective (constraint-banned) and judge-based,
+    confirmatory to the registered criteria-staging cluster (DFAR, TRUSTEE); ARMOR
+    (2611.11771) left unregistered — RAG noise-robustness adaptive-curriculum
+    meta-learning, off-lens; Replay on Demand (2609.40089) left unregistered — an
+    emergent replay curriculum for continued *pretraining*, off-lens; Multi-Stage
+    Evolutionary Model Merging (2601.06780) left unregistered — sentiment-specialist
+    evolutionary merging, SFT-side, off-lens. Dated nulls: consolidation weighting
+    axes (nothing publishes parent-weight selection for merged RLVR checkpoints — the
+    weight curve stays locally run); averaging-vs-replay A/B (nothing new);
+    partial-credit banding (nothing new).)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
