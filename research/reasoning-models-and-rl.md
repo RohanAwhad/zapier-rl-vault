@@ -432,6 +432,72 @@ seed: private loop literature note
   tool agents; efficiency reward, not partial credit; model sizes unstated in
   the abstract (flagged).
 
+### PAP-ACE: Intra-Round Early Stopping for Token-Efficient Reasoning in Search Agents (arXiv:2612.35059, 2026) (new, 2026-12-29 midday — routed from the 2026-12-29 tools pass)
+
+- **Takeaway:** A training-free stopping rule for the thinking that precedes
+  tool calls: it "probes the complete next action at regular token intervals
+  within each round," and "when consecutive proposals agree, PAP-ACE uses
+  mean token-level cross-entropy to assess the model's current certainty and
+  the stability of its preference" before stopping the round. The opening
+  caution: "a stopping rule that saves tokens on a model prone to
+  overthinking may interrupt useful reasoning on a more concise model" — yet
+  one interval and threshold serve both models tested. On Qwen3.5-9B and
+  gpt-oss-20b across six question-answering benchmarks it "improves macro F1
+  over native reasoning on both models while reducing generation by 70.8% and
+  30.5%, respectively"; of six adaptive policies evaluated, "only PAP-ACE
+  lies on the F1--token Pareto frontier on both models," with the lowest mean
+  latency among adaptive methods.
+- **Applies to us?** Yes — the intra-round stopping-rule member of the budget
+  cluster, in the closest published setting to our per-turn caps (multi-round
+  search agents, our model family). (a) The action-probe agreement signal is
+  a free readout on existing traces: where in a round the next action
+  stabilizes (and at what cross-entropy) locates the turns whose 8192-token
+  cap is pure slack — the third leg beside SkipStop's answer-settling
+  criterion (does the answer settle) and RACE's removal signal (does
+  reasoning change subsequent actions). (b) Not deployable at eval (the
+  harness is locked), and not a free training-rollout cost cut either:
+  budget internalization (2611.26172) means early-stopped training rollouts
+  would teach a different cap than eval enforces — diagnostic use is free,
+  training-side use is confounded. (c) The overthinking-vs-concise caution is
+  the model-conditionality rule any stopping claim inherits. Caveats:
+  training-free (no RL, no weights); search-agent QA, not 25-turn finance
+  tool flows; 9B is one tier above our band, and gpt-oss-20b is another
+  family — generality claimed, not proven at 4B.
+
+### PORA: Learning When More Reasoning Pays Off for LLM Agents (arXiv:2610.27119, 2026) (new, 2026-12-29 midday — surfaced by the thinking-token sweep)
+
+- **Takeaway:** Multi-step agents "must choose between short and long
+  reasoning before each action": longer reasoning "may improve the final task
+  outcome by preventing later errors, but it also uses budget capacity that
+  may be needed for future decisions." Paired Outcome-guided Reasoning
+  Allocation "learns this decision by comparing short and long reasoning from
+  the same interaction state. During training, [it] completes the task twice
+  from each selected state, once with a short reasoning allowance and once
+  with a long allowance, and compares their final quality and total
+  processing to estimate when longer reasoning is valuable." At inference "a
+  controller weighs this estimate against learned prices on remaining-budget
+  pressure and chooses either short or long reasoning without running both
+  alternatives." Across application, memory, code, retail, and mathematics
+  tasks: "on BFCL memory, it exceeds the strongest existing method by
+  17.4--32.9 percentage points," and within the same agent "matches or
+  exceeds always using long reasoning on code and mathematics with 50.6%
+  fewer actor tokens and 31.2% fewer model requests."
+- **Applies to us?** Yes — the when-to-think axis gains its paired-state
+  trainer form, with two transfers. (a) The estimation instrument is the
+  SPLICE-style continuation valuation applied to reasoning budgets: branch
+  from a shared state, complete the task twice under different allowances,
+  compare — computable in our deterministic simulated world at zero new
+  machinery, and the honest per-turn answer to "would more thinking at this
+  turn have changed the outcome?" (b) The remaining-budget price is the
+  episode-level allocation rule our per-turn-capped, 25-turn structure lacks
+  — the design shape any #E077 successor needs. Boundaries: the trainer
+  family is unstated in the abstract (flagged — if the paired comparisons
+  train a preference-style controller it touches the banned family; the
+  instrument is usable either way); model sizes unstated (flagged);
+  success-graded benchmarks, not partial credit; a per-action short/long
+  choice, not allocation inside GRPO over a 25-turn partial-credit episode —
+  that question stays ours.
+
 ## Synthesis for the project
 
 - **Thinking length is an RL output, not just a constraint.** R1 shows pure RL elicits thinking tokens; L1/LCPO shows their budget can be a *learned, prompt-controllable* property under the same GRPO family. Our 8192-token per-turn cap should therefore be treated as something to train *toward* (length-aware reward terms, deliberate allocation across 25 turns) rather than a wall that silently truncates mid-thought. s1 adds the corollary: truncation is not neutral — graceful forced stops (double-check then answer) beat abrupt ones, and that behavior can be shaped in training rollouts.
@@ -466,6 +532,21 @@ seed: private loop literature note
   so under our objective shape compression is trainable now, tier separation
   on unseen tasks should not be expected, and per-turn allocation inside
   25-turn partial-credit RL stays ours.
+
+- **(Midday pass 2026-12-29) The budget axis gained its intra-round stopping
+  rule and its paired-state allocation trainer — both instrument-shaped, both
+  leaving the in-RL allocation question ours.** PAP-ACE (2612.35059 above)
+  shows action-probe agreement plus cross-entropy locates the slack in
+  intra-round thinking at improved F1 on our model family — a free trace
+  readout beside SkipStop's settling criterion and RACE's removal signal,
+  not deployable in the locked eval and confounded as a training-rollout cut
+  by budget internalization. PORA (2610.27119 above) trains the short-vs-long
+  decision from paired same-state completions with remaining-budget prices —
+  the continuation-valuation instrument our deterministic world runs free,
+  and the first per-action reasoning-allocation trainer in a tool-agent
+  setting; its trainer family is unstated, so the constraint ruling precedes
+  any adoption. Neither trains allocation inside GRPO under partial credit
+  at 4B; the per-turn-cap-inside-RL open stands.
 
 ## Open questions / gaps
 
@@ -508,3 +589,28 @@ seed: private loop literature note
   (e.g. VLoop [arXiv:2611.40542](https://arxiv.org/abs/2611.40542); the
   tutoring recipe [arXiv:2610.06446](https://arxiv.org/abs/2610.06446)), none
   on multi-turn tool-agent budgets.
+
+- **Midday-pass leftovers (2026-12-29):** surfaced by the thinking-token ×
+  agent sweep (arXiv API; the web-search backend rate-limited again) and
+  verified against abstracts. Think More or Read More?
+  ([arXiv:2610.23246](https://arxiv.org/abs/2610.23246)) — a token-budget
+  theory for shared-window reasoning systems (debate, self-refinement):
+  accuracy modeled as "a function of the reasoning budget remaining after
+  reading," communication paying "only when the gain in the accuracy ceiling
+  exceeds the reasoning room spent on reading," and self-consistency matching
+  or beating deployed debate at 93% of 980 matched window-and-group-size
+  settings — "how much room a model has left to think matters more than what
+  it reads." Left as a one-liner: the shared single-window regime is not
+  ours (our cap is per-turn generation; tool outputs enter context without
+  consuming it), so the transferable piece is the ceiling-gain-vs-reading-room
+  rule for any rules-in-context lever — the caution the harness note already
+  carries ("richer context by itself increases hallucination") in priced
+  form. Adversarial Speculative Reasoning
+  ([arXiv:2611.05345](https://arxiv.org/abs/2611.05345)) — judged out:
+  serving-side draft-model machinery (train the draft to be rejected at
+  critical reasoning points so the target model samples them under
+  least-noisy conditions); its finding that speculative-verification
+  numerical noise "can change the output distribution of the model after 30
+  steps" is an eval-infrastructure confound instance for the benchmarks
+  note, not budget training. Already registered and not re-added: SkipStop
+  (2612.25461, v2) and the effort-tier study (2611.32131, v4).

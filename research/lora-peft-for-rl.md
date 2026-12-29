@@ -1160,6 +1160,47 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   DeltaProduct, a GDN memory), not shipped hybrid LLMs under RL; the five
   public checkpoints are unnamed in the abstract (flagged); no LoRA, no RL.
 
+### SpillKV: Recoverable Forgetting with Bounded Working Memory (arXiv:2612.24831, 2026) (new, 2026-12-29 midday — routed from the 2026-12-29 tools pass)
+
+- **Takeaway:** A bounded-working-memory paradigm for hybrid
+  recurrent-attention backbones (GDN + GQA), "organized by when the question
+  is known." Write side: "a lightweight write-time router learns recoverable
+  forgetting: keeping implicit constraints that would otherwise go unsearched
+  while letting easily locatable passages spill to the archive, outperforming
+  forced retention even when allowed to leave slots empty." Read side:
+  query-first streaming "pins the question in front and reads arbitrarily
+  long inputs in one pass under constant GPU memory: GDN recurrent state
+  tracks what to look for across chunks, while a bounded GQA pool preserves
+  what was said via online rescoring." On frozen 9B and 35B models up to 1M
+  tokens it "approaches full-context KV caching on long-document benchmarks,
+  and matches or surpasses it on implicit-constraint and selective-retention
+  tasks, at a fixed memory footprint"; the authors name their own open
+  challenge: "recognizing autonomously when evidence is missing remains the
+  central open challenge."
+- **Applies to us?** **Yes — the GDN cluster's memory-management member,
+  aimed at exactly the carrier shape.** (a) The write-time criterion — keep
+  what "would otherwise go unsearched," spill what is locatable on demand —
+  is the first published *norm* for what a recurrent state should hold, and
+  it is recoverability-conditioned rather than question-relevance-conditioned:
+  our allusion-only requests never say what to look for, so the deciding
+  rule is precisely the "implicit constraint" their router retains while
+  locatable passages spill. It composes with the cluster's legs: Kwen's
+  overwrite-before-query is the failure this prevents, Selective Memory's
+  relevance gating carries the overshoot risk (a question-relevance gate
+  discards alluded-to content; a recoverability gate keeps it), and the
+  survival arithmetic (2612.43991) prices the per-head budget the router
+  allocates. (b) The query-first read side is the memory-management-level
+  fix for the question-first recall deficit Selective Memory measured — but
+  it presumes the query names what to look for, which our allusive requests
+  do not; the two halves bracket the carrier mechanism's open middle. (c)
+  Not adoptable: inference-time memory machinery on frozen 9B/35B models, no
+  RL, no LoRA, no fine-tuning content, and our serving contract (base + one
+  LoRA) is locked — mechanism and objective framing for the cluster, not a
+  recipe; their closing open challenge is our carrier problem stated
+  verbatim. Caveats: their hybrid pairs GDN with a bounded GQA pool (our
+  base pairs GDN with full-attention layers); 9B/35B are above our band;
+  preprint.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1353,6 +1394,21 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   uncorrected GDN memory never learns the task) keeps the cluster honest
   about capacity being correction-conditional. None of it is RL or LoRA
   evidence — the 25-turn/712-assertion readout stays ours.
+
+- **(Midday pass 2026-12-29) The GDN cluster gained its memory-management
+  member: retention now has a published decision rule.** SpillKV (2612.24831,
+  full entry above) shows on frozen GDN+GQA hybrids that a write-time router
+  keeping "implicit constraints that would otherwise go unsearched" while
+  spilling locatable passages beats forced retention — recoverability, not
+  question-relevance, is the retention criterion, and the alluded-to carrier
+  rule is exactly the unsearchable class it protects. The read-side
+  counterpart (query-first pinning, GDN state tracking what to look for)
+  presumes the query names the target, which our allusive requests do not —
+  the two halves bracket the carrier mechanism's open middle, and their
+  stated open challenge ("recognizing autonomously when evidence is
+  missing") is the allusion-reading gap. Inference-time machinery on frozen
+  9B/35B models: no RL, no LoRA evidence, not a recipe for a locked
+  base+LoRA contract — the 25-turn/712-assertion readout stays ours.
 
 ## Loop question (2026-12-28): orthogonal-subspace LoRA training under RL
 
@@ -1584,6 +1640,18 @@ LLM post-training.
   training dynamics. Recurrent-layer-target rank/LR guidance, intruder
   dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
   the 25-turn/712-assertion readout — all stay ours.)*
+  *(Midday pass 2026-12-29: re-searched via the arXiv API ("Gated DeltaNet"
+  phrase + linear/hybrid-recurrent × RL sweeps + LoRA × GRPO rank/capability)
+  — the training-dynamics axis stays null; the sweeps return the registered
+  systems/context papers plus off-lens multimodal applications, and the one
+  new GDN hit (Pay at the Event, arXiv:2612.38664 — event-conditioned
+  recurrent writes plus binary-addressed associative memory, an
+  efficiency-first architecture proposal with no post-training content) is
+  registered as a one-liner leftover below. SpillKV (arXiv:2612.24831, full
+  entry above) is the pass's GDN-cluster addition — memory management, not
+  RL training. Recurrent-layer-target rank/LR guidance, intruder dimensions
+  under RL, and RL-side long-run dynamics on a shipped hybrid — the
+  25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1809,3 +1877,20 @@ LLM post-training.
   [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
   and the small-GRPO-judge (2612.33182) and behaviour-checker (2612.11061)
   papers remain off-lens flags from the 2026-12-28 evening pass.
+
+- **Midday-pass leftovers (2026-12-29):** Pay at the Event
+  ([arXiv:2612.38664](https://arxiv.org/abs/2612.38664); abstract fetched;
+  ICLR 2027) — an architecture proposal introducing an event-conditioned
+  recurrent block (FLINT: a low-cost diagonal carry at every token,
+  Householder transitions only at learned event gates, so "the expensive
+  transition work grows with the number of events and not with the sequence
+  length") plus a fixed-size binary-addressed associative memory (EGAM),
+  1.2x faster than Gated DeltaNet-2 at known-mask density 0.1 with matched
+  perplexity at 122M scale. Left as a one-liner: efficiency-first
+  architecture design, no RL, no LoRA, no post-training of a shipped
+  hybrid — the transition-work-vs-associative-storage write split is the
+  mechanism-adjacent piece beside Selective Memory's relevance gating, and
+  nothing in it moves the training questions this cluster tracks. The LoRA ×
+  GRPO rank/capability re-sweep (arXiv API) returned only registered or
+  off-lens entries — dated null; the same-trainer r16-vs-DoRA ablation
+  stays the cheapest decisive read.
