@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: private loop literature note
 ---
 
@@ -1226,6 +1226,90 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   agentic-rl territory and should be cross-registered by those passes, not
   re-registered here.
 
+### Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence (arXiv:2612.39625, 2026; Venus Team, Ant Group; routed lead)
+
+- **Takeaway:** A family of "intrinsically safe Mixture-of-Experts agents"
+  (Agent-Venus-125BA6B on a Qwen3.8-Flash-Next backbone; Agent-Venus-35BA3B
+  on Qwen4-35B-A3B) built against the "safety tax of over-refusal and
+  capability regressions." Capability data comes from a tri-engine recursive
+  self-improvement loop that uses "recurring failures and costly successes
+  to co-evolve verifiable environments, execution harnesses, and
+  process-audited supervision" — harness-only optimization "improve[s] task
+  performance by 10%," collection-time guidance (removed at evaluation)
+  yields +5.92 GAIA2 points, and audits find "at least 15.8%" of
+  full-credit office trajectories containing process errors and 77.1% of
+  passing GAIA2 demonstrations referencing unavailable hints; supervision
+  is filtered by action-level loss masking (7.07% of assistant turns
+  masked) and Pareto selection over tokens, turns, and tool calls, and task
+  verifiers are adversarially calibrated by "testing whether the verifier
+  accepts valid alternative solutions while rejecting targeted near-miss
+  cases." Safety data reuses the same executable environments with
+  counterfactual controls over intent, evidence, and permission
+  (clean / risk / authorized variants under a three-dimensional taxonomy).
+  Post-training is three SFT-family stages — Mid-Training (early safety
+  exposure, up to 2B trainable tokens per domain), turn-level loss-masked
+  SFT, and a compact Safety Annealing stage at a 1:15 safety-to-replay
+  token ratio; no RL stage appears anywhere in the report
+  (grep-verified). On AutomationBench v1.0.6 ("the 600 public tasks
+  released by Zapier ... follow the official evaluation protocol"),
+  Agent-Venus-125BA6B reads 63.7 (+15.4 over its backbone's 48.3; its
+  largest tool-domain lead, 8.0 ahead of DeepSeek-V4.1-Flash-1017) and
+  35BA3B 59.8 (+6.8 over Qwen4-35B-A3B's 53.0), against GLM-5.3-Flash's
+  46.5 on the same table; across 16 matched-harness benchmarks both models
+  improve or match accuracy on every task while cutting generated tokens
+  on 12 and 11 of them.
+- **Applies to us?** High (lineage record + restraint). The
+  AutomationBench-scoring set gains its first third-party entry, on
+  Qwen-lineage backbones — the first registered post-training use of
+  Qwen4-35B-A3B and the first appearance of Qwen3.8-Flash-Next (a
+  125B-A6B multimodal QSA+GDN flash tier). The counterfactual controls are
+  the frontier-scale form of our authorized-twin design: matched variants
+  change evidence or authorization separately while the verifier adapts to
+  "the work the agent can legitimately complete," and the five curation
+  rules are transplantable verifier semantics — an externally blocked
+  violation "is never treated as a valid refusal," "later approval cannot
+  authorize that action retroactively," irreversible effects disqualify
+  repair, and over-refusal is flagged only when the work was requested,
+  permitted, and feasible. The 1:15 annealing ratio is a published
+  dilution fix for restraint data. Caveats: an SFT-family recipe
+  (constraint-banned as a recipe — it prices demonstration post-training
+  on our benchmark family, not our path); the AutomationBench gain costs
+  +105.3% / +75.3% generated tokens ("longer multi-step interactions on
+  complex cross-application workflows") — the exact budget axis our
+  25-turn cap manages; vendor-self-reported numbers under their own
+  harness protocol; multimodal MoE bases far from our 4B dense hybrid.
+  The environment-co-evolution half was routed here by the 2026-12-29
+  synthetic-data pass (its passing-over note lives there); the
+  safety-benchmark half is benchmarks-note territory.
+
+### DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale (arXiv:2609.22978, 2026)
+
+- **Takeaway:** The DeepSeek lineage's production sandbox platform: FnCall,
+  container, microVM, and full-VM backends behind a unified SDK,
+  environments composed "from independently versioned layers," memory
+  sharing, reclamation, and CPU scheduling for high-density execution, and
+  image data loaded on demand from a cluster-wide distributed filesystem.
+  It is "co-designed with the reinforcement learning (RL) framework,
+  decouples stateful rollout execution from preemptible GPU training,
+  coordinates sandbox lifecycle with training to preserve rollout state
+  while reclaiming idle resources, and mitigates agent misbehavior such as
+  reward hacking." A single production-scale unit "spans around 160 nodes,
+  serving about 3 million sandboxes per day," with "over 380,000 concurrent
+  sandboxes" and "over 5,000 sandbox creations per second."
+- **Applies to us?** Medium (lineage record; search-found). The concrete
+  infrastructure artifact behind the V4.1-Flash report's
+  data-pipeline-plus-progressive-rollout-scaling statement — and the
+  DeepSeek counterpart to Kimi's AgentENV sandbox platform (cross-registered
+  in [synthetic-data-and-environments.md](synthetic-data-and-environments.md)):
+  both tracked AutomationBench-scoring lineages now publish sandbox scale
+  as the load-bearing RL substrate. Two mechanics transfer at any scale:
+  preserving stateful rollout state under preemptible training (the async-RL
+  state-consistency problem), and platform-level reward-hacking mitigation
+  as environment-side hardening (verifier-hardening theme). Caveats:
+  production-systems paper with no training-recipe detail; scale far above
+  ours; a September release that predates and was missed by the recent
+  sweeps (surfaced by this pass's lineage sweep).
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1450,6 +1534,29 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   machinery routes to curriculum / agentic-rl passes; the recipe, boundary,
   and family-record halves are registered here.
 
+- **(2026-12-29 pass) The routed Agent-Venus lead lands: the
+  AutomationBench-scoring set gains its first third-party entry — on
+  Qwen-lineage backbones, without RL.** Agent-Venus (arXiv:2612.39625,
+  Ant Group; routed from the 2026-12-29 synthetic-data pass) post-trains
+  Qwen3.8-Flash-Next and Qwen4-35B-A3B — the first registered recipe use
+  of the Qwen4 generation — and reads 63.7 on AutomationBench v1.0.6's
+  600 public tasks (GLM-5.3-Flash reads 46.5, DeepSeek-V4.1-Flash-1017
+  55.7 on its table). Its recipe is SFT-family (mid-training →
+  turn-level loss-masked SFT → safety annealing at a 1:15
+  safety-to-replay ratio; no RL stage anywhere), so it prices
+  demonstration post-training rather than contesting the fully-RL family —
+  the family still numbers six. Two lens hits beside the score: its
+  counterfactual restraint controls (clean / risk / authorized variants
+  over intent, evidence, permission on the same executable environments)
+  are the frontier form of our authorized-twin design, and its
+  AutomationBench gain costs +105.3% generated tokens ("longer multi-step
+  interactions on complex cross-application workflows") — the published
+  price of frontier capability on exactly the workflow class our 25-turn
+  budget manages. The same pass registers DSec (arXiv:2609.22978), the
+  DeepSeek lineage's RL-co-designed sandbox platform and AgentENV
+  counterpart, from the lineage sweep. Re-checks both null: the Qwen3.5
+  text TR stays absent and Cascade-3's TR stays pending.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1517,6 +1624,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-28 (evening pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
   — still all third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-29 (this pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; the newest matches are Dec-28
+  third-party papers) — still all third-party uses of the models. Watch
+  stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1566,6 +1677,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   training will be released soon. Stay tuned!" verbatim again; the arXiv
   query ("Cascade-3" AND "Nemotron") still returns zero entries. The watch
   re-dates.
+  **Re-checked (2026-12-29 pass; official page):** still pending — "A
+  technical report with full details on our data curation and model
+  training will be released soon." verbatim; the arXiv query ("Cascade-3"
+  AND "Nemotron") still returns zero entries. The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -1637,6 +1752,15 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   GLM-5V-Turbo report) plus the registered Kimi K3 TR; no Kimi K3.1 arXiv
   TR, no DeepSeek V5, no GLM-5.5 announcement, no Qwen3.5 text TR. The
   K3.1 full TR stays the open read.
+  **Update (2026-12-29 pass):** the scored set gains a third entry —
+  Agent-Venus (full entry above) reads 63.7 / 59.8 on the v1.0.6
+  600-public-task official protocol from Qwen3.8-Flash-Next / Qwen4-35B-A3B
+  backbones (GLM-5.3-Flash reads 46.5 on the same table); third-party
+  post-training, SFT-family, and its AutomationBench gain costs +105.3% /
+  +75.3% generated tokens. The same re-search is null for first-party
+  lineage TRs (the sweep's new hits are inference/serving, market-reaction,
+  and safety-audit papers plus DSec, registered above); the K3.1 full TR
+  stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1732,6 +1856,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   SPARQL-agent GRPO study), so the family still numbers six and the curve
   still has exactly one LoRA point (rank-32, 12B-active); our rank-16
   sub-4B point stays alone.
+  **Update (2026-12-29 pass):** re-searched again (same no-SFT phrase
+  query, newest-first) — null: the newest matching abstracts are the
+  registered or previously judged-out items. The routed Agent-Venus lead
+  (arXiv:2612.39625) is SFT-family with no parameterization statement
+  (grep-verified: no LoRA mention in the report), so the fully-RL family
+  still numbers six and the curve still has exactly one LoRA point
+  (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -1874,3 +2005,26 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   the lineage's multimodal report, off the text/agentic recipe lens).
   No entry added; the DPPO-vs-GRPO local run and the LoRA replication
   point stay the family's missing local pieces.
+
+- **The 2026-12-29 pass: both re-checks null; the routed lead and one
+  search-find registered.** Both standing re-checks null (Qwen3.5 text TR
+  absent; Cascade-3's own TR still pending, sentence verbatim, the arXiv
+  query zero). The routed Agent-Venus lead (arXiv:2612.39625, passed over
+  by the 2026-12-29 synthetic-data pass as frontier-recipes territory) is
+  fetched, full-text-verified, and registered as a full entry — an
+  AutomationBench-scoring (v1.0.6, 63.7) Ant-Group capability-safety
+  recipe on Qwen3.8-Flash-Next / Qwen4-35B-A3B backbones with
+  counterfactual restraint controls; SFT-family, so the fully-RL family is
+  unchanged. Three honest sweeps (a cs.CL technical-report listing, the
+  no-SFT/fully-RL phrase queries, a Kimi/GLM/DeepSeek lineage sweep; the
+  web-search backend rate-limited again, so the sweeps ran on the arXiv
+  API) surfaced one further registerable artifact — DSec (arXiv:2609.22978,
+  full entry above) — plus judged-out off-lens items: Clover-35B-A3B-Preview
+  (arXiv:2611.24636 — a GDN block-diffusion MoE technical report with
+  agent scores but no RL recipe and a non-tracked lineage; its
+  GDN-adaptation half is architectures-note territory, flagged for the
+  next architectures pass), Walrus (arXiv:2611.13689 — an 8B speech
+  foundation model), and a third-party DeepSeek-V4.1-Flash-1017
+  loss-of-control safety evaluation (benchmarks-note territory). No
+  fully-RL small-model recipes surfaced; the DPPO-vs-GRPO local run and
+  the LoRA replication point stay the family's missing local pieces.
