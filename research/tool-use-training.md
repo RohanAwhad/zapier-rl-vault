@@ -170,6 +170,20 @@ objective at 4B/LoRA/partial-credit, RL training of pointer-following
 allusion-reading, breadth-retention coupling, recovery-at-our-scale —
 returned nothing again; dated nulls in the gaps.
 
+Ingestion pass 15 (2026-12-28, night): null pass — no entries added; the
+note holds at 54. Three search rounds over the arXiv API (the web-search
+backend rate-limited again): a recent function-calling RL posting sweep, a
+recent tool-use agent-RL sweep, and a targeted breadth/diversity round.
+Everything on-lens was already registered here or cross-registered
+elsewhere (InScribe, FOLIA, STIR, CreditBench, AnyTool-Agent, When the Loop
+Closes, Bench2Robust, CIPR, ECHO, TRUST, CCTU, SYNTHAGENT, DFAR, CoTaP,
+PaRe, SkipStop, MaxSail-withdrawn among them); ten vault-relevant finds
+were left unregistered with routing reasons in the gaps. The dated opens —
+channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention
+coupling, recovery-at-our-scale — returned nothing again; dated nulls in
+the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -2310,3 +2324,102 @@ returned nothing again; dated nulls in the gaps.
   the on-the-job learning measurement (arXiv:2612.28037) surfaced again
   and are already registered, cross-registered, or routed with reasons in
   earlier pass remainders — not re-added.
+
+- **Pass-15 remainder (2026-12-28, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 14: SPADER on the reward side in tool-use
+  RL; AOVO/SPaRK/DoF stay the conditioning/reward-side nearest); RL
+  training of pointer-following allusion-reading (ImpRIF/TTExplore remain
+  nearest); any breadth mechanism tied to retention across stage
+  transitions; interruption- or execution-error recovery inside a
+  partial-credit multi-turn agent at small scale (Fission-GRPO remains the
+  nearest RL-native instance; TRIAL's model scales still unread).
+  Searched and left unregistered with routing reasons: SLCA-GRPO
+  (arXiv:2609.29050, 2026 — segment-locked credit assignment for
+  tool-calling RL: GRPO's homogeneous trajectory-level advantage lets
+  "gradient noise from summary generation leak into tool-decision tokens,"
+  so SLCA decouples advantage estimation at the structural segment level
+  within one rollout group and routes "execution advantages to tool tokens
+  and preference advantages to summary tokens," with a Schema-Guided LLM
+  Simulator as training infra; on a 7B backbone +2.53 in-domain, +1.36
+  BFCL, +9.15 τ²-Bench over GRPO/ToolPO/RLTR at matched budgets with
+  reduced tool redundancy; the tool-token credit-geometry fragment belongs
+  with the credit-assignment cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md), beside EGPO's centered
+  action scores — full entry there, not here), IAPO (arXiv:2608.24588,
+  2026; rev. v3 2026-12-12 — influence-aware credit for multi-turn
+  service agents: each rollout becomes "a typed influence-dependency graph
+  over trainable agent actions, with user and tool observations serving as
+  evidence," and support-use/failed-use structure becomes routing weights
+  that redistribute the same trajectory-level advantage; Qwen3-4B/8B
+  across τ²-Bench, UserBench, AgentChangeBench, and BFCL-v4 Multi-Turn —
+  same cluster, same routing; its unfolding-goal/user-clarification
+  framing touches the carrier gap's user side without training
+  allusion-reading), Thinkingbox (arXiv:2608.19741, 2026; rev. v5 —
+  sandbox and benchmark for agents in stateful business workflows: 507
+  policy-conditioned tasks scored by "task-specific executable checks"
+  over "terminal backend state," with steep pass@1→pass^20 reliability
+  drops (Claude Opus 5 66.50→47.53; Kimi-K3 57.37→17.60) and failed
+  trials often "terminate cleanly after valid state-changing actions," so
+  response- or tool-call-level signals poorly proxy end-to-end completion;
+  the nearest published benchmark twin of our finance-workflow shape and
+  a reliability datapoint for the paired-blocks discipline — routes to the
+  benchmarks pass, with its released RL-framework integration noted for
+  the environment cluster), MADS (arXiv:2610.12757, 2026 — multi-agent
+  dialog simulation injecting adversarial, failure-prone conversation
+  trajectories for function calling, 1,095 conversations ~66%
+  failure-prone, trained SFT+RLVR; the non-cooperative-user slice is
+  already mapped here via UserRL and the user-dynamics entry, and the
+  pipeline is SFT-first), IFFC (arXiv:2608.22472, 2026 — decouples
+  function-calling logic from the primary LLM into a dedicated smaller
+  instruction-following model, outperforming native and prompt-based
+  function calling; an inference-time format-decoupling datapoint beside
+  NLT, but our call format and parser are fixed by the benchmark), DiPO
+  (arXiv:2604.13902, 2026; rev. v2 2026-12-11 — perplexity-disentangled
+  exploration/exploitation subspaces with bidirectional reward allocation,
+  evaluated on math and function calling; a sample-space banding variant
+  for the zero-variance cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md), not a breadth
+  objective), AutoPyVerifier (arXiv:2604.22937, 2026 — LLM-synthesized
+  compact executable verifier sets refined by DAG search, improving
+  target-objective prediction by up to 55.0 F1 over initial
+  LLM-generated verifier sets; verifier synthesis routes to the verifier
+  cluster in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md)),
+  OPHD (arXiv:2612.08251, 2026 — off-policy hindsight distillation inside
+  a single GRPO run: the student replays the teacher's batches with
+  importance weighting while a frozen look-ahead teacher scores every
+  token, +8.5 τ²-bench multi-turn tool use over GRPO at Qwen3-8B in
+  mixed-domain training; a dense-signal family member the distillation
+  passes have not registered — routed lead for
+  [distillation-and-warm-start.md](distillation-and-warm-start.md), whose
+  constraint ruling it needs), Decision-Process Cards (arXiv:2612.27947,
+  2026 — a tiered reporting standard for RL claims: state/belief, action
+  granularity, reward and cost source, support assumptions; reporting
+  methodology, routes to the benchmarks pass), and the adversarial
+  function-call augmentation study (arXiv:2601.19122, 2026 — an RL-trained
+  query model generates adversarial queries against a function-call model
+  in an alternating zero-sum game; weakness-targeted task authoring routes
+  to the synthetic-data pass). Further off-lens finds stay unregistered:
+  PyRUA-Coder (arXiv:2612.17172 — code-as-action representation for robot
+  use, 27B), Agent-Guided RL for robot policies (arXiv:2612.38679),
+  WholeSight (arXiv:2612.24837), LingSante-3.1-flash (arXiv:2612.16318),
+  EviPilot (arXiv:2612.05163), VAI-1.3 (arXiv:2612.05507), REDSearcher
+  (arXiv:2602.14234), GraphDancer (arXiv:2602.02518), MAS-Orchestra
+  (arXiv:2601.14652), PaperGuide (arXiv:2601.12988), Apriel-Reasoner
+  (arXiv:2604.02007 — multi-domain RL recipe with function calling in the
+  mix; a frontier-recipes-adjacent datapoint), the tool-cloning ecosystem
+  audit (arXiv:2605.09817), and When Actions Teach You to Think
+  (arXiv:2512.11277) — off-lens for formats, parsers, schema conditioning,
+  and reward granularity. InScribe (arXiv:2612.30546), SkipStop
+  (arXiv:2612.25461), FOLIA (arXiv:2612.28717), STIR (arXiv:2612.26329),
+  AnyTool-Agent (arXiv:2612.12533), When the Loop Closes
+  (arXiv:2612.11854), CoTaP (arXiv:2612.09415), PaRe (arXiv:2612.07066),
+  the checking-evidence bound (arXiv:2612.40924), CreditBench
+  (arXiv:2612.35807), ReelBranch (arXiv:2612.29305), MaxSail
+  (arXiv:2612.12367, withdrawn), Bench2Robust (arXiv:2608.11977), CIPR
+  (arXiv:2610.20576), ECHO (arXiv:2610.16027), TRUST (arXiv:2606.06976),
+  CCTU (arXiv:2603.15309), SYNTHAGENT (arXiv:2601.22511), and the
+  cross-agent pass_X@k estimator (arXiv:2611.08666) surfaced again and are
+  already registered, cross-registered, or routed with reasons in earlier
+  pass remainders — not re-added.
