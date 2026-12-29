@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1075,6 +1075,98 @@ budgets), real 100-task set held out as the transfer test throughout.
   only, so the decomposed-feedback transfer residue stays single-source.
   Registered for the mechanism, not the numbers.
 
+### Is It the Edit or the Rerun? Decomposing Recorded Repairs in Reflective Prompt Optimization (arXiv:2612.42874, 2026)
+
+- **Takeaway:** Decomposes the reflective optimizer's accepted-edit gain: an
+  edit that raises the score on a previously failed example (a "trigger
+  repair") "leave[s] open how much of a repair comes from run-to-run
+  variation, selection, or the feedback itself," so the paper splits it into
+  "rerun noise, acceptance selection, non-targeted improvement, and targeted
+  repair" using four controls: "rerunning the unedited program, scoring every
+  proposed edit, testing edits written without feedback, and comparing edits
+  that did and did not see a failure." Across four GEPA tasks, "the smallest
+  estimated share of edits' gain on shown failures reproduced by a rerun was
+  45%," and on two tasks "the rerun gain exceeded the edits' gain"; "on
+  accepted IFBench proposals, the unchanged parent exceeds its recorded score
+  in 52% of reruns"; and in the randomized experiment "the estimated gains
+  from seeing a failure were 1.0 and 0.0 points for the two reflection
+  models. Trigger repairs alone thus do not show learning from failures."
+- **Applies to us?** Yes — the rerun-noise member the audit cluster lacked,
+  and a direct tax on the reflection channel every reopener leans on. DCPS
+  attributed optimizer-level gains to generate-and-select; this keeps GEPA
+  intact and decomposes the acceptance loop itself, finding the unchanged
+  parent beating its recorded score in 52% of reruns — our noise-floor
+  finding (the seed prompt re-scoring 0.4170 vs 0.5153 on the same val)
+  restated inside the optimizer's accept/reject step. Two imports for the
+  per-assertion reopener: the rerun-the-unedited-parent arm is a required
+  control before crediting decomposed feedback, and the randomized 0-1-point
+  result locates where reflection value does *not* live (seeing the failure)
+  without answering where it does. Boundaries: cs.SE framing, four
+  single-turn GEPA tasks, no agents, no 4B subject, no
+  held-out-distribution transfer test.
+
+### OrderCover: Structure-Aware Budgeted Search over Prompt-Component Orders (arXiv:2612.42939, 2026)
+
+- **Takeaway:** Opens a content-preserving search surface: "reordering
+  existing components can change model behavior while keeping their text
+  fixed." OrderCover is "a budgeted method that selects candidate
+  permutations using structural feature coverage and Kendall-distance
+  separation," constructing candidates "only permutation structure, without
+  labels, logits, gradients, or model scores," and is evaluated "through
+  complete landscapes across 10 tasks and 7 models, held-out application
+  prompts, and composition with GEPA and MIPROv2." It "improves the original
+  Anchor by 3.35 percentage points, recovers 82.99% of the available
+  Anchor-to-Oracle headroom, and exceeds budget-matched Random by 0.46
+  points"; "on application prompts, it improves Anchor in 12 of 15 cells,
+  although the aggregate confidence interval includes zero"; and "after
+  content optimization, order search adds 1.48 points on average across 24
+  cells." The authors' own boundary: "the advantage over budget-matched
+  Random is modest."
+- **Applies to us?** Partially — the structural axis (StePO) gains its order
+  face, with unusually honest accounting: order headroom is real and
+  survives content optimization (+1.48 after GEPA/MIPROv2), but budget-matched
+  random permutation search nearly saturates it (0.46 points), and the
+  application-prompt aggregate CI includes zero — the generate-and-select
+  caution (DCPS) recurring on the structural surface. Two residues for a
+  reopened line: component order was never an ablation axis for our seed
+  prompt, and order search composes with content search rather than competing
+  with it. Boundaries: single-turn tasks, no agents, no 4B subject, held-out
+  example halves and application prompts rather than a disjoint real
+  benchmark; registered for the mechanism, not the numbers.
+
+### Constant Share: Compute-Optimal Recursive Self-Improvement (arXiv:2612.45343, 2026)
+
+- **Takeaway:** Prices the stop-improving/start-deploying split for loops
+  that rewrite "their own prompts, code and agents," since both "draw on one
+  total budget of model calls." Across "hundreds of logged runs of prompt
+  optimizers, GEPA and HyperAgents, running self-improvement to completion
+  (the full-run baseline) can yield fewer correct answers than the
+  no-improvement baseline," and "many loops stop when progress stalls, yet
+  stalled runs gain as much in the next round as runs that just improved."
+  Theory: "if versions, the initial one included, arrive in random order,
+  waiting for improvements cannot beat the best fixed number of candidates,"
+  and "given only a range of elasticities, no rule that sees only its own run
+  beats one constant share in the worst case, even if it sees the exact
+  accuracy at every step." The constant-share rule "stops improving once 4%
+  of all calls are spent, without observing scores," stays "within 1% of
+  that of the best single share in hindsight at all six total budgets
+  tested," and "beats the no-improvement and full-run baselines and
+  stall-based rules, and both baselines again on new models with longer
+  runs."
+- **Applies to us?** Partially — the budget layer (BudgetAPO's per-task
+  slice sizing, RLMOpt's candidate allocation, Past-the-Plateau's
+  headroom-not-budget) gains its stopping rule, and it lands on the
+  eval-noise theme: stall-based stopping reads noise, and search run to
+  completion can end below where it started — exp10's GEPA-best (2/100 vs
+  the seed's 12/100 on the real set) is the local echo of the full-run
+  baseline losing to no-improvement, though their claim is about
+  same-distribution budget splits rather than transfer. A score-blind
+  4%-of-calls default is free governance for any reopened line's
+  improvement-vs-evaluation spend, and it couples to RSIBench's revision
+  loop (when to accept another harness revision). Boundaries: cs.LG theory
+  over logged single-turn optimizer runs, all "calls priced alike" (not
+  25-turn rollouts), no agents, no 4B subject.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1294,7 +1386,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   search design, not only clampable. All dated residues hold: no tool
   agents, turn caps, 4B subjects, or held-out-transfer accounting.
 
-## Open questions / gaps (updated 2026-12-28)
+- **Fifteenth pass (2026-12-29 morning): the audit cluster gained its
+  rerun-noise member, the structural axis its order face, and the budget
+  layer its stopping rule.** Edit-or-Rerun (arXiv:2612.42874, full entry
+  above) decomposes accepted reflective edits and finds rerun noise
+  reproducing at least 45% of their gain (exceeding it on two tasks;
+  unchanged parent above its recorded score in 52% of reruns; seeing a
+  failure worth 0-1 points in the randomized arm) — the control arm the
+  reopeners protocol lacked, and a sharper statement that trigger repairs
+  are not evidence of learning from failures. OrderCover (arXiv:2612.42939,
+  full entry above) opens prompt-component order as a content-preserving
+  surface: headroom real and composable with GEPA/MIPROv2, but nearly
+  saturated by budget-matched random and CI-includes-zero on application
+  prompts — the generate-and-select caution on the structural surface.
+  Constant Share (arXiv:2612.45343, full entry above) proves stall-based
+  stopping uninformative and full-run self-improvement potentially
+  net-negative, with a score-blind 4%-of-calls share worst-case
+  near-optimal. All three are single-turn and non-agentic; the dated
+  residues hold: decomposed-feedback transfer single-source,
+  prompt-opt-under-cap unstudied, 4B/25-turn unstated.
+
+## Open questions / gaps (updated 2026-12-29)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -1387,6 +1499,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     text-to-image/BBH benchmarks, and the transfer/overfitting sweep
     resolves to already-ingested or off-lens items. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-29 morning (fifteenth pass):* re-searched — still
+    single-source for held-out transfer; the overfitting/transfer sweep
+    resolves to already-ingested items. Adjacent mechanism only: the
+    rerun-noise decomposition (arXiv:2612.42874, full entry above) shows
+    accepted reflective edits' trigger repairs are largely rerun noise — a
+    required control arm for the reopener, not a second transfer source.
+    The local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1502,6 +1621,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     evaluates under cost, not turn budgets; prompt optimization under a
     hard turn cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
+  - *2026-12-29 morning (fifteenth pass):* dated null on both again — the
+    recency, transfer/overfitting, and "system prompt" sweeps surface no
+    turn-cap or 4B-agent prompt-optimization paper (the phrase-anchored
+    sweep's fresh hits are agent testing, safety reassessment, and
+    observational-policy domains); prompt optimization under a hard turn
+    cap and any 4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1845,3 +1970,22 @@ budgets), real 100-task set held out as the transfer test throughout.
   and the bin-packing relation did not transfer"; off-lens domain,
   single-author). Surfaced and already owned elsewhere: E2L
   (arXiv:2611.32390, distillation-and-warm-start.md).
+- Fifteenth pass (2026-12-29 morning): three new full entries verified
+  against their arXiv abstract pages (arXiv:2612.42874, submitted
+  2026-12-26, cs.SE/cs.CL, four authors, no venue listed; arXiv:2612.42939,
+  submitted 2026-12-26, cs.CL, three authors, no venue listed;
+  arXiv:2612.45343, submitted 2026-12-28, cs.LG/cs.AI, four authors, no
+  venue listed; all quotes from those pages). Web search rate-limited (429)
+  again, so the pass ran three arXiv API sweeps: abs:"prompt optimization"
+  sorted by submission date (the three registered postings are the only
+  on-lens items newer than the fourteenth pass's newest hit, StePO
+  2026-12-25 — everything else was already ingested or judged out in
+  passes six through fourteen); the overfitting/held-out/generalization/
+  transfer cross (no new on-lens hits beyond OrderCover); and an
+  abs:"system prompt" recency sweep (no new on-lens hits).
+  Abstract-verified via the API feed and judged out: AgentGo
+  (arXiv:2612.44623 — path-directed testing of directive-following agents;
+  benchmark/eval domain, owned by the benchmarks note if anything),
+  task-change safety reassessment (arXiv:2612.44404 — safety domain), and
+  observational-data treatment-policy evaluation (arXiv:2612.42624 —
+  matched the sweep only via the "system prompt" phrase; off-lens).
