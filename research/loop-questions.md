@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-28
+last_edited: 2026-12-29
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -331,6 +331,18 @@ usernames, or credentials. Sanitize before writing.
    exp093's conditional and the replay bank's exp090 window still route on it,
    and the carrier sibling (exp092) sits queued behind exp090's resume, so
    both arms' decision reads land tonight.
+   *Update (2026-12-29 morning sync):* two moves, neither a verdict. (1) The
+   merge portfolio's round 2 closed the scpo-PARENT pairing direction — m2b
+   (B ⊕ scpo832 0.7/0.3) 46.33: B-heavy weighting keeps 5 B wins but zero
+   scpo exclusives and the 9.4% ramble persists, so no further scpo blend
+   pairings (the step-credit question below is untouched by that read). (2)
+   The step-credit isolation read is STILL pending: exp090's s910 went
+   STABLE 04:22 UTC but its armed confirmation eval fired into a busy eval
+   lane and died on engine init — re-fire pending on a cleared claim + free
+   lane — so exp093's conditional routing stays open. The carrier sibling
+   exp092, un-queued by a broken training-pool placement (20+ zero-minute
+   placement failures), now trains directly on the A100 eval box from s832
+   → s880 (live; ETA ~11:00-15:00 UTC).
 
 ## 2026-12-28 — Two new directions from the human: multi-teacher on-policy distillation from RL parents, and orthogonal-subspace specialization
 - **Question:** (1) Has anyone distilled MULTIPLE RL-trained teachers into one student where each teacher holds a DISCRETE mode (not a continuous skill level) — does per-token KL to multiple teachers preserve the modes or average them away? What resolves teacher disagreement on the same state (routing? per-task gating? mixture-of-experts distillation)? (2) For orthogonal-subspace LoRA training (Sculpting Subspaces arXiv:2504.07097, O-LoRA arXiv:2310.14152, OSRM arXiv:2505.22934): has anyone used it for RL (GRPO/RLVR) rather than SFT — constraining the POLICY-GRADIENT updates to the orthogonal complement of a champion's used directions? Does the orthogonality constraint survive RL's advantage-weighted updates?

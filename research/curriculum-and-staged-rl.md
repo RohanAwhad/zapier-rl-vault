@@ -9,8 +9,8 @@ seed: private loop literature note
 **Project lens:** LoRA-tune Qwen3.5-4B (r16 on attention/MLP/GatedDeltaNet, lr 4e-5) with online GRPO on
 GLM-5.3-authored synthetic AutomationBench-style finance tool-agent tasks; eval on the real 100-task /
 712-assertion benchmark (per-task named tools, 25 turns, 8192-token per-turn cap). Fully-RL: no SFT, no
-distillation, no preference tuning — stronger models only author/validate/filter tasks. Best 42.7% pass
-(two-run nine-block) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block. Pain points: 42/100
+distillation, no preference tuning — stronger models only author/validate/filter tasks. Best 47.67% pass
+(two-run nine-block; +11.3 gap to the 59.0% bar) vs GLM-5.3 reference 59.0% single-run / 56.9% nine-block. Pain points: 42/100
 never-pass "carrier" tasks (deciding rule lives in a message the request only alludes to),
 restraint-vs-completion trade-off, deterministic single-check failures with zero GRPO variance,
 search-breadth collapse (channels tried 3.19 → 1.56), entropy decay 0.46 → 0.31, eval noise ±5-10 pts

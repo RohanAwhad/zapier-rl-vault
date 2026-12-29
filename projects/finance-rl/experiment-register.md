@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-29
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (midnight sync; #E091 round 1 complete — M2 (blend B 0.7 ⊕ s832 0.3) 47.67 two-run (48.67 r9f / 46.67 r9c) the new champion, beats blend B's 46.83; round-2 weight curve single-peaked at 0.7/0.3; TIES parked at 45.33 with the energy-based ties gate amended in; entry count stays 89 — no new #E registrations; exp090's s910 due ~05:30 UTC Dec 29, not landed; exp092 queued ~11h behind it, reads ~13:00 UTC; devlogs 5,730 → 5,749 lines)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (morning sync; #E091 round 2 complete — the weight sweep brackets the peak: m4 0.6/0.4 two-run 47.56 inside single-read noise of M2, m5 46.56, m2b (B+scpo832 0.7/0.3) 46.33 closes the scpo pairing direction, m6 (B-heavy 3-way) 47.44 a 0.06 near-miss below the 47.5 r9c bar — M2 47.67 stands as champion + family-blend base, weight axis saturated; exp090's s910 eval died on an eval-lane collision — verdict not landed, exp093 routing open; exp092 trains directly on the A100 eval box after the training pool's placement broke, live, ETA s880 ~11:00-15:00 UTC; entry count stays 89 — no new #E registrations; devlogs 5,749 → 5,764 lines)
 ---
 
 # finance-rl — experiment register
@@ -712,3 +712,35 @@ E required content, F required record. Eval protocol and decision rules:
   cycle 7 alongside the merge program; neither alone clears 59.0 twice. devlogs.md
   5,730 → 5,749 lines (the #E091 round-1 evening entry). Entry count stays 89;
   no new #E registrations.
+- **2026-12-29 (morning) — #E091 round 2 COMPLETE; status note:** the weight
+  sweep brackets the peak — m4 (B+s832 0.6/0.4) 48.11 ±1.86 r9f / 0.807 /
+  100.0 → two-run **47.56** (47.00 r9c; r9f −0.56 [−4.40, +3.29] n.s. vs m2;
+  keeps the most parent wins, 70% exclusive, converts less aggregate,
+  23.1%); m5 (0.8/0.2) 46.56 ±2.34 (4/4 B wins kept, zero s832 exclusives —
+  1.5% aggregate capture); m2b (B+scpo832 0.7/0.3) 46.33 ±2.90 / 0.796 /
+  106.7, cap 9.4% — **the scpo pairing direction CLOSED** (zero scpo
+  exclusives kept; the ramble persists; no further scpo pairings warranted);
+  m6 (the B-heavy 3-way 0.55/0.275/0.175) 47.44 ±2.00 / 0.807 / 102.6, cap
+  3.9% — a 0.06 near-miss below the 47.5 r9c bar, the pre-registered rule
+  applied strictly (no replicate; a coronation would need r9c ≥ 47.9, above
+  every replicate on record): beats the naive 1/3 family blend's r9f (47.44
+  vs 47.22) with the highest exclusive-wins capture of any blend (5/6 = 83%)
+  but the smallest aggregate amplification (+1.00 = 13.8% of headroom) — the
+  union frontier is additive-across-parents, not 3-way-in-one. Gates all
+  PASS (m4 0.99994/0.00729, m5 0.99997/0.00496 — best recon yet, m2b
+  0.99996/0.00625, m6 0.99995/0.00673); ~6 eval-lane-hours, zero training
+  GPU. **M2 (47.67) STANDS as champion + family-blend base; the weight axis
+  is saturated at nine-block resolution.** Round-3 recommendation: hold M2;
+  apply the 0.7/0.3 recipe to new parents as they land (exp092's s880,
+  exp090's s910); TIES/scpo stay parked; micro-weights only on otherwise-idle
+  lanes. Ops: exp090's s910 went STABLE 04:22 UTC and its armed r9c eval
+  fired into a busy eval lane (held by the m6 read) and died on engine init —
+  re-fire needs the stale claim cleared + a free lane, so the isolation
+  verdict did NOT land and exp093 routing stays open. exp092 unblocked by
+  moving boxes: the 8-GPU training pool's placement broke for the workspace
+  (20+ zero-minute placement failures at submission), so the carrier arm
+  trains directly on the A100 eval box (2 train + 2 infer GPUs, coexisting
+  with the exp090 evals) from exp089 s832 → s880 — live with 256 inflight
+  rollouts and all six stage-10 sources loaded, ETA ~11:00-15:00 UTC.
+  devlogs.md 5,749 → 5,764 lines. Entry count stays 89; no new #E
+  registrations.

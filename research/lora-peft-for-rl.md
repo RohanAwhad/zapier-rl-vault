@@ -8,7 +8,7 @@ seed: none (topic built from scratch; no prior note)
 
 **Project lens:** LoRA-tune Qwen3.5-4B with online GRPO on GLM-5.3-authored synthetic
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion
-benchmark (per-task named tools, 25 turns). Best 42.7% (two-run nine-block) vs GLM-5.3
+benchmark (per-task named tools, 25 turns). Best 47.67% (two-run nine-block; +11.3 gap to the 59.0% bar) vs GLM-5.3
 reference 56.9% nine-block; fully-RL (no SFT, no distillation, no preference tuning);
 LoRA r16 over GatedDeltaNet + attention + MLP at lr 4e-5; partial-credit verifiable reward;
 staged re-banding curriculum. Pain points judged against: 42/100 never-pass carrier tasks,

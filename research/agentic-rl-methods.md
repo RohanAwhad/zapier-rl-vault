@@ -10,7 +10,7 @@ seed: private loop literature note
 AutomationBench-style finance tool-agent tasks; eval on the real 100-task / 712-assertion benchmark
 (per-task named tools, 25 turns, greedy single trajectory). Fully-RL constraint: no SFT, no
 distillation, no preference tuning — stronger models only author/validate/filter tasks. Current best
-42.7% pass (two-run nine-block) vs the GLM-5.3 reference at 59.0% single-run / 56.9% nine-block.
+47.67% pass (two-run nine-block; +11.3 gap to the 59.0% bar) vs the GLM-5.3 reference at 59.0% single-run / 56.9% nine-block.
 Pain points every paper is judged against: 42/100 never-pass "carrier" tasks (the deciding rule
 lives in a message the request only alludes to), restraint-vs-completion credit coupling,
 epoch-timestamp decoding, deterministic single-check failures that leave zero GRPO group variance,

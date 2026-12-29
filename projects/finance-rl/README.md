@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-29
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (midnight sync; #E091 round 1 complete — M2 (blend B 0.7 ⊕ s832 0.3) 47.67 two-run (48.67 r9f / 46.67 r9c) the new champion, beats blend B's 46.83; round-2 weight curve single-peaked at 0.7/0.3 (47.00/48.11/48.67/46.56); TIES parked at 45.33 — the SVD-average stays; the >48 family-blend-base gate fired on M2; M2b + the B-heavy 3-way running; exp090's s910 due ~05:30 UTC Dec 29, not landed at sync; exp092 queued ~11h behind it, reads ~13:00 UTC; D1 OPD-3T + D2 ORTHOSPEC designed for cycle 7; devlogs 5,730 → 5,749; register 89 entries)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (morning sync; #E091 round 2 complete — the weight sweep brackets M2's peak: m4 0.6/0.4 two-run 47.56 inside noise, m5 46.56, m2b 46.33 closes the scpo pairing direction, m6 (B-heavy 3-way) 47.44 a 0.06 near-miss below the 47.5 r9c bar — M2 47.67 stands, weight axis saturated, round 3 holds M2 and applies 0.7/0.3 to new parents; exp090's s910 eval died on an eval-lane collision — verdict not landed, exp093 routing open; exp092 trains directly on the A100 eval box after the training pool's placement broke, ETA s880 ~11:00-15:00 UTC; no new best; devlogs 5,749 → 5,764; register 89 entries)
 ---
 
 # finance-rl — current status
@@ -42,8 +42,18 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   xero_bank_reconcile 7/9, wave_freelance_invoice 6/9) plus s832's
   financial_close_checklist (B 3→6) and credit_limit (B 9→7), ZERO B-win
   losses on either read; 7/11 = 64% exclusive-wins, 30.8% of the 2-way
-  headroom. Round 2 continues (M2b = B+scpo832 0.7/0.3; the B-heavy 3-way);
-  TIES parked (M3 45.33 ±1.72); DARE untested.
+  headroom. The >48 r9f gate FIRED → **M2 is the family-blend base**.
+  Round 2 COMPLETE (morning sync): m4 (0.6/0.4) two-run **47.56** (48.11
+  r9f / 47.00 r9c) inside single-read noise of M2; m5 (0.8/0.2) 46.56;
+  **m2b (B+scpo832 0.7/0.3) 46.33 → the scpo pairing direction CLOSED**;
+  m6 (the B-heavy 3-way) 47.44 — a 0.06 near-miss below the 47.5 r9c bar
+  (rule applied strictly, no replicate), with the highest exclusive-wins
+  capture of any blend (83%) but the smallest aggregate amplification
+  (13.8% of headroom — the union frontier is additive-across-parents, not
+  3-way-in-one). The weight axis is saturated at nine-block resolution;
+  round 3 holds M2 and applies the 0.7/0.3 recipe to NEW parents as they
+  land (exp092's s880, exp090's s910). TIES parked (M3 45.33 ±1.72); DARE
+  untested.
 - **Previous best — #E084-extension blend B** (uniform 0.5/0.5 SVD-rank-16 average
   of the two stage-8 sibling arms exp085 s780 + exp088 s780; zero training cost):
   **two-run 46.83% pass** — r9f 46.44% / 0.795 / 107.6 failed-of-712 (cap 4.2%),
@@ -385,6 +395,36 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   parents; P(≥+5) ~0.30-0.40) and D2 ORTHOSPEC (orthogonal specialists on the
   merged base; P ~0.20-0.35) — both join the merge program in cycle 7; neither
   alone clears 59.0 twice (family growth stays required).
+- **Cycle 6 morning (2026-12-29, ~05:30-06:30 UTC reads) — the sweep brackets
+  the peak; scpo closes; the carrier arm moves boxes.** #E091 round 2
+  complete: m4 (B+s832 0.6/0.4) 48.11 ±1.86 r9f / 0.807 / 100.0 → two-run
+  **47.56** (47.00 r9c; r9f −0.56 [−4.40, +3.29] n.s. vs m2 — keeps the most
+  parent wins at 70% exclusive but converts less aggregate, 23.1%); m5
+  (0.8/0.2) 46.56 ±2.34 (4/4 B wins kept, zero s832 exclusives — 1.5%
+  aggregate capture); m2b (B+scpo832 0.7/0.3) 46.33 ±2.90 / 0.796 / 106.7,
+  cap 9.4% — **the scpo pairing direction CLOSED** (B-heavy weighting keeps
+  5 B wins but zero scpo exclusives; the ramble persists; no further scpo
+  pairings warranted); m6 (the B-heavy 3-way 0.55/0.275/0.175) 47.44 ±2.00 /
+  0.807 / 102.6, cap 3.9% — **a 0.06 near-miss below the 47.5 r9c bar**, the
+  pre-registered rule applied strictly (no replicate; a coronation would
+  anyway need r9c ≥ 47.9, above every replicate on record): beats the naive
+  1/3 family blend's r9f (47.44 vs 47.22) with the highest exclusive-wins
+  capture of any blend (5/6 = 83%) but the smallest aggregate amplification
+  (+1.00 = 13.8% of headroom) — the union frontier is
+  additive-across-parents, not 3-way-in-one. Gates all PASS (m5's 0.00496
+  recon the best yet); ~6 eval-lane-hours, zero training GPU. Round-3
+  recommendation: HOLD M2 (champion + family-blend base); apply the 0.7/0.3
+  recipe to NEW parents as they land; TIES/scpo stay parked; micro-weights
+  (0.65/0.75) only on otherwise-idle lanes. **exp090 (SCPO):** s910 went
+  STABLE 04:22 UTC but its armed confirmation eval fired into a busy eval
+  lane (held by a round-2 blend eval) and died on engine init — re-fire
+  pending (stale claim + free lane); the isolation verdict and the exp093
+  conditional remain open. **exp092 (the carrier arm):** the 8-GPU training
+  pool's placement broke for the workspace (20+ zero-minute placement
+  failures at submission, every job shape), so the arm now trains directly
+  on the A100 eval box (2 train + 2 infer GPUs, coexisting with the exp090
+  evals) from exp089 s832 → s880 — live with 256 inflight rollouts and all
+  six stage-10 sources loaded; ETA s880 ~11:00-15:00 UTC.
 - Recent era distillations: [Era 10](history/era-10-v11-sdg-rearm-target-met.md) —
   clean-room v11 SDG, the December re-arm, first target met (exp067);
   [Era 11](history/era-11-glm-chase-kv2.md) — staged re-banding, K-v2, the GLM chase.
@@ -578,6 +618,17 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   on the contended pool, reads ~13:00 UTC. Cycle 7 runs the portfolio race with
   the designed D1 OPD-3T and D2 ORTHOSPEC alongside the merge program. Gap
   +11.3 to 59.0.
+- **Cycle 6 (2026-12-29, morning sync): the weight axis is saturated.** #E091
+  round 2 complete — the sweep brackets M2's peak (m4 47.56 two-run, inside
+  single-read noise; m5 46.56; m6 47.44 near-miss below the 47.5 replicate
+  bar; m2b 46.33 closes the scpo pairing direction); round 3 holds M2 as
+  champion + family-blend base and applies the 0.7/0.3 recipe to new parents
+  as they land. exp090's s910 confirmation eval died on an eval-lane
+  collision (re-fire pending on a cleared claim + free lane) — the exp093
+  conditional still routes on it; exp092 trains live on the A100 eval box
+  (the training pool's placement broke for the workspace), ETA s880
+  ~11:00-15:00 UTC — its decision reads land Dec 29 evening. Gap +11.3 to
+  59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.
