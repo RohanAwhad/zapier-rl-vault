@@ -1041,6 +1041,40 @@ budgets), real 100-task set held out as the transfer test throughout.
   optimizer models, single-author (but peer-reviewed, AAMAS 2027
   Findings), no 25-turn agents, no partial credit.
 
+### StePO: Step-Controlled Structural Evolution and Causal Attribution for Task-Level Prompt Optimization (arXiv:2612.41747, 2026)
+
+- **Takeaway:** Studies the optimizer loop "in a regime it was not built
+  for: a 55k-character system prompt that controls a text-to-image planner,
+  where one evaluation renders hundreds of images, several metrics trade off
+  against one another, and failures stem from how the prompt is organized
+  rather than from any single sentence." The diagnosis: "evaluation is slow,
+  noisy and costly, and over successive rounds accumulated edits bloat the
+  prompt with redundant and contradictory rules." StePO is a training-free
+  optimizer in which "every decision---how far to edit, which structural
+  moves to allow, which spans to keep, and what to compress---is driven by
+  measured outcomes." On its internal ads benchmark it "is state of the art
+  among the baselines and outperforms a coding agent with full access to the
+  training artifacts"; on ViStoryBench it "raises character-match count from
+  30.2 to 73.6, ahead of GEPA under the same budget"; on BBH it "reaches
+  94.47% macro accuracy across 27 tasks, ahead of all baselines"; and it
+  "cuts the LeadGrid prompt by 37% at no cost to the primary metrics."
+- **Applies to us?** Partially — the bloat axis gains a mechanism family the
+  guardrail stack lacked. Era-06 measured accumulated-reflection bloat (the
+  95-line guardrail prompt that cut writes; 12,179 chars with 79 hardcoded
+  entities), and the ingested repairs bound length after the fact (our 4k
+  clamp, CAPO's constraints, PS-Harness's structural caps, TextReg's
+  regularizers); StePO instead makes prompt *organization* the optimization
+  target — every structural decision gated on measured outcomes rather than
+  on an LLM's judgment that an edit will help — inside the slow/noisy/costly
+  evaluation regime era-06 actually occupied, which most ingested optimizers
+  never face. The 37% cut at no metric cost is the second
+  length-recoverable-by-search-design datapoint (after MO-GEPA's
+  cost-objective-nearly-free finding). Boundaries: text-to-image planning,
+  an internal ads benchmark, and BBH — no tool agents, no turn caps, no 4B
+  subject, ten authors with no venue listed, and in-distribution accounting
+  only, so the decomposed-feedback transfer residue stays single-source.
+  Registered for the mechanism, not the numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1246,6 +1280,20 @@ budgets), real 100-task set held out as the transfer test throughout.
   later errors where rejection instructions do little — the
   failure-record rewrite surface again, now measured at up to 72B.
 
+- **Fourteenth pass (2026-12-28 night): the bloat axis gained its
+  structural-evolution member, built for the evaluation regime era-06
+  actually occupied.** StePO (arXiv:2612.41747, full entry above) targets
+  the exact dynamics era-06 measured — "over successive rounds accumulated
+  edits bloat the prompt with redundant and contradictory rules" under
+  "slow, noisy and costly" evaluation — and makes organization the
+  optimization target: how far to edit, which structural moves to allow,
+  which spans to keep, and what to compress are all decided by measured
+  outcomes. It beats GEPA at matched budget on two benchmarks, beats a
+  coding agent with full training-artifact access on its internal one, and
+  cuts its 55k-char prompt 37% at no metric cost — length recoverable by
+  search design, not only clampable. All dated residues hold: no tool
+  agents, turn caps, 4B subjects, or held-out-transfer accounting.
+
 ## Open questions / gaps (updated 2026-12-28)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1333,6 +1381,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     decomposed-feedback transfer claim stays single-source (2610.12601);
     the local per-assertion ablation on the real set remains the
     reopener.
+  - *2026-12-28 night (fourteenth pass):* re-searched — still
+    single-source; the recency sweep's one new optimizer posting (StePO,
+    arXiv:2612.41747, full entry above) uses in-distribution accounting on
+    text-to-image/BBH benchmarks, and the transfer/overfitting sweep
+    resolves to already-ingested or off-lens items. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1440,6 +1494,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     boundary as Feedback-That-Backfires, measured on error-following
     rather than call-repetition. Prompt optimization under a hard turn
     cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
+  - *2026-12-28 night (fourteenth pass):* dated null on both again — the
+    recency, "system prompt", and multi-turn/agentic sweeps surface only
+    already-ingested or judged-out papers plus off-lens domains (market
+    game-theory prompt search, negotiation, safety enforcement); StePO
+    evaluates under cost, not turn budgets; prompt optimization under a
+    hard turn cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
@@ -1763,3 +1824,24 @@ budgets), real 100-task set held out as the transfer test throughout.
   Routing note: RSIBench is also an agent benchmark; the
   benchmark-landscape pass may want its benchmark-side reading — the
   optimization-transfer reading is registered here.
+- Fourteenth pass (2026-12-28 night): one new full entry verified against
+  its arXiv abstract page (arXiv:2612.41747; all quotes from that page —
+  submitted 2026-12-25, cs.AI, ten authors, no venue listed). Web search
+  rate-limited (429) again, so the pass ran four arXiv API sweeps:
+  abs:"prompt optimization" sorted by submission date (newest hits are the
+  2026-12-25 posting pair, then arXiv:2612.39943 from 2026-12-23, already
+  judged out in the eleventh pass); abs:"system prompt" recency (the only
+  new on-topic hit is StePO again; everything else was already ingested or
+  judged out in the eleventh–thirteenth passes); and the transfer/overfit
+  and multi-turn/agentic shape sweeps (no new on-lens hits beyond StePO and
+  the two below). Abstract-verified via the API feed and judged out: Buyer
+  Agents against AI Pricing Monocultures (arXiv:2612.41794, econ.TH/cs.GT —
+  buyer-side prompt search against correlated seller agents in markets;
+  off-lens domain, and the multi-agent configuration angle is already
+  carried by the MAS-PromptBench entry, the standing MASS/UniMASO/MASPO
+  ruling) and Verifier Noise Is a Temperature (arXiv:2611.09699 —
+  tilt/stationary-law theory of keep-if-better program search whose
+  registered prompt-optimization test "failed: search exceeded the tilt,
+  and the bin-packing relation did not transfer"; off-lens domain,
+  single-author). Surfaced and already owned elsewhere: E2L
+  (arXiv:2611.32390, distillation-and-warm-start.md).
