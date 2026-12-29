@@ -83,6 +83,16 @@ Fidelity-Resolution Principle and ProCAP, which owns the credit-assignment clust
 and the routed GoodRUA/AutoForge compacts there. The step-credit × data-mix
 re-search is a dated null again; the updates are in the gaps below.*
 
+*Evening pass (2026-12-29): three honest arXiv-API searches after the web-search
+backend rate-limited again (fresh GRPO postings, credit assignment × tool agents,
+verifiable rewards × reward hacking/shaping). The sweeps' one full entry registers
+in agentic-rl-methods.md (FinBACE, arXiv:2612.32824 — the finance-domain
+ask-or-stop branch-credit estimator whose stopping-recovery result is the restraint
+axis' missing estimator-side datapoint; cross-referenced in the restraint gap
+below); the cross-prompt verifier-leak paper (arXiv:2611.13218) is recorded in the
+audit gap below. The step-credit × data-mix re-search is a dated null again; the
+updates are in the gaps below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -585,6 +595,15 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   paper repairs all-infeasible groups into evaluator-verified targets with
   overlap-weighted losses — the splice family's evaluator-side form, cross-registered
   to the zero-variance cluster in agentic-rl-methods.md.)*
+  *(Evening 2026-12-29: FinBACE (arXiv:2612.32824, entry in agentic-rl-methods.md)
+  supplies the estimator-side stopping datapoint this gap lacked — on financial
+  risk investigations, GRPO loses the stop decision inside all-wrong ask-or-stop
+  groups, and bounded branch-labeled negative credit added after native advantage
+  estimation "restores stopping," reproduced on a public test set. Constraint-clean
+  as published (no judge, no critic, no extra rollouts) but workshop-scale and
+  offline-trained; the twin design's pre-registrations gain a published
+  estimator-form alternative to the additive binary penalty beside FAPO's channel
+  split.)*
 - **Conditional turn-budget shaping (loop question, 2026-12-24 evening pass: partially answered; 2026-12-25 overnight pass adds the published mirror + the risk mechanism):** the failing-only conditional form (#E077's R = pc − β·ramp(turns) on failing rollouts) is *still unpublished* — that condition remains locally novel. New overnight evidence sharpens the design from both sides: arXiv:2612.23441 shows the outcome-conditioned penalty works only on the correct side (penalize-correct: 26% shorter, accuracy held; penalize-all: collapse to 3-token outputs while reward rises — the penalty became the only within-group variance in all-fail groups), and ALP (arXiv:2506.05256) shows per-prompt solve-rate gating keeps hard prompts unhindered while easy ones pay — the missing safeguard for #E077's riskiest arm (never-pass tasks with uniform pc). Pre-registered #E077 checks now: RLVP's four rules, the sigmoid ramp (2610.28409), a solve-rate gate on β, and the random-reward control for the collapse signature (reward rising while lenient accuracy falls). arXiv:2612.23441's formatting-sensitivity caution (42 vs 6.6 points under strict vs lenient scoring) also applies to our assertion-strictness debates. *(Midday 2026-12-26:)* the failing-only condition now has a token-level published instance — ARG (arXiv:2612.11646, agentic-rl-methods note) reweights only mixed-group failures (successes, zero-advantage groups, and parse failures stay uniform) with exact mean-one conservation, so by construction it avoids both the all-fail collapse mechanism (flat invariance) and sign-flips; it is the mean-preserving form of the span-credit idea, not an additive penalty. *(Morning 2026-12-27:)* the routed Hydra system (arXiv:2612.35149, compact in agentic-rl-methods.md) contributes a published fragment to the penalty-composition half: "pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut short by cost penalties" — i.e., the tied-group filter is load-bearing exactly where a cost penalty would otherwise be the only within-group variance; #E077's failing-only ramp inherits the same two guards (filter keyed on task outcome, penalty priced on one scale) and its novelty is unchanged.
   *(Overnight 2026-12-29: CAPS (arXiv:2612.43236, entry above) is the nearest
   published neighbor yet — its audit quantifies the collapse risk (charge-all
@@ -653,6 +672,11 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   the #E087 offline gate's 98.2% marking-fidelity readout is the pre-flight this
   law prescribes, and the rule-based-marking × LoRA × pc-anchor residual stays
   ours under live test.)*
+  *(Evening 2026-12-29: the three evening sweeps (fresh GRPO postings, credit
+  assignment × tool agents, verifiable rewards × hacking/shaping) return zero
+  interaction measurements again — every on-lens hit is registered or routed —
+  so the dated null stands and the r9c replicate stays the only incoming
+  datapoint on the isolation.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
@@ -685,6 +709,17 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   mock-world DBs; its training null (the two rewards disagreed on only 5-7% of
   rollouts; one seed reverses signs) says the verifier-truth-gap screen must size
   the expected disagreement before paying for copies.)*
+  *(Evening 2026-12-29: recorded rather than entered — Wrong the Same Way
+  (arXiv:2611.13218, NeurIPS 2026 workshop: in a controlled environment with the
+  full response distribution computed exactly, a shared-parameter policy drives a
+  verifier leak that few prompts accept below the base rate and amplifies one
+  that most prompts accept, and "two patches that remove equally many errors
+  differ by up to 38 points of true accuracy" when one targets cross-prompt-
+  repeated mistakes) — the audit menu's missing fix-prioritization axis: rank
+  assertion fixes by the cross-task sharing of the error, not by error count,
+  composing with the Fidelity-Resolution Principle's systematic-error fidelity
+  doubling. Toy controlled domain, no agents; the rule transfers, the evidence
+  does not.)*
 - **Clipping-bias entropy mechanism, verifier phenotypes, and the entropy-control menu (2026-12-26 overnight pass).** The spurious-reward control's signature is now specified (arXiv:2512.16912 — misaligned-reward gains arrive via clipping-bias entropy reduction; entropy minimization alone is insufficient), and the 712-assertion audit gained a phenotype target (arXiv:2611.21538 — measure gap sign and rank-reordering, not just error rate; optimistic checkers get padded). Two config-level entropy levers joined the intervention menu — token-level entropy-flow balancing, strict on-policy (OPEFO, arXiv:2605.11491) and a clipping-free TV-divergence penalty trust region (CFPO, arXiv:2601.22801) — both math-domain, both pending the validity-aware diagnosis before any intervention. Open locally: whether the clipping-bias channel operates under our DPPO trust region (readable from the entropy trajectory), and none of the four has multi-turn tool-agent evidence. *(Midday addition, 2026-12-26:)* GCA's full text adds a bounded-correction design rule to this menu — its unbounded residual blows actor entropy from 0.67 to 6.6 within 145 steps where its κ=0.1 bounded form holds, so any sub-outcome correction layered onto pc must be bounded; its non-retrievable-DD masking (kept in group statistics, dropped from the policy loss) is also the template for eval-set variants whose evidence genuinely cannot exist.
   *(Overnight 2026-12-28: the menu gained an objective-side fifth member — βBPO
   (arXiv:2612.38168, abstract verified this pass) seeks "the policy that best preserves

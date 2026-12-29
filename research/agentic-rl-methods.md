@@ -126,6 +126,17 @@ full entries marked (new, midday 2026-12-29): the credit-resolution fidelity
 theory and ProCAP's compliance-capped turn credit. The step-credit × data-mix
 re-search is a dated null again; the updates are in the gaps below.
 
+An evening pass (2026-12-29) ran three honest arXiv-API searches after the
+web-search backend rate-limited again (fresh GRPO postings, credit assignment ×
+tool agents, verifiable rewards × reward hacking/shaping). The sweeps' one new
+full entry is FinBACE (arXiv:2612.32824) — a finance-domain ask-or-stop
+branch-credit estimator that is the zero-variance cluster's sixth de-zeroing
+operation and the restraint axis' first estimator-side stopping datapoint. The
+one audit-relevant find (arXiv:2611.13218, cross-prompt sharing of verifier
+leaks) is recorded in reward-design.md's audit gap, which owns the
+assertion-audit cluster. The step-credit × data-mix re-search is a dated null
+again; the updates are in the gaps below.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -1265,6 +1276,45 @@ acronym alone.
   AppWorld-family benchmarks, parameterization unstated in the abstract, six
   authors, and the attribution-layer aggregation equations join the full-text
   queue.
+
+### FinBACE — Branch-Aware Credit Assignment for Evidence Seeking in Financial Risk Investigations ([arXiv:2612.32824](https://arxiv.org/abs/2612.32824), 2026; NeurIPS 2026 Agenthon Workshop) (new, evening 2026-12-29)
+
+- **Takeaway:** "Financial risk investigations require an agent to request missing
+  evidence and stop when further requests are no longer needed. Grouped
+  reinforcement learning can lose corrective feedback for these decisions: when
+  all sampled responses choose the wrong ask-or-stop branch and receive the same
+  reward, their centered reward advantages vanish." FinBACE is "a branch-aware
+  credit estimator that compares question quality among eligible CONTINUE
+  responses and adds bounded negative credit to all-wrong groups after native
+  advantage estimation," reusing "existing task scores and labels without
+  additional judge calls, a learned critic, or extra rollouts." On offline
+  financial expert trajectories it "restores stopping under GRPO," and "an
+  independent GRPO experiment on the public RealMedConv test set reproduces
+  stopping recovery with similar conditional question-quality scores."
+- **Applies to us?** Applies — a finance-domain instance of the all-wrong-group
+  failure with the ask-or-stop decision structure our carrier tasks carry (read
+  the next channel vs move on vs stop), repaired estimator-side. Three
+  transfers. (a) The estimator shape — bounded negative credit added *after*
+  native advantage estimation, keyed on existing branch labels — is a sixth
+  de-zeroing operation beside filter (DAPO), pre-generation selection (TSC),
+  posterior banding (RIDGE), replayed own groups (POPO), and rollout-side
+  self-guidance (TRACE): it neither resamples, filters, replays, nor conditions,
+  and it sits in the RLPgR/TACE/ARG bounded sign-preserving family (added to the
+  native advantage rather than replacing it, so ordering among mixed groups is
+  untouched). (b) The within-branch contrast — compare question quality only
+  among eligible CONTINUE responses — is GCA's sub-outcome correction with the
+  sub-outcome being the branch decision itself: a config-level way to pay
+  read-quality credit inside all-wrong groups without promoting any failure
+  above a success. (c) "Restores stopping under GRPO" is the estimator-side
+  stopping datapoint the restraint axis lacked (reward-design.md's restraint
+  gap): the stop decision lost under outcome-only grouping — the
+  abstention-collapse mechanism (arXiv:2608.00301) — recovered by credit rather
+  than penalty redesign, and constraint-clean as published (no judge, no critic,
+  no extra rollouts; branch labels are the whole signal). Caveats: workshop
+  poster, abstract-level verification, model scale and parameterization
+  unstated, the primary arm trains offline on expert trajectories (a replay
+  regime, not our online rollouts), RealMedConv is a cross-domain
+  (medical-conversation) reproduction, and there is no partial-credit composite.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -2469,6 +2519,14 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   independent ones), and ProCAP (arXiv:2611.37624, entry above) adds the
   compliance-capped turn-credit form at 4B — neither touches the LoRA ×
   pc-anchor composition, which stays ours under live test.)*
+  *(Evening 2026-12-29: the fresh-postings, credit-assignment, and
+  verifiable-reward sweeps return zero interaction measurements again — every
+  on-lens hit is already registered or routed — so the dated null stands and
+  the r9c replicate stays the only incoming datapoint on the isolation. The
+  sweeps' one find, FinBACE (arXiv:2612.32824, entry above), adds a
+  branch-labeled de-zeroing operation to the zero-variance cluster without
+  touching the LoRA × pc-anchor composition residual, which stays ours under
+  live test.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2530,6 +2588,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   group (recency-weighted, importance-corrected) rather than resampling or dropping —
   so the config diff now has a published replay arm; its silent never-pass routing is
   the exclusion to pre-register.)*
+  *(Evening 2026-12-29: FinBACE (arXiv:2612.32824, entry above) adds a sixth operation
+  — bounded negative credit on all-wrong groups keyed on existing branch labels, added
+  after native advantage estimation — the first published all-fail-side repair that
+  neither resamples, filters, replays, nor conditions, and the only zero-variance
+  operation published in a finance domain.)*
 - **Filter-metric semantics under partial credit (new, 2026-12-25 overnight pass).** The
   phantom-advantage audit (arXiv:2609.13866) is the first LoRA-scale evidence that *what* the
   zero-advantage filter keys on matters more than whether it filters: shaped-score filtering
@@ -2687,3 +2750,23 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   (arXiv:2611.38531: observation-editing protocol showing ALFWorld success
   cannot distinguish perceiving agents from routine-followers) routes to the
   benchmarks pass.)*
+  *(Evening 2026-12-29 additions: searched and left unregistered with routing
+  reasons — EGAS (arXiv:2612.36829, ICLR 2027: experience-pool-guided candidate
+  selection and preference learning on GiGPO's anchor states — the anchor route
+  our #E078 pre-check failed, and the pairwise-preference auxiliary core is
+  constraint-banned), CODA (arXiv:2612.28610: critical-state identification via
+  optimal interventions against a fallback policy — tabular/continuous-control
+  theory; the LLM-agent instance FocalRL's locator already occupies), ProcEvo
+  (arXiv:2612.36225: transition-level process attribution for multi-agent
+  orchestration with LLM evidence extraction — multi-agent is off our
+  one-policy surface, and the checklist-verification core is Soft-RLVR
+  territory, reward-design.md), LEAH (arXiv:2612.36154: jointly training an
+  agent to act and revise its harness with hierarchical credit — harness-side
+  optimization, routes to prompt-optimization.md), CoCo-Alpha (arXiv:2612.23219:
+  OPSD+GRPO co-evolution for alpha mining — the OPSD core is distillation-pass
+  territory, constraint-banned here), and Adaptive Macro Learning
+  (arXiv:2612.40148: conditions under which dense micro feedback improves a
+  sparse macro objective, on a synthetic task — the TACE/RLVP composition rules
+  already carry the design law). The rest of the fresh-GRPO and verifiable-reward
+  returns are voice/video/vision/recommendation-domain applications of
+  registered mechanics.)*
