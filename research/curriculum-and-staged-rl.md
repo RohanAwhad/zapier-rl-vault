@@ -1942,6 +1942,13 @@ entry stays in the synthetic-data note.)
    every other hit is registered or already left unregistered in earlier
    passes (MARPO, AdaC-GRPO, MGE-PO, KuaFu-Credit, VSR, Stackelberg); the
    restart-control arm remains ours.)*
+   *(2026-12-29 evening: re-swept the same curriculum×GRPO/RLVR space via
+   the arXiv API — dated null again: RLRS (2026-12-14) stays the newest
+   on-lens posting, and the only unseen hits are self-evolving task
+   generators (PhysEvolve, arXiv:2610.34921, excluded under the
+   fixed-author constraint; ACE, arXiv:2612.40227, resurfaced and is
+   cross-registered in the synthetic-data note), tech reports, and
+   off-lens domains; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1975,6 +1982,11 @@ entry stays in the synthetic-data note.)
   marginal-value study with a partial-credit programmatic verifier
   (arXiv:2611.07639, distillation/eval territory) and a VLM rubric-credit
   method (arXiv:2608.25580) — neither bands or selects by pc statistics.)*
+   *(2026-12-29 evening: re-ran the "partial credit" × curriculum/banding/
+   task-selection round — dated null again: the same two on-file hits
+   (arXiv:2611.07639, arXiv:2607.09709) plus an LLM exam-grader study
+   (arXiv:2609.29333, grader-side, off-lens); still nothing bands or
+   selects by partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2074,6 +2086,15 @@ entry stays in the synthetic-data note.)
     round — dated null; RLRS stays the newest and nearest published form, and
     nothing adds family-keyed exposure caps, late-phase rotation, tail-of-stage
     scheduling, or a minimum-dose estimator.)*
+    *(2026-12-29 evening: searched the dose/exposure vocabulary directly
+    (dose, exposure, minimum-effective × curriculum × GRPO/RLVR) — dated
+    null on the exposure-cap and dose-floor opens: the round returns a
+    multi-turn computer-use recipe controlling infeasible-task exposure at
+    recipe level (EvoCUA-1.5, arXiv:2607.09773, hygiene below) and a
+    June-2025 model-signal epoch selector (GAIN-RL, arXiv:2506.02281),
+    neither family-keyed nor a dose-floor estimator; family-keyed caps,
+    late-phase rotation, tail-of-stage scheduling, and minimum-dose floors
+    remain unpublished and locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2406,5 +2427,38 @@ entry stays in the synthetic-data note.)
     (2609.10113). Dated nulls: staged-vs-single at our scale;
     partial-credit banding; family-keyed exposure caps and dose floors;
     consolidation weighting axes.)*
+     *(2026-12-29 evening pass: null — no entries added; the note holds at
+     77. Three arXiv API search rounds after the web-search backend
+     rate-limited again (the standing curriculum×GRPO/RLVR sweep; a
+     dose/exposure×curriculum round; a partial-credit×banding round); all
+     descriptions quoted from the API abstracts fetched this pass. Search
+     hygiene: the sample-efficiency framework study (2612.10086) left
+     unregistered — its curriculum economics are confirmatory to the
+     registered set (easy prompts cost "1.5x to 2.6x fewer tokens than
+     mixed prompts, so skipping mastered prompts saves less compute than
+     prompt counts suggest" — a pricing caveat for mastered/retention
+     shares — and "medium-difficulty prompts remain near-optimal under
+     variance-per-token curricula," the cost-normalized form of RIDGE's
+     cost-divided sampling weight; single-turn math/coding, self-training
+     framing), and its correlated-judge-false-positives finding is
+     verification territory; EvoCUA-1.5 (2607.09773) left unregistered —
+     a multi-turn computer-use RL recipe whose Dynamic Tri-Adaptive
+     Curriculum "combines learnable tasks, difficult positive replay, and
+     controlled infeasible-task exposure" with "policy-aware filtering and
+     pass-rate calibration over verifiable synthesized tasks," all
+     unisolated in the abstract and confirmatory to the registered
+     exposure/replay clusters (recipe-level, imitation-prior pipeline,
+     OSWorld scale above ours); GAIN-RL (2506.02281) left unregistered —
+     angle-concentration per-epoch selection under GRPO against the
+     "redundant exposure of identical queries under uniform data
+     sampling," a June-2025 cadence-estimator member confirmatory to the
+     registered set; PhysEvolve (2610.34921) left unregistered —
+     verifier-grounded self-evolving task generation, excluded under the
+     fixed-author constraint. Off-lens, left unregistered: the LLM
+     exam-grader study (2609.29333), Granite Docling V2 (2611.37727),
+     Dory1.0-4B (2611.03998), Option-GRPO (2611.23633, code-slop
+     hierarchy), and the quantum-circuit optimizer (2611.35822). Dated
+     nulls: staged-vs-single at our scale; partial-credit banding;
+     family-keyed exposure caps and dose floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.

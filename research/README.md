@@ -95,7 +95,8 @@ curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 2026-12-27 overnight, morning, and evening passes, and the 2026-12-28
 overnight, morning, and evening passes, and the 2026-12-29 overnight pass,
-and the 2026-12-29 morning pass (null);
+and the 2026-12-29 morning pass (null), and the 2026-12-29 evening pass
+(null);
 synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the
