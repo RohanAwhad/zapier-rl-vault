@@ -101,8 +101,8 @@ synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the
 2026-12-27 overnight, morning, and evening passes, the 2026-12-28 pass, the
-2026-12-28 morning pass, the 2026-12-28 evening pass, and the 2026-12-29 pass,
-and the 2026-12-29 morning pass.
+2026-12-28 morning pass, the 2026-12-28 evening pass, the 2026-12-29 pass,
+the 2026-12-29 morning pass, and the 2026-12-29 evening pass (null).
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -1525,7 +1525,16 @@ sync), and 2026-12-28 (afternoon sync).
     again: the sweeps return zero on-lens hits (the one specification-
     generalization find, SpecRLBench, is LTL/robotics); no content-surface
     binding diagnosis and no surface-coverage repair measurement in tool-agent
-    RL. Depreciation 0/9 stays decisive.
+    RL. Depreciation 0/9 stays decisive. *Update (2026-12-29 evening
+    synthetic-data pass):* re-searched (surface-form × RL, verifiable-
+    environments, and environment-synthesis sweeps via the arXiv API after the
+    web-search backend rate-limited again) — dated null again: the surface-form
+    hits are verifier-side surface-form invariance for STEM rubric verifiers
+    and off-domain process rewards, not policy-side content-surface binding;
+    the routed EvoCUA-1.5 lead (2607.09773) was likewise passed over (its
+    SDG-relevant halves held in kind by the banding, infeasible-twin, and
+    replay clusters). CroTab stays the nearest published datapoint.
+    Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -2687,7 +2696,10 @@ sync), and 2026-12-28 (afternoon sync).
     pass's new engines (AgentMercury, 4,783 world-first business environments;
     RepoFactory, 10,159 repository environments with a training-value evolution
     loop) scale count and construction yield, not profiles per spec; #E076
-    stays decisive.
+    stays decisive. *Update (2026-12-29 evening synthetic-data pass):* still
+    no direct S-axis ablation — the environment-diversity,
+    environment-synthesis, and verifiable-environments re-sweeps return only
+    registered or already-passed-over papers; #E076 stays decisive.
  15. **Multi-teacher on-policy distillation from RL-trained parents** (gates the
     cycle-7 specialist program — the human's directive amendment #2 legalizes
     the form; routed to the
