@@ -1514,6 +1514,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   **Still absent as of 2026-12-28 (midday pass):** re-checked once more
   (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
   — still all third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-28 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first, 1,050 hits; newest match 2026-12-24)
+  — still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1554,6 +1557,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   query ("Cascade-3" AND "Nemotron") returns zero entries. The watch
   re-dates.
   **Re-checked (2026-12-28 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon. Stay tuned!" verbatim again; the arXiv
+  query ("Cascade-3" AND "Nemotron") still returns zero entries. The watch
+  re-dates.
+  **Re-checked (2026-12-28 evening pass; official page):** still pending —
   "A technical report with full details on our data curation and model
   training will be released soon. Stay tuned!" verbatim again; the arXiv
   query ("Cascade-3" AND "Nemotron") still returns zero entries. The watch
@@ -1622,6 +1630,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   systems, and market-reaction papers plus the registered Kimi K3 TR; no
   Kimi K3.1 arXiv TR, no DeepSeek V5, no GLM-5.5 announcement, no
   Qwen3.5 text TR. The K3.1 full TR stays the open read.
+  **Re-checked (2026-12-28 evening pass):** re-search null again — the
+  same Kimi/GLM/DeepSeek-V5 arXiv sweep surfaces only third-party kernels,
+  systems, and off-lens matches (statistics-GLM false positives, a
+  GLM-5.3-Flash cache-recovery serving validation, the multimodal
+  GLM-5V-Turbo report) plus the registered Kimi K3 TR; no Kimi K3.1 arXiv
+  TR, no DeepSeek V5, no GLM-5.5 announcement, no Qwen3.5 text TR. The
+  K3.1 full TR stays the open read.
 - One-adapter-per-task-family (Nemotron) vs our single adapter: an ablation candidate —
   would a tool-use-focused adapter phase before a combined phase help at our scale?
   (2026-12-24 evening pass: adjacent evidence now exists — OpenFrogNano's three
@@ -1708,6 +1723,15 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   null: the newest matching abstracts are registered or off-lens, so the
   family still numbers six and the curve still has exactly one LoRA point
   (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
+  **Re-checked (2026-12-28 evening pass):** re-searched for new fully-RL
+  small-model recipes (arXiv API, no-SFT phrase query — "without
+  supervised fine-tuning" AND "reinforcement learning", newest-first) —
+  null again: the newest matching abstracts are older off-lens items
+  (on-policy attention linearization [cross-registered in
+  lora-peft-for-rl.md], outcome-only KV-cache eviction, a Nov-2025 3B
+  SPARQL-agent GRPO study), so the family still numbers six and the curve
+  still has exactly one LoRA point (rank-32, 12B-active); our rank-16
+  sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -1832,3 +1856,21 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   flagged for the next architectures pass). No entry added; the
   DPPO-vs-GRPO local run and the LoRA replication point stay the family's
   missing local pieces.
+
+- **The 2026-12-28 evening pass, dated null.** Both standing re-checks null
+  again (Qwen3.5 text TR absent — the arXiv "Qwen3.5" sweep's newest hit is
+  still a Dec-24 third-party paper; Cascade-3's own TR still pending,
+  sentence verbatim, the arXiv query still zero entries) and three honest
+  sweeps — the no-SFT/fully-RL phrase query, the cs.CL technical-report
+  sweep (its newest RL-adjacent item is still the judged-out FactorLLM1.0,
+  arXiv:2612.41077; the registered INTELLECT-4 reappears as a Dec-22 v2),
+  and a Kimi/GLM/DeepSeek-V5 lineage sweep — surfaced only registered or
+  off-lens material (the web-search backend rate-limited again; the sweeps
+  ran on the arXiv API and a web index). Judged-out surfacings: a Nov-2025
+  3B SPARQL-agent GRPO study (arXiv:2511.11770 — unnamed base, single
+  formal-tool domain, methods territory, predates the family),
+  Nex N3-266B-Base (arXiv:2612.19608 — pretraining-side base-model report
+  with tiny-SFT evals, non-lineage), and GLM-5V-Turbo (arXiv:2604.26752 —
+  the lineage's multimodal report, off the text/agentic recipe lens).
+  No entry added; the DPPO-vs-GRPO local run and the LoRA replication
+  point stay the family's missing local pieces.
