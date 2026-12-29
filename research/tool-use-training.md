@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-28
+last_ingested: 2026-12-29
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -183,6 +183,28 @@ channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
 training of pointer-following allusion-reading, breadth-retention
 coupling, recovery-at-our-scale — returned nothing again; dated nulls in
 the gaps.
+
+Ingestion pass 16 (2026-12-29, morning): +3 entries marked **(new)** — the
+routed lead MMHealAgent (silent tool drift: a generated-and-verified drift
+environment, the finding that agents rarely self-correct under drift even
+with explicit guidance, and drift-gated context-contrastive
+self-distillation; routed here by the 2026-12-29 overnight distillation
+pass), an argument-level failure diagnosis separating schema violations
+from wrong values (Right Format, Wrong Value), and a history-conditioned
+first-call encoding-error study with a zero-training history-normalization
+repair (Old-Unit Tool Histories). The second routed lead, TIO
+(arXiv:2612.35696), was re-verified against its abstract page and is
+already a full entry here (pass 4) — not re-added. Four arXiv API sweeps
+(recent function/tool-calling listings; tool-calling × reinforcement
+learning; implicit constraints / underspecified requests; a targeted
+breadth/diversity round — the web-search backend rate-limited again)
+returned otherwise registered, cross-registered, or off-lens items;
+routing reasons in the gaps. All new entries were verified against their
+arXiv abstract pages/feeds on 2026-12-29. The dated opens —
+channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention
+coupling, recovery-at-our-scale — returned nothing again; dated nulls in
+the gaps. The note holds at 57.
 
 ## Papers
 
@@ -1415,6 +1437,38 @@ the gaps.
   interruption rates, reward handling of interrupted rollouts, and model scales are
   abstract-level only.
 
+### Old-Unit Tool Histories and First-Call Encoding Errors After a Contract Upgrade (arXiv:2612.28359, 2026) (new)
+
+- **Takeaway:** "A tool can change the unit of a numeric argument without
+  altering its function name or parameter fields, leaving earlier valid calls
+  in context with obsolete numeric encodings." Across a frozen 240-task
+  benchmark (eight unit-conversion directions, seven history conditions) where
+  "every target request explicitly states its quantity in the upgraded unit
+  alongside an upgrade notice," retaining three old-unit exchanges "triggers
+  high rates of exact old-encoding first-attempt errors" (72.3%
+  Qwen2.5-3B-Instruct, 83.3% Llama-3.1-8B-Instruct), whereas clearing history
+  or substituting length-matched unrelated exchanges "eliminates these errors
+  entirely (0.0%)," with error rates rising from one to three retained
+  exchanges and "concentrating most severely in fine-to-coarse unit upgrades."
+  Appending expiration annotations to obsolete receipts "proves unreliable";
+  by contrast, "normalizing prior tool calls into schema-consistent new-unit
+  views eliminates errors completely" on the 3B model and reduces them by
+  nine-tenths on the 8B.
+- **Applies to us?** Directly, on the value-fidelity and history axes. (a) The
+  mechanism — history-carried old encodings override explicitly stated
+  current-format instructions on the first call — is a controlled instance of
+  the failure family behind our epoch-timestamp rows and padded-ID emissions:
+  the value is structurally valid but encoded in the wrong convention, dragged
+  by prior tool-call history rather than by schema misunderstanding. (b) The
+  working repair is environment-side and zero-training — normalize prior tool
+  calls in context into the convention the current request demands — joining
+  FuncBenchGen's restate-prior-values in the FULLY-RL-legal repair pile, and
+  testable in our mock world by re-rendering histories alone. (c) The negative
+  result prices the cheaper fix: annotating obsolete history as expired does
+  not work. Caveats: unit-conversion domain only, 240 tasks, two small models,
+  first-call analysis rather than 25-turn partial-credit episodes, no RL
+  training, single-author 6-page submission.
+
 ### Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling (TIO) (arXiv:2612.35696, 2026) (new)
 
 - **Takeaway:** "A key challenge is deciding whether any available tool can fulfill the
@@ -1492,6 +1546,83 @@ the gaps.
   is never trained on reference traces, only scored against a reference
   outcome.
 
+### When Tools Drift: Learning Self-Recovery in Multimodal Agents (MMHealAgent) (arXiv:2612.38997, 2026) (new)
+
+- **Takeaway:** Multimodal agents' external tools "continuously evolve after
+  deployment, while how agents cope with changes in tool behavior remains
+  underexplored." The paper studies "silent tool drift, where
+  interface-preserving behavior changes produce misleading observations
+  without explicit tool warning," introducing "an automated framework that
+  generates and verifies silent drifts from composable primitives grounded in
+  real-world tool conventions." Measured finding: "existing agents rarely take
+  corrective actions under drift, even with explicit repair guidance."
+  MMHealAgent trains recovery with drift-gated Context-Contrastive
+  Self-Distillation (CCSD): "privileged context from the base agent's
+  successful recovery trajectories" enables "a frozen self-teacher to provide
+  recovery-oriented guidance," and CCSD "preserves the original policy's
+  trajectory until recovery is needed, then amplifies the teacher's
+  demonstration-induced preference for corrective actions." Across four
+  datasets it "significantly improves the base model under drift while
+  preserving clean-tool performance, without additional inference-time
+  guidance."
+- **Applies to us?** Partially, on three axes. (a) Silent drift names a
+  failure class this note's recovery cluster lacked: the tool keeps working,
+  its interface is unchanged, and the observation misleads — the empty-success
+  misread's post-deployment cousin. The drift-generation framework
+  (composable, verified drift primitives) is a mock-world authoring pattern:
+  inject silent behavior changes with known ground truth so
+  verification-after-misleading-observation becomes rewardable under partial
+  credit. (b) The drift-gated "preserves the original policy's trajectory
+  until recovery is needed" is a conditioning rule for any recovery dose —
+  pay corrective credit only where drift is detected, not everywhere — the
+  gating logic EAPO applies to call penalties, applied to recovery. (c) The
+  training core is constraint-banned as published: a frozen self-teacher with
+  privileged context and demonstration-induced preference amplification sits
+  in the PATH-GRPO/SPLICE ruling family (privileged text influencing the
+  loss), and the finding that even explicit repair guidance does not induce
+  correction argues the environment fragment is where the transferable value
+  is. Caveats: multimodal visual reasoning, not text tool calling; scale,
+  LoRA, and RL algorithm unstated; four datasets unnamed in the abstract; no
+  partial-credit multi-turn setting. Routed here by the distillation pass for
+  the tool-drift fragment; its compact pointer there cross-references this
+  entry.
+
+### Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use (arXiv:2612.41743, 2026; ICAART 2027) (new)
+
+- **Takeaway:** "A tool call can execute successfully yet fail to fulfill the
+  user's request because its arguments specify the wrong values," and
+  "aggregate tool-call accuracy obscures whether failures arise from schema
+  violations or incorrect argument values." Across 25 models, "schema
+  enforcement removes nearly all structural failures, yet substantial
+  argument errors remain," and parameter-level attribution across eight models
+  shows "83% of diagnosable schema-valid failures contain incorrect values."
+  Case study on Llama-3.1-8B-Instruct: "Value correctness is predictable
+  before generation, but this signal generalizes poorly across argument
+  structures," and activation steering "improves aggregate argument accuracy,
+  but type repairs account for the net gain, with no improvement in value
+  failures" — incorrect values are "the dominant residual failure," so
+  "argument-level attribution is needed to distinguish structural improvements
+  from semantic repair."
+- **Applies to us?** Directly — the published, dated diagnosis of our dominant
+  residual failure class: padded-ID emissions and epoch-timestamp rows are
+  schema-valid wrong values. (a) Format-side levers provably cannot reach
+  them: schema enforcement removes structural failures while values persist —
+  the value-side complement to the constrained-decoding decision rule (Repair,
+  Not Improvement found abstention deleted; this finds values untouched), and
+  a warning against reading parser/format fixes as progress on the
+  value-fidelity channels. (b) The 712-assertion audit and any grader-side
+  change should split schema-validity from value-correctness before reading
+  RL gains — their attribution requirement is the diagnosis-side discipline
+  our per-assertion partial credit already enforces at scoring time. (c)
+  Pre-generation value-correctness prediction echoes ParamBench's probe, but
+  its poor cross-structure generalization warns against one probe covering all
+  our argument families. (d) Steering repairing types but not values says the
+  residual is not an activation-level fix away: the repair frame stays
+  training-side (value-fidelity doses) or environment-side (history
+  normalization, arXiv:2612.28359). Caveats: diagnostic study, not a training
+  method; models largely unnamed beyond the case study; single-turn-style
+  argument analysis, no RL.
+
 ## Synthesis for the project
 
 - **FULLY-RL is externally validated for tool calling.** Tool-N1 finds SFT-then-RL
@@ -1536,6 +1667,15 @@ the gaps.
   +39.8 points without examples), and interface binding has a generalizing
   repair (CIPR: cross-interface KL consistency recovers 10.5 of ~25
   perturbation-lost points inside RL post-training).
+  *Update (pass 16):* the format axis now has its value/schema split measured
+  — schema enforcement removes "nearly all structural failures" while "83% of
+  diagnosable schema-valid failures contain incorrect values," and steering's
+  net gain is type repairs only (arXiv:2612.41743) — format-side levers
+  provably cannot reach our timestamp/padded-ID residuals. History also joins
+  the causal list: retained old-encoding tool calls override explicitly stated
+  formats on first attempts (72.3-83.3% error rates), with history
+  normalization, not expiration annotations, the working zero-training repair
+  (arXiv:2612.28359).
 - **Restraint is reward-tunable, but the literature is biased against us.** OTC-PO
   proves call-count behavior moves with reward (−68.3% calls at unchanged
   accuracy) — but every paper in this set either ignores or penalizes exploration
@@ -1669,6 +1809,12 @@ the gaps.
   findings (native multi-turn template +6-8% over context-concatenation;
   thinking-history retention +2-5%) to the inference-side repair pile — all
   FULLY-RL legal.
+  Pass 16 adds the history-normalization repair: rendering prior tool calls
+  in the convention the current request demands eliminates first-call
+  encoding errors entirely on Qwen2.5-3B and by nine-tenths on Llama-3.1-8B
+  (arXiv:2612.28359) — the environment-side candidate for the
+  epoch-timestamp and padded-ID channels, testable by re-rendering mock-world
+  histories alone.
 - **Every reward component is also an implicit exploration prior (pass 3).**
   ICRL's format reward penalizes *absent* tool usage; ToolMaster documents
   accuracy-only rewards suppressing trials ("the model performs fewer trials
@@ -1730,6 +1876,14 @@ the gaps.
   group-manufacturing shape for zero-reward failures. Still unpublished:
   recovery inside a 25-turn partial-credit agent at 4B/LoRA; the fine-tuned
   Error Simulator needs the ICRL-class constraint ruling.
+  *Update (pass 16):* MMHealAgent (arXiv:2612.38997, full entry above) adds
+  the silent-drift member — interface-preserving tool behavior changes
+  producing misleading observations, with a generated-and-verified drift
+  environment and the finding that agents "rarely take corrective actions
+  under drift, even with explicit repair guidance." Its CCSD training core is
+  constraint-banned (frozen self-teacher, privileged context), so the
+  adoptable fragments are environmental: inject silent drifts with known
+  ground truth, and gate any recovery credit to drift-detected turns.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -2423,3 +2577,59 @@ the gaps.
   cross-agent pass_X@k estimator (arXiv:2611.08666) surfaced again and are
   already registered, cross-registered, or routed with reasons in earlier
   pass remainders — not re-added.
+
+- **Pass-16 remainder (2026-12-29, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (a targeted breadth/diversity sweep returned only registered or off-lens
+  items; nearest unchanged from pass 15: SPADER on the reward side in
+  tool-use RL; AOVO/SPaRK/DoF stay the conditioning/reward-side nearest);
+  RL training of pointer-following allusion-reading (ImpRIF/TTExplore remain
+  nearest; Strategy of Inquiry, arXiv:2612.10285, trains the user-side
+  ask-clarification half on tax-filing conversations via SFT — the
+  environment-side reading gap stands); any breadth mechanism tied to
+  retention across stage transitions; interruption- or execution-error
+  recovery inside a partial-credit multi-turn agent at small scale
+  (Fission-GRPO remains the nearest RL-native instance; MMHealAgent, now
+  registered above, is multimodal self-distillation; TRIAL's model scales
+  still unread). Searched and left unregistered with routing reasons: Tool
+  Marks (arXiv:2612.43650 — stylistic attribution of distilled students
+  through their tool-call style; an audit/provenance paper for the
+  distillation passes, no training content), ALSW (arXiv:2612.38889 —
+  resource-allocation benchmark scoring correct answers against tiered
+  call/token budgets, finding no model's tool use beats its own tool-free
+  answers under the default penalty; the when-to-call eval axis ParamBench
+  and T-Lens already carry — routes to the benchmarks pass), Same Agent,
+  Different Conclusion (arXiv:2612.34839 — recovery-method rankings flip on
+  whether retry calls count against exact-match scoring; our assertion-based
+  partial credit does not count calls — routes to the benchmarks pass),
+  BRIT (arXiv:2612.32892 — post-hoc filtering provably lightens the
+  complexity tail of generated tool-calling data, a caution for our
+  solver-band filtering — routes to the synthetic-data pass), SpillKV
+  (arXiv:2612.24831 — write-time recoverable forgetting that keeps
+  "implicit constraints that would otherwise go unsearched" on GDN+GQA
+  hybrids; routes to the architectures pass's GDN cluster), StrucTab-R1
+  (arXiv:2612.44086 — multi-table schema-graph reasoning, SFT+RL,
+  off-lens), PAP-ACE (arXiv:2612.35059 — training-free intra-round early
+  stopping for search agents; the thinking-budget axis in
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md)), Branch where
+  it Matters (arXiv:2612.30423 — adaptive beam search over agentic
+  trajectories; inference-time scaling, off-lens), Web2LongTraj
+  (arXiv:2612.29491 — mined long-horizon trajectory corpus for
+  mid-training; routes to the synthetic-data pass), HyperCLOVA X Omni
+  (arXiv:2612.43893 — multimodal agent tech report, off-lineage), and the
+  3D program-repair evaluator-leakage study (arXiv:2612.36324 — verifier
+  isolation and abstention fragility under GRPO; the verifier cluster in
+  [reward-design.md](reward-design.md)). Already registered or
+  cross-registered and not re-added: the checking-evidence bound
+  (2612.40924), the OPD gradient analysis (2612.40441), ALET (2612.39880),
+  the user-dynamics paper (2612.36176), DuplexOne (2612.40869), TRIAL
+  (2612.23508), CreditBench (2612.35807), DFAR (2612.31885), InScribe
+  (2612.30546), FOLIA (2612.28717), ECHO (2610.16027), MORL (2612.24687),
+  GEMTA (2612.24136), STIR (2612.26329), ReelBranch (2612.29305),
+  Nanbeige4.3-3B (2612.22025), ST-DAG (2612.21412), SkipStop (2612.25461),
+  REINFORCE-K (2612.27713), AnyTool-Agent (2612.12533), Closed-Book
+  Thinking (2612.28085), the on-the-job learning measurement (2612.28037),
+  MSFC (2612.20687), Learned Safety Games (2612.23339), Decision-Process
+  Cards (2612.27947), the cross-agent pass_X@k estimator (2611.08666), and
+  TIO (2612.35696 — re-verified against its abstract page this pass; the
+  routing from the architectures pass was redundant).
