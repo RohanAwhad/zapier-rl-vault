@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1237,6 +1237,44 @@ budgets), real 100-task set held out as the transfer test throughout.
   sweep — phrase-anchored "prompt optimization" queries cannot match its
   vocabulary.
 
+### Certify What You Do Not Measure: Audited Drift Certificates for Prompt-Editing Agents (arXiv:2612.46720, 2026)
+
+- **Takeaway:** Bounds what an accepted prompt edit may have changed where
+  no test looked: "Self-improving agents rewrite their own prompts or code,
+  and an edit can change behaviour that no test covers" — a self-editing
+  news classifier "is checked on fixed clean articles, but an edit may
+  silently change how it responds to an injection." The audited certificate
+  "runs the costly checks on a hidden, random subset of edits, passes only
+  the audited outcomes to adaptive conformal inference (ACI), and bounds how
+  often its limit is wrong on unaudited edits, if the agent cannot see which
+  edits are audited." In ten registered runs where Qwen2.5-3B edits its own
+  prompt, "a conformal limit fitted only to the change on clean articles
+  missed the change on injected articles on 24.6% of edits" while "the
+  audited certificate missed on 7.0% of unaudited edits"; the fixed-margin
+  alternative that misses less "has no guarantee once that gap grows past
+  it." Stated boundary: "Our evidence covers prompt edits and scripted
+  architecture edits only, not agents that edit their own code."
+- **Applies to us?** Yes — the instrument for era-06's least-governed failure
+  channel. exp10's winning prompt improved the measured val while moving
+  dimensions that val never sampled (restraint: 2.18 vs 2.95 writes;
+  zero-email tasks at pc 0.036; cap flailing at 19.4 vs 10.7 calls) — an
+  accepted edit whose unmeasured-dimension drift surfaced only on the
+  held-out real set. The certificate completes the reopeners protocol's
+  gate stack by separating four failure channels: sampling noise (>2-SE /
+  paired blocks), val-objective blindness (the invariance oracle,
+  arXiv:2609.01615), gate-label capture (the ±prohibition audit,
+  arXiv:2612.36177), and now unmeasured-dimension drift — with the audit
+  itself priced (costly checks on a random subset, not every edit). Its
+  headline number is our polish-not-signal verdict with a bound attached: a
+  limit fitted to the measured dimension misses a quarter of the behavior
+  change the accepted edit actually caused. Boundaries: single-author
+  preprint (industry affiliation, no venue listed), Qwen2.5-3B single-turn
+  classification prompt-editing with injection as the unmeasured dimension —
+  no tool agents, no partial credit, no turn caps, no held-out-transfer
+  claim; the certificate bounds drift frequency, not transfer. Fresh posting
+  (2026-12-29); surfaced via the added "self-improving agent" vocabulary
+  term — phrase-anchored and prior vocabulary sweeps cannot match it.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1500,7 +1538,24 @@ budgets), real 100-task set held out as the transfer test throughout.
   decomposed-feedback transfer single-source, prompt-opt-under-cap
   unstudied, 4B/25-turn unstated.
 
-## Open questions / gaps (updated 2026-12-29)
+- **Eighteenth pass (2026-12-30): the acceptance-gate stack gained its
+  drift-certificate member.** Audited drift certificates (arXiv:2612.46720,
+  full entry above) bound what an accepted prompt edit may have changed on
+  dimensions no test covers — costly checks on a hidden random subset of
+  edits, a conformal bound on the unaudited rest, and a demonstration that a
+  limit fitted only to the measured dimension misses a quarter of the actual
+  behavior change. The reopeners protocol's gate stack now separates four
+  failure channels: sampling noise (>2-SE, paired blocks), val-objective
+  blindness (invariance oracle), gate-label capture (±prohibition audit),
+  and unmeasured-dimension drift (audited certificate). The pass also
+  surfaced Ruler-SI (arXiv:2612.43788), already compact-registered by the
+  2026-12-29 evening methodology pass in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md),
+  which names this note as its method-half home — not re-registered. All
+  three dated residues hold: decomposed-feedback transfer single-source,
+  prompt-opt-under-cap unstudied, 4B/25-turn unstated.
+
+## Open questions / gaps (updated 2026-12-30)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -1621,6 +1676,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     off-lens domains. Held-out-transfer evidence remains single-source
     (2610.12601); the local per-assertion ablation on the real set
     remains the reopener.
+  - *2026-12-30 (eighteenth pass):* re-searched — still single-source for
+    held-out transfer. The pass's one new entry (arXiv:2612.46720, full
+    entry above) is a drift-certificate instrument with no transfer claim,
+    and Ruler-SI (arXiv:2612.43788) is a validation-budget instrument
+    already compact-registered in benchmarks-and-eval-methodology.md; the
+    local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1758,6 +1819,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     VLM navigation, an embodied VLA model, a long-horizon translation
     benchmark); prompt optimization under a hard turn cap and any
     4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-30 (eighteenth pass):* dated null on both again — the
+    audited-certificate study runs Qwen2.5-3B on single-turn prompt edits
+    with no turn budgets, and the vocabulary sweep's other fresh postings
+    are off-lens (physics/PDE program discovery, robotics, an OfficeQA
+    competition-harness audit, a climate-services application); prompt
+    optimization under a hard turn cap and any 4B/25-turn
+    prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2198,3 +2266,29 @@ budgets), real 100-task set held out as the transfer test throughout.
   (arXiv:2612.45040 — embodied VLA foundation model), and MT-Marathon
   (arXiv:2612.44844 — long-horizon agentic translation benchmarking;
   benchmarks-note domain if anything).
+
+- Eighteenth pass (2026-12-30): one new full entry verified against its
+  arXiv abstract page (arXiv:2612.46720; all quotes from that page —
+  submitted 2026-12-29, cs.LG/cs.CR, single author with an industry
+  affiliation, 29 pages, no venue listed). Three arXiv API sweeps:
+  abs:"prompt optimization" sorted by submission date (newest on-phrase
+  posting still Constant Share, 2026-12-28 — nothing new on the
+  phrase-anchored surface); the
+  overfitting/held-out/generalization/transfer cross (no new on-lens hits);
+  and an abs:"system prompt" OR abs:"agent harness" OR abs:"harness
+  optimization" OR abs:"self-improving agent" vocabulary sweep — the added
+  "self-improving agent" term is what surfaced both fresh postings, the
+  thirteenth pass's vocabulary lesson again. Surfaced and already owned
+  elsewhere: Ruler-SI (arXiv:2612.43788 — compact-registered in
+  benchmarks-and-eval-methodology.md by the 2026-12-29 evening pass, which
+  names this note as the method-half home; not re-registered here).
+  Abstract-verified via the API feed and judged out: Beyond Warm Starts
+  (arXiv:2612.45398 — frozen-weight LLMs as proposal engines over
+  multifidelity physics/PDE tasks; domain off-lens, though its accept-rule
+  discipline — a crossover plus a 60×4 check cutting downside by 98% while
+  rejecting 17/24 claimed gains — is the selection-audit shape on a
+  non-LLM domain), CRANE (arXiv:2612.42946 — training-free robotics, cs.RO),
+  the OfficeQA convention-consistency study (arXiv:2612.42942 — competition
+  harness report plus reference-answer auditing; benchmarks-note domain if
+  anything), and S2SHazardAgent (arXiv:2612.41673 — climate-services
+  application of Pareto-governed self-improvement; domain off-lens).
