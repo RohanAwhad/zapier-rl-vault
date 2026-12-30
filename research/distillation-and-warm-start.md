@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 seed: none
 ---
 
@@ -226,6 +226,23 @@ worse-teachers paper [2612.15491] — the queue is empty. One honest arXiv API s
 over fresh self-distillation/on-policy-distillation postings returned only
 already-registered or off-lens hits (dated null; the one pass@k-adjacent find is
 judged out in the gaps). The ninth pass's dated opens re-date below.*
+
+*Overnight pass 2026-12-30 (eighteenth pass on this note): one further entry
+appended below the evening set, marked (overnight) — same verification standard,
+abstract page/feed fetched this pass. Search priorities: the routed lead first —
+Keepace.ai 1.5 [2612.46160, left by the 2026-12-29 night prompt-optimization
+pass: its prompt-vs-weights internalization split and its self-distillation
+half] — fetched, judged out as evidence, and its constraint ruling recorded in
+the gaps; then fresh self-distillation / on-policy-distillation / warm-start × RL
+sweeps (the web-search bridge was rate-limited (429) again; arXiv API sweeps
+with backoff, the same fallback the prior passes used). One find landed: the
+feedback-conditioned family's first within-family scale sweep [2612.45732],
+whose 8B-harm / 32B-help sign flip prices the family's small-scale risk at our
+scale class. The self-distillation sweep's other on-lens hit, PREVENT
+[2612.45922], was registered concurrently by the 2026-12-30 overnight RL pass
+([agentic-rl-methods.md](agentic-rl-methods.md), its OPSD-half constraint split
+stated there) — cross-referenced, not re-entered. The ninth pass's dated opens
+stay open.*
 
 ## Papers
 
@@ -3445,6 +3462,40 @@ judged out in the gaps). The ninth pass's dated opens re-date below.*
   comments field; math reasoning; KL-regularized-reference theory; no
   agentic/LoRA/partial-credit evidence.
 
+### Learning From Its Own Critique: Dynamic Rich-Feedback Alignment in Multi-Turn Dialog (arXiv:2612.45732, 2026; BiAlign workshop, NeurIPS 2026) (overnight)
+
+- **Takeaway:** Controlled-proxy study of whether richer feedback helps or
+  destabilizes policy learning: "a persona-conditioned user simulator whose
+  emotional state evolves over the conversation" supplies textual critiques
+  inside RLVER-EN, "an English adaptation of a multi-turn emotional-support
+  environment," where the study compares "scalar-reward learning (GRPO) with
+  failure-routed self-distillation across four Qwen3 scales (8B-32B)." Result:
+  "critique-based self-distillation harms the 8B policy (mean gap -2.4 points)
+  but helps at 32B (+1.8), where it also speeds learning," and "an offline
+  critique screen matches the ordering of best-checkpoint gains across all four
+  tiers." Conclusion: "richer feedback alone is insufficient for dynamic
+  alignment: its benefit depends on the learner's ability to use it as the
+  interaction evolves."
+- **Applies to us?** Partially — the feedback-conditioned middle-path family
+  (SDPO [2601.20802], SELF [2610.11384], CoSD [2612.35151]) gains its first
+  within-family scale sweep, and the sign flip lands against the small end: at
+  8B — the smallest tier, still 2× our student — critique-conditioned
+  self-distillation was net-harmful, with benefit emerging only at 32B, so any
+  #E081/SDPO-family arm at 4B inherits a published harm risk beside the
+  family's domain-specific 4B positives [2604.12002, 2606.11559, 2612.17933].
+  Two transfers. (a) The mechanism reading — benefit "depends on the learner's
+  ability to use it" — is a capability-gated benefit hypothesis: a
+  feedback-conditioned arm at our scale pre-registers a critique-use readout
+  (does the student exploit the critique, or does it destabilize training?)
+  before the family's headline gains are assumed. (b) The offline critique
+  screen joins EpiC's reflection-contrast law [2612.40749] and E2L's gradient
+  alignment [2611.32390] as the family's third pre-training screen for
+  privileged-context content — the cheapest of the three to run. Caveats:
+  single-seed, self-flagged ("whether this pattern generalizes across training
+  runs and transfers to real human-AI interactions remains open");
+  emotional-support dialog against a user simulator, not a verifiable-reward
+  tool agent; no LoRA, no partial credit; 8-page workshop paper.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -3938,6 +3989,28 @@ judged out in the gaps). The ninth pass's dated opens re-date below.*
   4B/LoRA/partial-credit/25-turn; every margin faces the reality-check bar
   [2610.19789].
 
+- **(2026-12-30 overnight pass) The feedback-conditioned middle path gained its
+  first scale sweep — and the small end is the harmed end.** The critique-scale
+  study [2612.45732] runs the family's core comparison (scalar GRPO vs
+  failure-routed, critique-conditioned self-distillation) across four Qwen3
+  tiers in a dynamic multi-turn environment and finds the benefit
+  capability-gated: -2.4 at 8B, +1.8 at 32B, single-seed — against the family's
+  domain-specific positives at Qwen3-4B [SD-Zero 2604.12002, HINT 2606.11559,
+  MinCPSD 2612.17933], a boundary-condition datapoint rather than a verdict. It
+  converts into a pre-registration duty: any feedback-conditioned arm at our
+  scale reports a critique-use capability readout beside the effort-matching,
+  breadth, cross-input, contrast, agreement-mass, and hard-band pass@k duties
+  already stacked, and the offline critique screen (matching best-checkpoint
+  ordering across tiers) joins reflection contrast [2612.40749] and gradient
+  alignment [2611.32390] as the cheapest pre-arm screen. The queued
+  internalization lead (Keepace.ai 1.5 [2612.46160]) resolved to a ruling, not
+  an entry: its guideline-internalization step is OPSD's privileged-context form
+  verbatim — the token-level loss the granted hint arm's contract omits — so it
+  sits in the pending privileged-context ruling class and stays illegal as a
+  recipe; as evidence it is unusable (product report, no isolated ablation, no
+  protocol). The OPD-3T-relevant sweeps are dated nulls; PREVENT [2612.45922]
+  cross-references the overnight RL pass's entry.
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4091,6 +4164,14 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    verifier (single-turn diagnosis tasks; SFT-dominant in-distribution, RL gains
    only under shift) — but it is not multi-turn, so the exact 25-turn partial-credit
    ablation stays unpublished; exp048/exp030 remains the closest evidence.*
+   *One-line update (2026-12-30 overnight pass): the sweeps' two new multi-turn
+   GRPO-comparison neighbors — PREVENT [2612.45922, τ²-bench GRPO vs
+   hint-branched self-distillation at Qwen3.5-9B; registered by the overnight RL
+   pass in agentic-rl-methods.md] and the critique-scale study [2612.45732,
+   GRPO vs critique-conditioned self-distillation at Qwen3 8B-32B] — compare
+   GRPO against self-distillation variants, not SFT warm starts, so the exact
+   25-turn partial-credit ablation stays unpublished; exp048/exp030 remains the
+   closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -4261,6 +4342,9 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    without weight warm-starts; early experience [2510.08558] claims persistence
    qualitatively), so warm-start-vs-cold-start identical re-convergence stays
    unreported anywhere.*
+   *One-line update (2026-12-30 overnight pass): the sweeps add no init-swap or
+   re-convergence report either, so warm-start-vs-cold-start identical
+   re-convergence stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -4393,6 +4477,9 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    no HTML; the abstract's "all eleven trained methods" phrasing is confirmed by the
    re-fetch, but the method list, model sizes, and LoRA status stay unread, and the
    single-benchmark caveat stands.*
+   *One-line update (2026-12-30 overnight pass): re-fetched this pass — still v1
+   with no HTML (the page offers PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -4577,6 +4664,63 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   [2612.33415]] and SVG-OPD [2612.42597 — VLM hallucination domain; its
   self-verification-as-privileged-context shape is carried in kind by EpiC/HINT/
   MinCPSD].
+
+- *(2026-12-30 overnight pass, new)* The queued prompt-vs-weights internalization
+  lead — Keepace.ai 1.5 [2612.46160, routed by the 2026-12-29 night
+  prompt-optimization pass] — is fetched and judged out as evidence, with the
+  constraint ruling recorded: its internalization step is OPSD's
+  privileged-context form verbatim ("internalize the guidelines by on-policy
+  self-distillation, in which the model reading the guidelines teaches itself to
+  write without them" — teacher = guideline-conditioned self, student =
+  unconditioned, guidelines stripped at eval: 74.2% QC-pass without vs 76.5%
+  with), which is exactly the token-level loss the granted hint arm's contract
+  omits ("OPSD minus the token-level loss" [2601.18734]) — so it falls under the
+  pending privileged-context ruling, not the granted hint ruling, and stays
+  constraint-illegal as a recipe. Judged out as evidence: industry product tech
+  report (sports/health domain; a three-step pipeline — repair instruction
+  following, strengthen capabilities, internalize — with no isolated ablation;
+  production before/after on 160 real requests; no seeds, CIs, or protocol in
+  the abstract). Its prompt-vs-weights split and its "domain training wears
+  instruction following away" anecdote are carried in kind by the IPD
+  [2612.10844] and eXTC [2605.29076] compacts and the capability-drift entries
+  in [prompt-optimization.md](prompt-optimization.md). No full entry.
+
+- *(2026-12-30 overnight pass, new)* Transfer unknowns on this pass's one entry:
+  the critique-scale study [2612.45732] is a single-seed workshop paper (8 pages)
+  whose authors self-flag both open questions ("whether this pattern generalizes
+  across training runs and transfers to real human-AI interactions remains
+  open"); its environment is emotional-support dialog against a
+  persona-conditioned user simulator, not a verifiable-reward tool agent; no
+  LoRA, no partial credit, and its smallest tier is 8B — 2× our student. The
+  pass's entries do not touch 4B/LoRA/partial-credit/25-turn — the local
+  replication gap is unchanged, and the ninth pass's three opens stay open.
+
+- *(2026-12-30 overnight pass, new)* Dated nulls: the warm-start × RL sweep
+  surfaced only already-registered papers (PATH-GRPO [2612.32529], CAFT
+  [2610.19367], GAPD [2605.29584]) and off-lens or pre-2025 hits (SIEVE
+  [2612.39601], GenEAES [2612.33064], DStreamer [2612.04814], CasePlay
+  [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709]); the
+  on-policy-distillation sweep's December 28-29 stratum holds no multi-teacher
+  or OPD-3T-relevant material — its new hits were judged out as off-lens (CGPL
+  [2612.46251 — robotics: coding agents construct programmatic teachers from
+  privileged simulator states and iteratively revise them against student
+  failures, the teacher-repair axis already carried in kind by R2S [2610.28586]
+  and CD-OPD [2612.08461]]; Lightning Vision [2612.46155 — a VLM
+  accuracy-efficiency OPD recipe; its one transferable finding, that pre/post
+  post-training pairs as OPD supervision "mostly reflect changes in textual
+  reasoning and often fail to improve visual performance," is a capability-axis
+  caution for the Direct-OPD shift-signal family [2607.05394], flagged not
+  entered]; NextUpdate [2612.45686 — cross-accelerator preemption-recovery
+  scheduling, infrastructure]; Tiny Chess Networks [2612.45989]); and the
+  self-distillation sweep's ReKey [2612.45908 — video-generation keyframe
+  reflection training a frozen-teacher QAE-privileged-context reflection agent
+  at Qwen3.5] is off-domain with its mechanism carried in kind by EpiC/MinCPSD
+  [2612.40749, 2612.17933]. PREVENT [2612.45922] — the self-distillation
+  sweep's other on-lens hit, a τ²-bench branch-hint self-distillation result at
+  Qwen3.5-9B — was registered concurrently by the 2026-12-30 overnight RL pass
+  ([agentic-rl-methods.md](agentic-rl-methods.md), which states its
+  hint-guided-self-distillation half's constraint split — "the banned OPSD pole
+  as published"); cross-referenced, not re-entered.
 
 ## Verification notes
 
@@ -5006,3 +5150,41 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   GRSD [2607.28076]. Nickname checked: this paper's EDGE [2608.21946] is
   unrelated to the registered EDGE acronym family in other notes; cited by arXiv
   ID where ambiguous.
+
+- Overnight pass 2026-12-30: the one new entry verified against its arXiv page
+  fetched this pass (2612.45732 v1); quotes are taken directly from that page.
+  Venue claim ("Accepted at the BiAlign Workshop at NeurIPS 2026") is from the
+  fetched page's comments field, not proceedings. The routed lead [2612.46160]
+  was fetched from its arXiv abstract page (v1, submitted 2026-12-29; "31 pages,
+  6 figures, 21 tables. Technical report" per its comments field; industry team,
+  sports-and-health product) and judged out with its ruling recorded in the gaps.
+  The web-search bridge was rate-limited (429) on the attempt, and arXiv's
+  search endpoints throttled intermittently (the same 429s the concurrent
+  overnight RL pass reports); the searches ran as backoff-spaced arXiv API
+  sweeps (self-distillation, all categories; on-policy distillation, all
+  categories; warm-start × RL × cs.CL), the same fallback the prior passes used.
+  The reality-check re-fetch [2610.19789] is still v1 with no HTML (PDF and TeX
+  source only). Checked and excluded as already registered or cross-registered:
+  PREVENT [2612.45922, agentic-rl-methods — registered by the concurrent
+  overnight RL pass inside this pass's window], MemDist [2612.44208], CroTab
+  [2612.43552], RICA [2612.42666], FS-OPSD [2612.42611], the KL-clipping study
+  [2612.42562], SparseOPD [2612.45180], ReAscent [2612.45062], ModuleFit
+  [2612.44671], the advantage-signs study [2612.44503], GoodRUA [2612.44628],
+  the gradient analysis [2612.40441], PREACT [2612.38783], EpiC [2612.40749],
+  the soft-prompt interference theory [2612.40580], PATH-GRPO [2612.32529], CAFT
+  [2610.19367], GAPD [2605.29584], and the prior passes' off-lens exclusions,
+  which re-surfaced unchanged (Mochi 2 [2612.44398], d3LLM-v2 [2612.44293],
+  HyperPrune [2612.42791], ReferAnything [2612.42564], the video-embeddings
+  study [2612.44878], the Speed-Accuracy-Diversity trilemma [2612.41707], the
+  2KB token [2612.40502], the storage-precision paper [2612.39602], MMHealAgent
+  [2612.38997], streaming video [2612.36752], moderation [2612.36593], ShiftMind
+  [2612.44685], Duet-OPD [2612.42664], SVG-OPD [2612.42597], MF-OPD [2612.41128],
+  FlexVLMs [2612.40807], MP-OPD/Raster-200k [2612.38821], Driving-OPD
+  [2612.38396], CacheFlow [2612.38695], ForeRoute [2612.43259], LiveHuman-Omni
+  [2612.42025], the diffusion-policy papers [2612.44457, 2612.36909], ReDAPT
+  [2612.44397], SIEVE [2612.39601], GenEAES [2612.33064], DStreamer
+  [2612.04814], CasePlay [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT
+  [2604.22709], plus the warm-start sweep's pre-2025 hits). Surfaced via the
+  sweeps, evaluated, and not registered: ReKey [2612.45908], CGPL [2612.46251],
+  Lightning Vision [2612.46155], NextUpdate [2612.45686], and Tiny Chess
+  Networks [2612.45989] (rationales in the gaps).
