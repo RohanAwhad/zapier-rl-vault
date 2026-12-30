@@ -54,6 +54,12 @@ and family-allocation searches prompted by the live weighted-blend consolidation
 the queued dose-floor launch: a mix-vs-merge paradigm comparison, a backward-transfer-
 guided task scheduler, and a resource-constrained domain-allocation rule, all
 abstract-verified);
+and the last four, ingested in the morning pass on 2026-12-30 (a mastered-instantly/saturation
+vocabulary round prompted by the first form-gate ship/drop readouts, run beside the standing
+curriculum sweep after the web-search backend rate-limited: a saturation-recycling rule for
+mastered rows, a rubric-level repair covering both zero-variance regimes, a boundary-selection
+plus-stepping-stone combination, and a frontier-regeneration dataset design, all
+abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1572,6 +1578,110 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   unstated in the abstract, and no exposure caps, late-phase rotation, or tail-of-stage
   scheduling (dated nulls below).
 
+### Save Your Saturated Data: Learning Beyond Reward Saturation in Group-Based RL (arXiv:2609.33126, 2026)
+
+- **Takeaway:** Names reward saturation as a data problem: as models improve, "existing
+  training data can become reward-saturated: all sampled responses to the same problem might
+  receive equally high rewards, where the group-relative learning signals vanish and leave
+  previously useful data obsolete." Asks "whether useful learning signals can be recovered
+  from such saturated data," studying interventions "at four levels of group-policy RL
+  pipelines — data, rollout, reward, and advantage." Rollout-level wins: "nudging the policy
+  to generate 'high-quality', incorrect solutions introduces rollouts with poor rewards into
+  saturated groups as negative samples, which turns out to improve GRPO by 6.4% to 9.0%
+  across Qwen3-1.7B and 4B"; temperature and auxiliary rewards "also restore non-zero
+  advantages, but yield less consistent gains"; effective negatives "require informative
+  negative trajectories"; the method "remains effective alongside unsaturated data" and "it
+  supports iterative recycling of newly saturated examples" (abstract).
+- **Applies to us?** **Direct for mastered-instantly rows — the first published recycle rule,
+  against our retire default.** The form-gate drop (a family at 20% bite because ~80% of its
+  window rows master instantly under the champion) draws on a menu whose every member removes
+  or re-authors the row (retire: ScaleRL pass ≥0.9, GRESO; down-weight: TraceGym;
+  re-instantiate: SWE-Carve; decode-side variance: Mixed-CUTS); this adds a within-row repair
+  that keeps the mastered task and manufactures the missing within-group spread by injecting
+  informative negatives, at Qwen3-4B, with a recycling cadence for rows that re-saturate —
+  the iterative form matters for our re-banding stages, where mastered shares regrow each
+  stage. Cautions: "nudging the policy" toward high-quality incorrect solutions is a
+  generation-side mechanism whose steering needs the full text before any local build;
+  single-turn math, binary rewards — which assertion-level failures count as informative
+  negatives under partial credit is our design.
+
+### RuACT: Recovering Inactive Rubrics as Adaptive Critics and Teachers (arXiv:2611.09597, 2026)
+
+- **Takeaway:** Under group-relative optimization with rubric rewards, "a rubric that every
+  sampled response fails (unreachable) or passes (saturated) gives all responses the same
+  outcome and no learning signal; in Qwen3-4B medical training, 60.88% of query-rubric
+  observations are inactive." The two states "lack different supervision: stating an
+  unreachable rubric in the prompt raises its satisfaction from 1.13% to 91.25%, whereas
+  responses that all pass a saturated rubric still differ in quality." RuACT assigns each
+  inactive rubric "the role that supplies what it lacks": "Rubric as Teacher uses unreachable
+  rubrics as privileged information for reward-gated on-policy self-distillation, and Rubric
+  as Critic decomposes saturated rubrics into child rubrics that separate current responses
+  while sharing the parent's weight." It "outperform[s] GRPO, rubric reweighting, and
+  rubric-guided exploration on all four medical and scientific benchmarks with Qwen3-4B"
+  (abstract).
+- **Applies to us?** **Direct twice — the first zero-variance repair defined under graded
+  (rubric) rewards, at our scale class.** (a) Mastered-instantly at criterion level: a
+  saturated assertion decomposed into children that "separate current responses while sharing
+  the parent's weight" is the criterion-level alternative to retiring a mastered row — the
+  nearest published thing to the partial-credit banding gap (it repairs discrimination
+  *inside* the reward, where our filters sit outside it). (b) The Teacher half is the hint
+  arm's strongest criterion-level effect size (unreachable criterion stated in prompt:
+  1.13%→91.25%) — but its "reward-gated on-policy self-distillation" channel is
+  constraint-gray; under the ruling only the prompt-side placement is legal (PSP's
+  PI-in-sampler contract; no teacher tokens as targets). Medical QA, rubric rewards,
+  Qwen3-4B; not multi-turn tool agents, and child-decomposition authoring is the authoring
+  channel's job.
+
+### CASE: Learning at and Beyond the Competence Boundary for On-Policy Post-Training (arXiv:2612.06757, 2026)
+
+- **Takeaway:** Names the gap between selection and practice: "persistent failures reveal
+  capability deficits but do not by themselves create the new practice needed to overcome
+  them." CASE "adapts both the response and task distributions: at each round, it retains
+  tasks near the student's current competence boundary and uses a teacher agent to diagnose
+  recurring failures and generate verified intermediate problems targeting the underlying
+  weaknesses," training "from freshly sampled responses on the selected and generated tasks
+  using group relative policy optimization with executable rewards." Evaluated "with
+  Qwen-3.5-9B across code, math, and finance, including analyses of task selection,
+  error-targeted generation, and teacher choice"; "the results show complementary gains from
+  selection and generation, with an average pass@1 improvement of 7.69 percentage points over
+  the base model on out-of-domain benchmarks" (abstract).
+- **Applies to us?** **Direct for the q≈0 lever ordering — the first published run of boundary
+  selection and stepping-stone authoring together, with complementarity measured.** The
+  registered set isolates the halves (boundary selection: Aperture, ADS; stepping stones:
+  SOAR; rewrite: Learning at the Frontier); CASE runs both in one loop — the teacher converts
+  *recurring* failures into "verified intermediate problems" while selection keeps the
+  boundary band — and reports the channels gaining together, at the closest model family
+  (Qwen3.5-9B) with finance among the domains. Constraint-clean as described: the teacher
+  authors/validates tasks (our authoring channel), executable rewards, no teacher tokens as
+  targets. Caveats: parameterization unstated in the abstract (presumably full-parameter),
+  per-domain gains not decomposed, "verified intermediate problems" inherit the
+  verifier-soundness gates, and the domains are not multi-turn partial-credit tool agents.
+
+### VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images (arXiv:2612.24740, 2026)
+
+- **Takeaway:** States the mastered-instantly signature as a dataset-design mandate: "each
+  image stays tied to a fixed question that provides learning signal only for some models,
+  and only until they master it. Yet the same images and their annotations can support
+  questions that recover that signal and increase the complexity of the reasoning task."
+  Argues datasets "should be represented as a generative process over images, annotations,
+  and reasoning operations, with questions generated during training at the policy's learning
+  frontier, and during evaluation at increasing difficulty until the model fails";
+  "rollout feedback adjusts compositional difficulty dynamically." Continuing RLVR from
+  Qwen3-VL-8B "raises held-out accuracy by +17.9 points and pass@5 compositional proficiency
+  from 4.68 to 6.07 of 8 levels," with transfer "to 11/14 external benchmarks and to another
+  model family" (abstract).
+- **Applies to us?** **Partial — the refresh rule in its same-assets form: regenerate at the
+  frontier instead of dropping.** Our data-exhaustion signature (tasks all-pass late while
+  eval stalls) and the form-gate mastered-instantly readouts both assume the fix changes
+  *which* rows train; this keeps the asset base fixed and composes new frontier-keyed
+  requests from it — the data-economics answer for a dropped family (same world/profile,
+  harder composed requests) and the published form of keeping re-banding inside one authored
+  base. The eval-side ladder ("increasing difficulty until the model fails") is a
+  compositional-proficiency readout template. Caveats: vision compositional QA at 8B,
+  question composition via parametric reasoning programs (our analogue is composing assertion
+  ladders over one DB profile), and the dataset-machinery half is synthetic-data-note
+  territory; multi-turn partial-credit transfer untested.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1601,6 +1711,12 @@ their seed verdicts; new finds are marked new.)
     proportional mixed batches (+0.046, pre-registered readout), because mixed batches spend
     updates on already-learned easy rows while batch-wide reward normalization down-weights the
     hard ones — *which rows share a batch* is a lever beside what the data contains.
+    **Addendum (2026-12-30 morning pass):** the refresh menu gained a same-assets member:
+    a fixed task provides signal "only until they master it," and regenerating frontier-keyed
+    questions from the same underlying assets recovers it (+17.9 held-out points continuing
+    RLVR from Qwen3-VL-8B; VisualReasoningGym,
+    [arXiv:2612.24740](https://arxiv.org/abs/2612.24740), entry above) — the regeneration
+    response to mastered rows, beside retire/down-weight/re-instantiate.
 2. **Difficulty is a property of the current policy; re-estimate it at every boundary.** Fixed
    difficulty estimates go stale under policy drift (DARE, new; A Step Harder), but prompt value is
    temporally consistent enough that last-epoch statistics suffice for *retiring mastered* tasks
@@ -1672,6 +1788,14 @@ their seed verdicts; new finds are marked new.)
    prompt under an unchanged terminal reward, so hints "only increase within-group outcome
    diversity under finite sampling" — all-fail groups regain signal at zero extra rollouts, and
    the no-hint policy is what deploys at test. Untested under partial-credit rewards.
+   **Addendum (2026-12-30 morning pass):** the mastered side of the trap now has published
+   repairs beside the drop rule — recycle saturated rows by injecting *informative incorrect*
+   rollouts as in-group negatives (+6.4-9.0% at Qwen3-1.7B/4B, iterative as rows re-saturate;
+   [arXiv:2609.33126](https://arxiv.org/abs/2609.33126), entry above), or repair at criterion
+   level by decomposing a saturated rubric criterion into children that "separate current
+   responses while sharing the parent's weight" ([arXiv:2611.09597](https://arxiv.org/abs/2611.09597),
+   entry above) — the first two zero-variance repairs defined under graded rather than binary
+   rewards. Neither is band selection under partial credit; both are ingestible now.
 5. **Never-pass tasks sit at a capacity boundary that re-banding alone will not cross.** RLVR gains
    concentrate within the base model's pass@k support (Yue et al.,
    [arXiv:2504.13837](https://arxiv.org/abs/2504.13837), seed full-text); boundary-aware curriculum RL
@@ -1771,6 +1895,14 @@ their seed verdicts; new finds are marked new.)
    and the reliance/affinity/lift instrumentation decides when hint-pairs retire. Every datapoint
    is still single-turn math or binary-reward agents — none at 4B LoRA multi-turn partial credit,
    so #E081 remains first-of-kind with published instruments to adapt.
+   **Addendum (2026-12-30 morning pass):** the lever ordering gained its first published
+   *combination* evidence — retaining boundary tasks while a stronger teacher converts
+   recurring failures into verified intermediate problems yields "complementary gains from
+   selection and generation" at Qwen-3.5-9B across code, math, and finance under GRPO with
+   executable rewards (CASE, [arXiv:2612.06757](https://arxiv.org/abs/2612.06757), entry
+   above) — the author-neighbors rung runs beside the selection rung, not after it, and the
+   teacher stays on the legal authoring side (tasks authored/verified, no teacher tokens as
+   targets).
 9. **Conversion and breadth loss are decoupled in the literature — the stage-7 zero-sum is a design
    property, not a law (cycle-3 loop question, midnight pass 2026-12-25).** Three mechanisms now
    name what stage 7 did: primacy bias — mixed-data RLVR sharpens easy problems while prolonged
@@ -1958,6 +2090,14 @@ entry stays in the synthetic-data note.)
    is ArtRL (arXiv:2612.21970, registered in the synthetic-data note),
    and nothing is a staged-vs-single ablation at agent scale; the
    restart-control arm remains ours.)*
+   *(2026-12-30 morning: re-swept the curriculum×GRPO/RLVR space plus a
+   mastered/saturation vocabulary round via the arXiv API — dated null
+   again on the ablation itself: the newest curriculum×GRPO posting is
+   Twinkle (arXiv:2612.46397, already a compact in the synthetic-data
+   note), and the round's on-lens finds (Save Your Saturated Data, RuACT,
+   CASE, VisualReasoningGym — entries above) are recycling/repair/
+   selection/refresh designs, none a staged-vs-single ablation at agent
+   scale; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2003,6 +2143,24 @@ entry stays in the synthetic-data note.)
    benchmark with weighted partial-credit graders, arXiv:2611.13246 —
    benchmarks-note territory if ingested anywhere); still nothing bands
    or selects training tasks by partial-credit statistics.)*
+   *(2026-12-30 morning: the saturation round's nearest hit is now
+   registered — RuACT (arXiv:2611.09597, entry above) repairs
+   unreachable/saturated rubric criteria at Qwen3-4B via child
+   decomposition, the first zero-variance repair defined under graded
+   (rubric) rewards — but it repairs criteria inside the reward, not
+   band selection over tasks; still nothing bands by partial-credit
+   statistics.)*
+- **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
+  form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
+  instantly under the champion) sit inside a menu whose members are each individually published
+  with no published decision rule: retire-and-review (ScaleRL pass ≥0.9; GRESO; ReMind's repair
+  window), down-weight-don't-drop (TraceGym full text: "a single solved group does not show
+  that the decision has been learned"), re-instantiate harder (SWE-Carve, synthetic-data note),
+  recycle with injected negatives (Save Your Saturated Data, entry above), decompose the
+  saturated criterion (RuACT, entry above), or regenerate at the frontier from the same assets
+  (VisualReasoningGym, entry above). Nothing publishes a family-level gate that chooses among
+  them under partial credit — the ≥30-rows/≥30%-bite ship rule and its no-dose fallback stay
+  locally designed. *(Raised 2026-12-30 morning pass.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2117,6 +2275,10 @@ entry stays in the synthetic-data note.)
     RLRS stays the nearest published form, and family-keyed caps,
     late-phase rotation, tail-of-stage scheduling, and minimum-dose
     floors remain unpublished and locally designed.)*
+    *(2026-12-30 morning: re-checked in the same rounds — dated null
+    again: nothing new on family-keyed caps, late-phase rotation,
+    tail-of-stage scheduling, or minimum-dose floors, and RLRS stays the
+    nearest published form.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2135,6 +2297,10 @@ entry stays in the synthetic-data note.)
   that refreshed/revised hints beat frozen pools (PSP full-text; AutoScaffold; SAGE). Still
   pending separately: SIRI/RESCUE own-trajectory distill/relabel channels, PBA frozen-base
   correct-evidence injection, and SCRL reference-derived sub-tasks.)*
+  *(2026-12-30 morning: RuACT's reward-gated on-policy self-distillation
+  (arXiv:2611.09597, entry above) joins the pending queue — its
+  prompt-side rubric placement is the granted hint form; the
+  distillation channel waits on the same ruling.)*
 - **Stage-boundary refresh of synthetic task pools** (re-author tasks keyed to current-policy pass
   rates) has no clean paired ablation — TraceGym's controls are individually non-significant. Belongs
   to the task-synthesis note, but the stage-boundary trigger is designed here. *(2026-12-24 evening:
@@ -2159,6 +2325,9 @@ entry stays in the synthetic-data note.)
   Qwen3-4B-Instruct +1.3; KnowRL 1.5B; PSP AppWorld at Qwen3-4B), but all are single-turn math or
   binary-reward agents at full parameter; the 4B/LoRA/multi-turn/partial-credit replication still
   does not exist, and the lever ordering now starts with hint-pairs.)*
+  *(2026-12-30 morning: still true — the new small-scale datapoints (Save
+  Your Saturated Data at Qwen3-1.7B/4B, RuACT at Qwen3-4B) are
+  single-turn math/medical, not multi-turn partial-credit agents.)*
 - **Published hint/scaffold curricula never run at our configuration.** Every hint-arm paper
   ingested this pass is single-turn math (SAGE, HiLL, HINT, KnowRL, CGS), binary-score agents
   (PSP, SKILL0, GATS), or distillation-based (GATS, Guided-OPD); none composes hint-pairs into a
@@ -2499,6 +2668,57 @@ entry stays in the synthetic-data note.)
      fresh hits are grader/benchmark entries (2612.09252, 2611.13246,
      2608.20521, 2607.02432 — benchmarks/grader territory if ingested
      anywhere). Dated nulls: staged-vs-single at our scale;
+     partial-credit banding; family-keyed exposure caps and dose
+     floors.)*
+     *(2026-12-30 morning pass: four entries added; the note holds at 81.
+     All four are abstract-verified (arXiv API sweeps plus the
+     2612.06757 and 2612.24740 abstract pages); the web-search backend
+     rate-limited again (429). Caveats — Save Your Saturated Data's
+     negative-generation mechanism ("nudging the policy to generate
+     'high-quality', incorrect solutions") needs the full text before
+     any local build, and its evidence is single-turn math at
+     Qwen3-1.7B/4B; RuACT's Teacher channel is reward-gated on-policy
+     self-distillation (constraint-gray; only the prompt-side rubric
+     placement is legal under the hint ruling) and its domain is
+     medical QA; CASE leaves parameterization and per-domain
+     decomposition unstated in the abstract (finance sits beside code
+     and math at Qwen-3.5-9B) and its "verified intermediate problems"
+     inherit the verifier-soundness gates; VisualReasoningGym is vision
+     compositional QA at 8B with question composition via parametric
+     reasoning programs — the dataset-machinery half routes to the
+     synthetic-data pass. Search hygiene: TSC (2611.39369), RIDGE
+     (2610.25330), Twinkle (2612.46397), SWE-Carve (2612.30583), and
+     When the Loop Closes (2612.11854) resurfaced and are confirmed
+     registered elsewhere (agentic-rl-methods, synthetic-data,
+     small-model-capacity); PSRA (2609.33085) left unregistered —
+     Bayesian sequential allocation over unguided vs
+     strategy-conditioned arms with a preservation objective,
+     confirmatory to SAGE's conditioning-variance plus TSC's
+     pre-generation prediction; EPS (2609.15051) left unregistered —
+     teacher rewrites of saturated/too-hard prompts that preserve task
+     intent ("training-data refinement rather than output imitation"),
+     confirmatory to Learning at the Frontier and the registered
+     refresh cluster, MLLM domain; HeaPA (2601.22448) left unregistered
+     — heap-based boundary sampling plus on-policy pool growth,
+     confirmatory to Prioritized Replay/Aperture and the cadence set;
+     GDRO (2601.19280) left unregistered — difficulty-group bandit
+     sampling with compute-neutral rollout reallocation, confirmatory
+     to Knapsack RL and the Matthew-effect cluster; RuCL (2602.21628)
+     left unregistered — stratified rubric-weight curricula for VLMs,
+     confirmatory to the criteria-staging cluster (DFAR, TRUSTEE) and
+     off-lens; FrontierSD (2611.40408) left unregistered here —
+     error-frontier localization with hindsight-rule self-distillation
+     at Qwen3-1.7B/4B, a routed lead for the distillation pass;
+     Video-HopChain (2609.25773) left unregistered — confidence-gated
+     exploration on all-correct/all-incorrect groups, off-lens VLM
+     domain, confirmatory to the registered conditioning repairs.
+     Off-lens, left unregistered: the image-model variety-debt study
+     (2612.44956), the RAG judge-gaming audit (2611.36485), the VLM
+     safety-budget controller (2611.16628), the driving-QA Gemma study
+     (2611.00828), the entropy-drift sign law (2610.34044), EPIG-Tree
+     (2609.20004), DEEPO (2609.28570), the inverse-reasoning
+     distillation paper (2610.18878), and Beyond Compression
+     (2609.37066). Dated nulls: staged-vs-single at our scale;
      partial-credit banding; family-keyed exposure caps and dose
      floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
