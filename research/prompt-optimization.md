@@ -1275,6 +1275,50 @@ budgets), real 100-task set held out as the transfer test throughout.
   (2026-12-29); surfaced via the added "self-improving agent" vocabulary
   term — phrase-anchored and prior vocabulary sweeps cannot match it.
 
+### Written Instructions Versus Searched Prompts: Comparisons Around a Longevity-Tuned Language Model (arXiv:2610.05533, 2026)
+
+- **Takeaway:** Runs this note's central question as a registered
+  non-inferiority test: "In three registered comparisons, a short task
+  instruction met a five-point non-inferiority rule against the realised
+  prompt-search harnesses under the primary scorer." On Financial
+  PhraseBank, "one instruction was non-inferior to each of four searched
+  harnesses for base Qwen3-1.7B and SmolLM3-3B, at 16% to 23% of their
+  input tokens" (a three-example recipe was "not shown non-inferior");
+  with Qwen3-14B, an instruction selected on selection rows was
+  non-inferior to both clean-start harnesses on pooled letter tasks and
+  on 1,200 MedMCQA questions pre-scanned for no earlier project contact.
+  The attribution controls are the news: on MedMCQA "the harnesses beat a
+  constant letter by +36.2 and +35.2 points but thinking off by only +2.2
+  and +1.2," "cheap baselines reduced several measured search gains," and
+  "a strict scorer that reads only literal answer formats reverses the
+  letter-task result." Replication discipline on record: "six searches
+  started from the FPB instruction found no gain above zero over it"; a
+  rerun "passed for SmolLM3-3B and failed numerically for base
+  Qwen3-1.7B," with a registered retest keeping the contrast classes
+  "under five serving conditions on one card." Scope: "All results
+  condition on the realised harnesses, one optimiser and one proposer,
+  and five points is a judgment, not a measured tolerance."
+- **Applies to us?** Yes — the era-06 shape (prompt-level search failing
+  to move a real readout at these budgets) arriving from a third party
+  under the protocol our reopeners list demands: pre-registered
+  contrasts, a pre-declared margin, cheap-baseline and constant-answer
+  controls, rerun plus serving-condition retests, scorer-agreement
+  checks, and a contamination scan on the medical set. Three imports
+  beyond confirmation: (1) the constant-answer/thinking-off decomposition
+  attributes most measured "harness gain" to answer-format and
+  thinking-mode effects rather than search — the DCPS attribution caution
+  made a standing baseline, on a control axis our exp10-vs-seed reads
+  never had; (2) the scorer reversal puts criterion sensitivity inside
+  the prompt-search readout itself (grader-version pinning before any
+  prompt comparison); (3) search-from-a-strong-instruction finding zero
+  is the Past-the-Plateau headroom point replicated at 1.7B-14B.
+  Boundaries: single-turn classification/QA (financial sentiment,
+  longevity letters, medical MCQ), no agents, no partial credit, no turn
+  caps, no 4B subject, one optimizer and one proposer, the margin
+  declared rather than measured, and a no-venue v6 preprint (128 pages,
+  preregistration ancillaries) — registered for the protocol and the
+  third-party null, not the numbers.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1555,6 +1599,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   three dated residues hold: decomposed-feedback transfer single-source,
   prompt-opt-under-cap unstudied, 4B/25-turn unstated.
 
+- **Nineteenth pass (2026-12-30 afternoon): the central question gained a
+  registered third-party non-inferiority test, and the budget layer its
+  record-reuse member.** Written Instructions Versus Searched Prompts
+  (arXiv:2610.05533, full entry above) restates the era-06 headline
+  shape under pre-registration — one short written instruction meets a
+  five-point non-inferiority rule against four searched harnesses
+  (Qwen3-1.7B, SmolLM3-3B) and two clean-start harnesses (Qwen3-14B) at
+  16-23% of their input tokens — and its constant-answer/thinking-off
+  controls attribute most measured harness gain to format and
+  thinking-mode effects rather than search, with a strict literal-format
+  scorer reversing the letter-task result (criterion sensitivity inside
+  the prompt-search readout). DPFR (arXiv:2612.41113, compact below) is
+  the evaluation-cost mechanics half: dependency-projected memoization of
+  evaluation records across candidate revisions, with the
+  stale-reflection-input hazard for unsound keys. Both surfaced only via
+  the pass's added "prompt search"/"prompt evolution" vocabulary
+  extension — neither abstract contains "prompt optimization." All three
+  dated residues hold: decomposed-feedback transfer single-source,
+  prompt-opt-under-cap unstudied, 4B/25-turn unstated — both new items
+  are single-turn.
+
 ## Open questions / gaps (updated 2026-12-30)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1682,6 +1747,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     and Ruler-SI (arXiv:2612.43788) is a validation-budget instrument
     already compact-registered in benchmarks-and-eval-methodology.md; the
     local per-assertion ablation on the real set remains the reopener.
+  - *2026-12-30 afternoon (nineteenth pass):* re-searched — still
+    single-source for held-out transfer. The pass's one full entry
+    (arXiv:2610.05533) is a registered non-inferiority null for
+    search-vs-written-instruction, not a feedback-granularity ablation,
+    and DPFR (arXiv:2612.41113, compact below) is evaluation-cost
+    mechanics; the local per-assertion ablation on the real set remains
+    the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1826,6 +1898,15 @@ budgets), real 100-task set held out as the transfer test throughout.
     competition-harness audit, a climate-services application); prompt
     optimization under a hard turn cap and any 4B/25-turn
     prompt-optimization evidence remain unstudied.
+  - *2026-12-30 afternoon (nineteenth pass):* dated null on both again —
+    four arXiv API sweeps (phrase-anchored recency, the
+    transfer/overfitting cross, the agent-harness vocabulary sweep, and a
+    "prompt search"/"prompt evolution" vocabulary extension) surface no
+    turn-cap or 4B/25-turn prompt-optimization paper; both registered
+    items are single-turn (FPB/MedMCQA non-inferiority comparisons;
+    evolutionary-search record reuse). Prompt optimization under a hard
+    turn cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1951,6 +2032,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   abstract does not state the train/test accounting behind the
   AutomationBench read. Sequencing-axis compact (eXTC family: evolved
   scaffold, then weights), registered for the datapoints, not adoptability.
+
+- Compact pointer added 2026-12-30 (afternoon pass): DPFR
+  (arXiv:2612.41113) — evaluation-record reuse inside reflective prompt
+  search: dependency-projected memoization keys let candidate revisions
+  share complete evaluation records "when their task dependencies are
+  unchanged," with "sound keys and deterministic execution" making a hit
+  feedback-preserving and conservative reservations bounding fresh batch
+  work. In replay of 665 archived GEPA requests the projected keys
+  yielded 304 record hits against 108 for full-candidate keys, and a
+  whole-record key "returned stale reflection inputs on 35 of 339 hits" —
+  the reflection-channel integrity hazard beside Edit-or-Rerun's
+  rerun-noise finding. At equal logical budgets DPFR-EA and full
+  evaluation "agreed on selected genomes and held-out scores," and at 512
+  fresh executions per epoch mean held-out success rose "from 67.4% to
+  76.8%"; the authors' own boundary: "Repeatable gains in
+  language-model task quality and end-to-end speed remain unproven."
+  The budget-mechanics class of Copula/DualBO (and BudgetAPO's slice
+  sizing), with the deterministic-execution precondition our mock world
+  satisfies — a cost lever for any reopened line's evaluation bill, not a
+  transfer or selection result. Phrase-hidden ("prompt search," never
+  "prompt optimization"); no venue listed, five authors.
 
 ## Verification notes
 
@@ -2292,3 +2394,35 @@ budgets), real 100-task set held out as the transfer test throughout.
   harness report plus reference-answer auditing; benchmarks-note domain if
   anything), and S2SHazardAgent (arXiv:2612.41673 — climate-services
   application of Pareto-governed self-improvement; domain off-lens).
+
+- Nineteenth pass (2026-12-30 afternoon): one new full entry and one
+  compact pointer verified against their arXiv abstract pages
+  (arXiv:2610.05533 — v1 2026-10-04, v6 2026-12-13, cs.LG, three
+  authors, 128 pages, no venue listed, preregistration ancillaries;
+  arXiv:2612.41113 — submitted 2026-11-14, cs.CL, five authors, no venue
+  listed; all quotes from those pages). Both were phrase-hidden — neither
+  abstract contains "prompt optimization" — and surfaced only via the
+  pass's added abs:"prompt evolution" OR abs:"automatic prompt
+  engineering" OR abs:"prompt search" vocabulary sweep, the thirteenth
+  pass's lesson applied to the optimizer's own vocabulary. The web-search
+  backend rate-limited (429) on the first batch, so the pass ran four
+  arXiv API sweeps: phrase-anchored recency (newest on-phrase posting
+  still Constant Share, 2026-12-28 — unchanged since the eighteenth
+  pass); the overfitting/held-out/generalization/transfer cross
+  (already-ingested or judged-out items only); the "system
+  prompt"/agent-harness/"self-improving agent" vocabulary sweep (its
+  newest hit is the already-registered drift-certificate posting,
+  2026-12-29); and the prompt-search vocabulary extension.
+  Abstract-verified via the API feed and judged out: PESCO-RSI
+  (arXiv:2612.11856 — constitutional multi-order RSI architecture with
+  SAFFRON online FDR control and betting martingales in a Lean 4 domain;
+  the sequential-testing half is estimator-layer owned by
+  benchmarks-and-eval-methodology.md, and the systems half is an
+  existence report, the MiniDots/CANVAS ruling), QRPE (arXiv:2612.44586 —
+  quantization-calibration prompt evolution; deployment-quantization
+  domain), LaPS (arXiv:2612.30148 — inoculation-prompting search
+  heuristic predicting fine-tuning-prompt effectiveness from latent
+  log-probabilities; safety domain, the arXiv:2611.20156 ruling), and the
+  remaining sweep hits (2612.37610 evolving-user-intent harness, the
+  arXiv:2611.18905 clarification ruling; MoMoBench 2612.43194 and
+  MapNavBench 2612.45578, off-lens benchmark domains).
