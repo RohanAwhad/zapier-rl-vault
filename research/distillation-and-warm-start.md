@@ -260,6 +260,24 @@ already-registered, cross-registered, or off-lens (rationales in the gaps). The
 ninth pass's dated opens stay open (the reality-check full text re-fetched —
 still v1, no HTML).*
 
+*Evening pass 2026-12-30 (twentieth pass on this note): three further entries
+appended below the midday set, each marked (evening) — same verification
+standard, abstract pages fetched this pass; Robota-PD [2612.46308] and KMed-31B
+[2611.28719] additionally profiled from their full arXiv HTML (v1). Search
+priorities: the two routed leads first — Robota-PD [2612.46308, left by the
+midday architectures pass in reasoning-models-and-rl.md: the
+privileged-advantage channel] and KMed-31B [2611.28719, left by the midday
+frontier pass in glm-qwen-recipes.md: a medical MOPD² recipe] — both verified
+and landed, with OPD² [2607.15161] — the delta-signal primary KMed's MOPD²
+adopts, surfaced from its full text and previously unregistered — fetched,
+verified, and entered alongside; then fresh self-distillation /
+on-policy-distillation / multi-teacher sweeps (the web-search bridge was
+rate-limited (429) again; arXiv API sweeps, the same fallback the prior passes
+used). The sweeps are dated nulls: every new hit is already-registered,
+cross-registered, or judged-out (rationales in the gaps). The ninth pass's
+dated opens stay open (the reality-check full text re-fetched — still v1,
+no HTML).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -3623,6 +3641,155 @@ still v1, no HTML).*
   WebShop/ALFWorld/MiniHack short horizons with binary success; no LoRA,
   partial-credit, or 25-turn evidence; single paper, no venue listed; v2 read.
 
+### Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation (arXiv:2612.46308, 2026) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass):** "Privileged
+  distillation within pure RL" for robot-use VLM agents: "a student and a
+  frozen teacher from the same VLM family start from the same state. The
+  teacher holds a privilege, either higher reasoning effort or simulator ground
+  truth, and influences the student only through rewards and advantages" —
+  "the student never imitates the text of the teacher, and every gradient comes
+  from its own rollouts" (no SFT, no token matching; teacher rollouts are
+  masked out of the loss and serve "only as online references for scoring the
+  student"). Two mechanisms compose the signal. A Trajectory reward pays dense
+  shaping only when the teacher succeeds and the student fails ("the task is
+  solvable from this state"), aligning the student's object motion against the
+  best-aligned successful teacher rollout — "which concentrates dense shaping
+  on recoverable failures." A beyond-teacher Boost fires when the student
+  succeeds and every teacher rollout fails: the advantage is replaced by
+  (1+β)·max(Â, a_floor) (β=0.35, a_floor=0.25), countering "group-normalization
+  compression" (Â = √((G−m)/m) "drops below 1 once m > G/2") so "the teacher
+  does not become a ceiling." Robota-PD-Fast (privilege = xhigh effort,
+  student trained at low effort) raises low-effort success "from 13.3% to
+  46.3% on LIBERO and from 17.7% to 29.3% on zero-shot RoboDojo, with
+  2.5-2.7x fewer thinking tokens per turn," via a CoT reward combining a
+  dead-zone length penalty with a valid-success-gated shortness bonus under
+  λ_pen+λ_traj<1, so "every successful rollout then outranks every failed
+  one... the student cannot trade task success for brevity." Robota-PD-Lite
+  (privilege = simulator ground truth, which "enters its training only through
+  the rewards") reaches 72.7% LIBERO in 4k+ GPU-hours vs 73.6% in 13k+ for the
+  RL-trained PEAR; general capabilities preserved (text-reasoning average 89.0
+  vs base 87.2).
+- **Applies to us?** Yes — the granted hint arm's channel contract plus two
+  OPD-3T menu pieces, published end-to-end. (a) The channel law: privileged
+  information (an effort grade or simulator state) reaches training only
+  through the reward/advantage channel, never as student-side targets — the
+  granted hint arm's contract ("OPSD minus the token-level loss" [2601.18734])
+  realized inside pure RL with a same-family frozen teacher, and by
+  construction the escape from the three-paper scoring critique (KL/log-ratio
+  signals neither localize nor correct [2610.13744]; 60.1% objective-opposed
+  mass [2608.14945]; the rollout-scorer gap [2610.28586]) — OPHD's
+  verifier-shaped family [2612.08251] with a new privilege axis (an effort
+  grade, not look-ahead training). (b) The beyond-teacher Boost is the third
+  published erosion guard, and the one that fits OPD-3T's student configuration
+  exactly (a champion that already beats some parents on some families): SPOD
+  masks conflicting teacher supervision on student successes [2610.25034],
+  Merge-Guided MOPD down-weights penalties on verified student responses
+  [2612.28478], and Robota-PD amplifies the student's own beyond-teacher
+  successes against group-normalization compression — computable from our
+  binary-pass signal with no teacher-side change. (c) The Trajectory reward is
+  the all-fail-band dense signal our deterministic world prices cheaply: where
+  a parent solves a task the student fails, the parent's successful trace
+  becomes a shaping reference (object-motion alignment maps onto our
+  state-diff/assertion-progression comparison — our reading), and its
+  teacher-fails-too exclusion is Agentic-OPD's both-zero rule [2611.12799] from
+  the advantage side. (d) The CoT reward's success-outranks-brevity ordering is
+  the design law #E077-family budget shaping lacked [2606.15079's sign-gating;
+  CAPS 2612.43236], and 2.5-2.7× per-turn compression at raised success is the
+  effort-matching duty's [2612.17319] first published positive agent-loop
+  datapoint — compression through the advantage channel rather than
+  conditioned targets. Caveats: robotics VLM domain (LIBERO/RoboDojo); all
+  models Qwen3.8-27B full-parameter (FSDP; stated only in the full text; LoRA
+  untested); binary task reward plus object-motion shaping, not assertion
+  partial credit; no 25-turn tool-agent evidence; industry paper, no venue
+  listed; async staleness corrected by "score centering over the sampler's
+  top-32 log-probabilities... without truncated importance sampling" — a
+  config-level datapoint beside LiveOPD's α rule [2612.42984].
+
+### KMed-31B Technical Report (arXiv:2611.28719, 2026) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass):** Medical
+  post-training from Gemma-4-31B-IT (with Qwen3.8-27B as a second base),
+  organized around a task taxonomy: "improving one kind of task can lower
+  performance on another. We attribute this to differences between tasks in
+  expected output and available feedback" — so medical tasks divide into four
+  categories by those two properties (open-ended QA, multiple-choice QA, and
+  diagnosis prediction — reference-answer/answer-matching; clinical inquiry —
+  rubric-judged), and the recipe "train[s] one specialist per category with a
+  reward that its feedback supports" before integrating them by
+  "Multi-teacher On-policy Delta Distillation (MOPD²)": "our MOPD2 adopts the
+  delta signal of on-policy delta distillation (OPD²). On the student's own
+  rollouts, the specialist associated with each task category supplies a
+  token-level signal based on its log-probability difference from a fixed
+  reference model (the pretrained... checkpoint), so that the signal reflects
+  what each specialist acquired relative to that checkpoint." The clinical
+  inquiry specialist runs SFT → fixed-rubric RL → D-ROPD, regenerating each
+  query's rubric during training "from fixed reference responses produced by
+  several models together with the specialist's current rollouts." Relative to
+  its base, HealthBench Hard rises 22.95 → 41.87 (non-thinking) / 23.80 →
+  51.48 (thinking) and Professional 37.92 → 50.20 / 41.97 → 59.18, with the
+  multiple-choice benchmarks "maintained or slightly improved"; the same recipe
+  raises both scores on Qwen3.8-27B. Honest disclosure: length-adjusted, Hard
+  falls to 25.25 vs 41.21 for the strongest proprietary comparison ("improving
+  concision while preserving the gains... remains a direction for future
+  work").
+- **Applies to us?** Direct for OPD-3T, three ways. (a) MOPD² is the loss-form
+  composition the design menu converged on, now published and deployed:
+  per-task-category routing [MOPD 2606.30406] × per-teacher delta signal
+  against the shared pre-RL reference [OPD² 2607.15161; Direct-OPD 2607.05394]
+  — each parent contributes only what its training acquired (base limitations
+  excluded by construction), and teachers never disagree on a state because
+  each state sees one category's specialist. Our parents fork one shared
+  lineage, so per-parent log-difference-vs-fork-point is exactly the deployed
+  signal, and the LoRA-delta-as-output-space-object reading [RIDE 2609.36484]
+  applies verbatim. (b) The feedback-category taxonomy is the
+  zero-sum/interference answer [2612.45062] restated as a routing rule at
+  task-category granularity: "a reward its feedback supports" is the design
+  discipline for per-family specialist rewards (our assertion families differ
+  in feedback type — deterministic single-check vs enumeration vs carrier), and
+  same-domain categorical specialists are the nearest published teacher-set
+  topology to our task-family modes — tightening, not closing, the loop
+  question's discrete-mode residual. (c) D-ROPD's rubric regeneration from
+  multi-model reference responses plus current rollouts is the granted hint
+  arm's rubric-refresh shape in deployment (rubric-scoring ruling class), and
+  the length-adjusted disclosure is the honest-reporting discipline any
+  unadjusted-gain readout here inherits (the Hard gains ride ~2× response
+  length). Caveats: 31B/27B full-parameter medical domain; rubric-judged
+  clinical inquiry and answer-matching RLVR, not assertion partial credit;
+  single-turn RL stages (GRPO with dynamic sampling; MOPD² at 100 steps, KL
+  5e-4, truncated IS ratio 2, rollout temperature 1.2); no LoRA, no
+  multi-turn partial-credit, no 25-turn evidence; technical report, no venue.
+
+### On-Policy Delta Distillation (OPD²) (arXiv:2607.15161, 2026) (evening)
+
+- **Takeaway:** The delta-signal primary KMed's MOPD² adopts [2611.28719].
+  Instead of "directly imitating the teacher's output distribution," OPD²
+  introduces "a new distillation reward, termed the delta signal... defined as
+  the difference between the teacher model and its base model prior to
+  instruction tuning for reasoning capability. It therefore captures the
+  changes induced by reasoning tuning and provides a more direct signal for
+  transferring reasoning capabilities." Across mathematics, science, and
+  code-reasoning benchmarks, "OPD² consistently outperforms conventional
+  on-policy distillation, enabling reasoning LLMs to achieve strong performance
+  with only a short post-training period."
+- **Applies to us?** Direct — the OPD-3T loss form's second independent
+  primary. Direct-OPD [2607.05394] and OPD² publish the same construction
+  (post-RL vs pre-RL log-difference as a dense reward on student states) from
+  opposite directions — weak-to-strong transfer vs same-capability
+  post-training — and agree the delta beats direct imitation, the
+  convergent-evidence form a design wants before a run is funded. Framing the
+  delta as a *reward* rather than a target distribution keeps the RL semantics
+  ruling [2604.00626] clean: a teacher-defined dense reward inside the RL
+  objective, the exact form the amended ban legalizes for own RL parents. For
+  our parents the reference is one shared fork-point, so per-parent deltas are
+  the LoRA adapter read in output space; the open cell is composition — do
+  multiple parents' deltas compose on one state? KMed answers only under
+  routing, where each state sees one teacher [2611.28719]. Caveats: single-turn
+  math/science/code; model scales and families unstated in the abstract; no
+  multi-teacher mechanism of its own; no agentic, LoRA, or partial-credit
+  evidence; no venue listed; full text unread this pass (the KMed deployment
+  reads its mechanism).
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4163,6 +4330,31 @@ with the mastered prefix) at Qwen3-1.7B/4B. Neither is at
 LoRA/partial-credit/25-turn; every margin faces the reality-check bar
 [2610.19789].
 
+**2026-12-30 evening pass.** Both routed leads landed, and both are OPD-3T
+menu pieces. Robota-PD [2612.46308] publishes the granted hint arm's channel
+contract end-to-end inside pure RL — a same-family frozen teacher whose
+privilege (a reasoning-effort grade or simulator ground truth) reaches the
+student "only through rewards and advantages," never as token targets — with
+two transferable guards: the beyond-teacher Boost (advantage-side
+amplification of student successes the teacher lacks, against
+group-normalization compression — the third published erosion guard beside
+SPOD's success mask [2610.25034] and Merge-Guided MOPD's verified-response
+down-weighting [2612.28478], and the one that fits a student already beating
+some of its parents), and the CoT reward's success-outranks-brevity ordering
+with 2.5-2.7× per-turn compression at raised low-effort success — the
+effort-matching duty's [2612.17319] first published positive agent-loop
+datapoint. KMed-31B [2611.28719] deploys MOPD² — per-task-category routing ×
+per-teacher delta signal against the shared pre-RL reference — which is
+exactly the loss-form composition the design menu names (Direct-OPD's shift
+log-ratio [2607.05394] + MOPD's routing [2606.30406]); OPD² [2607.15161]
+registers as the delta primary, independently published from Direct-OPD and
+agreeing that the delta beats imitation. KMed's feedback-category specialist
+taxonomy (one reward per feedback type, then consolidate) is the
+gradient-interference answer [2612.45062] restated as a routing rule and the
+nearest published teacher-set topology to our task-family modes. None of the
+three is at 4B/LoRA/partial-credit/25-turn; every margin faces the
+reality-check bar [2610.19789], and the ninth pass's three opens stay open.
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4247,6 +4439,16 @@ holding complementary task coverage rather than a domain specialty: the closest
 published teacher-set topology to our parents, though single-run (not
 multi-arm), binary-reward, and full-parameter. The overlapping-state and
 discrete-mode residuals stay open; the multi-arm cross-run pool stays ours.
+
+*Addendum (2026-12-30 evening pass):* KMed-31B [2611.28719] tightens the same
+residual from the categorical axis — four same-domain specialists from one
+shared init, split by expected output × feedback type rather than by domain,
+consolidated by MOPD²'s routed delta signals — and Robota-PD [2612.46308] adds
+the single-teacher advantage-channel form (teacher influence only through
+rewards and advantages; the beyond-teacher Boost as the mode-preservation
+guard). The discrete-mode same-domain residual — siblings holding disjoint
+task-family wins on one benchmark, our T7 configuration — and
+overlapping-state composition beyond routing/gating/fusion both stay open.
 
 ## Open questions / gaps
 
@@ -4337,6 +4539,13 @@ discrete-mode residuals stay open; the multi-arm cross-run pool stays ours.
    over converged GRPO across five agentic domains; FrontierSD's rule-guided
    self-distillation alongside full-trajectory GRPO at Qwen3-1.7B/4B) but
    neither runs an SFT-warm-start-vs-pure-RL ablation — the exact 25-turn
+   partial-credit ablation stays unpublished; exp048/exp030 remains the closest
+   evidence.*
+   *One-line update (2026-12-30 evening pass): Robota-PD [2612.46308] adds a
+   pure-RL-vs-privileged-teacher comparison inside a multi-turn agent loop
+   (dense reward/advantage shaping from a frozen same-family teacher vs
+   RL-only PEAR at matched tasks and compute) but no SFT-warm-start arm, and
+   KMed-31B's pipeline SFT-seeds only its rubric branch — the exact 25-turn
    partial-credit ablation stays unpublished; exp048/exp030 remains the closest
    evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
@@ -4517,6 +4726,11 @@ discrete-mode residuals stay open; the multi-arm cross-run pool stays ours.
    best-validation checkpoint of the same run and is trained forward only), so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2026-12-30 evening pass): the evening's entries add no
+   init-swap or re-convergence either (Robota-PD's student continues from its
+   own RL checkpoint against a frozen same-init teacher; KMed's student starts
+   from the same shared init as its specialists), so warm-start-vs-cold-start
+   identical re-convergence stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -4655,6 +4869,9 @@ discrete-mode residuals stay open; the multi-arm cross-run pool stays ours.
    *One-line update (2026-12-30 midday pass): re-fetched this pass — still v1
    with no HTML; the method list, model sizes, and LoRA status stay unread,
    and the single-benchmark caveat stands.*
+   *One-line update (2026-12-30 evening pass): re-fetched this pass — still
+   v1, no HTML (PDF and TeX source only); the method list, model sizes, and
+   LoRA status stay unread, and the single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -4939,6 +5156,61 @@ teacher class, off-lens domain; its explicit-routing-fails ablation (−1.55 pp)
 is single-turn recommendation under hard pseudo-labels, not multi-teacher OPD
 from RL parents, so it does not bear on MOPD's route-never-pool]. No fresh
 OPD-3T, checkpoint-pool, or warm-start material in the stratum.
+
+*(2026-12-30 evening pass, new)* The routed Robota-PD lead [2612.46308, left
+by the midday architectures pass in reasoning-models-and-rl.md with the
+routing note that "the load-bearing mechanism is the privileged-advantage
+channel (OPHD's verifier-shaped-mode family, which needs the standing
+ruling)"] is delivered (entry above): the channel law is the granted hint
+arm's contract published inside pure RL, and the standing ruling it needs is
+the rubric/privileged-scoring one — a frozen same-family teacher scoring
+during training. Its Trajectory reward is the all-fail-band shaping form for
+the teacher-solvable subset of the never-pass pool (both-fail tasks stay
+excluded, Agentic-OPD's both-zero rule [2611.12799] from the advantage side),
+and its Boost is the erosion guard for the champion-beats-parent cells. None
+of it is adoptable without the ruling; the readouts (score-centering
+staleness correction; success-outranks-brevity ordering) are config-level
+either way.
+
+*(2026-12-30 evening pass, new)* The routed KMed-31B lead [2611.28719, left
+by the midday frontier pass in glm-qwen-recipes.md as "a medical MOPD² recipe
+whose second base is Qwen3.8-27B; distillation-note territory if any"] is
+delivered (entry above), with OPD² [2607.15161] — its delta-signal primary,
+reference-mined from the fetched full text and previously unregistered —
+fetched, verified, and entered alongside. MOPD²'s composition (per-category
+routing × per-teacher delta) publishes the loss-form choice the OPD-3T menu
+had named from parts; the open cells stay ours: LoRA, a GRPO backbone,
+partial-credit multi-turn at 4B, and overlapping-state composition beyond
+routing (each published state sees exactly one teacher).
+
+*(2026-12-30 evening pass, new)* Transfer unknowns on this pass's three
+entries: Robota-PD is Qwen3.8-27B full-parameter robotics with a binary task
+reward plus object-motion shaping (model sizes stated only in the full text);
+KMed-31B is 31B/27B full-parameter medical with rubric-judged and
+answer-matching rewards, single-turn RL stages, and MOPD² at 100 steps (KL
+5e-4, IS ratio 2, rollout temperature 1.2); OPD² is single-turn
+math/science/code with scales unnamed in the abstract and its full text
+unread. None of the three touches 4B/LoRA/partial-credit/25-turn — the local
+replication gap is unchanged, and the ninth pass's three opens stay open.
+
+*(2026-12-30 evening pass, new)* Dated nulls: the web-search bridge was
+rate-limited (429) again; the arXiv API sweeps (on-policy distillation, all
+categories, descending; self-distillation × cs.CL; multi-teacher ×
+distillation) surfaced only already-registered, cross-registered, or
+judged-out entries. The multi-teacher sweep re-surfaced Sumeru-4B [2612.22238,
+v2 — registered in kind as a small-model-capacity one-liner: its
+entropy-regularized-OPD repair and banned pipeline are carried there, and its
+strength-matched MOPD prompt pairing is carried by MOPD's routing default
+[2606.30406]] and FORTE [2612.41916 — the molecular property-prediction
+distiller the midday pass judged out; its task-gradient-admissibility routing
+with a null abstain route is EpiC/E2L's alignment criterion
+[2612.40749, 2611.32390] at multi-teacher granularity, off-lens domain],
+beside RPDrive [2612.42345], AMScale-D [2612.41739], EvoDRL [2612.24603],
+FeatMode [2612.26988], CoTAG [2612.20154], CARE-OPD [2612.16783], and
+WeMM-Embedding [2612.15097] (all previously excluded or off-lens); the
+self-distillation sweep's one new-but-off-lens hit was Closed-Book Thinking
+[2612.28085, registered off-lens by the tools pass]. No fresh warm-start or
+erasure material in the stratum.
 
 ## Verification notes
 
@@ -5440,3 +5712,55 @@ OPD-3T, checkpoint-pool, or warm-start material in the stratum.
   [2612.36734], SwitchPoint [2612.44306], One Model Two Verdicts [2612.19439],
   STIR [2612.26329], Gradient Eligibility [2612.09666], and CGPL [2612.46251];
   the prior passes' off-lens exclusions re-surfaced unchanged.
+
+- Evening pass 2026-12-30: all three new entries verified against arXiv
+  abstract pages fetched this pass (2612.46308 v1, 2611.28719 v1, 2607.15161
+  v1); quotes are taken directly from those pages. Robota-PD was additionally
+  profiled from its full arXiv HTML (v1): the dual-branch masking rule ("the
+  student never imitates the text of the teacher"), the Trajectory-reward
+  gating and Boost arithmetic (β=0.35, a_floor=0.25, Â=√((G−m)/m)), the CoT
+  dead-zone thresholds and the λ_pen+λ_traj<1 ordering guarantee, the
+  Qwen3.8-27B base (all arms; stated only in the full text), the 64-H100 /
+  16-GB200 setups, the score-centering staleness correction, and the
+  general-capability table are from that fetched text. KMed-31B was
+  additionally profiled from its full arXiv HTML (v1): the MOPD² mechanism
+  paragraph (per-category routing × log-probability delta against a fixed
+  pre-RL reference, citing OPD² [2607.15161] and MOPD [2606.30406]), the
+  four-category taxonomy and per-category reward table, the D-ROPD
+  rubric-regeneration loop, the MOPD² hyperparameters (100 steps, KL 5e-4,
+  truncated IS ratio 2, rollout temperature 1.2, student from the shared init),
+  and the length-adjusted HealthBench table are from that fetched text.
+  OPD²'s abstract was fetched after KMed's full text named it as the
+  delta-signal primary (previously unregistered; Direct-OPD [2607.05394] is a
+  different paper by different authors carrying the same construction — both
+  verified independently). Routed-lead provenance: Robota-PD was left by the
+  2026-12-30 midday architectures pass
+  ([reasoning-models-and-rl.md](reasoning-models-and-rl.md) midday leftovers:
+  "flagged for the distillation pass"); KMed-31B by the 2026-12-30 midday
+  frontier pass ([glm-qwen-recipes.md](glm-qwen-recipes.md): "distillation-note
+  territory if any"). The web-search bridge was rate-limited (429) on the
+  attempt; the searches ran as arXiv API sweeps (on-policy distillation, all
+  categories, descending; self-distillation × cs.CL; multi-teacher ×
+  distillation), the same fallback the prior passes used. The reality-check
+  re-fetch [2610.19789] is still v1 with no HTML. Checked and excluded as
+  already registered or cross-registered: PREVENT [2612.45922], Keepace.ai 1.5
+  [2612.46160], CGPL [2612.46251], Lightning Vision [2612.46155], NextUpdate
+  [2612.45686], Tiny Chess Networks [2612.45989], ShiftMind [2612.44685],
+  SparseOPD [2612.45180], ReAscent [2612.45062], ModuleFit [2612.44671],
+  GoodRUA [2612.44628], the advantage-signs study [2612.44503], SVG-OPD
+  [2612.42597], FS-OPSD [2612.42611], the KL-clipping study [2612.42562],
+  VIVID [2612.38171], SAFER [2612.23791], CoCo-Alpha [2612.23219], CroTab
+  [2612.43552], the critique-scale study [2612.45732], the soft-prompt
+  interference theory [2612.40580], the MOPD benchmark [2612.36522],
+  Merge-Guided MOPD [2612.28478], Depth-MOPD [2612.28238], ConfluxNav
+  [2612.34907], Experts-Generalists [2612.36734], SingVL [2612.33738],
+  Sumeru-4B [2612.22238, small-model-capacity one-liner], SkipStop
+  [2612.25461], PACE [2612.23090], OASIS [2612.30186], the storage-precision
+  paper [2612.39602], PREACT [2612.38783], the gradient analysis [2612.40441],
+  FORTE [2612.41916], EvoDRL [2612.24603], and the prior passes' off-lens
+  exclusions, which re-surfaced unchanged (RPDrive [2612.42345], AMScale-D
+  [2612.41739], FeatMode [2612.26988], CoTAG [2612.20154], CARE-OPD
+  [2612.16783], WeMM-Embedding [2612.15097], LiveHuman-Omni [2612.42025],
+  MF-OPD [2612.41128], FlexVLMs [2612.40807], Closed-Book Thinking
+  [2612.28085], MP-OPD [2612.38821], Driving-OPD [2612.38396], CacheFlow
+  [2612.38695], and the streaming-video, moderation, and speech hits).
