@@ -274,6 +274,28 @@ the nearest small-scale robustness-training instance but stays open
 (domain-randomized RL over function-calling-style trajectories with
 binary scoring, not partial-credit multi-turn). The note holds at 63.
 
+Ingestion pass 20 (2026-12-30, afternoon): +2 entries marked **(new)** —
+the tool-result representation factorial (Human-Readable Values: stating
+dates, times, and amounts in human-readable form carries +13.8 points of
+decision-model reply-validation accuracy while JSON-vs-plain-lines moves
+less than one; the observation-side sibling of TSCG/Notation Matters/LTP,
+landing on the epoch-timestamp channel) and VERSA (world models as version
+spaces: rule-posterior planning under risk constraints with explicit
+value-of-information decisions — the carrier cluster's first
+decision-theoretic form). Two compact registrations added in the gaps —
+harness-report integrity for interrupted tool calls (Tell Only What You
+Know) and relational-state shields (RelShield). Four search rounds (the
+web-search backend rate-limited again, so the rounds ran over the arXiv
+API): a recent function-calling RL listing sweep, a date-sorted tool-use ×
+RL sweep, a targeted breadth/diversity round, and a fresh-window
+tool-titled sweep that surfaced the four new items. All new items were
+verified against their arXiv abstract pages on 2026-12-30. The dated
+opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following
+allusion-reading, breadth-retention coupling — returned nothing again
+(VERSA is inference-side); recovery-at-our-scale gains the
+harness-reporting fragment but stays open. The note holds at 65.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -1924,6 +1946,91 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   provenance unstated in the abstract, "small MLLM" scale unstated, no
   partial-credit multi-turn setting; full text unread.
 
+### World Models as Version Spaces: Safe Tool Use under Hidden Rules (VERSA) (arXiv:2612.45800, 2026; ICLR 2027) (new)
+
+- **Takeaway:** World models let tool agents "anticipate action outcomes and
+  plan before execution," but "identical interfaces and similar observations
+  can conceal different execution rules, making a plan safe in one
+  deployment and unsafe in another," and "overlooking this ambiguity can
+  lead to irreversible errors that later replanning cannot undo." VERSA
+  "represents a version space of execution rules that remain plausible given
+  the available evidence": it "learns a joint rule posterior through
+  conditional flow matching," predicts plan outcomes with "a learned
+  rule-conditioned transition model," and "uses these predictions to select
+  a plan under a risk constraint and decide whether further information is
+  worth acquiring before execution." Theoretical results give "upper bounds
+  on execution risk and the value of further information, characterizing
+  conditions under which near-optimal decisions can be made without fully
+  identifying the deployment rules"; empirically VERSA "achieves superior
+  task performance and execution safety in hidden-rule environments."
+- **Applies to us?** Directly on the decision shape, partially on mechanism —
+  the carrier cluster's first decision-theoretic formalization. (a) The
+  premise is our never-pass carrier family restated: the deciding rule is
+  absent from the request, identical-looking observations are compatible
+  with multiple rules, and acting on the wrong one is an irreversible state
+  change — LeaveItOutBench's absence-convention ambiguity and StateAlign's
+  paired states, now with a posterior over rules instead of a point
+  estimate. (b) Its two decisions — select a plan under a risk constraint;
+  decide "whether further information is worth acquiring before execution" —
+  are the restraint axis and StateAlign's retrieve/ask layer given an
+  explicit value-of-information objective: the first published form of the
+  decide-to-read calculus our carrier tasks need. (c) What it is not: the
+  rules are inferred from evidence through a posterior, not read from a
+  message the request only alludes to — pointer-following allusion-reading
+  stays untrained in print. Mechanism caveats: inference-time machinery with
+  a separately learned world model beside the agent (the TTExplore
+  thinker-actor caveat class — how the flow-matched rule posterior is
+  trained is unstated in the abstract and needs the constraint ruling);
+  environments, scale, and LoRA unstated; full text unread.
+
+### Human-Readable Values Improve Hallucination Detection by Decision Models: A Pre-Specified Study of Tool-Result Formats for Reply Validation (arXiv:2612.46346, 2026) (new)
+
+- **Takeaway:** Agents "draft replies from tool results, and a reply can
+  state something the result does not support"; decision models — which
+  "return a probability for a typed question instead of generating text" —
+  can validate every reply "at a fraction of the cost and latency of an LLM
+  judge," but on raw tool results are "markedly less accurate" (84.5% vs
+  96.0% for an LLM judge on 200 cases). A factorial study "with a
+  pre-specified analysis plan" varies "six binary properties of the tool
+  result's representation (64 formats)" over "1,300 held-out cases from 25
+  actions across 10 applications": one property carries the effect —
+  "writing dates, times, and amounts in human-readable form has a main
+  effect of +13.8 accuracy points (95% CI 11.7 to 16.0)"; "applied alone, it
+  raises accuracy from 84.0% to 97.4%," while "the other five properties,
+  including JSON versus plain lines and removal of noise keys, each change
+  accuracy by less than one point." The ablation "attributes the gain to
+  stated weekdays and local times: on raw JSON the model misses 80% of wrong
+  weekdays and 77% of time-zone errors"; the effect holds on unseen
+  applications (+14.8) and on other decision models (+6.1 to +9.9), and with
+  the best representation the decision model reaches "97.5% against 98.5%
+  for the LLM judge ... a difference that is not significant, at about one
+  ninetieth of the cost." Conclusion: decision models "do not reliably
+  derive facts such as weekdays and local times from structured data, and
+  ... the representation should state them."
+- **Applies to us?** Directly — the observation-side sibling this note's
+  format cluster lacked: TSCG measures schema rendering, Notation Matters
+  call formats, and LTP response excerpts; this measures the *result* side
+  factorially and splits syntax from derived-fact explicitness — syntax is
+  nearly free (JSON-vs-plain-lines <1 point) while stating weekdays, local
+  times, and human-readable amounts is causal. Three transfers. (a) Our
+  epoch-timestamp and padded-ID residuals are the derived-fact class
+  exactly: the finding predicts value-fidelity failures persist through
+  format/syntax repairs (consistent with Right Format, Wrong Value) and
+  names the zero-training rendering that fixes validators — but our eval
+  environment is fixed, so the lever lives where rendering is ours: the
+  synthetic mock world and any grader/validator component. (b) A mock-world
+  caution follows from the same logic: human-readable training results would
+  teach the policy to expect stated weekdays/times it will not receive at
+  eval, so training-side rendering should match the eval convention — with
+  human-readable renderings reserved for validator inputs, not policy
+  observations. (c) The decision-model form (typed questions, ~1/90 of
+  LLM-judge cost, n.s. gap at the best representation) is the published
+  cheap shape for any reply-validation layer our scoring might add —
+  ToolRM's audit class — with representation, not judge scale, the
+  load-bearing dial. Caveats: single-author; decision models, not the
+  policy (no training content); 1,300-case scale; inference-time only; the
+  pre-specified factorial is a design worth copying.
+
 ## Synthesis for the project
 
 - **FULLY-RL is externally validated for tool calling.** Tool-N1 finds SFT-then-RL
@@ -1977,6 +2084,17 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   formats on first attempts (72.3-83.3% error rates), with history
   normalization, not expiration annotations, the working zero-training repair
   (arXiv:2612.28359).
+  *Update (pass 20):* the result side now has its factorial — stating
+  dates, times, and amounts in human-readable form carries +13.8 points
+  (95% CI 11.7-16.0) of decision-model reply-validation accuracy while
+  JSON-vs-plain-lines and noise-key removal each move <1 point, and on raw
+  JSON the validator misses 80% of wrong weekdays and 77% of time-zone
+  errors (arXiv:2612.46346, full entry above): derived-fact explicitness is
+  causal where syntax is nearly free — "the representation should state
+  them" — with the mock-world caution that training-side rendering must
+  match the eval convention (the derivation the eval world demands is
+  exactly what models do not reliably do), and representation, not judge
+  scale, the load-bearing dial for any validator we add.
 - **Restraint is reward-tunable, but the literature is biased against us.** OTC-PO
   proves call-count behavior moves with reward (−68.3% calls at unchanged
   accuracy) — but every paper in this set either ignores or penalizes exploration
@@ -2228,6 +2346,14 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   the mock world: the expensive failure classes are the ones that change
   what the reward scores, and retry persistence is now a published
   small-scale trained behavior, not just an eval-observed one.
+  *Update (pass 20):* the harness-reporting pole — interrupted calls that
+  "often keep running" unseen, harnesses overstating what they know in 144
+  of 226 interruption scenarios, and a retain-every-call / report-unknown
+  fix cutting side-effect repeats from 203/315 to 11/314
+  (arXiv:2612.46686, compact below): the response-rendering rule for
+  ambiguous outcomes — state what is known and unknown — joins
+  make-failure-legible in the mock-world repair pile, and prices
+  repeat-after-failure flailing as partly an observation-side artifact.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -2340,6 +2466,16 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   training result — so pointer-following allusion-reading (the deciding
   rule lives in a message the request only alludes to) remains untrained
   in print.
+  **Update (2026-12-30, pass 20):** the decision-theoretic form now exists —
+  VERSA (arXiv:2612.45800, full entry above) maintains a version space of
+  plausible execution rules (flow-matched posterior, rule-conditioned
+  transitions), selects plans under a risk constraint, and decides "whether
+  further information is worth acquiring before execution," with upper
+  bounds on execution risk and the value of further information —
+  StateAlign's retrieve/ask decision layer given a formal objective, in
+  inference-time world-model machinery. The rules come from a posterior
+  over evidence, not pointer-following reads, so environment-side
+  allusion-reading stays untrained in print.
 - **Tool-R1 (arXiv:2509.12867) elevated to a full entry (2026-12-24, pass 3)** —
   full text read: the dynamic sample queue (FIFO reuse, 0.2-0.8 pass-rate
   banding, 41.5h → 22.3h) and the difficulty-filtering ablation (vanilla GRPO
@@ -2554,6 +2690,62 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   [agentic-rl-methods.md](agentic-rl-methods.md); model scale,
   LoRA-vs-full, and reward shape are unstated in the abstract, and the full
   text is unread.
+
+- **Tell Only What You Know registered compact (2026-12-30, pass 20),
+  recovery cluster:** An Empirical Study of How Coding-Agent Harnesses
+  Report Interrupted Tool Calls (arXiv:2612.46686, 2026) — when "a stop,
+  crash, or timeout interrupts a call" with side effects, "the resumed
+  model initially sees only what the execution harness recorded," and
+  "what happened, what the harness knows, and what it reports can diverge";
+  a harness that "drops the call or asserts failure without evidence"
+  steers the model to "repeat the action or mislead the user." The
+  principle: "a harness should retain every started call in history and
+  report what it knows, no more and no less." An automated interruption
+  testbed finds "15 coding harnesses (16 versions) violate this principle
+  in 144 of 226 tested scenarios, most often overstating what they know" —
+  interrupted commands "often keep running, yet harnesses discard started
+  calls during recovery or emit generic failure or cancellation errors
+  without checking state." A minimal fix — "preserves call records through
+  recovery and replaces unsupported errors with stop and crash messages
+  that report unknown outcomes and advise checking state" — "cuts repeats
+  from 203/315 to 11/314" across five harnesses and five model families.
+  Kept compact because it is harness/observation-side with no training
+  content and a coding-agent domain: the fragment is the response-rendering
+  rule for the empty-success misread family — after ambiguous outcomes,
+  state what is known and unknown (the make-failure-legible rule already
+  registered via ToolRLA's runtime validation and ProgAgent's explicit
+  error semantics) — which prices our repeat-after-failure flailing as
+  partly an observation-side artifact and gives the mock world a concrete
+  rule for interrupted-call responses; the training-side recovery cluster
+  (TRIAL, Fission-GRPO) is unchanged.
+
+- **RelShield registered compact (2026-12-30, pass 20),
+  restraint/environment cluster:** Maximally Permissive Shields for
+  Tool-Using Agents over Relational Data (arXiv:2612.45692, 2026; ICLR
+  2027) — tool agents "must still satisfy standing requirements over the
+  data they modify," and guardrails enforcing specs "over simplified views
+  of application state ... can cause guardrails to permit unsafe calls or
+  unnecessarily block safe ones." RelShield synthesizes restrictions from
+  "a first-order safety requirement over the underlying relational
+  application state, together with tool specifications, legal initial
+  states, and uncontrollable environment actions": shield synthesis is
+  "undecidable in this relational setting," with "a general sound symbolic
+  synthesis procedure" and a sound-and-complete method for instances
+  "whose reachable safe states have bounded size"; under a fixed budget it
+  "successfully synthesizes the maximally permissive shield for 97.6% of
+  instances," and "for 40.0% of solved instances, RelShield proves that no
+  additional shield restrictions are needed, certifying that the
+  environment itself enforces compliance." An LLM baseline's shields "fail
+  to match those produced by RelShield on more than a quarter of
+  instances." Kept compact because it is inference-time formal methods
+  with no training content and our eval interface is fixed: the
+  transferable fragment is tool-surface-design — where a constraint should
+  live (relational environment vs policy behavior; the 40%
+  environment-enforced-compliance result is the environment-side pole of
+  our restraint axis, the mock-world form of designing update semantics so
+  the wrong call cannot silently succeed), plus the maximally-permissive
+  principle (block only what the requirement forbids — the environment-side
+  twin of the decoder-side abstention-preservation ruling).
 
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
@@ -3151,3 +3343,55 @@ binary scoring, not partial-credit multi-turn). The note holds at 63.
   GraphDancer (2602.02518), REDSearcher (2602.14234), the adversarial
   function-call augmentation study (2601.19122), and the SDPO/OPSD audit
   (2610.18613).
+
+- **Pass-20 remainder (2026-12-30, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  fresh-window tool-titled sweep of the December 28-29 listings returned no
+  objective-design paper; nearest unchanged from pass 19: ANPO at the
+  mechanism level, SPADER on the reward side in tool-use RL); RL training
+  of pointer-following allusion-reading (VERSA, now a full entry above, is
+  the new inference-side nearest — rule-posterior planning with
+  value-of-information decisions, not reading an alluded-to message;
+  ImpRIF/TTExplore stay nearest); any breadth mechanism tied to retention
+  across stage transitions; training-side recovery inside a partial-credit
+  multi-turn agent at small scale (the harness-reporting compact above adds
+  the observation-side fragment; Fission-GRPO stays the nearest RL-native
+  executor-side instance; TRIAL's model scales still unread). Searched and
+  left unregistered with routing reasons: MISROUTE (arXiv:2612.45866, 2026
+  — calibrated route-excess evaluation of user-conditioned tool-use
+  trajectories: TOST reward equivalence plus permutation-null-checked route
+  separation on τ²-Bench, with neutral-repeat drift accounting for 72-74%
+  of raw cross-condition distance; eval methodology — routes to the
+  benchmarks pass, and its route-instability finding is a
+  noise-decomposition datapoint for the paired-blocks discipline), the
+  deterministic/probabilistic call-separation architecture
+  (arXiv:2612.45209, 2026 — D/E/P call classes with a taint-tracking
+  gateway for model-risk-regulated deployments; the
+  constraint-externalization fragment is already registered via
+  [prompt-optimization.md](prompt-optimization.md)'s
+  deterministic-runtime-gates cluster, the classification is deployment
+  governance, and the evidence is a single-author exploratory synthetic
+  study), Measure First, Then Allocate (arXiv:2610.28785, 2026 — calibrated
+  rollout budgets for MCP agents in RL; rollout allocation belongs with
+  the resampling/snapshot cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md), and our per-task tool
+  sets are small and named), Online-Optimized RAG for Tool Use
+  (arXiv:2509.20415, 2025 — inference-time experience recall; the
+  Self-Guided Function Calling ruling applies — retrieval varies per task
+  where our pipeline pins one format), Recursive Semantic Divergence
+  (arXiv:2610.33012, 2026 — agent-consistency metric, off-lens), the
+  multilingual tool-use post-training pair (arXiv:2608.11715,
+  arXiv:2606.31648 — our benchmark is English-only), CRITICTOOL
+  (arXiv:2506.13977, 2025 — tool-calling error-scenario self-critique
+  eval; routes to the benchmarks pass, the recovery-eval slice already
+  carried by SecondChance), PATH (arXiv:2612.46021 — audio-grounded tool
+  use, off-lens), Realtime-Venus-Omni-1.5 (arXiv:2612.45903 — full-duplex
+  speech tech report, the DuplexOne ruling), RightCall (arXiv:2612.43463 —
+  visual agent routing by track record, visual domain), and MIST
+  (arXiv:2612.45526 — REST-API testing, off-lens). SeTPO (arXiv:2610.18459)
+  surfaced again and is already cross-registered in
+  [small-model-capacity.md](small-model-capacity.md) — not re-added; the
+  same for Don't Just Fine-tune the Agent, Tune the Environment
+  (arXiv:2510.10197), already in
+  [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
