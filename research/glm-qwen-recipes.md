@@ -1401,6 +1401,92 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   Nanbeige4.3-33B, Ornith-1.5-122B, Naive-N0.5-Flash, Nex-N2.5-Pro) are
   table-reported only.
 
+### Ling and Ring 2.6 Technical Report: Efficient and Instant Agentic Intelligence at Trillion-Parameter Scale (arXiv:2606.15079, 2026; Ling Team, Inclusion AI; routed lead)
+
+- **Takeaway:** The IcePop lineage's full family report: Ling-2.6 (instant)
+  and Ring-2.6 (thinking/agentic) "scale from 104B to 1T parameters, with
+  three open-sourced model weights: Ling-2.6-flash, Ling-2.6-1T, and
+  Ring-2.6-1T," produced by "architectural migration pre-training and
+  large-scale post-training" of the Ling-2.0 base rather than training from
+  scratch — a hybrid linear-attention retrofit (Lightning Attention + MLA
+  at 7:1) plus a token-efficiency post-training stack (Evolutionary
+  Chain-of-Thought, Linguistic Unit Policy Optimization, bidirectional
+  preference alignment, shortest-correct-response distillation) that
+  delivers "approximately 4x higher token efficiency on reasoning
+  workloads than the 2.0 generation." For agentic capability, "we propose
+  KPop, a reinforcement learning framework designed to support stable
+  training of Ring-2.6-1T on large-scale environment-grounded data,"
+  improving efficiency "through asynchronous scheduling across coding,
+  search, tool use, and workflow execution." "Ring-2.6-1T achieves 87.60 on
+  PinchBench, 63.82 on ClawEval, and strong results on GAIA-2 Search and
+  τ²-Bench Telecom."
+- **Full text (read this pass):** KPop (§3.2.3) is the named successor to
+  IcePop: "a uniform constant-ratio constraint implicitly assumes
+  disproportional mismatch across tokens, which fails to reflect the
+  heterogeneous training-inference discrepancy induced by different token
+  probabilities," so KPop "replaces the uniform fixed-ratio constraint in
+  IcePop with binary KL divergence" — a symmetric two-direction binary-KL
+  mask (sampled token vs everything else) under a single hyperparameter φ;
+  on the lightweight coding agent it lifts SWE-bench Verified 70.8% →
+  76.28% with a steady reward curve ("all reported evaluation results are
+  averaged over three independent runs"). The agentic recipe is
+  environment-first end to end: tool-use data from "over 500 real-world
+  MCP environments encompassing more than 3,000 distinct tools," ~300K
+  mined PR-Issue pairs, and ~220,000 Docker images auto-built by an
+  LLM+MCP pipeline whose tools are rule-gated (builds only via
+  'build_image' from a clean repository snapshot; 'verify_task_completion'
+  enforces Fail2Pass verification); mobile-app search tasks are "synthetic
+  personal digital universes with stateful applications... with introduced
+  near-miss entities and numeric fields," synthesized "target-first:
+  executable operation chains are paired with deterministic answers, then
+  rewritten into natural requests." Agentic RL runs from a cold-start
+  model in sandbox environments (AEnvironment, open-sourced) with a
+  three-tool agent (execute_bash, search_replace, task_done) and "maximum
+  conversation length... 200 turns during training and 500 turns during
+  evaluation"; adaptive thinking carries mode-dependent length penalties
+  (high mode "moderate length penalties"; xhigh "minimal length
+  penalties"). Post-training is SFT-family: expert-driven SFT for
+  Ling-2.6; for Ring-2.6, specialist training, then specialist
+  distillation, then adaptive thinking ("contains both SFT and RL
+  stages"). The KPop methods paper (Guo et al., 2026) is already
+  compact-registered in
+  [agentic-rl-methods.md](agentic-rl-methods.md); this entry registers the
+  lineage/recipe half. The report cites the family's prior reports —
+  Ling-2.0 (arXiv:2510.22115) and Ring-flash-linear-2.0 (arXiv:2510.19338)
+  — both previously unregistered here.
+- **Applies to us?** Medium-high (lineage record + optimizer knobs +
+  environment recipe; routed by the 2026-12-29 midday architectures
+  pass). (a) A sixth lineage enters the register: this note tracked the
+  family only through Ring-1T's IcePop (the GLM-5 ratio filter's origin);
+  the 2.6 report is its full recipe, and KPop is the cap-the-ratio
+  family's first production successor with the mechanism the thread
+  predicted — probability-adaptive masking that widens tolerance at low
+  token probability and tightens it at high, the same direction as ENTR's
+  low-entropy theory for our 0.31-entropy regime, and a named arm beside
+  clip / CISPO-IcePop-style filtering / DPPO divergence in the
+  specifiable-but-unrun optimizer diff. (b) The environment-first
+  synthesis gains a fifth primary-source anchor (after GLM-5.3, K3.1 Pro,
+  DeepSeek's data-pipeline statement, Beam's no-plateau scaling), and the
+  construction mechanics are transplantable: target-first task synthesis
+  with near-miss entities is our dataset-gen authoring order (executable
+  chains → deterministic answers → natural requests), and the rule-gated
+  LLM+MCP image pipeline is a copyable verifier-hygiene pattern (the
+  builder LLM is constrained to validated tools, mirroring our
+  oracle/no-op checks). (c) The mode-dependent length penalties join
+  DeepSeek-V4.1-Flash's effort-conditioned penalty as the second tracked
+  conditional length-shaping datapoint (#E077's design space). Caveats:
+  104B-1T scale; SFT-first with specialist distillation
+  (constraint-illegal as a recipe); pretraining-side architecture detail;
+  no AutomationBench-family eval (read the ClawEval score against the
+  registered Claw-Eval grader audit in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md));
+  vendor-self-reported numbers. Routing: the LPO credit-assignment half is
+  agentic-rl-methods territory (flagged for the next RL pass); the
+  token-efficiency stack (Evo-CoT, bidirectional preference alignment,
+  shortest-correct-response distillation) is distillation/reasoning
+  territory; the digital-universe and Docker-image environment half is
+  synthetic-data territory.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1668,6 +1754,21 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   joint-vs-expert RL finding (arXiv:2612.36734), now with an
   eval-robustness mechanism attached.
 
+- **(2026-12-29 evening pass) The IcePop lineage becomes a full tracked
+  family, and the optimizer-knob thread gets its production successor.**
+  Ling and Ring 2.6 (arXiv:2606.15079, routed) puts the Ring-1T team's
+  recipe in print at 104B-1T: KPop "replaces the uniform fixed-ratio
+  constraint in IcePop with binary KL divergence" — probability-adaptive
+  masking in the direction ENTR's low-entropy theory prescribes for exactly
+  our 0.31-entropy regime — with a steady reward curve lifting SWE-bench
+  Verified 70.8% → 76.28% on the lightweight coding agent. The agentic
+  recipe is environment-first end to end (500+ MCP environments / 3,000+
+  tools, ~300K PR-Issue pairs, ~220K auto-built Docker images, target-first
+  digital universes with near-miss entities) — the environment-first
+  synthesis's fifth primary-source anchor. Post-training is SFT-family
+  with specialist distillation, so the fully-RL 4B family and the LoRA
+  replication curve are unchanged.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1743,6 +1844,9 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; the newest matches are Dec-28
   third-party papers) — still all third-party uses of the models. Watch
   stays at minimal.
+  **Still absent as of 2026-12-29 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,082 hits, newest Dec-28) — still
+  all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1797,6 +1901,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   training will be released soon." verbatim; the arXiv query ("Cascade-3"
   AND "Nemotron") still returns zero entries. The watch re-dates.
   **Re-checked (2026-12-29 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon." verbatim; the arXiv query ("Cascade-3"
+  AND "Nemotron") still returns zero entries. The watch re-dates.
+  **Re-checked (2026-12-29 evening pass; official page):** still pending —
   "A technical report with full details on our data curation and model
   training will be released soon." verbatim; the arXiv query ("Cascade-3"
   AND "Nemotron") still returns zero entries. The watch re-dates.
@@ -1995,6 +2103,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   grep-verified) and full-parameter (FSDP; no LoRA mention), so the
   fully-RL family still numbers six and the curve still has exactly one
   LoRA point (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
+  **Re-checked (2026-12-29 evening pass):** the no-SFT phrase query's
+  newest hit is ZeroVLN (arXiv:2611.26414 — zero navigation-domain SFT of
+  an unnamed VLM brain with closed-loop agentic RL; off-lens robotics/VLN,
+  judged out); no new fully-RL small-model recipes surfaced, so the family
+  still numbers six and the curve still has exactly one LoRA point
+  (rank-32, 12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -2182,4 +2296,28 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   registered INTELLECT-4 and previously judged-out Nex N3-266B-Base /
   speech reports, and the lineage sweep returns third-party matches only.
   No new fully-RL small-model recipes; the DPPO-vs-GRPO local run and the
+  LoRA replication point stay the family's missing local pieces.
+
+- **The 2026-12-29 evening pass: both re-checks null; the routed Ling and
+  Ring 2.6 lead registered.** Both standing re-checks null (Qwen3.5 text
+  TR absent — the arXiv "Qwen3.5" sweep's newest hits are still Dec-28
+  third-party papers; Cascade-3's own TR still pending on the official
+  page, sentence verbatim, the arXiv query zero). The routed lead
+  (arXiv:2606.15079, flagged by the 2026-12-29 midday architectures pass
+  as unregistered frontier-recipes territory) is fetched,
+  full-text-verified, and registered as a full entry — the IcePop
+  lineage's family report with the KPop binary-KL optimizer and the 500+
+  MCP environment corpus; SFT-family, so the fully-RL family is unchanged
+  at six. Three honest sweeps (a "Qwen3.5-4B" + RL newest-first query, a
+  cs.CL technical-report listing, a no-SFT phrase query; the web-search
+  backend rate-limited again, so the sweeps ran on the arXiv API plus a
+  web index) surfaced nothing further registerable. Judged-out
+  surfacings: CodeWM-RL (arXiv:2612.44518 — Qwen3.5-4B executable
+  world-model writing from verifier feedback; synthetic-data territory),
+  SumPO (arXiv:2612.43805 — sentence-level Shapley advantage
+  redistribution for summarization at our exact base; methods territory),
+  ZeroVLN (arXiv:2611.26414 — off-lens), and LLMs Exposed
+  (arXiv:2611.20003 — a 64-release-report novelty/reproducibility audit;
+  benchmarks-note territory, flagged for the next methodology pass). No
+  new fully-RL small-model recipes; the DPPO-vs-GRPO local run and the
   LoRA replication point stay the family's missing local pieces.
