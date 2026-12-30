@@ -498,6 +498,105 @@ seed: private loop literature note
   choice, not allocation inside GRPO over a 25-turn partial-credit episode —
   that question stays ours.
 
+### Concise-9B: Removing the Slack from a Reasoning Model's Thinking (arXiv:2611.02278, 2026) (new, 2026-12-29 evening)
+
+- **Takeaway:** "Reasoning models answer better when they think longer, but a
+  thinking trace keeps going well after its answer has formed." The slack is
+  measured with a forced-answer probe (forcing each trace "to answer every
+  2,048 thinking tokens"): "54-64% of Qwen3.5-9B's thinking tokens come after
+  the point from which every forced answer equals the final one." Removal is
+  concise self-training — "two rounds of on-policy rejection-sampling
+  fine-tuning that keep the shortest correct samples, plus a small share of
+  answer-synthesis targets" — after which the model "generates 0.66x the tokens
+  of Qwen3.5-9B at a 32K thinking budget, with accuracy equivalent within +/-1
+  point (-0.20 [-0.77, +0.36] points)," and "86% [83, 90] of the thinking
+  tokens it saves come after the answer has formed." Hindsight-free stopping
+  is priced against it: "stopping when three consecutive forced answers agree
+  costs the base model 2.4-9.2 points." Limits: "with traces continued to 80K
+  tokens, Concise-9B solves 25 fewer of 1,276 hard problems (-25 [-49, -1]),
+  mostly in competition mathematics"; "results on Qwen3.5-4B, on which the
+  recipe was developed, and a replication on Olmo-3-7B-Think suggest that the
+  saving depends on how verbose the base model is." The probe also yields "a
+  cheap commit signal for adaptive sampling that matched two-sample escalation
+  within +/-1 point at 0.67x its tokens in a pre-registered test."
+- **Applies to us?** Yes — the budget cluster's slack arithmetic, on our base
+  family. (a) The forced-answer settling probe is the third free readout beside
+  SkipStop's answer-settling criterion and PAP-ACE's action-probe agreement:
+  run on our own capped traces it prices how much of the 8192-token per-turn
+  budget is post-answer slack, with a published base-family prior (54-64% on
+  the 9B). (b) The method is on-policy RFT — SFT-family, constraint-banned as
+  a recipe — but its selection criterion (keep the shortest correct samples)
+  is the published, measured instance of the shortest-correct-response
+  criterion the routed Ling/Ring 2.6 stack also builds on (entry below):
+  −34% tokens at ±1 point on our model family. (c) The naive-stopping cost
+  (2.4-9.2 points) is the sharpest published caution for any stop-rule lever —
+  agreement-based stopping is not free — and the 80K tail loss (−25 of 1,276
+  hard problems) pre-registers compression's deepest-budget cost, the mirror
+  of budget internalization (2611.26172). (d) The commit signal is a
+  zero-training adaptive-sampling dial if eval budgets ever vary. Caveats:
+  single author; 9B primary with the 4B recipe-development results unquantified
+  in the abstract (flagged); competition math/science, not tool agents; 32K
+  trace budgets, not per-turn caps.
+
+### Ling and Ring 2.6: The Token-Efficiency Post-Training Stack — Evolutionary CoT, Bidirectional Preference Alignment, Shortest-Correct-Response Distillation (arXiv:2606.15079, 2026; Ling Team, Inclusion AI) (new, 2026-12-29 evening — routed lead from the 2026-12-29 evening frontier-recipes pass; lineage/recipe half and KPop in glm-qwen-recipes.md)
+
+- **Takeaway:** The 2.6 family's reasoning-token efficiency stack, from the
+  report body (§3.1): post-training optimizes "capability per output token,"
+  and the components "deliver approximately 4x higher token efficiency on
+  reasoning workloads than the 2.0 generation." Data side: expert-model
+  responses with "strictly retaining the shortest accurate candidate," plus an
+  LLM judge pruning "over-reflective" patterns ("redundant secondary
+  reflection occurs after the correct answer has been found") — "this
+  data-level intervention reduces the average output length by 200 to 300
+  tokens." RL side (the Evo-CoT framework from Ling-2.0): a composite reward
+  of accuracy (+1/0), a formatting penalty (−0.5 for emitting explicit
+  reasoning markers, enforcing instant-response format), a dynamic length
+  penalty that "allows for elaborate reasoning on hard tasks while strictly
+  curtailing length on easy tasks" — p(l) = 0.5 − (l − ℓ_min)/(ℓ_max − ℓ_min),
+  where "ℓ_min and ℓ_max represent the shortest and longest lengths among all
+  samples for a given query," sign-gated so the length term can pay only
+  correct responses (p(l) if R_acc = 1; min(p(l), 0) if R_acc = 0) — and a
+  semantic redundancy penalty: "we segment the model's cognitive process and
+  deploy an LLM judge to evaluate the semantic redundancy of each segment,"
+  with segments "identified as logically circular or redundant" becoming an
+  additional penalty, because "relying solely on token length is insufficient
+  to control repetitive internal reflection." The stack closes with
+  bidirectional preference alignment: a single reward model integrating
+  "positive incentives and negative penalties" for "a significantly higher
+  signal-to-noise ratio" of preference gradients, with a focus reward
+  preventing length-hacking "by monitoring on-policy saturation levels across
+  different rubric dimensions" and dynamically shifting "training weights away
+  from saturated metrics toward dimensions requiring improvement."
+- **Applies to us?** Medium — the budget cluster's frontier-deployed
+  reward-shape family and selection-criterion anchor, none of it legal or
+  tested under our constraint. (a) The dynamic length penalty is the published
+  form nearest #E077's failing-only condition: the length term is sign-gated
+  on correctness (it can only reward correct rollouts; incorrect ones receive
+  min(p(l), 0)) and scale-normalized within the group's own sampled lengths,
+  so difficulty-conditioning emerges from the group's length spread rather
+  than a preset cap — the same within-group normalization GRPO's advantage
+  baseline already uses. It composes with the registered outcome-conditioned
+  rule (penalize-length-only-on-correct works; penalize-every-answer collapses,
+  arXiv:2612.23441 in reward-design.md) and inherits that entry's
+  collapse-signature and solve-rate-gate pre-registrations. (b) The
+  shortest-correct-response criterion is the data-side twin of Concise-9B's
+  measured recipe (entry above); as deployed here it is expert-SFT plus
+  LLM-judge pruning — banned under FULLY-RL — but it names the criterion any
+  constraint-legal budget arm approximates: pay for the shortest correct
+  trace, prune reflection that outlives the answer. (c) The semantic
+  redundancy penalty's motivation is constraint-relevant even where its
+  mechanism is not: token-length shaping alone cannot control repetitive
+  reflection, so a budget arm needs a redundancy-sensitive channel our
+  per-assertion partial credit could carry; its LLM-judge implementation is
+  outside the verifiable-reward family. (d) The bidirectional focus reward's
+  saturation-monitoring weight-shifting is reward-design territory (flagged
+  for that pass). Caveats: 104B-1T scale; SFT-first with specialist
+  distillation (constraint-banned as a recipe); the 4x claim is
+  vendor-self-reported with no per-component ablation in the sections read;
+  the mode-dependent adaptive-thinking length penalties (high "moderate,"
+  xhigh "minimal") are already registered in glm-qwen-recipes.md; single-turn
+  reasoning workloads, no per-turn caps, no tool-agent setting.
+
 ## Synthesis for the project
 
 - **Thinking length is an RL output, not just a constraint.** R1 shows pure RL elicits thinking tokens; L1/LCPO shows their budget can be a *learned, prompt-controllable* property under the same GRPO family. Our 8192-token per-turn cap should therefore be treated as something to train *toward* (length-aware reward terms, deliberate allocation across 25 turns) rather than a wall that silently truncates mid-thought. s1 adds the corollary: truncation is not neutral — graceful forced stops (double-check then answer) beat abrupt ones, and that behavior can be shaped in training rollouts.
@@ -548,6 +647,22 @@ seed: private loop literature note
   any adoption. Neither trains allocation inside GRPO under partial credit
   at 4B; the per-turn-cap-inside-RL open stands.
 
+- **(Evening pass 2026-12-29) The budget cluster gained its slack arithmetic
+  and its frontier reward-shape family — measurement legal, recipes not.**
+  Concise-9B (2611.02278 above) prices the post-answer slack the cluster's
+  instruments measure (54-64% of thinking tokens on our base family's 9B) and
+  the shortest-correct-selection criterion (−34% tokens at ±1 point), while
+  its RFT core stays constraint-banned; its naive-stopping cost (2.4-9.2
+  points) and 80K tail loss (−25 of 1,276 hard problems) pre-register the
+  failure modes of any stop-rule or compression arm. The routed Ling/Ring 2.6
+  stack (2606.15079 above) deploys the same criterion at frontier scale with
+  the reward-side complement — a sign-gated, within-group-normalized dynamic
+  length penalty (the nearest published relative of #E077's failing-only
+  condition) and a redundancy channel whose motivating claim (length
+  penalties alone cannot control repetitive reflection) any budget arm must
+  answer. Neither is tested under multi-turn partial credit at small scale;
+  the per-turn-cap-inside-RL open stands.
+
 ## Open questions / gaps
 
 - **Entropy-collapse intervention lineage:** The Entropy Mechanism of RL for Reasoning Language Models ([arXiv:2505.22617](https://arxiv.org/abs/2505.22617), 2025) — the predecessor to the entropy entry above — establishes the empirical law R = -a·e^H + b (performance is bought with entropy, ceiling predictable at H=0) and proposes Clip-Cov/KL-Cov (clip or KL-penalize high-covariance tokens). Worth ingesting in full before choosing between it and Positive-Advantage Reweighting. *(Evening pass: the intervention decision set is now ingested above — STEER 2510.10150, STARE 2606.19236, and the entropy-spike diagnosis 2611.36306; the Clip-Cov/KL-Cov full text remains unfetched.)* *(Morning pass 2026-12-25: the abstract was re-verified this pass; the paper is already a full entry in agentic-rl-methods.md and reward-design.md, so this note keeps the pointer — only the full text remains unread.)*
@@ -558,7 +673,7 @@ seed: private loop literature note
 - **Budget compression at inference:** Token-Budget-Aware LLM Reasoning (TALE, [arXiv:2412.18547](https://arxiv.org/abs/2412.18547), 2024) — token-budget instructions cut CoT from 258 to 86 output tokens in their example (abstract not fetched — verified via search snippet only). Field map: Reasoning on a Budget survey ([arXiv:2507.02076](https://arxiv.org/abs/2507.02076), 2025); RL for budget forcing ([arXiv:2510.21398](https://arxiv.org/abs/2510.21398), 2025); Thinker: Learning to Think Fast and Slow ([arXiv:2505.21097](https://arxiv.org/abs/2505.21097), 2025). *(Morning pass 2026-12-25: TALE's abstract fetched and verified — budget-in-prompt compresses reasoning "with only a slight performance reduction," and "the choice of token budget plays a crucial role"; inference-side only, kept as a pointer.)* *(2026-12-26 pass: TALE-style budget-in-prompt now has a placebo-controlled agent-scale counterpoint — 2611.21614, full entry above: disclosing an enforced budget never helped, and an unrelated sentence moved resolution +7.2 pp, the salience confound any budget-prompt claim must clear.)*
 - **Follow-ups carried from the seed's chase list, not yet fetched:** Kimi k1.5 (long2short CoT compression under RL); the primary K2.5 / Composer 2 / Context-1 technical reports (currently known only via the secondary synthesis above); Shao et al. 2024 (DeepSeekMath, GRPO); Lightman et al. 2023 (process supervision); Silver & Sutton, "The Era of Experience."
 - **Not yet retrievable:** the Thinking Machines posts "Building Agents with Reinforcement Learning," "Deep Dive into Thinking Modes," and "Observing Reasoning in Gaussians," plus the body of Anthropic's "On the Biology of a Large Language Model" (page renders empty) were not retrievable as of the seed cycle (2026-12-23) — re-check for republication before citing anything about them.
-- **Structural gap in the literature:** no ingested paper studies thinking-token budgets in *multi-turn tool agents*; all budget/truncation work is math or MCQA. Our setting — deliberation per turn, 25 turns, tool calls that truncate mid-call — appears unstudied; the nearest evidence is Kimi K2's admitted truncation failure mode and the overthinking paper's SWE-agent analysis. **Partially answered (2026-12-24 evening pass):** TAB (2604.05164, full entry above) formulates and trains multi-turn budget allocation and transfers it zero-shot to tool-use workflows; T2PO ([arXiv:2605.02178](https://arxiv.org/abs/2605.02178), ICML 2026 spotlight) couples token-level thinking interventions with turn-level resampling in multi-turn agentic RL, but its exploration-control framing routes it to the agentic-rl-methods pass (registered here as a pointer only). Still unstudied: per-turn caps *inside* RL training of 25-turn tool agents under partial-credit rewards. *(Morning pass 2026-12-25: the when-to-think trio — AdaptThink, AutoThink, and 2608.20256, full entries above — supplies the mode-choice machinery at 1.5B single-turn math, and 2612.06002 measures trace reliability, not budgets, in multi-turn agents; the per-turn-cap-inside-RL question stays open and stays ours.)* *(Midday pass 2026-12-25: re-searched per-turn thinking allocation — dated null: still no paper trains when-to-think allocation across a 25-turn tool episode under partial credit. Nearest new evidence: DeepTool (arXiv:2605.29568, full entry above) trains deliberation at each turn of a tool loop under GRPO at 7B, scaling thinking uniformly rather than allocating it; and coverage-vs-targeting credit assignment (arXiv:2609.02417, lora-peft-for-rl.md) warns that any per-turn thinking-credit scheme must beat the uniform-spreading default and clear the matched-concentration shuffled control.)* *(Evening pass 2026-12-25: partially answered — RACE (arXiv:2610.12061, full entry above; v2 2026-12-21) trains the per-turn reason-vs-act decision inside agentic RL via a teacher-free self-likelihood signal, at 9B on success-graded benchmarks including AppWorld. Still open and ours: 25-turn horizons, partial-credit rewards, fully-RL cold start (their pipeline SFT-initializes), 4B scale, and budget-size allocation as opposed to binary reason/act.)* *(Morning pass 2026-12-26: re-searched — still no RL trainer for per-turn budgets in 25-turn tool agents; the two new entries are inference/enforcement-side (forced-extension null 2612.02436, disclosure placebo 2611.21614), so the per-turn-cap-inside-RL gap stays ours.)* *(Midday pass 2026-12-26: re-searched thinking-token and multi-turn budget training — dated null; no RL trainer for per-turn budgets in tool agents surfaced beyond RACE. One in-cluster lead verified and left as a one-liner below: RITE (arXiv:2510.11184), pure-RL interleaved thinking that scales uniformly rather than allocating; the per-turn-cap-inside-RL gap stays ours.)* *(Night pass 2026-12-26: re-searched thinking-token and multi-turn budget training — dated null; no RL trainer for per-turn budgets in tool agents surfaced beyond the registered cluster (RACE, TAB, DeepTool, RITE pointer). The pass's searches were concentrated on the #E084 adapter-averaging axis (four new entries in lora-peft-for-rl.md); the per-turn-cap-inside-RL gap stays ours.)* *(Early-morning pass 2026-12-27: re-searched thinking-token and when-to-think training — dated null; the queries surfaced only RACE (already a full entry above), and no RL trainer for per-turn budgets in 25-turn tool agents under partial credit appeared. The per-turn-cap-inside-RL gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Midday pass 2026-12-27: re-searched thinking-token and when-to-think training — dated null; no RL trainer for per-turn budgets in 25-turn tool agents under partial credit surfaced. One agent-scale truncation datapoint verified and left as a one-liner below (DeepWork, arXiv:2612.08483 — a frozen-model thinking-cap raise removing 95/100 truncation failures): eval-side, not training.)* *(Evening pass 2026-12-27: re-searched — the gap tightens but stays ours: AdaptR1 (arXiv:2605.31062, full entry above) trains fully-RL per-step thinking-budget allocation in multi-hop retrieval QA, and SkipStop (arXiv:2612.25461, full entry above) learns whether/how-long via frozen-self self-distillation with multi-turn code and tool use in its eval suite — neither trains per-turn budgets inside a 25-turn partial-credit tool agent at 4B/LoRA, and SkipStop's trainer needs the distillation ruling.)* *(Morning pass 2026-12-28: re-searched thinking × RL × multi-turn via the arXiv API — dated null; the newest hit is SkipStop (already a full entry above) and the rest are robotics, voice-agent, tutoring, and advertising applications off this lens. No RL trainer for per-turn budgets in 25-turn tool agents under partial credit surfaced; the per-turn-cap-inside-RL gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Midday pass 2026-12-28: re-searched thinking × multi-turn × agent × RL via the arXiv API — dated null again; the sweep returns only registered items (T2PO, arXiv:2605.02178, already a pointer here) and off-lens systems papers — a robot-use recipe with zero-CoT deployment (arXiv:2612.22941), a dual-system voice agent delegating to a slow-thinking backend (arXiv:2609.34247), and a game agent whose sparse-thinking tuning is SFT-side (arXiv:2611.18397) — none trains per-turn thinking budgets inside a 25-turn partial-credit tool agent. The gap and the RACE residues stay ours.)* *(Evening pass 2026-12-28: re-searched via the arXiv API (tool agents × GRPO; temporal reasoning × GRPO) — dated null again; the sweeps surface credit-assignment and process-reward papers for user-interaction and multimodal tool agents (FACA arXiv:2608.17499, TACO arXiv:2606.30251 — the agentic-RL note's axis) and nothing on thinking budgets. No RL trainer for per-turn budgets in 25-turn partial-credit tool agents surfaced; the gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Early-morning pass 2026-12-29: re-searched thinking tokens × RL via the arXiv API — dated null again; the sweep returns only registered items (SkipStop 2612.25461, AdaptR1 2605.31062, the effort-tier study 2611.32131, and the hidden-curricula response-demand study 2612.09666 in curriculum-and-staged-rl.md) plus off-lens applications (compressed-Mentalese reasoning 2511.22891, soft-thinking GRPO 2511.06411, recommendation, speech, tutoring). No RL trainer for per-turn budgets in 25-turn partial-credit tool agents surfaced; the gap and the RACE residues stay ours.)*
+- **Structural gap in the literature:** no ingested paper studies thinking-token budgets in *multi-turn tool agents*; all budget/truncation work is math or MCQA. Our setting — deliberation per turn, 25 turns, tool calls that truncate mid-call — appears unstudied; the nearest evidence is Kimi K2's admitted truncation failure mode and the overthinking paper's SWE-agent analysis. **Partially answered (2026-12-24 evening pass):** TAB (2604.05164, full entry above) formulates and trains multi-turn budget allocation and transfers it zero-shot to tool-use workflows; T2PO ([arXiv:2605.02178](https://arxiv.org/abs/2605.02178), ICML 2026 spotlight) couples token-level thinking interventions with turn-level resampling in multi-turn agentic RL, but its exploration-control framing routes it to the agentic-rl-methods pass (registered here as a pointer only). Still unstudied: per-turn caps *inside* RL training of 25-turn tool agents under partial-credit rewards. *(Morning pass 2026-12-25: the when-to-think trio — AdaptThink, AutoThink, and 2608.20256, full entries above — supplies the mode-choice machinery at 1.5B single-turn math, and 2612.06002 measures trace reliability, not budgets, in multi-turn agents; the per-turn-cap-inside-RL question stays open and stays ours.)* *(Midday pass 2026-12-25: re-searched per-turn thinking allocation — dated null: still no paper trains when-to-think allocation across a 25-turn tool episode under partial credit. Nearest new evidence: DeepTool (arXiv:2605.29568, full entry above) trains deliberation at each turn of a tool loop under GRPO at 7B, scaling thinking uniformly rather than allocating it; and coverage-vs-targeting credit assignment (arXiv:2609.02417, lora-peft-for-rl.md) warns that any per-turn thinking-credit scheme must beat the uniform-spreading default and clear the matched-concentration shuffled control.)* *(Evening pass 2026-12-25: partially answered — RACE (arXiv:2610.12061, full entry above; v2 2026-12-21) trains the per-turn reason-vs-act decision inside agentic RL via a teacher-free self-likelihood signal, at 9B on success-graded benchmarks including AppWorld. Still open and ours: 25-turn horizons, partial-credit rewards, fully-RL cold start (their pipeline SFT-initializes), 4B scale, and budget-size allocation as opposed to binary reason/act.)* *(Morning pass 2026-12-26: re-searched — still no RL trainer for per-turn budgets in 25-turn tool agents; the two new entries are inference/enforcement-side (forced-extension null 2612.02436, disclosure placebo 2611.21614), so the per-turn-cap-inside-RL gap stays ours.)* *(Midday pass 2026-12-26: re-searched thinking-token and multi-turn budget training — dated null; no RL trainer for per-turn budgets in tool agents surfaced beyond RACE. One in-cluster lead verified and left as a one-liner below: RITE (arXiv:2510.11184), pure-RL interleaved thinking that scales uniformly rather than allocating; the per-turn-cap-inside-RL gap stays ours.)* *(Night pass 2026-12-26: re-searched thinking-token and multi-turn budget training — dated null; no RL trainer for per-turn budgets in tool agents surfaced beyond the registered cluster (RACE, TAB, DeepTool, RITE pointer). The pass's searches were concentrated on the #E084 adapter-averaging axis (four new entries in lora-peft-for-rl.md); the per-turn-cap-inside-RL gap stays ours.)* *(Early-morning pass 2026-12-27: re-searched thinking-token and when-to-think training — dated null; the queries surfaced only RACE (already a full entry above), and no RL trainer for per-turn budgets in 25-turn tool agents under partial credit appeared. The per-turn-cap-inside-RL gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Midday pass 2026-12-27: re-searched thinking-token and when-to-think training — dated null; no RL trainer for per-turn budgets in 25-turn tool agents under partial credit surfaced. One agent-scale truncation datapoint verified and left as a one-liner below (DeepWork, arXiv:2612.08483 — a frozen-model thinking-cap raise removing 95/100 truncation failures): eval-side, not training.)* *(Evening pass 2026-12-27: re-searched — the gap tightens but stays ours: AdaptR1 (arXiv:2605.31062, full entry above) trains fully-RL per-step thinking-budget allocation in multi-hop retrieval QA, and SkipStop (arXiv:2612.25461, full entry above) learns whether/how-long via frozen-self self-distillation with multi-turn code and tool use in its eval suite — neither trains per-turn budgets inside a 25-turn partial-credit tool agent at 4B/LoRA, and SkipStop's trainer needs the distillation ruling.)* *(Morning pass 2026-12-28: re-searched thinking × RL × multi-turn via the arXiv API — dated null; the newest hit is SkipStop (already a full entry above) and the rest are robotics, voice-agent, tutoring, and advertising applications off this lens. No RL trainer for per-turn budgets in 25-turn tool agents under partial credit surfaced; the per-turn-cap-inside-RL gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Midday pass 2026-12-28: re-searched thinking × multi-turn × agent × RL via the arXiv API — dated null again; the sweep returns only registered items (T2PO, arXiv:2605.02178, already a pointer here) and off-lens systems papers — a robot-use recipe with zero-CoT deployment (arXiv:2612.22941), a dual-system voice agent delegating to a slow-thinking backend (arXiv:2609.34247), and a game agent whose sparse-thinking tuning is SFT-side (arXiv:2611.18397) — none trains per-turn thinking budgets inside a 25-turn partial-credit tool agent. The gap and the RACE residues stay ours.)* *(Evening pass 2026-12-28: re-searched via the arXiv API (tool agents × GRPO; temporal reasoning × GRPO) — dated null again; the sweeps surface credit-assignment and process-reward papers for user-interaction and multimodal tool agents (FACA arXiv:2608.17499, TACO arXiv:2606.30251 — the agentic-RL note's axis) and nothing on thinking budgets. No RL trainer for per-turn budgets in 25-turn partial-credit tool agents surfaced; the gap and the RACE residues (fully-RL cold start, 4B scale, partial-credit rewards, budget-size allocation) stay ours.)* *(Early-morning pass 2026-12-29: re-searched thinking tokens × RL via the arXiv API — dated null again; the sweep returns only registered items (SkipStop 2612.25461, AdaptR1 2605.31062, the effort-tier study 2611.32131, and the hidden-curricula response-demand study 2612.09666 in curriculum-and-staged-rl.md) plus off-lens applications (compressed-Mentalese reasoning 2511.22891, soft-thinking GRPO 2511.06411, recommendation, speech, tutoring). No RL trainer for per-turn budgets in 25-turn partial-credit tool agents surfaced; the gap and the RACE residues stay ours.)* *(Evening pass 2026-12-29: re-searched thinking tokens × cs.CL via the arXiv API — dated null again on the trainer axis; no RL trainer for per-turn budgets in 25-turn partial-credit tool agents surfaced. The sweep's registerable yield went to the budget cluster's measurement side: Concise-9B (2611.02278, full entry above — the slack arithmetic on our base family), the routed Ling/Ring 2.6 token-efficiency stack (2606.15079, full entry above), and the looped-compute and routing one-liners below. The gap and the RACE residues stay ours.)*
 - **Evening-pass leftovers (2026-12-24):** Scaling Reasoning Tokens via RL and Parallel Thinking ([arXiv:2604.01302](https://arxiv.org/abs/2604.01302); abstract fetched) reports an approximately log-linear accuracy-vs-reasoning-tokens law across RL checkpoints, with verification-RL warmup raising the intercept and randomized clipping steepening the trend — 36B competitive programming, scale/domain mismatch, so not ingested as a full entry. Surfaced but not fetched: Learning When to Think ([arXiv:2608.20256](https://arxiv.org/abs/2608.20256)), DUET token-budget allocation for RLVR ([arXiv:2605.08441](https://arxiv.org/abs/2605.08441)), Thinking Fast When You Have No Time ([arXiv:2612.29871](https://arxiv.org/abs/2612.29871)). *(Morning pass 2026-12-25: 2608.20256 fetched and promoted to a full entry above; DUET 2605.08441 and 2612.29871 remain unfetched leads.)*
 - **Midday-pass leftovers (2026-12-26):** RITE — Reinforcement Learning for Tool-Integrated Interleaved Thinking towards Cross-Domain Generalization ([arXiv:2510.11184](https://arxiv.org/abs/2510.11184); abstract fetched; v2 2026-01-07) — enforces a continuous "Plan-Action-Reflection" cycle grounding reasoning in intermediate tool outputs, trained "solely via reinforcement learning (RL) on mathematical problem-solving tasks" with Dr. GRPO ("token-level loss aggregation with importance sampling to mitigate reward sparsity and high-variance credit assignment"), a dual-component reward, and "dynamic curriculum via online rollout filtering," achieving SOTA cross-domain with high token efficiency. Left out as a full entry: it scales interleaved thinking uniformly like DeepTool (2605.29568) rather than allocating budgets across turns, so the per-turn-cap open above is untouched; the token-aggregation credit piece routes to the agentic-rl-methods pass and the rollout-filtering curriculum to the curriculum pass; model sizes unstated in the abstract (flagged); math-TIR domain.
 
@@ -614,3 +729,31 @@ seed: private loop literature note
   steps" is an eval-infrastructure confound instance for the benchmarks
   note, not budget training. Already registered and not re-added: SkipStop
   (2612.25461, v2) and the effort-tier study (2611.32131, v4).
+
+- **Evening-pass leftovers (2026-12-29):** Post-Training Loops Do Work in
+  Hybrid LLMs ([arXiv:2612.36244](https://arxiv.org/abs/2612.36244); abstract
+  fetched; near-duplicate [arXiv:2612.35102](https://arxiv.org/abs/2612.35102)
+  posted a day earlier with the same authors and abstract) — the budget
+  cluster's first looped-compute member: post-training a model to run its
+  middle layers twice ("we train the shared middle layers, freeze the
+  surrounding layers, and use a small gate") "beats matched single-pass models
+  by 4.8 percentage points on 9B and 4.7 on 27B" at exactly 1,024 thinking
+  tokens, and at a 65K budget cuts mean thinking tokens ~50% at higher
+  accuracy; "keeping separate recurrent states but sharing one attention cache
+  preserves 91% of the second-pass gain" — a GDN-cluster datum (the second
+  pass needs a fresh recurrent state; sharing one degrades, consistent with
+  the read-interference channel in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md)). Left as a one-liner: bases
+  unnamed in the abstract (flagged), no RL, no LoRA, math/science/code
+  domains, the loop changes the locked serving contract, and the duplicate
+  submission is a hygiene flag. DART
+  ([arXiv:2606.23181](https://arxiv.org/abs/2606.23181); abstract fetched) —
+  training-free query-level think/no-think routing by two-draft agreement
+  with entropy-predicted budgets ("reduces thinking-token use by 32-73%") —
+  judged out as subsumed: PAP-ACE already carries the agreement-signal form
+  intra-round on our model family, and the when-to-think trio the trained
+  mode-choice form. SAMPO
+  ([arXiv:2612.34791](https://arxiv.org/abs/2612.34791)) — judged out:
+  masked preference optimization (constraint-banned family), UIE domain, and
+  its 26% thinking-token cut is subsumed by the registered compression
+  cluster.

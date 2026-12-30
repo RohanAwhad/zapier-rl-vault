@@ -1652,6 +1652,22 @@ LLM post-training.
   RL training. Recurrent-layer-target rank/LR guidance, intruder dimensions
   under RL, and RL-side long-run dynamics on a shipped hybrid — the
   25-turn/712-assertion readout — all stay ours.)*
+  *(Evening pass 2026-12-29: re-searched via the arXiv API ("Gated DeltaNet"
+  phrase, newest-first) — dated null on the training-dynamics axis again;
+  the sweep's new GDN hits are off-lens application papers (a Qwen3.5-2B
+  CCTV checklist decision model, arXiv:2612.44581; a prefix-trie
+  position-bias fix for Qwen3.5 decision models that isolates the GDN state
+  per option, arXiv:2612.17970; a Qwen4-35B-A3B decision-head architecture,
+  arXiv:2612.41873) beside the already-registered serving/speculative-
+  decoding papers. One adjacent mechanism datum surfaced by the thinking-
+  token sweep and registered as a one-liner in
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md): looping hybrid
+  middle layers needs a fresh recurrent state per pass (sharing the state
+  loses the gain, arXiv:2612.36244) — consistent with the cluster's
+  read-interference channel, not training dynamics. Recurrent-layer-target
+  rank/LR guidance, intruder dimensions under RL, and RL-side long-run
+  dynamics on a shipped hybrid — the 25-turn/712-assertion readout — all
+  stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1894,3 +1910,18 @@ LLM post-training.
   GRPO rank/capability re-sweep (arXiv API) returned only registered or
   off-lens entries — dated null; the same-trainer r16-vs-DoRA ablation
   stays the cheapest decisive read.
+
+- **Evening-pass leftovers (2026-12-29):** the LoRA × GRPO newest-first
+  re-sweep (arXiv API) returned only registered, cross-registered, or
+  off-lens entries — dated null on the rank/capability axis again. The one
+  new on-lens-adjacent find, MCPO (Margin-Credit Policy Optimization,
+  [arXiv:2611.14015](https://arxiv.org/abs/2611.14015); abstract fetched —
+  top-2-margin token-credit spreading with mean-preserving advantages,
+  "MiniCPM5-2B-Base with LoRA for 200 steps," +6.55 macro avg@32 over GRPO
+  with a Qwen3-4B-Base replication improving "for all three seeds (+4.75)"),
+  is token-level credit assignment — agentic-rl-methods territory, flagged
+  for that pass. An enterprise text-to-SQL deployment report with a
+  Qwen2.5-3B LoRA SFT+GRPO stack
+  ([arXiv:2612.28376](https://arxiv.org/abs/2612.28376)) is an application
+  paper with no rank or target-module content. The same-trainer
+  r16-vs-DoRA ablation stays the cheapest decisive read.
