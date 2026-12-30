@@ -244,6 +244,22 @@ scale class. The self-distillation sweep's other on-lens hit, PREVENT
 stated there) — cross-referenced, not re-entered. The ninth pass's dated opens
 stay open.*
 
+*Midday pass 2026-12-30 (nineteenth pass on this note): two further entries
+appended below the overnight set, each marked (midday) — same verification
+standard, abstract pages fetched this pass; Agentic-OPD [2611.12799]
+additionally profiled from its full arXiv HTML (v2). Search priorities: the two
+routed leads first — Agentic-OPD [2611.12799, routed by the morning sync from
+the early-morning architectures pass: checkpoint-pool OPD mining, the OPD-3T
+design-menu fold] and FrontierSD [2611.40408, routed by the morning curriculum
+pass: error-frontier localization with hindsight-rule self-distillation at
+Qwen3-1.7B/4B] — both verified and landed; then fresh self-distillation /
+on-policy-distillation / checkpoint-pool × RL / multi-teacher sweeps (the
+web-search bridge was rate-limited (429) again; arXiv API sweeps, the same
+fallback the prior passes used). The sweeps are dated nulls: every new hit is
+already-registered, cross-registered, or off-lens (rationales in the gaps). The
+ninth pass's dated opens stay open (the reality-check full text re-fetched —
+still v1, no HTML).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -3496,6 +3512,117 @@ stay open.*
   emotional-support dialog against a user simulator, not a verifiable-reward
   tool agent; no LoRA, no partial credit; 8-page workshop paper.
 
+### Agentic-OPD: Recovering Forgotten Agent Capabilities via On-Policy Distillation for Agentic Tasks (arXiv:2611.12799, 2026) (midday)
+
+- **Takeaway (profiled from full arXiv HTML this pass; abstract page v2):**
+  "Standard practice keeps only the best-validation checkpoint and discards the
+  rest. We show that this is lossy: in GRPO training of LLM agents, the
+  best-validation checkpoint fails on problems that earlier checkpoints from the
+  same run had already solved, and the union of problems solved across
+  checkpoints far exceeds any single one" — on DeepSearch (HotpotQA,
+  Qwen2.5-3B, 500 steps, checkpoint every 5 steps), "at step 500, the final
+  checkpoint solves 2,808 tasks, while 4,553 tasks are solved by at least three
+  checkpoints, a difference of 62%," with the gap present in every domain and
+  not closing with training. The discarded checkpoints "form a teacher pool
+  obtained at no additional training cost, which on-policy distillation (OPD)
+  can mine": Agentic-OPD treats the best-validation checkpoint as the student
+  and all saved checkpoints as frozen teacher candidates, with the HCN policy
+  (Highest Coverage Next) dynamically activating the teacher with the highest
+  weighted coverage of the student's unsolved problems (priority weights decay
+  to zero once the student solves a problem, reset to base for the current
+  teacher's unsolved coverage, incremented up to a cap otherwise; ties to the
+  earlier checkpoint; consolidation stops when no candidate covers a gap) and
+  the LAD module (Locality-Aware Distillation) filtering supervision at three
+  levels — problems where the teacher's empirical success rate exceeds the
+  student's (both-zero problems excluded), only the student's failed rollouts,
+  and only student-generated positions under a top-k truncated renormalized KL,
+  with DAPO-style oversampling filling the filtered batch. Across five agentic
+  domains and 24 benchmarks it "improves over its initialization checkpoint by
+  up to 7.4 points" (DeepSearch means over GRPO: +2.8/+7.4/+2.6 at
+  Qwen2.5-3B/7B and Qwen3-4B; Qwen3-4B 47.8 → 50.4), with gains landing "after
+  GRPO training has plateaued." Two load-bearing controls: OPSD
+  (privileged-context self-distillation) "stays within one point of the base
+  model on all three backbones... and well below GRPO, suggesting that
+  privileged information for a teacher using the same model as the student is
+  insufficient for effective distillation in these agentic tasks"; and the
+  abstract's 4B-surpasses-frontier row is protocol-fit — the full text states
+  the exact-match reference scores "reflect fit to the protocol rather than
+  general capability. We include them as context and do not rank Agentic-OPD
+  against them."
+- **Applies to us?** **Direct — the OPD-3T checkpoint-pool primary, and the
+  closest published teacher-set topology to our parents.** (a) The temporal
+  capability gap is the T7 census's premise published: same-run checkpoints
+  hold complementary task coverage (62% union gap at DeepSearch step 500), the
+  pool costs nothing beyond checkpoint storage, and mining it is
+  constraint-legal under the amended ban (own RL artifacts only). (b) HCN is
+  the owner-routing rule made dynamic: the static per-family owner map is the
+  init, and HCN's weighted-coverage refresh (weight → 0 on student-solved
+  problems; η-increment on uncovered unsolved ones) is a re-routing schedule
+  computable from the paired nine-block archive without new machinery. (c) LAD
+  composes the erosion guards already stacked — the problem-level
+  teacher-better filter is MemDist's advantage-trajectory selection
+  [2612.44208] at problem granularity, the failed-rollout + student-position
+  mask is SPOD's success mask [2610.25034] beside Merge-Guided MOPD's
+  verified-response down-weighting [2612.28478], and the top-k renormalized KL
+  is MOPD's loss form [2606.30406]. (d) The both-zero exclusion names the
+  never-pass boundary: LAD touches a task only if some teacher solves it, so
+  never-pass families stay untouched by pool mining — the pre-registered
+  never-pass routing exclusion, now with a published form. (e) The OPSD-negative
+  control is a third published datapoint against the privileged-context pole in
+  agentic tasks (beside the SDPO/OPSD audit [2610.18613] and the reality check
+  [2610.19789]), pushing the D1 loss form toward parent-signal shapes
+  (Direct-OPD's shift log-ratio [2607.05394]; MOPD's PG form) over
+  privileged-context self-teachers. Caveats: full-parameter (one node, 8×A800;
+  LoRA unstated); binary/exact-match rewards; 4-50-turn horizons; the pool is
+  single-run (our T7 set spans arms of one lineage — routing across runs stays
+  first-of-kind); single paper, industry lab, no venue listed.
+
+### Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation [FrontierSD] (arXiv:2611.40408, 2026) (midday)
+
+- **Takeaway:** Long-horizon agents "often do well in the early steps but get
+  stuck later"; outcome-based GRPO "offers little feedback about where these
+  bottlenecks lie or how to overcome them," while OPD's dense feedback "does not
+  specify where teaching should begin or when a rule should stop supervising."
+  FrontierSD introduces "the error frontier: the position separating a mastered
+  prefix, which the agent executes reliably, from an unmastered suffix, where
+  progress becomes less reliable and success less likely," and turns "hindsight
+  at this position into supervision for overcoming the bottleneck": "entropy
+  recall and action-support comparison select the teaching position, where the
+  agent extracts a hindsight rule and distills rule-guided predictions in the
+  original decision context. Rule influence controls teaching strength and
+  scope, alongside full-trajectory GRPO." After "initialization with externally
+  labeled examples, the same agent generates fresh trajectories and rules for
+  successive updates, forming a recursive self-improvement loop," evaluated
+  "without guidance at test time" at Qwen3-1.7B and Qwen3-4B across four
+  environments: 4B gains over the strongest reported baselines of "4.3 and 10.8
+  percentage points on WebShop and ALFWorld seen" (ALFWorld unseen reaches
+  91.8%), and "during training, teaching generally moves to later positions and
+  guidance is triggered less often, consistent with an expanding mastered
+  prefix."
+- **Applies to us?** Yes — the localization law's dynamic form at our student's
+  family (Qwen3-1.7B/4B), with four imports. (a) The error frontier is PIVOT's
+  pivot step [2609.35303] made a moving schedule: the teaching position
+  advances as the mastered prefix expands, selected by entropy recall +
+  action-support comparison (selector mechanics beyond their names live in the
+  full text, unread this pass) — the withdrawal family [2612.30147, 2604.02268,
+  2609.37898] localized to a teaching position rather than a dose. (b) Rule
+  influence controlling teaching strength and scope alongside full-trajectory
+  GRPO is the RL-backbone allocation axis (ICSD's influence calibration
+  [2608.14945]; SAFER's budget [2612.23791]) at rule granularity, and "when a
+  rule should stop supervising" is RetireOPD's self-retirement [2609.20784]
+  per-rule. (c) The mastered-prefix/unmastered-suffix decomposition is a cheap
+  per-turn readout for the carrier neighborhood (deciding rule written early,
+  lost late — the GDN content-interference cluster [2612.28848, 2612.25687,
+  lora-peft-for-rl.md]): it splits a failed 25-turn rollout into
+  still-executable prefix vs derailment point without new rollouts. (d)
+  Constraint flags: the externally-labeled initialization is the banned pole,
+  and the hindsight-rule conditioned distillation in the original decision
+  context is OPSD's privileged-context form — the pending ruling class
+  [2601.18734]; the recursive loop (own trajectories, own rules) is self-side,
+  and the selectors + influence control transfer either way. Caveats:
+  WebShop/ALFWorld/MiniHack short horizons with binary success; no LoRA,
+  partial-credit, or 25-turn evidence; single paper, no venue listed; v2 read.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4011,6 +4138,31 @@ stay open.*
   protocol). The OPD-3T-relevant sweeps are dated nulls; PREVENT [2612.45922]
   cross-references the overnight RL pass's entry.
 
+**2026-12-30 midday pass.** The checkpoint pool is a published, measured OPD
+teacher source — and the mining mechanics are loadable into OPD-3T. Agentic-OPD
+[2611.12799] quantifies the temporal capability gap (the union of problems
+solved across one GRPO run's checkpoints far exceeds the best single one; 62%
+at DeepSearch step 500) and publishes the two pieces the T7 census instantiated
+locally: HCN's gap-keyed dynamic teacher scheduling (owner-routing with a
+refresh rule — weights decay to zero as the student solves, increment on
+uncovered unsolved problems) and LAD's three-level supervision filter
+(teacher-better problems only, failed student rollouts only, student-generated
+positions only, top-k renormalized KL). Its OPSD-negative control —
+privileged-context self-distillation within one point of base in agentic tasks
+while checkpoint-pool OPD beats GRPO — is a third published datapoint against
+the privileged-context pole in agents (beside the SDPO/OPSD audit [2610.18613]
+and the reality check [2610.19789]) and pushes D1 toward parent-signal loss
+forms (Direct-OPD's shift log-ratio [2607.05394]; MOPD's PG form [2606.30406]).
+Two boundaries matter: LAD excludes problems where student and teacher both
+score zero — the never-pass pool is untouched by pool mining unless a teacher
+solves it (the pre-registered never-pass routing exclusion, now with a
+published form); and the pool is single-run — routing across arms of one
+lineage (our T7 configuration) stays first-of-kind. FrontierSD [2611.40408]
+adds the localization law's frontier-schedule form (the error frontier advancing
+with the mastered prefix) at Qwen3-1.7B/4B. Neither is at
+LoRA/partial-credit/25-turn; every margin faces the reality-check bar
+[2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4085,8 +4237,16 @@ predicts sign-unpredictable interference [2612.40580]); (c) LoRA-r16 / GRPO /
 partial-credit / 25-turn at 4B — untouched, and the benchmark's warning is that
 multi-teacher OPD shows "sharp divergence and severe degradation on multi-turn agentic
 tasks" [2612.36522], so the paired nine-block (plus hard-band pass@k [2612.33415]) is the
-mandatory deciding readout; (d) the parent-choice rule — GMOPD's teacher-strengthening
-paradox says pick parents by complementarity, not strength [2612.32062].
+  mandatory deciding readout; (d) the parent-choice rule — GMOPD's teacher-strengthening
+  paradox says pick parents by complementarity, not strength [2612.32062].
+
+*Addendum (2026-12-30 midday pass):* the "no published instance" line above
+gained its nearest exception — Agentic-OPD [2611.12799] distils same-run
+temporal checkpoints of ONE domain (same base, data, and environment), each
+holding complementary task coverage rather than a domain specialty: the closest
+published teacher-set topology to our parents, though single-run (not
+multi-arm), binary-reward, and full-parameter. The overlapping-state and
+discrete-mode residuals stay open; the multi-arm cross-run pool stays ours.
 
 ## Open questions / gaps
 
@@ -4172,6 +4332,13 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    GRPO against self-distillation variants, not SFT warm starts, so the exact
    25-turn partial-credit ablation stays unpublished; exp048/exp030 remains the
    closest evidence.*
+   *One-line update (2026-12-30 midday pass): the two routed leads add
+   multi-turn GRPO-comparison datapoints (Agentic-OPD's checkpoint-pool OPD
+   over converged GRPO across five agentic domains; FrontierSD's rule-guided
+   self-distillation alongside full-trajectory GRPO at Qwen3-1.7B/4B) but
+   neither runs an SFT-warm-start-vs-pure-RL ablation — the exact 25-turn
+   partial-credit ablation stays unpublished; exp048/exp030 remains the closest
+   evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -4345,6 +4512,11 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    *One-line update (2026-12-30 overnight pass): the sweeps add no init-swap or
    re-convergence report either, so warm-start-vs-cold-start identical
    re-convergence stays unreported anywhere.*
+   *One-line update (2026-12-30 midday pass): neither routed lead reports an
+   init-swap or re-convergence (Agentic-OPD's student initializes from the
+   best-validation checkpoint of the same run and is trained forward only), so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -4480,6 +4652,9 @@ paradox says pick parents by complementarity, not strength [2612.32062].
    *One-line update (2026-12-30 overnight pass): re-fetched this pass — still v1
    with no HTML (the page offers PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat stands.*
+   *One-line update (2026-12-30 midday pass): re-fetched this pass — still v1
+   with no HTML; the method list, model sizes, and LoRA status stay unread,
+   and the single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -4721,6 +4896,49 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   ([agentic-rl-methods.md](agentic-rl-methods.md), which states its
   hint-guided-self-distillation half's constraint split — "the banned OPSD pole
   as published"); cross-referenced, not re-entered.
+
+*(2026-12-30 midday pass, new)* The routed Agentic-OPD lead [2611.12799] is
+delivered and its mining mechanics folded into the OPD-3T design menu (entry +
+synthesis above): HCN's weighted-coverage scheduling is the owner-map refresh
+rule; LAD's three-level filter composes the erosion guards; the both-zero
+problem exclusion is the never-pass routing boundary to pre-register.
+Residuals for OPD-3T: the published pool is same-run checkpoints (ours spans
+arms/runs of one lineage), the loss is top-k KL without the verifier-shaped or
+shift-log-ratio forms, and no LoRA/GRPO/partial-credit instance exists — the
+design stays first-of-kind on the composition.
+
+*(2026-12-30 midday pass, new)* The routed FrontierSD lead [2611.40408] is
+delivered (entry above); its externally-labeled initialization is the banned
+pole and its hindsight-rule conditioned distillation sits in the pending
+privileged-context ruling class — the transferable halves are the
+frontier-position selectors (entropy recall, action-support comparison) and
+the rule-influence scope control, both computable on our own traces before any
+arm is funded.
+
+*(2026-12-30 midday pass, new)* Transfer unknowns on this pass's two entries:
+Agentic-OPD is full-parameter (one node, 8×A800; LoRA unstated) with
+binary/exact-match rewards over 4-50-turn horizons, its teacher pool is
+single-run, and its frontier-reference row is protocol-fit (the authors state
+they "do not rank Agentic-OPD against them"); FrontierSD is
+WebShop/ALFWorld/MiniHack at binary success with single-turn-per-rule
+granularity and a labeled-example cold start. Neither touches
+4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged, and
+the ninth pass's three opens stay open.
+
+*(2026-12-30 midday pass, new)* Dated nulls: the web-search bridge was
+rate-limited (429) again; the arXiv API sweeps (on-policy distillation, all
+categories; self-distillation × cs.CL; checkpoint × GRPO; multi-teacher ×
+distillation) surfaced only already-registered, cross-registered, or off-lens
+entries — SwitchPoint [2612.44306, agentic-rl-methods], One Model Two Verdicts
+[2612.19439, benchmarks], STIR [2612.26329, tools], Gradient Eligibility
+[2612.09666, curriculum], CGPL [2612.46251, judged out overnight], RPDrive and
+RITE (driving / robot perception), the molecular property-prediction
+distiller, AMScale-D (advertising KD report), and EvoDRL [2612.24603 —
+black-box external teachers into a 0.8B recommendation student: banned
+teacher class, off-lens domain; its explicit-routing-fails ablation (−1.55 pp)
+is single-turn recommendation under hard pseudo-labels, not multi-teacher OPD
+from RL parents, so it does not bear on MOPD's route-never-pool]. No fresh
+OPD-3T, checkpoint-pool, or warm-start material in the stratum.
 
 ## Verification notes
 
@@ -5188,3 +5406,37 @@ paradox says pick parents by complementarity, not strength [2612.32062].
   sweeps, evaluated, and not registered: ReKey [2612.45908], CGPL [2612.46251],
   Lightning Vision [2612.46155], NextUpdate [2612.45686], and Tiny Chess
   Networks [2612.45989] (rationales in the gaps).
+
+- Midday pass 2026-12-30: both new entries verified against arXiv abstract
+  pages fetched this pass (2611.12799 v2, 2611.40408 v2); quotes are taken
+  directly from those pages. Agentic-OPD [2611.12799] was additionally
+  profiled from its full arXiv HTML (v2): the temporal-gap arithmetic (2,808
+  vs 4,553 at step 500; 62%), the HCN weight-update rule, the LAD filter
+  definitions, the DAPO-style oversampling loop, the OPSD-control numbers
+  (25.1/29.9/28.7 vs base 26.0/29.6/28.0), the backbone table (Qwen2.5-3B /
+  Qwen2.5-7B / Qwen3-4B-Instruct-2507), the protocol-fit disclaimer for the
+  frontier-reference row, and the 8×A800 single-node setup are from that
+  fetched text. Neither paper lists a venue. Routed-lead provenance:
+  Agentic-OPD was routed by the 2026-12-30 morning sync (triage fold from the
+  early-morning architectures pass, [lora-peft-for-rl.md](lora-peft-for-rl.md));
+  FrontierSD was routed by the 2026-12-30 morning curriculum pass
+  ([curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) search-hygiene
+  line). The web-search bridge was rate-limited (429) on the attempt; the
+  searches ran as arXiv API sweeps (on-policy distillation, all categories,
+  descending; self-distillation × cs.CL; checkpoint × GRPO; multi-teacher ×
+  distillation), the same fallback the prior passes used. The reality-check
+  re-fetch [2610.19789] is still v1 with no HTML (PDF and TeX source only).
+  Surfaced via Agentic-OPD's related-work section, not fetched: Temporal
+  Sampling (forgotten-reasoning recovery from multi-checkpoint outputs), the
+  merged-checkpoint-as-free-teacher recipe, TurnOPD, MAD-OPD, and AgentPatch —
+  queued as reference-mined candidates, fetch before citing. Checked and
+  excluded as already registered or cross-registered: PREVENT [2612.45922],
+  Keepace.ai 1.5 [2612.46160], Lightning Vision [2612.46155], ModuleFit
+  [2612.44671], ReAscent [2612.45062], SparseOPD [2612.45180], the
+  advantage-signs study [2612.44503], FS-OPSD [2612.42611], the KL-clipping
+  study [2612.42562], LiveOPD [2612.42984], the critique-scale study
+  [2612.45732], the soft-prompt interference theory [2612.40580], ConfluxNav
+  [2612.34907], the MOPD benchmark [2612.36522], Experts-Generalists
+  [2612.36734], SwitchPoint [2612.44306], One Model Two Verdicts [2612.19439],
+  STIR [2612.26329], Gradient Eligibility [2612.09666], and CGPL [2612.46251];
+  the prior passes' off-lens exclusions re-surfaced unchanged.
