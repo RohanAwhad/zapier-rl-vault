@@ -60,6 +60,11 @@ curriculum sweep after the web-search backend rate-limited: a saturation-recycli
 mastered rows, a rubric-level repair covering both zero-variance regimes, a boundary-selection
 plus-stepping-stone combination, and a frontier-regeneration dataset design, all
 abstract-verified);
+and the last one, ingested in the evening pass on 2026-12-30 (a scheduled/
+protected-dose vocabulary round prompted by the live stage-11 mix, run beside the
+standing curriculum sweep after the web-search backend rate-limited again: a
+quantile-threshold target curriculum for rare-constraint training,
+abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1682,6 +1687,40 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   ladders over one DB profile), and the dataset-machinery half is synthetic-data-note
   territory; multi-turn partial-credit transfer untested.
 
+### Climbing the Ladder: Quantile-based Curricula for the Distributional Approximation of LLMs under Rare Constraints (arXiv:2612.26885, 2026)
+
+- **Takeaway:** Casting constrained generation as approximating an energy-based target
+  model, Distributional Policy Gradient (DPG) "fine-tunes the model on its own samples,
+  reweighted via importance ratios relative to the target" — but it "only learns from
+  policy samples that satisfy the constraint: when the constraint is rarely met, training
+  receives almost no signal and policy updates are scarce". The curriculum repair: "a
+  sequence of intermediate, easier targets interpolating between the base model and the
+  final target, each approximated by DPG initialized with the policy learned at the
+  previous stage" — derived "adaptively from the current policy's own samples through
+  upper quantiles" of a continuous verifier score, either as "progressively stricter
+  thresholds on the score (DPG-Step-Threshold)" or "exponential tilts of the base model
+  with increasing score moments (DPG-Step-Moment). On lexical constraints with base
+  satisfaction rates down to 10^-6, and on personalization constraints defined by a
+  classifier, both variants avoid the collapse and the seed variance of vanilla DPG, and
+  stay closer to the target distribution than a prompting-based approach" (abstract;
+  preprint 2026-12-16).
+- **Applies to us?** **Partial — the first registered curriculum that self-calibrates
+  difficulty where pass rate ≈ 0 but a continuous verifier score exists.** Every
+  pass-rate banding scheme is blind on never-pass rows (no mixed groups to find); our
+  partial-credit score is exactly the continuous scale this needs, and placing the
+  intermediate bar at the current policy's own score quantile guarantees a chosen
+  fraction of own samples clears it — the within-task form of the ~50% informative
+  band, and a staged-target alternative beside recycle-negatives (Save Your Saturated
+  Data) and criterion decomposition (RuACT) in the zero-variance repair menu.
+  Constraint split: DPG's objective is own-sample reweighted self-training — the
+  SIRI/RESCUE constraint-gray class, not group-relative RL — and the domain is
+  single-turn constrained generation (lexical and classifier-scored personalization
+  constraints) with distribution-approximation closeness, not task success, as the
+  metric. The transferable piece is the quantile-threshold staging: inside GRPO it
+  becomes a per-task staged reward threshold on pc scores (binarizing pc at a
+  self-calibrated quantile manufactures within-group variance on all-fail rows), with
+  the pc-magnitude loss and G=8 quantile noise ours to pre-register.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1819,6 +1858,18 @@ their seed verdicts; new finds are marked new.)
    per-task instruction "when the student's rollouts on a task mostly fail" — measured rollout
    failure, not author-model judgment; our probe-confirmed q≈0 gating matches the published
    selection rule.
+   **Addendum (2026-12-30 evening pass):** the lever menu gained a stepped-target rung
+   that needs neither context change nor hints — when a continuous verifier score
+   exists, staging intermediate targets at the current policy's own score quantiles
+   makes rare-constraint self-training trainable where base satisfaction sits as low
+   as 10^-6 and direct training collapses (DPG-Step,
+   [arXiv:2612.26885](https://arxiv.org/abs/2612.26885), entry above):
+   same-distribution sampling as a *stepped-target* curriculum rather than flat
+   resampling. Boundary: the objective is own-sample reweighted self-training
+   (constraint-gray, the SIRI/RESCUE class) and the metric is
+   distribution-approximation closeness, not task success, so the base-model pass@k
+   probe still decides which never-pass rows can pay a quantile threshold at all; the
+   group-relative transplant is ours to design.
 6. **Stage mechanics for our stack.** Constant LR across stages in every published staged recipe
    (ProRL 2e-6, Skywork 1e-6, AceReason 1e-6; LoRA LR ≈10× FullFT per the LoRA-Without-Regret blog).
    KL/reference resets are moot (no reference-model KL in our GRPO). Continuing past a peak collapses
@@ -2098,6 +2149,13 @@ entry stays in the synthetic-data note.)
    CASE, VisualReasoningGym — entries above) are recycling/repair/
    selection/refresh designs, none a staged-vs-single ablation at agent
    scale; the restart-control arm remains ours.)*
+    *(2026-12-30 evening: re-swept the same space plus a scheduled/
+    protected-dose vocabulary round via the arXiv API after the web-search
+    backend rate-limited again — dated null again: the newest
+    curriculum×GRPO postings remain the passed-over MARPO/OneModel/
+    AdaC-GRPO v3, and the protected round returns only off-lens hits
+    (quantum error correction, humanoid falling, a 2021 network-security
+    paper); the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2150,6 +2208,13 @@ entry stays in the synthetic-data note.)
    (rubric) rewards — but it repairs criteria inside the reward, not
    band selection over tasks; still nothing bands by partial-credit
    statistics.)*
+    *(2026-12-30 evening: the round's nearest hit is now registered —
+    DPG-Step (arXiv:2612.26885, entry above) stages training targets from
+    the current policy's own continuous-score quantiles at base
+    satisfaction rates down to 10^-6, the first self-calibrated threshold
+    curriculum for the all-fail regime — but it stages the target under
+    DPG, not band selection over tasks under GRPO; still nothing bands
+    by partial-credit statistics.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2279,6 +2344,13 @@ entry stays in the synthetic-data note.)
     again: nothing new on family-keyed caps, late-phase rotation,
     tail-of-stage scheduling, or minimum-dose floors, and RLRS stays the
     nearest published form.)*
+     *(2026-12-30 evening: re-ran the dose/exposure vocabulary plus a
+     protected-source round prompted by the live stage-11 mix — dated
+     null again: the protected×curriculum×RL query returns three hits
+     total, all off-lens; nothing publishes a protected-source share, a
+     scheduled solved/unsolved retest under partial credit, or a
+     family-keyed exposure cap, so the stage-11 SCHEDULED/PROTECTED
+     shares stay locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2721,5 +2793,30 @@ entry stays in the synthetic-data note.)
      (2609.37066). Dated nulls: staged-vs-single at our scale;
      partial-credit banding; family-keyed exposure caps and dose
      floors.)*
+      *(2026-12-30 evening pass: one entry added; the note holds at 82.
+      The web-search backend rate-limited again (429); three arXiv API
+      rounds (the standing curriculum×GRPO/RLVR sweep; a broad
+      newest-first curriculum sweep; a scheduled/protected-dose
+      vocabulary round prompted by the live stage-11 mix); all
+      descriptions quoted from the API abstracts and the 2612.26885
+      abstract page fetched this pass. Caveats — DPG-Step (2612.26885)
+      is a 14-day-old preprint on single-turn constrained generation
+      (lexical and classifier-scored personalization constraints) with
+      distribution-approximation closeness as its metric, not task
+      success; DPG is own-sample reweighted self-training, not
+      group-relative RL. Search hygiene: OpenGradeBench (2612.46110)
+      and EduGrade-All (2612.46072) left unregistered — K-12 grading
+      benchmarks, benchmarks-note territory at most; ITG (2612.31934)
+      left unregistered — preference-utility curriculum RL for
+      personalization, preference-shaped objective (constraint-banned),
+      off-lens; ACE (2612.40227) resurfaced and stays cross-registered
+      in the synthetic-data note (self-evolving task generation,
+      excluded under the fixed-author constraint); MARPO (2612.20757),
+      OneModel (2612.16518), AdaC-GRPO v3 (2610.13184), KuaFu-Credit
+      (2612.01942), DLaR (2611.33962), Option-GRPO (2611.23633), and
+      PGB (2610.25704) resurfaced and stay passed over as previously
+      judged. Dated nulls: staged-vs-single at our scale;
+      partial-credit banding; family-keyed exposure caps,
+      protected-source shares, and dose floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
