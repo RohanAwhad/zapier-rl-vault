@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 seed: private loop literature note
 ---
 
@@ -136,6 +136,23 @@ one audit-relevant find (arXiv:2611.13218, cross-prompt sharing of verifier
 leaks) is recorded in reward-design.md's audit gap, which owns the
 assertion-audit cluster. The step-credit × data-mix re-search is a dated null
 again; the updates are in the gaps below.
+
+An overnight pass (2026-12-30) delivered the two routed credit-assignment
+leads — both fetched and verified. LPO, the Ling/Ring 2.6 lineage's
+credit-assignment method routed by the glm-qwen-recipes entry, resolves to the
+Linguistic-unit Policy Optimization section of the Ling-2.0 technical report
+(arXiv:2510.22115 — the arXiv sweep for the name returns only the family
+reports, no standalone methods paper); the objective and design choices were
+read from the report's HTML full text. MCPO (arXiv:2611.14015, routed from the
+lora note's 2026-12-29 leftovers) is abstract-verified. The fresh-GRPO listing
+sweep (the pass's one completed search; the credit-assignment × tool query and
+the step-credit × data-mix re-run were blocked — both the web-search backend
+and arXiv's search endpoints rate-limited across repeated spaced retries, with
+abstract and listing pages unaffected) surfaced one on-lens entry, PREVENT
+(arXiv:2612.45922), registered below. The routed saturation-monitoring
+focus-reward lead resolves to Focal Reward (arXiv:2605.26579 — the primary
+source the 2.6 report cites for the mechanism), registered in
+reward-design.md, which owns the rubric axis. The dated gap updates are below.
 
 ## Papers
 
@@ -1315,6 +1332,120 @@ acronym alone.
   unstated, the primary arm trains offline on expert trajectories (a replay
   regime, not our online rollouts), RealMedConv is a cross-domain
   (medical-conversation) reproduction, and there is no partial-credit composite.
+
+### LPO — Linguistic-unit Policy Optimization, from the Ling-2.0 Technical Report ([arXiv:2510.22115](https://arxiv.org/abs/2510.22115), 2025; Ling Team, Inclusion AI; routed lead — the Ling/Ring 2.6 credit-assignment half) (new, 2026-12-30)
+
+- **Takeaway:** A policy-gradient variant that "perform[s] importance sampling
+  and clipping at the sentence level, defining a linguistic sentence as the
+  fundamental action unit for policy updates" — sentences are "segmented by
+  common pause punctuation marks after detokenization," each sentence's
+  importance ratio is the exponentiated per-token mean of log π_θ/π_θ_old
+  "applied uniformly to all tokens in that sentence," advantages stay
+  GRPO-style group-relative with token-length normalization, and ratios are
+  clipped "within [1−ε, 1+ε]... preventing unstable updates while preserving
+  finer granularity than whole-sequence clipping. In our training setting,
+  ε=0.03." The design claim: this "aligns the optimization step with the
+  natural semantic boundaries of reasoning, resolving the mismatch in
+  granularity found in conventional token-level and sequence-level methods."
+  Empirically LPO "delivers smoother reward curves and markedly greater
+  stability than GRPO, GSPO, and the GSPO (Token Mean) variant," "avoids
+  plateaus and collapse, converges faster, and generalizes better," and
+  reaches "substantially higher accuracy" on AIME 2025; the report's summary
+  bullet claims "around 10% improvements on complex reasoning benchmarks
+  compared to token-level and sequence-level baselines." The Ling/Ring 2.6
+  report carries it forward as the token-efficiency stack's credit-assignment
+  half: "LPO shifts optimization from token-level actions to semantically
+  coherent linguistic units, improving credit assignment and reducing wasteful
+  repetition." (Mechanism from the report's HTML full text, §4.2.2; no
+  standalone methods paper exists.)
+- **Applies to us?** Partially — the missing middle point of the trust-ratio
+  granularity dial this note's estimator menu spans: token-level ratios (our
+  per-token rows), sentence-level (LPO), prefix-level (EPIC's exact-KL trust
+  region), sequence-level (GSPO). The mechanism is constraint-clean and free —
+  punctuation segmentation, ratios from logprobs the trainer already records,
+  no teacher, no judge, no extra rollouts — and the tight ε=0.03 sentence clip
+  is a trust-region shape readable against our divergence-based anchor
+  (per-sentence ratios held near on-policy). Two boundaries keep it from
+  direct transplant: the sentence is not our natural decision unit — our
+  decisions sit at tool-call and turn boundaries (TARA's same-turn
+  normalization and SLCA's segment locking are the closer analogues), so LPO
+  would split *inside* our response rows — and the honest A/B is
+  sentence-level sub-segmentation against uniform within-turn propagation
+  (the arXiv:2609.02417 bar). Evidence is single-turn reasoning on 16B-1T MoE
+  inside the family's Evo-CoT composite reward; vendor-self-reported, no LoRA,
+  no partial credit, no multi-turn episodes.
+
+### MCPO — Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards ([arXiv:2611.14015](https://arxiv.org/abs/2611.14015), 2026) (new, 2026-12-30; routed from lora-peft-for-rl.md's leftovers)
+
+- **Takeaway:** In RLVR "GRPO passes [the] reward to every token of the
+  solution in equal measure"; MCPO instead places "the credit where the model
+  hesitated." Hesitation is the top-2 margin M = p_1 − p_2 of the policy's
+  next-token distribution, "map[ped] to a score with two fixed thresholds,"
+  with each solution's advantage spread over its tokens "so the mean stays
+  unchanged." The margin is "read from a forward pass the trainer already
+  performs, so the method needs no extra model evaluation and no batch
+  statistics." Training MiniCPM5-2B-Base with LoRA for 200 steps on 2,048
+  DAPO-Math problems, evaluated on six competition-math benchmarks: MCPO
+  "beats an unmodified GRPO baseline for all five data seeds, by 6.55 points
+  of macro avg@32 on average (95% CI [4.1, 9.0]), and a Qwen3-4B-Base
+  replication improves for all three seeds (+4.75)"; "the gain is largest on
+  problems that GRPO solves only some of the time and grows with k in pass@k,
+  reaching 13.8 points at pass@32." The abstract's own boundary: "MCPO models
+  also write two to three times longer answers, and runs that write longer
+  score higher; our experiments do not separate the two effects."
+- **Applies to us?** Applies — the token-reweighting menu's (ARG/DelTA/TACE)
+  newest member and its only self-supervised one: no frozen tagger (ARG), no
+  fitted discriminator (DelTA), no marker at all, so there is no marking
+  fidelity to audit (the Fidelity-Resolution gate is satisfied by
+  construction); the top-2 margin is already computed per token by our
+  trainer. Three datapoints are load-bearing: gains concentrate on
+  sometimes-solved problems (our informative band); they grow with pass@k (the
+  breadth-positive exception in a menu whose other members sharpen — ARG
+  amplifies reference KL); and the low-margin token is the forking token
+  (arXiv:2506.01939's ~20% signal-carrying positions), making MCPO the
+  credit-assignment cousin of forking-token masking. Mean-preserving
+  per-solution spreading puts it in TACE's S2 mass-conservation family.
+  Pre-registrations for any local A/B: a matched-length control (the
+  unseparated 2-3× length confound), the uniform-spreading control, and the
+  multi-turn question — whether within-turn margin spreading buys anything
+  over uniform propagation in 25-turn episodes. Caveats: single-turn
+  competition math, sub-2B primary arm with a 4B-Base three-seed replication,
+  four authors, abstract-level verification.
+
+### PREVENT — Preventing Premature Handoff in Service Agents ([arXiv:2612.45922](https://arxiv.org/abs/2612.45922), 2026; WSDM 2027 short) (new, 2026-12-30; fresh-GRPO-sweep find)
+
+- **Takeaway:** Service agents "often hand off to a human without checking
+  whether the user's request (plan A) can be revised to plan B, a possible
+  alternative that the agent may discover by asking the user or checking
+  records." PREVENT-Bench repurposes τ²-bench "to require agents to obtain
+  necessary information for plan B" — under which "the resolved requests of
+  Qwen3.5-9B fall from 84% on τ²-bench to 22%." As a training objective the
+  setting is degenerate ("successful trajectories are scarce, and dialogue-level
+  rewards do not identify the turn responsible for premature handoffs"), so
+  PREVENT-Hint "branches failed dialogues at the premature decision turn with
+  a hint to gather information first, and learns from the reward difference
+  and hint-guided self-distillation." It "improves avg pass^k from 0.8 to
+  41.8, compared with 27.2 for GRPO, while reducing premature handoffs and
+  preserving performance on the original τ²-bench," plus higher scores on two
+  out-of-domain benchmarks.
+- **Applies to us?** Applies — the stop decision's rollout-side de-zeroing
+  datapoint (FinBACE is the estimator-side one), and a seventh zero-variance
+  operation composed of registered parts: branch at the deciding turn
+  (CRR/FocalRL/PaRe state-restore family, free in our deterministic world), a
+  diagnosis-shaped hint ("gather information first" — the granted hint arm's
+  fact-not-answer gate, PATH-GRPO's teacher-chosen-turn placement), and
+  reward-difference learning (the branch-contrast credit). The benchmark move
+  is separately load-bearing for the twin design: repurposing the eval so
+  plan-B information must be *obtained* shows a policy passing the original
+  eval (84%) collapsing on the obtain-the-info variant (22%) — the
+  premature-completion readout our restraint gains should pre-register (does
+  any restraint gain come from stopping before exhausting the readable
+  channels?). Constraint split: the hint-guided self-distillation half is the
+  banned OPSD pole as published; the branch + reward-difference half and the
+  bench repurposing are legal. Caveats: 5-page short paper, Qwen3.5-9B,
+  user-simulator dialogues (our loop is user-free), hint-placement rule and
+  loss accounting unstated in the abstract, pass^k readout, single benchmark
+  family.
 
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
@@ -2527,6 +2658,19 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   branch-labeled de-zeroing operation to the zero-variance cluster without
   touching the LoRA × pc-anchor composition residual, which stays ours under
   live test.)*
+  *(Overnight 2026-12-30: the re-search was not re-run — both the web-search
+  backend and arXiv's search endpoints rate-limited throughout the pass
+  (abstract and listing pages unaffected) — so the 2026-12-29 evening null
+  stands. The local fold routed with the pass: #E087 closed — the two-run
+  banks SCPO as validated machinery ("credit protects": the step channel
+  recovered 67% of the mix's damage) while confirming the mix itself was the
+  dominant problem (both stage-9-mix arms below base), so the step-credit ×
+  data-mix interaction now has its measured local answer and the composition
+  residual rides the cycle-7 arms (#E093's stage-11 carrier iteration, #E094's
+  OPD-3T) rather than waiting on literature. The pass's three new entries
+  around the residual are update-granularity (LPO) and token-reweighting
+  (MCPO) menu members plus the stop-turn branch-hint operation (PREVENT) —
+  none touches the rule-based-marking × LoRA × pc-anchor composition.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2563,6 +2707,9 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   merging"+RL return zero arXiv hits again — the dated null stands; same-run
   LoRA-checkpoint averaging under verifiable rewards stays untested in print, and
   the local weight-curve reads belong to the sync passes.)*
+  *(2026-12-30: not re-run — the search endpoints rate-limited throughout the
+  pass; the 2026-12-29 overnight null stands, and same-run LoRA-checkpoint
+  averaging under verifiable rewards stays untested in print.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -2593,6 +2740,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   after native advantage estimation — the first published all-fail-side repair that
   neither resamples, filters, replays, nor conditions, and the only zero-variance
   operation published in a finance domain.)*
+  *(2026-12-30: PREVENT (entry above) adds a seventh operation — branch at the
+  premature-stop turn with a diagnosis-shaped hint, learning from the reward
+  difference; the branch and hint halves are legal, the hint-guided
+  self-distillation core is the banned OPSD pole as published.)*
 - **Filter-metric semantics under partial credit (new, 2026-12-25 overnight pass).** The
   phantom-advantage audit (arXiv:2609.13866) is the first LoRA-scale evidence that *what* the
   zero-advantage filter keys on matters more than whether it filters: shaped-score filtering
@@ -2661,6 +2812,10 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   aggregation equations (how Compliance/Adaptation/Progress combine into bounded
   turn credits) and the Fidelity-Resolution Principle's crossover estimator (how
   ρ_ΔV is measured outside its controlled MDPs).)*
+  *(2026-12-30: joining the queue — MCPO's two-threshold margin mapping and its
+  length-confound accounting, and PREVENT's hint-placement rule and loss
+  accounting. LPO's objective, segmentation rule, and ε=0.03 are read from the
+  full text this pass; nothing in it needs the queue.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -2770,3 +2925,25 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   already carry the design law). The rest of the fresh-GRPO and verifiable-reward
   returns are voice/video/vision/recommendation-domain applications of
   registered mechanics.)*
+  *(2026-12-30 additions: the pass's one completed listing search (fresh GRPO
+  postings, 30 newest returns) plus the 2026-12-30 cs.LG listing scan were
+  judged as follows — registered or already-judged-out on re-surface: SumPO
+  (arXiv:2612.43805, stays passed over per the 2026-12-29 overnight ruling),
+  FAPO, GoodRUA, RICA, ReAscent (distillation territory), GRPO-MMS,
+  SwitchPoint, the small-LM classification null (arXiv:2612.43771); off-lens
+  with reasons: Step-Opt++ (arXiv:2612.46786 — execution-guided
+  truncation-point resampling with solver-verified self-imitation for OR
+  modeling, SFT-warmed; the branch-plus-verified-fix mechanics are held in
+  kind by CRR/SPLICE/PATH-GRPO), LossSlice (arXiv:2612.46746 —
+  sparse-position loss compute for Shared-KV/looped architectures; infra,
+  not credit), Beyond the Chief Complaint (arXiv:2612.46587 — turn-weighted
+  GRPO at our model family but judge-scored medical dialogue; registered
+  territory in an off-lens domain), RCTS (arXiv:2612.46050 —
+  reflection-conditioned test-time OPSD, off the online program and inside
+  the standing ruling family), the causal-affordances world-models credit
+  paper (arXiv:2612.46760 — model-based control theory; the LLM-agent
+  instance FocalRL's locator already occupies), RespExBench (arXiv:2612.44511
+  — preference-RM response-experience benchmark), NextUpdate (arXiv:2612.45686
+  — preemption-recovery scheduling), and the medical/speech/vision
+  application papers. The credit-assignment × tool query itself returned only
+  the rate-limit page across repeated spaced retries.)*
