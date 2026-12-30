@@ -1739,6 +1739,22 @@ sync), and 2026-12-28 (afternoon sync).
      extended through the stage-10 mix. Both digit-format-fidelity surfaces
      (dates + padded IDs) are now trained clean in one 48-step stage; the
      fragmentation pre-check stays registered for any future surface.
+     *Update (2026-12-30 afternoon sync — triage fold from the afternoon
+     tools pass):* the channel now has its published causal split —
+     Human-Readable Values (arXiv:2612.46346, full entry in
+     [tool-use-training.md](tool-use-training.md)) factorially isolates
+     derived-fact explicitness from syntax in tool-result rendering:
+     JSON-vs-plain-lines and noise-key removal each move decision-model
+     accuracy <1 point while stating weekdays, local times, and
+     human-readable amounts carries +13.8 [11.7, 16.0] (on raw JSON the
+     validators miss 80% of wrong weekdays and 77% of time-zone errors).
+     Our epoch-timestamp and padded-ID residuals are exactly the
+     derived-fact class — which is why format/syntax repairs never fixed
+     them and a 48-step exposure dose did. The lever lives where
+     rendering is ours (the synthetic mock world; any validator input —
+     the eval environment is fixed), with the mock-world caution:
+     training-side renderings must match the eval convention or they
+     teach stated facts the eval never shows.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -2787,6 +2803,24 @@ sync), and 2026-12-28 (afternoon sync).
      (no-hint primaries: 39/40 kept — the dev-matched
      convention-stated-nowhere totals form) rather than more same-form
      authoring.
+     *Update (2026-12-30 afternoon sync — triage fold):* the
+     mastered-instantly signature met its pre-registered family-level
+     gate — the stage-11 FORM gate read FINAL (8/8 probes) and dropped
+     three families as mastered-or-uninformative under the champion
+     (t_forex 20% bite — 80% of window rows master instantly;
+     g_expense_split 1%; g_vendor_insurance 5%), shipping four (llc11
+     34%, t_airtable 45%, t_vendor_payment 72%, g_xero_batch 60%);
+     exp094 launched 15:39Z with the dropped draws redistributed. The
+     six-member repair menu the morning curriculum pass raised
+     (retire-and-review, down-weight-don't-drop, re-instantiate harder,
+     recycle with injected negatives [Save Your Saturated Data,
+     arXiv:2609.33126 — at our scale class], decompose the saturated
+     criterion [RuACT, arXiv:2611.09597], regenerate at the frontier)
+     now has its live local counterpart: the ≥30-rows/≥30%-bite ship
+     rule chose retire-and-redistribute for three families while keeping
+     the row-level menu as the fallback registry for authored rows — the
+     family-level decision rule stays locally designed, and the first
+     re-saturation read arrives with exp094's s928 decision reads.
 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL

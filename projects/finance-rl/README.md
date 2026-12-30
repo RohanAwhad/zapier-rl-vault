@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-30
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (morning sync; #E093 build — BATCH-9 COMPLETE: 1,434 rows across 9/9 families, zero export drops (llc 221 / icbr 115 / status 155 / airtable 144 / fx 213 / pay 212 / xbatch 84 / split 149 / vendor 141; 37,228 authoring-oracle calls / 283.3M tokens); FORM-GATE readouts 5/8 probes (ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8): llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45% (hard form ~all-stuck — the champion never updates the tracker correctly), t_vendor_payment SHIPS 137/212 = 77% (the committed-prior overwrite bites ~100%), t_forex DROPPED 42/213 = 20% (171/213 solved — 80% of window rows master instantly; the M20 corollary binding at the form level, pre-registered; draws redistribute; the forex bar becomes a gate-dropped no-dose readout), a_icbr rides carrier11 at 1x/2x (7/115), carrier10 re-probe healthy 142/443 = 32%; status + growth probes finishing — exp094 assembles + launches when they end (~14:00Z projected), the s904 mid-stage decision read + s928 two-run reads landing Dec 31 early UTC; the s11b split gold wall real (79 gold fails) but 60 value-split rows authored — a 0-rows-ever state; an export-time world-mutation bug fixed (58 rows recovered). No new best — champion exp092 s880 49.06 holds, gap +9.94; STATE.md/GOAL.md unchanged since the midnight sync; register 93 entries; devlogs 5,793 → 5,805 lines)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (afternoon sync; #E093 ASSEMBLY + LAUNCH — exp094 LIVE 15:39:43Z on the A100 training lane from the champion exp092 s880, steps 881-928 [48 steps, ~10 min/step, ckpt interval 8], all seven sources loaded; the FORM-gate verdicts FINAL at 8/8 probes [ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8]: llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45%, t_vendor_payment SHIPS 152/212 = 72% [refined from the morning's 137/77% as the probe completed — the committed-prior overwrite bites nearly 100%, 0 solved on the biggest overwrite stems], g_xero_batch SHIPS 50/84 = 60% [the first-ever growth dose]; DROPPED: t_forex 42/213 = 20% [the M20 mastered-instantly signature], g_expense_split 1/149 = 1%, g_vendor_insurance 7/141 = 5% — the growth outcome mirrors P11 exactly; a_icbr/a_status ride carrier11 scheduled, carrier10 re-probe healthy 142/443 = 32%; the final mix: anchor11 4,038 @50% softcap-only / prot11 308 @6% PROTECTED / prev11 280 @8% canary / rev11 64 @1% / carrier11 690 @15% scheduled / llc11 75 @8% / target11 267 @12% [t_airtable 65 + t_vendor_payment 152 + g_xero_batch 50] — 5,722 tasks, the bar-contingent stop-draw 0.50 live on the shipped families; the ≥100-routed-rows floors miss on 4 of 6 named families — launched with the miss logged per the stage-10 precedent; two fail-fast launch incidents caught with zero GPU waste [an assemble-flag overwrite bug; a contingency edit that mangled the config — killed, wiped, pristine 7-source config restored, relaunched clean]; watchers armed: the s904 mid-stage DECISION read ~19:40Z [band loss > 1 pt vs the champion's 49.56 r9f or any padded emission = the registered stop decision], s928 STABLE ~23:40Z, the decision reads [r9f + r9c + padded probes on both + prot11 draw-presence thirds] land ~02:00-03:00Z Dec 31 — none landed at this sync (~21:00Z); #E094 OPD-3T and #E095 the GCPO pair designed + gated, launching behind exp094's read per the lane plan. No new best — champion exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs 5,805 → 5,831 lines)
 ---
 
 # finance-rl — current status
@@ -101,24 +101,34 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   authoring-oracle calls / 283.3M tokens; the s11b split gold wall is
   real — 79 gold fails, the authoring model must issue TWO equal
   invoices — but 60 value-split rows exist, a state 0-rows-ever before).
-  **The form gates read (5/8 probes; ship = bite ≥ 30 rows AND ≥ 30% of
-  probed, vs the champion ×8): llc11 SHIPS (75/221 = 34%), t_airtable
-  SHIPS (65/144 = 45% — the hard form ~all-stuck: the champion never
-  updates the graded tracker correctly; the notify twin mostly solved),
-  t_vendor_payment SHIPS (137/212 = 77% — the committed-prior overwrite
-  bites nearly 100%, 0 solved on the biggest overwrite stems), t_forex
-  DROPPED (42/213 = 20% — 171/213 solved, 80% of the window rows MASTER
-  INSTANTLY under the champion; the same mastered-instantly signature as
-  stage 10's l10fx: the synthetic rows are easier than the eval task and
-  would not transfer; the family does not ship, its draws redistribute
-  to the shipped target11 families, and the registered forex bar
-  (≥ 17/18) becomes a gate-dropped no-dose readout), a_icbr rides
-  carrier11 at 1x/2x multiplicity (7/115 — the
-  convention-stated-once form is read by the champion; no ship gate),
-  and the carrier10 re-probe stays healthy (142/443 = 32%)**; the status
-  + growth probes were still finishing at sync — exp094 assembles and
-  launches when they end, the s904 mid-stage decision read + s928
-  two-run reads landing Dec 31 early UTC. Gap +9.94 to 59.0 stands.
+  **The form gates read FINAL (8/8 probes; ship = bite ≥ 30 rows AND
+  ≥ 30% of probed, vs the champion ×8): llc11 SHIPS (75/221 = 34%),
+  t_airtable SHIPS (65/144 = 45% — the hard form ~all-stuck: the
+  champion never updates the graded tracker correctly; the notify twin
+  mostly solved), t_vendor_payment SHIPS (152/212 = 72% — refined from
+  the morning's 137/77% as the probe completed; the committed-prior
+  overwrite is the strongest bite on record, 0 solved on the biggest
+  overwrite stems), g_xero_batch SHIPS (50/84 = 60% — the first-ever
+  growth dose), t_forex DROPPED (42/213 = 20% — 171/213 solved, 80% of
+  the window rows MASTER INSTANTLY under the champion; the same
+  mastered-instantly signature as stage 10's l10fx: the synthetic rows
+  are easier than the eval task and would not transfer; the family does
+  not ship, its draws redistribute to the shipped target11 families, and
+  the registered forex bar (≥ 17/18) becomes a gate-dropped no-dose
+  readout), g_expense_split DROPPED (1/149 = 1%), g_vendor_insurance
+  DROPPED (7/141 = 5%) — the growth outcome mirrors P11 exactly —
+  a_icbr/a_status ride carrier11 at 1x/2x multiplicity (no ship gate),
+  and the carrier10 re-probe stays healthy (142/443 = 32%)**;
+  **exp094 is LIVE since 15:39:43Z** — the stage-11 carrier iteration
+  launched from exp092 s880 with all seven sources loaded (anchor11
+  4,038 @50% softcap-only / prot11 308 @6% PROTECTED / prev11 280 @8%
+  canary / rev11 64 @1% / carrier11 690 @15% scheduled / llc11 75 @8% /
+  target11 267 @12%; 5,722 tasks; the bar-contingent stop-draw 0.50 live
+  on the shipped families; the ≥100-routed-rows floors miss on 4 of 6
+  named families — launched with the miss logged per the stage-10
+  precedent), 48 steps to s928 with the s904 mid-stage decision read
+  (~19:40Z) and the s928 two-run reads landing Dec 31 early UTC —
+  neither read had landed at sync (~21:00Z). Gap +9.94 to 59.0 stands.
 - **Current best — #E090 exp092 s880, the carrier arm** (stage 10, 48 steps
   from exp089 s832; fully RL): **two-run 49.06% pass** — r9f 49.56% /
   0.810 / 99.3 failed-of-712 (the highest read and lowest failed count on
@@ -831,6 +841,27 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   exported 221 rows (the hidden-check LLC-inclusion form), the airtable
   gold-solve wall broken (s11a 144 rows — the form's first authorable
   batch), s11x 213 rows; form-gate probes running. Gap +9.94 to 59.0.
+- **Cycle 7 (2026-12-30, afternoon sync): exp094 LIVE — the stage-11
+  carrier iteration launched 15:39:43Z** from the champion exp092 s880
+  (48 steps to s928, ckpt interval 8) after the form gates read FINAL:
+  llc11 / t_airtable / t_vendor_payment / g_xero_batch SHIP (34% / 45%
+  / 72% / 60% bite), t_forex / g_expense_split / g_vendor_insurance
+  DROP (the mastered-instantly and predicted-uninformative signatures;
+  their bars become gate-dropped no-dose readouts on the
+  REFUTED-FORMGATE branch). Two fail-fast launch incidents were caught
+  with zero GPU waste (an assemble-flag overwrite bug; a contingency
+  edit that mangled the training config — killed, wiped, pristine
+  7-source config restored, relaunched clean). Watchers armed: the s904
+  mid-stage DECISION read (~19:40Z; band loss > 1 pt vs the champion's
+  49.56 r9f or any padded emission is the registered stop decision),
+  s928 STABLE ~23:40Z, decision reads ~02:00-03:00Z Dec 31 — none
+  landed at sync (~21:00Z). Registered bars: two-run ≥ 54.06 or failed
+  ≤ −15; per-task recoveries (vendor_1099 ≥ 8/18; cash_sweep /
+  employee_reimbursement / invoice_recon ≥ 12/18; airtable ≥ 8/18;
+  vendor_payment ≥ 4/18; xero_quote ≥ 5/18 the dilution canary); R3
+  ≥ 11.7; R1 ≥ 5.4; padded 0; cap ≤ 12-16%; HARM-W. #E094 (OPD-3T) and
+  #E095 (the GCPO pair, k=8) launch behind exp094's read per the lane
+  plan. Gap +9.94 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.

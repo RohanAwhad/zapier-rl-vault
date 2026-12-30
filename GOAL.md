@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-30
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (morning sync; #E093 build — BATCH-9 COMPLETE: 1,434 rows across 9/9 families, zero export drops (llc 221 / icbr 115 / status 155 / airtable 144 / fx 213 / pay 212 / xbatch 84 / split 149 / vendor 141; 37,228 authoring-oracle calls / 283.3M tokens); FORM-GATE readouts 5/8 probes (ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8): llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45% (hard form ~all-stuck — the champion never updates the tracker correctly), t_vendor_payment SHIPS 137/212 = 77% (the committed-prior overwrite bites ~100%), t_forex DROPPED 42/213 = 20% (171/213 solved — 80% of window rows master instantly; the M20 corollary binding at the form level, pre-registered; draws redistribute; the forex bar becomes a gate-dropped no-dose readout), a_icbr rides carrier11 at 1x/2x (7/115), carrier10 re-probe healthy 142/443 = 32%; status + growth probes finishing — exp094 assembles + launches when they end (~14:00Z projected), the s904 mid-stage decision read + s928 two-run reads landing Dec 31 early UTC; the s11b split gold wall real (79 gold fails) but 60 value-split rows authored — a 0-rows-ever state; an export-time world-mutation bug fixed (58 rows recovered). No new best — champion exp092 s880 49.06 holds, gap +9.94; STATE.md/GOAL.md unchanged since the midnight sync; register 93 entries; devlogs 5,793 → 5,805 lines)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (afternoon sync; #E093 ASSEMBLY + LAUNCH — exp094 LIVE 15:39:43Z on the A100 training lane from the champion exp092 s880, steps 881-928 [48 steps, ~10 min/step, ckpt interval 8], all seven sources loaded; the FORM-gate verdicts FINAL at 8/8 probes [ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8]: llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45%, t_vendor_payment SHIPS 152/212 = 72% [refined from the morning's 137/77% as the probe completed — the committed-prior overwrite bites nearly 100%, 0 solved on the biggest overwrite stems], g_xero_batch SHIPS 50/84 = 60% [the first-ever growth dose]; DROPPED: t_forex 42/213 = 20% [the M20 mastered-instantly signature], g_expense_split 1/149 = 1%, g_vendor_insurance 7/141 = 5% — the growth outcome mirrors P11 exactly; a_icbr/a_status ride carrier11 scheduled, carrier10 re-probe healthy 142/443 = 32%; the final mix: anchor11 4,038 @50% softcap-only / prot11 308 @6% PROTECTED / prev11 280 @8% canary / rev11 64 @1% / carrier11 690 @15% scheduled / llc11 75 @8% / target11 267 @12% [t_airtable 65 + t_vendor_payment 152 + g_xero_batch 50] — 5,722 tasks, the bar-contingent stop-draw 0.50 live on the shipped families; the ≥100-routed-rows floors miss on 4 of 6 named families — launched with the miss logged per the stage-10 precedent; two fail-fast launch incidents caught with zero GPU waste [an assemble-flag overwrite bug; a contingency edit that mangled the config — killed, wiped, pristine 7-source config restored, relaunched clean]; watchers armed: the s904 mid-stage DECISION read ~19:40Z [band loss > 1 pt vs the champion's 49.56 r9f or any padded emission = the registered stop decision], s928 STABLE ~23:40Z, the decision reads [r9f + r9c + padded probes on both + prot11 draw-presence thirds] land ~02:00-03:00Z Dec 31 — none landed at this sync (~21:00Z); #E094 OPD-3T and #E095 the GCPO pair designed + gated, launching behind exp094's read per the lane plan. No new best — champion exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs 5,805 → 5,831 lines)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -60,14 +60,16 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   student = the champion) behind the completed T7 census, #E095 the GCPO
   matched pair (exp095 + exp096; the k=8 pre-flight confirmed); P11's
   minimum oracle path +1.22 alive; batch-9 COMPLETE (1,434 rows across
-  9/9 families, zero export drops) and the form gates have read 5/8:
-  llc11 / t_airtable / t_vendor_payment SHIP, **t_forex DROPPED**
-  (mastered instantly under the champion — the M20 corollary binding at
-  the form level; draws redistribute; the forex bar becomes a
-  gate-dropped no-dose readout), a_icbr riding the carrier source —
-  exp094 assembles and launches when the status + growth probes finish,
-  its s904 mid-stage decision read + s928 two-run reads landing Dec 31
-  early UTC.
+  9/9 families, zero export drops) and the form gates read FINAL (8/8):
+  **llc11 (34%) / t_airtable (45%) / t_vendor_payment (72%) /
+  g_xero_batch (60%) SHIP; t_forex (20%) / g_expense_split (1%) /
+  g_vendor_insurance (5%) DROPPED** (the forex drop is the M20
+  mastered-instantly signature binding at the form level; the dropped
+  draws redistribute and their bars become gate-dropped no-dose
+  readouts), a_icbr/a_status riding the carrier source —
+  **exp094 LIVE since 15:39:43Z** (48 steps to s928; the s904 mid-stage
+  decision read lands ~19:40Z and the s928 two-run reads Dec 31 early
+  UTC — neither landed at this sync).
 - Previous best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
   0.3; SVD rank-16, zero training cost): two-run **47.67%** — r9f 48.67% /
   0.806 / 100.2 failed-of-712 (cap 1.3% — the fast lane; the highest single
@@ -883,3 +885,45 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   #E094/#E095 stay pre-launch (T7 teacher set + energy16 k=8 pre-flight
   done). STATE.md/GOAL.md unchanged since the midnight sync; register
   stays 93 entries; devlogs 5,793 → 5,805 lines.
+- **2026-12-30 (afternoon):** the form gates read FINAL (8/8) and **exp094
+  LAUNCHED 15:39:43Z** — the stage-11 carrier iteration is live from the
+  champion exp092 s880 (steps 881-928, 48 steps at ~10 min/step; ckpt
+  interval 8). Final verdicts (probe vs the champion ×8; ship = bite
+  ≥ 30 rows AND ≥ 30% of probed): **llc11 SHIPS (75/221 = 34%),
+  t_airtable SHIPS (65/144 = 45%), t_vendor_payment SHIPS (152/212 =
+  72% — refined from the morning's 137/77% as the probe completed; the
+  committed-prior overwrite is the strongest bite on record, 0 solved on
+  the biggest overwrite stems), g_xero_batch SHIPS (50/84 = 60% — the
+  first-ever growth dose); t_forex DROPPED (42/213 = 20% — 80% of window
+  rows master instantly), g_expense_split DROPPED (1/149 = 1%),
+  g_vendor_insurance DROPPED (7/141 = 5%)** — the growth outcome mirrors
+  P11 exactly (the strongest twin signal ships, the weak two drop), and
+  the three dropped bars become gate-dropped no-dose readouts on the
+  REFUTED-FORMGATE branch. a_icbr/a_status ride carrier11 at 1x/2x (no
+  ship gate); the carrier10 re-probe healthy (142/443 = 32%). The final
+  seven-source mix (5,722 tasks): anchor11 4,038 @50% (pc softcap only
+  here) / prot11 308 @6% (PROTECTED) / prev11 280 @8% (the canary
+  source) / rev11 64 @1% / carrier11 690 @15% (scheduled) / llc11 75
+  @8% / target11 267 @12% (t_airtable 65 + t_vendor_payment 152 +
+  g_xero_batch 50; the bar-contingent stop-draw 0.50 live on the shipped
+  families). The ≥100-routed-rows floors MISS on 4 of 6 named families —
+  launched with the miss LOGGED per the stage-10 precedent. Two launch
+  incidents were caught fail-fast with zero GPU waste (an assemble-flag
+  overwrite bug; a contingency edit that mangled the training config —
+  killed, wiped, pristine 7-source config restored, relaunched clean).
+  Watchers armed: the s904 mid-stage DECISION read (~19:40Z projected;
+  band loss > 1 pt vs the champion's 49.56 r9f or any padded emission is
+  the registered stop decision), s928 STABLE ~23:40Z, and the decision
+  reads (r9f + r9c + the padded probe on both + the prot11 draw-presence
+  thirds) land ~02:00-03:00Z Dec 31 — none landed at this sync (~21:00Z).
+  Registered bars vs the champion 49.06: two-run ≥ 54.06 or failed
+  ≤ −15; vendor_1099 ≥ 8/18; cash_sweep / employee_reimbursement /
+  invoice_recon recovered ≥ 12/18; airtable ≥ 8/18; vendor_payment ≥
+  4/18; qb_void ≥ 14/18; credit_limit ≥ 16/18; overdue ≥ 17/18;
+  xero_quote ≥ 5/18 (the dilution canary); held-50 ≥ +1.5 task-eq;
+  R3 ≥ 11.7; R1 ≥ 5.4; padded 0; cap ≤ 12-16%; exchange ≥ 1:1; HARM-W.
+  #E094 (OPD-3T, student = the champion) and #E095 (the GCPO matched
+  pair, k=8 confirmed) stay designed + gated, launching behind exp094's
+  read per the lane plan. No new best — **exp092 s880 49.06 holds; gap
+  +9.94 unchanged**; no new #E registrations (register stays 93);
+  devlogs 5,805 → 5,831 lines.

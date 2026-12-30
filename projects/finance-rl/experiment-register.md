@@ -917,3 +917,42 @@ E required content, F required record. Eval protocol and decision rules:
   s880 49.06 (CHAMPION) holds; gap +9.94; #E094/#E095 stay pre-launch
   (T7 teacher set + energy16 k=8 pre-flight done). No new #E entries —
   register stays 93. devlogs.md 5,793 → 5,805 lines.
+- **2026-12-30 (afternoon) — #E093 ASSEMBLY + LAUNCH: exp094 LIVE
+  15:39:43Z; the form gates read FINAL (8/8).** The last three probes
+  landed and the verdicts finalized (ship = bite ≥ 30 rows AND ≥ 30% of
+  probed, vs the champion ×8): t_vendor_payment refined to **152/212 =
+  72% SHIPS** (the morning's 137/77% was a partial probe; the
+  committed-prior overwrite is the strongest bite on record — 0 solved
+  on the biggest overwrite stems), **g_xero_batch 50/84 = 60% SHIPS**
+  (the first-ever growth dose), **g_expense_split 1/149 = 1%
+  DROPPED** (predicted), **g_vendor_insurance 7/141 = 5% DROPPED** (the
+  stepping-stone caveat materialized) — beside the morning's llc11
+  (75/221 = 34% SHIPS), t_airtable (65/144 = 45% SHIPS), and t_forex
+  (42/213 = 20% DROPPED — the M20 mastered-instantly signature). The
+  growth outcome mirrors P11 exactly; the three dropped bars become
+  gate-dropped no-dose readouts on the REFUTED-FORMGATE branch.
+  exp094 launched from exp092 s880 → steps 881-928 (48 steps; ckpt
+  interval 8) with all seven sources loaded (anchor11 4,038 @50%
+  softcap-only / prot11 308 @6% PROTECTED / prev11 280 @8% canary /
+  rev11 64 @1% / carrier11 690 @15% scheduled / llc11 75 @8% / target11
+  267 @12% = t_airtable 65 + t_vendor_payment 152 + g_xero_batch 50;
+  5,722 tasks; the bar-contingent stop-draw 0.50 live on the shipped
+  families). The ≥100-routed-rows floors MISS on 4 of 6 named families —
+  launched with the miss LOGGED per the stage-10 precedent. Two
+  fail-fast launch incidents, both caught before any GPU time was
+  wasted (an assemble-flag bug — repeated flags overwrite; a contingency
+  edit that mangled the training config to 6 sources — killed, wiped,
+  pristine 7-source config restored, relaunched clean). Watchers armed:
+  the s904 mid-stage DECISION read (band loss > 1 pt vs the champion's
+  49.56 r9f or any padded emission → the registered stop decision),
+  s928 STABLE ~23:40Z, and the s928 decision reads (r9f + r9c + the
+  padded probe on both + the prot11 draw-presence thirds) land
+  ~02:00-03:00Z Dec 31 — none landed at this sync (~21:00Z). The
+  registered bars stand: two-run ≥ 54.06 or failed ≤ −15; vendor_1099
+  ≥ 8/18; cash_sweep / employee_reimbursement / invoice_recon ≥ 12/18
+  recovered; airtable ≥ 8/18; vendor_payment ≥ 4/18; xero_quote ≥ 5/18
+  (the dilution canary); R3 ≥ 11.7; R1 ≥ 5.4; padded 0; cap ≤ 12-16%;
+  HARM-W. #E094 (OPD-3T) and #E095 (the GCPO pair) stay pre-launch —
+  they launch behind exp094's read per the lane plan. No new best —
+  exp092 s880 49.06 (CHAMPION) holds; gap +9.94. No new #E entries —
+  register stays 93. devlogs.md 5,805 → 5,831 lines.
