@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -250,6 +250,29 @@ mechanism-level nearest on the breadth side but trains call-rate, not
 channel-breadth); recovery-at-our-scale gains CORA as a
 consequence-grounded nearest but stays open (independent agent, no partial
 credit, scale unstated). The note holds at 62.
+
+Ingestion pass 19 (2026-12-30, morning): +1 entry marked **(new)** —
+AgentRobustBench (the recovery cluster's sim-to-real member: 22
+perturbation types for tool-use agents organized by POMDP component, each
+grounded in a verified GitHub issue or documented tool-calling failure; a
+sharply uneven robustness profile — observation perturbations cost <5%
+while reward-relevant and transition perturbations cost ~40%/30% with
+scale not closing it — and ToolRL-DR, a domain-randomization RL recipe at
+a 3B backbone whose induced retry policy transfers to unseen runtime
+perturbations; NeurIPS 2026 Evaluations and Datasets Track). One compact
+registration added in the gaps — ReflectPO (branch-difference recovery
+hints plus tree-structured action-level credit; the credit half routes to
+the agentic-RL pass). Three arXiv API search rounds (recent
+function/tool-calling RL listings; tool use × reinforcement learning,
+date-sorted; a targeted breadth/diversity sweep — the web-search backend
+rate-limited again). All new items were verified against their arXiv
+abstract pages/feed on 2026-12-30. The dated opens — channel-breadth as
+an explicit objective at 4B/LoRA/partial-credit, RL training of
+pointer-following allusion-reading, breadth-retention coupling —
+returned nothing again; recovery-at-our-scale gains AgentRobustBench as
+the nearest small-scale robustness-training instance but stays open
+(domain-randomized RL over function-calling-style trajectories with
+binary scoring, not partial-credit multi-turn). The note holds at 63.
 
 ## Papers
 
@@ -827,6 +850,55 @@ credit, scale unstated). The note holds at 62.
   catalogs), so the catalog-size effect may be weaker for us — worth a cheap
   ablation, not an adoption. Verification caveat: single-author paper; treat the
   numbers as provisional.
+
+### AgentRobustBench: A Sim-to-Real Benchmark and Domain-Randomized RL Recipe for Tool-Use Agents (arXiv:2605.11928, 2026; NeurIPS 2026 Evaluations and Datasets Track; rev. v3 2026-11) (new)
+
+- **Takeaway:** Tool-use agents are "evaluated on benchmarks that assume
+  clean inputs, unambiguous tool registries, and reliable APIs," but real
+  deployments violate all three: "user typos propagate into hallucinated
+  tool names, a misconfigured request timeout can stall an agent
+  indefinitely, and duplicate tool names across servers can freeze an SDK."
+  The paper frames this as "a sim-to-real gap in the tool-use partially
+  observable Markov decision process (POMDP)," where deployment noise enters
+  "through the observation, action space, reward-relevant metadata, or
+  transition dynamics," and builds a benchmark of "22 perturbation types"
+  over those four components, "each grounded in a verified GitHub issue or
+  documented tool-calling failure." Across 21 models (1.5B-32B) "the
+  robustness profile is sharply uneven: observation perturbations reduce
+  accuracy by less than 5%, while reward-relevant and transition
+  perturbations reduce accuracy by roughly 40% and 30%; scale alone does
+  not close these gaps." ToolRL-DR, a "domain-randomization reinforcement
+  learning (RL) recipe," trains on "perturbation-augmented trajectories
+  spanning the three statically encodable POMDP components": on a 3B
+  backbone it "retains roughly three-quarters of clean accuracy" and
+  "closes approximately 27% of the Transition gap despite never seeing
+  transition perturbations in training, suggesting that RL on adversarial
+  static tool-use inputs induces a more persistent retry policy that
+  transfers to unseen runtime failures."
+- **Applies to us?** Directly — the recovery cluster's sim-to-real member,
+  with three transfers. (a) The failure feed is new: Bench2Robust authors
+  failure scenarios and TRIAL injects controlled interruptions, while
+  AgentRobustBench grounds each perturbation in *documented* real failures —
+  a generator-side discipline our mock world can copy (name our own trace
+  failure classes, instantiate them as typed perturbations with known
+  ground truth). (b) The robustness asymmetry is a failure-attribution
+  datapoint in the Right Format, Wrong Value family: observation noise is
+  nearly free (<5%) while reward-relevant-metadata and transition
+  perturbations cost ~40%/30% and scale does not close it — the expensive
+  classes are the ones that change what the reward scores rather than what
+  the prompt shows, which is where our empty-success misread lives.
+  (c) The retry-transfer finding is the recovery cluster's first
+  small-scale RL datapoint with a generalization claim: training on
+  statically encodable perturbations buys robustness to *unseen* runtime
+  failures at ~75% clean-accuracy retention — the clean-path retention gate
+  TRIAL-style designs pre-register, now with a published small-scale
+  instance. Where OpenAgent (arXiv:2607.01084, compact in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md))
+  repairs the same shape via perturbation-augmented SFT (constraint-banned),
+  ToolRL-DR is the RL-side repair — environment-side and constraint-legal
+  in shape. Caveats: binary function-calling scoring, not partial credit;
+  function-calling-style tasks, not 25-turn episodes; 3B full-parameter,
+  LoRA unstated; benchmark renamed in camera-ready; full text unread.
 
 ### Internalizing Tool Knowledge in Small Language Models via QLoRA Fine-Tuning (arXiv:2605.17774, 2026) (new)
 
@@ -2146,6 +2218,16 @@ credit, scale unstated). The note holds at 62.
   are distinguishable from beneficial repairs; the executor stays frozen,
   and the distillation-into-executor half is constraint-banned. The
   branch-and-compare probe it implies runs free on our existing traces.
+  *Update (pass 19):* AgentRobustBench (arXiv:2605.11928, full entry
+  above) adds the sim-to-real member — perturbations grounded in
+  documented real tool-calling failures rather than authored scenarios,
+  the robustness asymmetry (observation <5% vs reward-relevant/transition
+  ~40%/30%, scale not closing it), and a 3B domain-randomization RL arm
+  whose induced "more persistent retry policy" transfers to unseen
+  runtime failures at ~75% clean-accuracy retention. The priced lesson for
+  the mock world: the expensive failure classes are the ones that change
+  what the reward scores, and retry persistence is now a published
+  small-scale trained behavior, not just an eval-observed one.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -2453,6 +2535,26 @@ credit, scale unstated). The note holds at 62.
   4B/LoRA/partial-credit, and the step-credit half belongs with the
   peer-return cluster in [agentic-rl-methods.md](agentic-rl-methods.md),
   not here.
+
+- **ReflectPO registered compact (2026-12-30, pass 19):** Reflection-Guided
+  Policy Optimization for Long-Horizon LLM Agents (arXiv:2610.30933, 2026) —
+  RL "for autonomous error recovery in long-horizon tasks" with two
+  constraint-legal-in-shape mechanisms: Reflection-Guided Sampling "use[s]
+  branch differences and repeated visits in interaction trajectories to
+  construct hints for error recovery" (SPLICE-family continuation
+  valuation over the policy's own rollouts — no teacher), and
+  Tree-Structured Credit Assignment, which "organize[s] sampled
+  trajectories into trees" and assigns "action-level credit using
+  parent-child reward differences and recovery gains" (FC-SWE's active-set
+  logic with an explicit recovery term), across "two long-horizon tool-use
+  benchmarks." A new recovery-family member (with
+  TRIAL/Bench2Robust/FC-SWE/Fission-GRPO/STIR/MMHealAgent), kept compact
+  here because the tree-credit half belongs with the continuation-valuation
+  and active-set clusters in
+  [agentic-rl-methods.md](agentic-rl-methods.md); model scale,
+  LoRA-vs-full, and reward shape are unstated in the abstract, and the full
+  text is unread.
+
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
   tool-channel diversity in agentic RL (the reward-design menu is step/state-level
@@ -2991,3 +3093,61 @@ credit, scale unstated). The note holds at 62.
   (2612.20687), ARG (2612.11646), LeaveItOutBench (2611.41768), T-Lens
   (2611.41747), SPaRK (2507.11371), and the tool-cloning ecosystem audit
   (2605.09817).
+
+- **Pass-19 remainder (2026-12-30, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted breadth/diversity sweep returned only registered or off-lens
+  items; nearest unchanged from pass 18: ANPO at the mechanism level,
+  SPADER on the reward side in tool-use RL); RL training of
+  pointer-following allusion-reading (ImpRIF/TTExplore remain nearest);
+  any breadth mechanism tied to retention across stage transitions;
+  recovery inside a partial-credit multi-turn agent at small scale
+  (AgentRobustBench, now a full entry above, is the new nearest
+  small-scale instance — 3B, domain-randomization RL, retry transfer to
+  unseen runtime perturbations — but trains on function-calling-style
+  perturbation-augmented trajectories with binary scoring; Fission-GRPO
+  stays the nearest RL-native executor-side instance; TRIAL's model scales
+  still unread). Searched and left unregistered with routing reasons:
+  Rootstock-1B (arXiv:2612.45579 — a from-scratch 1B training project on
+  one consumer GPU; function calling appears only as an eval slice, and
+  nothing in it touches formats, parsers, schemas, or reward granularity),
+  Bathys (arXiv:2611.32660 — deep-search agent recipe; search-agent
+  territory, off-lens), AlphaPilot (arXiv:2610.15488 — multi-turn
+  tool-using RL for formulaic alpha mining; a domain application with no
+  transferable format/schema/reward content), EVAN (arXiv:2610.39237 —
+  evidence-ablated negatives for multimodal RLVR; reward-side negative
+  construction in the visual domain, off-lens), ICE (arXiv:2608.02087 —
+  instruction-conditioned exploration with self-distillation into an
+  unconditioned policy at Qwen3-1.7B math; the distillation half is
+  constraint-banned and the exploration axis is single-turn math, not
+  tool-channel breadth), FLARE (arXiv:2608.02919 — GEPA-class prompt
+  optimizer with tool calling in its eval suite; the prompt-search cluster
+  in [prompt-optimization.md](prompt-optimization.md)), FSPO
+  (arXiv:2610.19687 — function-space temporal self-distillation for
+  policy optimization; routes to
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)),
+  Self-Evolution Reasoner (arXiv:2610.34137 — policy-intrinsic exploration
+  with a self-teacher over label-elicited reasoning; the
+  privileged-supervision family, distillation pass), SimRec
+  (arXiv:2611.15426 — simulated search/ask/recommend interaction RL;
+  recommendation domain, off-lens), and the RL post-training primer
+  (arXiv:2608.24949 — survey/primer, off-lens). Agent-Reflex
+  (arXiv:2610.17953), routed with reasons in the pass-14 remainder, now
+  carries an author withdrawal request on v2 ("certain calculation errors
+  require further verification") — the routing is moot and the paper stays
+  unregistered. Already registered, cross-registered, or routed in earlier
+  remainders and not re-added: TRIAL (2612.23508), SkipStop (2612.25461),
+  Nanbeige4.3-3B (2612.22025), StrucTab-R1 (2612.44086), When the Loop
+  Closes (2612.11854), Proximal Actor-Critic (2612.10857), TAR
+  (2611.40947), Tool-to-Self (2611.28564), AOVO (2611.28558), Harness
+  Scaling (2610.29458), EnvSched (2610.37609), AgentMercury (2608.20634),
+  TaoLive HAT (2608.15763), ToolSearcher (2609.30906), SVRL (2609.08025),
+  PBPT (2611.29014), InScribe (2612.30546), MADS (2610.12757), SLCA-GRPO
+  (2609.29050), IAPO (2608.24588), IFFC (2608.22472), ECHO (2610.16027),
+  Apriel-Reasoner (2604.02007), DiPO (2604.13902), AutoPyVerifier
+  (2604.22937), the data-scaling study (2610.23946), Agent-R2
+  (2611.08219), the Nemotron-3.5-Super expert-tasks study (2611.22161),
+  Knowledge in the Harness (2611.15268), MAS-Orchestra (2601.14652),
+  GraphDancer (2602.02518), REDSearcher (2602.14234), the adversarial
+  function-call augmentation study (2601.19122), and the SDPO/OPSD audit
+  (2610.18613).
