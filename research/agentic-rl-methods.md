@@ -166,6 +166,17 @@ answers the DARS first-error-prefix collapse documented in
 reward-design.md's loop answer). The step-credit × data-mix re-search is a
 dated null again; the updates are in the gaps below.
 
+An evening pass (2026-12-30) delivered the routed rollout-allocation lead —
+Measure First, Then Allocate (arXiv:2610.28785, routed by the afternoon tools
+pass, which had left it unregistered with a routing reason pointing at this
+note's resampling/snapshot cluster) — fetched and verified at abstract level
+and entered below as BRACE, the zero-variance cluster's bank-calibrated
+selection member. Four honest arXiv-API searches after the web-search backend
+rate-limited again (fresh GRPO postings, credit assignment × tool agents,
+verifiable rewards × reward hacking/shaping, and the step-credit × data-mix
+re-run) returned only registered, already-ruled, or off-lens material; the
+sweep judgments and the dated null are in the gaps below.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -2033,6 +2044,55 @@ acronym alone.
   and any pre-generation selection built on model-confidence probes needs the same coupling.
   Math-only evidence, single-turn.
 
+### BRACE / Discord — Measure First, Then Allocate: Calibrated Rollout Budgets for MCP Agents in RL ([arXiv:2610.28785](https://arxiv.org/abs/2610.28785), 2026) (new, evening 2026-12-30; routed lead — the tools pass left it unregistered with a routing reason pointing here)
+
+- **Takeaway:** "Training tool-using language models requires costly interaction,
+  yet identical rewards within a rollout group provide no group-relative learning
+  signal," so the authors "use reward disagreement to guide harness evaluation
+  and the allocation of rollouts for policy training in Model Context Protocol
+  (MCP) environments." Two instruments. Discord "tests harness edits using
+  exact paired inference and decision-preserving early stopping: only
+  disagreeing paired outcomes favor one harness over another." BRACE
+  (Bank-calibrated Rollout Allocation under Correlated Episodes) "combines
+  historical task evidence, uncertainty in task success rates, and a correlated
+  reward model to forecast mixed-reward groups before allocating generation
+  budget." Results: "Controlled harness experiments favor Discord, while live
+  MCP experiments expose a retention-cost trade-off. At three Qwen3-VL model
+  scales, BRACE exceeds the strongest plotted baseline peaks with fewer new
+  training rollouts; historical-bank collection is counted separately. It also
+  leads the compared methods on BFCL and NESTFUL without further training" —
+  "these results support forecasting reward contrast before generation."
+- **Applies to us?** Applies — the zero-variance cluster's selection side gains
+  its bank-calibrated member, and the group-std identity's sampling corollary
+  ("which problems deserve the most weight and how many tries each one needs",
+  arXiv:2607.00152) gets its published operational form: forecast the
+  mixed-group probability before generation, then allocate the rollout budget
+  by forecast reward contrast. Three transfers. (a) The bank is what our stored
+  nine-block archives and replay bank already are — every prior stage's
+  per-task pass history is the "historical task evidence" BRACE calibrates on,
+  so a BRACE-style allocator is computable from existing logs with no new
+  rollouts; it joins the selection keys beside predicted splits (TSC),
+  posterior variance (RIDGE), realized win counts (GoodRUA), pass-rate banding
+  (Tool-R1), and perplexity (DiPO). (b) The correlated reward model is the
+  training-side mirror of the ρ̂ correlation the eval protocol measures —
+  rollouts of one task are correlated, so the mixed-group forecast prices
+  reward contrast under correlation rather than assuming independent episodes
+  (the estimator detail to read before any build; abstract-level verification).
+  (c) Discord's decision-preserving early stopping — only disagreeing paired
+  outcomes favor one harness edit — is the instrument form of the
+  paired-blocks discipline applied to harness/surface changes: a free readout
+  for any mock-world rendering or prompt-surface A/B where single-run noise
+  swamps the delta. The "retention-cost trade-off" the live MCP experiments
+  expose is the pre-registration to carry: allocation away from mastered tasks
+  is the update-mixture drift the curriculum cluster documents, and #E090's
+  scheduled carrier retest (never-pass rows keep an allocation floor) is the
+  local counter. Caveats: Qwen3-VL arms (VLM domain), MCP tool-registry breadth
+  is the tools pass's lens (our per-task tool sets are small and named — its
+  routing reason), "exceeds the strongest plotted baseline peaks" is a
+  plot-read comparison rather than a table statistic, the bank-collection cost
+  is counted separately from the rollout savings, abstract-level verification,
+  four authors, 21 pages.
+
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
 - **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
@@ -2807,6 +2867,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    ReflectPO adds the tree-native branch contrast with a recovery-gain term,
    GAPO the advantage-keyed clip threshold, and Cliff the first-fault
    sign-split — none instantiates rule-based marking × LoRA × a pc anchor.)*
+   *(Evening 2026-12-30: the step-credit × data-mix re-search ran again via
+   the arXiv API — the query family returns only the two previously judged
+   off-lens entries (Chronicle, arXiv:2612.41890; PerceptRL, arXiv:2610.37471),
+   so the dated null stands and the composition residual keeps riding the
+   cycle-7 arms. The pass's one new entry, BRACE, is selection-side and does
+   not touch it.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3116,3 +3182,31 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    selection, not training). Registered from the same sweeps: ReflectPO
    (arXiv:2610.30933, routed), GAPO (arXiv:2609.00444), and Cliff
    (arXiv:2609.02817) — the three entries above.)*
+   *(Evening 2026-12-30 additions: four arXiv-API sweeps judged as follows —
+   registered or already-ruled on re-surface: PREVENT, GoodRUA, MemDist
+   (distillation territory), Step-Opt++, LossSlice, Beyond the Chief
+   Complaint, SwitchPoint, SumPO, GRPO-MMS, the small-LM classification null,
+   FAPO, RCTS, Chronicle, LEAH, MemLoop, VISPO, ReelBranch, the frozen-LLM RL
+   framework, and the in-context value-learning paper (arXiv:2611.35388,
+   already in the unverified leads above). Off-lens with reasons: SCORE
+   (arXiv:2612.46991 — Stepwise GRPO crediting individual medication-regimen
+   edits; registered step-credit territory in a longitudinal prescription
+   domain), TopoBound (arXiv:2612.46826 — Topo-GRPO routes deterministic
+   graph-verification signals to their decision spans, the GCA/Cliff/SLCA
+   mechanics in a VLM map-parsing domain with a process-SFT cold start),
+   ClarA (arXiv:2612.46362 — clarification-question asking for image editing,
+   VLM domain), LAM++ (arXiv:2612.46036 — sequence-level GRPO plus
+   speculative decoding for VLM localization), Phycoder (arXiv:2612.15470 —
+   robot-use physical coding; state-aligned credit assignment and frontier
+   self-replay are the GoodRUA/PaRe mechanics at 27B VLM scale), the
+   render-attribution paper (arXiv:2612.00307 — element-matched sub-outcome
+   advantages for image-to-code, STAMP/EG-GRPO first-hit matching in a
+   visual-similarity domain), Not All Reasoning Generalizes (arXiv:2611.03627
+   — RLVR collapsing to brute-force enumeration under OOD shifts, repaired by
+   co-training with related-but-not-harder tasks; a data-mix lever in a
+   single-turn synthetic equation domain, routes conceptually to the
+   curriculum pass), and the retrieval-credit systematic study
+   (arXiv:2610.10179 — intermediate-signal choice and placement for search
+   agents; the step-credit menu plus the uniform-spreading control's question
+   in an already-covered domain). The rest of the fresh-GRPO returns are
+   medical/speech/vision-domain applications of registered mechanics.)*

@@ -115,9 +115,19 @@ agentic-rl-methods.md, which owns the credit-assignment cluster: ReflectPO's
 tree-credit half (arXiv:2610.30933, the routed lead), GAPO's advantage-keyed
 clip threshold (arXiv:2609.00444), and Cliff's first-fault sign-split
 (arXiv:2609.02817 — the one that touches this note's loop answer, where its
-sign-split is the published missing half of DARS's collapsed first-error
-prefix credit). The step-credit × data-mix re-search is a dated null again;
-the updates are in the gaps below.*
+ sign-split is the published missing half of DARS's collapsed first-error
+ prefix credit). The step-credit × data-mix re-search is a dated null again;
+ the updates are in the gaps below.*
+
+*Evening pass (2026-12-30): four honest arXiv-API searches after the
+web-search backend rate-limited again (fresh GRPO postings, credit assignment
+× tool agents, verifiable rewards × reward hacking/shaping, and the
+step-credit × data-mix re-run — a dated null again). The reward-side returns
+are registered, already-ruled, or off-lens, so no new entry clears the bar
+here and the note holds at 52; the day's routed lead (arXiv:2610.28785,
+bank-calibrated pre-generation rollout allocation) registers in
+agentic-rl-methods.md, which owns the zero-variance cluster. The sweep
+judgments and the dated gap updates are below.*
 
 ## Papers
 
@@ -776,9 +786,13 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   on-lens finds are estimator-side and registered in agentic-rl-methods.md;
   Cliff (arXiv:2609.02817) is the one that bears on this note's loop answer —
   its first-fault sign-split (positive prefix, negative suffix) is the
-  published form of the missing half in DARS's collapsed first-error-prefix
-  ablation, and its off-the-shelf-teacher marking is the banned core our
-  executable state-diff replaces.)*
+   published form of the missing half in DARS's collapsed first-error-prefix
+   ablation, and its off-the-shelf-teacher marking is the banned core our
+   executable state-diff replaces.)*
+  *(Evening 2026-12-30: the re-search ran again via the arXiv API — the
+  query family returns only the two previously judged off-lens entries
+  (Chronicle, arXiv:2612.41890; PerceptRL, arXiv:2610.37471), so the dated
+  null stands and the composition residual keeps riding the cycle-7 arms.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
@@ -817,10 +831,38 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   (arXiv:2610.35497: a fixed judge-PRM process-reward weight hacking exactly
   as the registered collapse signature predicts — process rewards rising while
   completion falls — with decay-to-zero preserving the early gains; the
-  process-reward weight-decay schedule is the one transferable fragment,
-  untested outside judge-scored process rewards). The rest of the sweeps'
-  reward-side returns are registered (TMin, Jupiter, the verifier-errors,
-  susceptibility, and gradient-geometry papers) or off-lens applications.)*
+   process-reward weight-decay schedule is the one transferable fragment,
+   untested outside judge-scored process rewards). The rest of the sweeps'
+   reward-side returns are registered (TMin, Jupiter, the verifier-errors,
+   susceptibility, and gradient-geometry papers) or off-lens applications.)*
+  *(Evening pass addition, 2026-12-30: searched and left unregistered with
+  routing reasons — CALIF (arXiv:2610.19525: constraint-satisfaction
+  verifiers paying responses with little substantive answer content, with
+  released checkpoints showing higher constraint satisfaction but lower
+  response quality after RLVR, repaired by a calibrated likelihood bonus
+  under the frozen reference — Gaming Verifiers' extensional blind spot plus
+  the reference-likelihood bonus family of arXiv:2605.29190 in a single-turn
+  instruction-following domain; the audit readout it sharpens — does pc pay
+  assertion satisfaction while missing unasserted intent — is the Proxy
+  Compression caution already carried), Dynalize (arXiv:2610.26496: evolving
+  LLM-written penalties applied online against a preference reward model —
+  the monitor-in-the-objective family of arXiv:2611.09828 in the banned
+  preference-RM domain), the monitor-readout study (arXiv:2610.03458: a
+  floor-level monitor readout is not evidence of behavioral control — a probe
+  read at a different position than it was validated at sits at its numerical
+  floor, and runs sharing the same zero-median score range by seed alone from
+  a mixed regime to near-pure hacking; a third instrument caution for the
+  monitor cluster's evasion/leakage trade-off, recorded for any
+  assertion-derived penalty arm: readout position must match validation
+  position, and a zero readout cannot certify control), the social-games
+  verifiable-training study (arXiv:2611.31821 — SFT+RLVR on multi-player
+  games, off-lens domain), LineupRL (arXiv:2610.01800 — caption-to-series
+  identification rewards from a frozen LLM verifier, off-lens time-series
+  domain), VerTox (arXiv:2609.01325 — corpus poisoning cast as RLVR,
+  adversarial-IR off-lens), and the scaling-beyond-human-supervision survey
+  (arXiv:2608.31075 — whose autonomy ladder's informal L0/L4 shorthand the
+  Landscape survey entry already flags unverified). The rest of the sweeps'
+  returns are registered or off-lens applications.)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
   *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule
