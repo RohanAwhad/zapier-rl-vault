@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-29
+last_edited: 2026-12-30
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -366,9 +366,21 @@ usernames, or credentials. Sanitize before writing.
    finishing at sync — the two-run sets the PARTIAL band and still routes
    the exp093 conditional (also −5 ⇒ no sibling; less ⇒ same-mix; flat+ ⇒
    SCPO becomes primary). (2) The carrier sibling broke through: exp092
-   s880 = **49.06 two-run, the new champion** (see the zero-sum entry
-   above) — the strongest local evidence yet that the mix, not the credit,
-   was stage 9a's failure mode.
+    s880 = **49.06 two-run, the new champion** (see the zero-sum entry
+    above) — the strongest local evidence yet that the mix, not the credit,
+    was stage 9a's failure mode.
+    *Update (2026-12-30 midnight sync):* the r9c landed and closed the
+    question — exp090 s910 r9c **43.44 / 0.787 / 110.4 → two-run 42.28 =
+    +3.45 over its plain-GRPO sibling (67% of the mix damage recovered)**:
+    #E087 CLOSED in the PARTIAL band. The pre-registered routing resolved
+    to "less regression" — but the conditional same-mix sibling (run-id
+    exp093) is MOOT because the stage-9 MIX itself was the dominant failure
+    (both arms below base); the SCPO algorithm is banked as validated
+    machinery for a healthy mix (zero ordering violations;
+    read-conditional protection held to the endpoint), and cycle 7 composes
+    its locus into the OPD-3T arm's hybrid patch rather than re-running the
+    harmful mix. The step-credit × data-mix datapoint is complete: credit
+    protects, but cannot rescue a bad mix.
 
 ## 2026-12-28 — Two new directions from the human: multi-teacher on-policy distillation from RL parents, and orthogonal-subspace specialization
 - **Question:** (1) Has anyone distilled MULTIPLE RL-trained teachers into one student where each teacher holds a DISCRETE mode (not a continuous skill level) — does per-token KL to multiple teachers preserve the modes or average them away? What resolves teacher disagreement on the same state (routing? per-task gating? mixture-of-experts distillation)? (2) For orthogonal-subspace LoRA training (Sculpting Subspaces arXiv:2504.07097, O-LoRA arXiv:2310.14152, OSRM arXiv:2505.22934): has anyone used it for RL (GRPO/RLVR) rather than SFT — constraining the POLICY-GRADIENT updates to the orthogonal complement of a champion's used directions? Does the orthogonality constraint survive RL's advantage-weighted updates?

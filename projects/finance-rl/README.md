@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-29
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-29 (afternoon sync; #E090 VERDICT — the carrier arm SUPPORTED on every registered bar: exp092 s880 two-run 49.06 (r9f 49.56/0.810/99.3 — the highest read and lowest failed on record; r9c 48.56/0.804/102.7; +5.2*/+3.4* vs its s832 base) = THE NEW CHAMPION over M2's 47.67; zero unpadded on both nine-blocks, R3 12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive; gap +9.94. #E087 PARTIAL — exp090 s910 r9f 41.1, +2.5 over its GRPO sibling, NOT adopted, SCPO banked; r9c re-fired and finishing, exp093 routing open. #E092 champion-blend probes (exp092 0.7 ⊕ M2/B/s832 0.3) RUNNING, ≥ 50 r9f takes the replicate; cycle 7 starts when they read; devlogs unchanged at 5,764; register 89 → 90)
+last_edited: 2026-12-30
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (midnight sync; #E092 VERDICT — the champion blends read a STATISTICAL TIE: c3 (exp092 0.7 ⊕ s832 0.3, the aligned ancestor) r9f 50.56 ±1.81/0.814/98.4 = the highest read on record, trigger fired, r9c 47.89 → two-run 49.22 vs the champion's 49.06 = +0.16 n.s. both nine-blocks — exp092 s880 STANDS, c3 the family-blend base candidate; c1 49.11 / c2 49.33 < 49.5 dilution band → the divergent-parent merge program PAUSES, the training program leads; 0-unpadded fragile under blending; xero_quote the dilution canary. #E087 CLOSED — exp090 two-run 42.28 = +3.45 over its GRPO sibling (67% of the mix damage recovered), SCPO banked, the mirror sibling MOOT. CYCLE 7 OPEN: #E093 stage-11 carrier iteration (exp094 → s928) BUILDING; #E094 OPD-3T (exp097, student = the champion) — T7 teacher census done (7 teachers, owner-routing, cost ≈ 28-38 H100-h); #E095 GCPO pair — k=8 pre-flight confirmed (81.5% of the champion's delta energy top-8, 0.5% space cost); P11 minimum oracle path +1.22 alive; batch-9 authoring live (llc11 221 rows, the airtable gold-solve wall broken, s11a 144 + s11x 213 exported). Gap +9.94; register 90 → 93; devlogs 5,764 → 5,793)
 ---
 
 # finance-rl — current status
@@ -23,12 +23,84 @@ families (never eval prompts; every hint row ships a no-hint twin), and per the
 RL-trained checkpoints. Full contract, constraints, open questions:
 [GOAL.md](../../GOAL.md); verified completions: [RESULT.md](../../RESULT.md).
 
-## Status (2026-12-29)
+## Status (2026-12-30)
 
+- **Cycle 7 opened (2026-12-30 midnight sync) — the champion blends read:
+  a statistical tie; the merge program pauses; the training program
+  leads.** #E092's three probes (exp092 s880 0.7 ⊕ {M2, blend B, s832}
+  0.3, SVD r16, zero training GPU): **c3 (⊕ s832, the aligned ancestor —
+  0.9996 row-space cosine vs the champion's delta) r9f 50.56 ±1.81 /
+  0.814 / 98.4 failed — the highest read on record** (and the tightest
+  CI); the pre-registered ≥ 50 trigger FIRED and its r9c ran immediately
+  (47.89 / 0.801 / 104.7) → **two-run 49.22 vs the champion's 49.06:
+  +0.16, n.s. on both nine-blocks** (r9f +1.00 [−2.35, +4.35] with a
+  held-out +5.11* that did not replicate; r9c −0.67 [−4.19, +2.86]).
+  By the coronation standard (task-level significance on both
+  nine-blocks) **exp092 s880 STANDS as champion — no blend significantly
+  beats 49.06**; c3 becomes the family-blend base candidate. c1 (⊕ M2)
+  49.11 / 95.9 failed and c2 (⊕ B) 49.33 / 98.2 sit in the < 49.5
+  dilution band → per the pre-registered rule **the divergent-parent
+  merge program PAUSES; the training program (from exp092) leads** — the
+  champion's wins do not compose with the older lineage (a 0.3 share of
+  a divergent parent, cos 0.978-0.979, washes out that parent's own
+  exclusives), while the aligned ancestor acts as REGULARIZATION, not
+  union-capture (s832 has zero exclusive wins vs the champion; c3 keeps
+  4/4 champion exclusives). The champion's 0-unpadded property is
+  FRAGILE under blending: c3's r9c leaked 1 unpadded emission on the
+  registered coverage set (the first since exp092 fixed the channel;
+  c1 leaked 4 on a non-registered task; c2 clean) — a stop-condition on
+  any further merge lane. xero_quote_to_invoice is the dilution canary
+  (5/9 → 1-2/9 under ANY 0.3 second parent). **#E087 CLOSED (the
+  PARTIAL band):** exp090's re-fired r9c landed 43.44 / 0.787 / 110.4 →
+  **two-run 42.28 = +3.45 over its plain-GRPO sibling (67% of the mix
+  damage recovered)** — the "credit protects" branch; SCPO banked as
+  validated machinery (zero ordering violations; read-conditional
+  protection held to the endpoint); the conditional mirror sibling is
+  MOOT — the stage-9 mix, not the credit, was the failure. **Cycle 7
+  (hard gate passed) pre-registers three arms:** #E093 the stage-11
+  carrier iteration (exp094 from exp092 s880 → s928, 48 steps; prot11
+  protected sources at 6%, bar-contingent stop-draw 0.50 for the
+  unconverted named targets, form-level routing gates — a named family
+  ships only if it bites under the champion, (a)-slice carriers +
+  dev-twin analogs + llc11; bars two-run ≥ 54.06 = champion+5 or failed
+  ≤ −15, R3 ≥ 11.7, R1 ≥ 5.4, padded probe 0, xero_quote canary
+  ≥ 5/18); #E094 OPD-3T re-based (exp097, student = the champion,
+  behind the completed T7 census + the LLC pre-pass); #E095 the GCPO
+  matched pair (exp095 + exp096 sibling). The prerequisites all landed:
+  **P11** (pass@(16,T) on the growth targets' dev twins under the
+  champion: cost_center_allocation 16/16 SOLVED → expense_split
+  amplifies via that form only; expense_policy_violation 0/16 =
+  information-bound → stepping stones; vendor_1099 6/16 — the
+  LLC-inclusion gate has base support; the minimum oracle path +1.22
+  ALIVE); **T7** (the teacher census: conflict mass low-moderate — max
+  per-token KL .070 vs the .17-.29 pooled-conflict band, mode-conflict
+  0.0 → plain owner-routing; the teacher set ruled at SEVEN with exp089
+  s910 added for forex .94 / airtable .44; a banned blend's vendor-credit
+  rate corrected (the best true teacher is the scpo arm's .22);
+  xero_quote unroutable — no teacher beats the champion; one arm's
+  stored rollouts excluded as own-policy data (another arm's verbatim
+  inside, 129k states); the single-member-LLC inclusion state is
+  0-rows-ever across all 35 training sources — llc11's ≥100-row floor
+  justified; measured cost ≈ 28-38 H100-hours, inside the registered
+  25-40 band); **energy16 pre-flight** (the champion's delta
+  concentrates 81.5% of per-module energy in the top-8 singular
+  directions, effective energy rank ~6.4 — GCPO k=8 CONFIRMED at 0.5%
+  update-space cost; k=12 the registered fallback for the MLP/k_proj
+  tail). **Batch-9 authoring live:** llc11 exported 221 rows (the
+  hidden-check LLC-inclusion form — rule stated nowhere; the
+  no-rule-anywhere gate rejected 28 authoring attempts that explained
+  the rule); the graded airtable surface's gold-solve wall DIAGNOSED +
+  BROKEN (its assertions could only match fields the agent itself set —
+  fixed by request-side record-ID retention + fields-only assertions; a
+  Pending-seed gate; s11a exported 144 rows — the form's first-ever
+  authorable batch; an export-time world-mutation bug found + fixed, 58
+  false drops recovered) + s11x 213 rows; carrier re-probes running. Gap
+  +9.94 to 59.0 stands.
 - **Current best — #E090 exp092 s880, the carrier arm** (stage 10, 48 steps
   from exp089 s832; fully RL): **two-run 49.06% pass** — r9f 49.56% /
   0.810 / 99.3 failed-of-712 (the highest read and lowest failed count on
-  record), r9c 48.56% / 0.804 / 102.7 — **the new champion** (+1.39 over
+  record at its landing), r9c 48.56% / 0.804 / 102.7 — **the champion**
+  (+1.39 over
   M2's 47.67): task-level significant vs its base on both nine-blocks (pass
   +5.2 [+2.1, +8.4]* / +3.4*, both rollout-level CIs excluding 0; pc
   +0.028*; failed −16.8/−5.0), with **zero unpadded emissions on both
@@ -40,14 +112,10 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   simultaneously) — **SUPPORTED, the biggest single-stage gain since stage
   6 (+6.2)**: the cycle-6 design pattern (scheduled zero-pad carriers +
   per-family stop-draw kill-switches + short-run + the dose law) is
-  validated end-to-end. The compounding move is live: **#E092
-  champion-blend probes RUNNING** — exp092 0.7 ⊕ {M2, blend B, s832} 0.3,
-  SVD r16, gates all pass (c3's 0.00151 recon the best on record), the
-  drift diagnostics spanning aligned (0.9996 row-space cosine vs exp092's
-  delta for the s832 pairing) vs divergent (0.978-0.979) parents; any r9f
-  ≥ 50 takes the immediate replicate, a diluting read (< 49.5) pauses the
-  merge program and the training program from the new champion leads;
-  cycle 7 starts when the champion blends read.
+  validated end-to-end. The compounding move has read: **the #E092
+  champion-blend probes came back a statistical tie — the champion
+  STANDS** (see the cycle-7 bullet above); the merge program pauses and
+  the training program from exp092 leads.
 - **Previous best — #E091 M2, the weighted blend** (champion blend B 0.7 ⊕
   exp089 s832 0.3, SVD rank-16; zero training cost): **two-run 47.67% pass** —
   r9f 48.67% / 0.806 / 100.2 failed-of-712 (cap 1.3%, the fast lane; the
@@ -501,6 +569,7 @@ mean failed assertions of the 712 pool per 100-task block.
 | exp089 s832 | stage-9 mid-stage peak (retention arm) — best single-lineage checkpoint | ~44.7% (44.3 / 45.1) | 0.782 / — | 116.1 / — |
 | exp083 s650 ⊕ exp088 s780 (0.5/0.5 avg) | cycle-5 #E084 pilot ("blend A") — WEAK (composable rider, not a base) | 45.1% (45.7 / 44.6) | 0.791 / 0.798 | 113.8 / 107.4 |
 | **exp092 s880 (carrier arm)** | **#E090 — current best; stage-10 carrier arm from s832; the new blend parent** | **49.06% (49.56 / 48.56)** | 0.810 / 0.804 | 99.3 / 102.7 |
+| exp092 s880 ⊕ exp089 s832 (0.7/0.3) | #E092 c3 — the aligned-ancestor blend: highest single read on record; a statistical tie with the champion (no coronation); the family-blend base candidate | 49.22% (50.56 / 47.89) | 0.814 / 0.801 | 98.4 / 104.7 |
 | blend B ⊕ s832 (0.7/0.3, B-weighted) | #E091 M2 — previous best; the champion blend, now #E092's challenger parent | 47.67% (48.67 / 46.67) | 0.806 / 0.800 | 100.2 / 103.9 |
 | exp085 s780 ⊕ exp088 s780 (0.5/0.5 avg) | #E084 extension ("blend B") — previous best; SUPPORTED; the base M2 builds on | 46.83% (46.44 / 47.22) | 0.795 / 0.797 | 107.6 / 106.4 |
 | blend B ⊕ s832 ⊕ scpo832 (1/3 each) | #E088 3-way family blend — SUPPORTED vs s650; does NOT beat blend B | 46.28% (47.22 / 45.33) | 0.803 / 0.799 | 102.3 / 105.0 |
@@ -514,9 +583,12 @@ single-rollout-per-task run, not nine-block-comparable (its nine-block mean is 5
 composable rider); blend B SUPPORTED (46.44/47.22 → 46.83); the #E088 3-way's
 two-run landed at 46.28 (47.22/45.33) — task-level significant over s650 but
 not over blend B; #E091's weighted blend M2 took the champion slot at 47.67
-(48.67/46.67); and #E090's carrier arm took it at 49.06 (49.56/48.56 — the
-highest read and lowest failed on record; task-level significant over its
-s832 base on both nine-blocks). The 12.7% → 49.06% arc spans
+(48.67/46.67); and #E090's carrier arm took it at 49.06 (49.56/48.56;
+task-level significant over its s832 base on both nine-blocks). #E092's
+champion-blend probes then read a statistical tie — c3's r9f 50.56 is the
+highest single read on record, but its two-run 49.22 is +0.16 over the
+champion, n.s. on both nine-blocks: no coronation, the champion stands, and
+the divergent-parent merge program pauses. The 12.7% → 49.06% arc spans
 2026-12-18 → 12-29: staged RL to ~44.7, adapter averaging of fully-RL arms
 (uniform, then B-weighted) to 47.67, then a 48-step carrier-arm stage back
 above every blend.
@@ -702,6 +774,40 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   {M2, blend B, s832} 0.3; any r9f ≥ 50 takes the replicate, a diluting
   read (< 49.5) pauses the merge program. Cycle 7 (the OPD-3T / ORTHOSPEC
   portfolio race) starts when the champion blends read. Gap +9.94 to 59.0.
+- **Cycle 7 (2026-12-30, midnight sync): the blends tie, the merge program
+  pauses, three arms pre-register.** #E092's verdict (above): c3's r9f
+  50.56 — the highest read on record — but its two-run 49.22 is +0.16 over
+  the champion, n.s. on both nine-blocks → **exp092 s880 stands at 49.06**;
+  c1/c2 in the dilution band → **merge PAUSED; the training program
+  leads**; the champion's 0-unpadded property is fragile under blending (a
+  stop-condition on any further merge lane); xero_quote_to_invoice the
+  dilution canary. #E087 CLOSED: exp090's two-run 42.28 = +3.45 over its
+  plain-GRPO sibling (67% of the mix damage recovered) — SCPO banked, the
+  conditional mirror sibling MOOT. The cycle-7 decision (hard gate
+  passed): the gap +9.94 = 12 GLM-gap tasks (knowledge 5.4 / carrier 2.1 /
+  search 1.6); consolidation maxes at 51.9 — new learning mandatory; the
+  oracle 60.1-60.9 sits below the ~61-62 double-clear line — family growth
+  mandatory; the bar-question clause is ARMED (an oracle ≤ ~61 after stage
+  11 + OPD-3T's first read is a logged decision point). Pre-registered:
+  **#E093** the stage-11 carrier iteration (exp094 from the champion →
+  s928; bars two-run ≥ 54.06 or failed ≤ −15; R3 ≥ 11.7, R1 ≥ 5.4;
+  padded 0; the xero_quote canary ≥ 5/18) — build in flight (anchor11
+  re-band done: frontier 142 / easy 269 / stuck 4 / unseen 4,511 → 4,679
+  rows; protscan 308 protected rows; the bar-contingent stop-draw patch
+  v2; config locked at 7 sources with the s904 mid-stage decision read);
+  **#E094** OPD-3T re-based (exp097, student = the champion) — its T7
+  gate landed (the 7-teacher census: owner-routing, exp089 s910 added for
+  forex .94 / airtable .44, one arm's rollouts excluded — another arm's
+  verbatim inside; cost ≈ 28-38 H100-hours, inside the registered band);
+  **#E095** the GCPO matched pair (exp095 + exp096) — the energy16
+  pre-flight confirmed k=8 (81.5% of the champion's delta energy in the
+  top-8 directions at 0.5% update-space cost). P11 priced the growth
+  targets (cost_center_allocation 16/16 solved → expense_split amplifies
+  via that form; expense_policy 0/16 information-bound → stepping stones;
+  the minimum oracle path +1.22 alive). Batch-9 authoring live: llc11
+  exported 221 rows (the hidden-check LLC-inclusion form), the airtable
+  gold-solve wall broken (s11a 144 rows — the form's first authorable
+  batch), s11x 213 rows; form-gate probes running. Gap +9.94 to 59.0.
 - **#E077 decided — a cost fix:** churn and failed-counts crushed at flat pass;
   not adopted into stage 8; its soft cap is now a designed component of
   #E086 (anchor9 only) with the R1-safe conditioning rule to verify.
@@ -712,10 +818,11 @@ check `last_edited` / `synced_from` dates before relying on anything here.
   directive (logged for veto; its WEAK read makes the merge a composable
   rider). Hint authoring remains GRANTED but hints are RETIRED from stage 9.
 - **Pace:** stages from exp071 s325 run +3.7 / −1.3 / +6.2 / −0.8 /
-  −5.9/flat/flat / −5.2 (stage-9 retention vs its 44.0 base; mean now
-  negative); the blocking gate (best two-run 42.7% vs the 46% pace bar)
-  fired and was discharged by the standing directive — cycle 5 pivoted to
-  consolidation/retention, and cycle 6 recomposes after the exp090 read.
+  −5.9/flat/flat / −5.2 / +4.4 (the stage-10 carrier vs its s832 base);
+  the blocking gate (best two-run 42.7% vs the 46% pace bar) fired and was
+  discharged by the standing directive — cycle 5 pivoted to
+  consolidation/retention, cycle 6 found the 49.06 champion, and cycle 7
+  runs the carrier-iteration / OPD-3T / GCPO portfolio.
 - **Parked:** LoRA rank-64 (first positive capacity signal, +3.4 two-run, below its
   pre-registered trigger — r16 stays unless stage gains stall); an R1-safe
   conditioning rule for the soft cap beyond #E086's anchor9-only dose

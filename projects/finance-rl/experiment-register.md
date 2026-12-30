@@ -1,14 +1,14 @@
 ---
-last_edited: 2026-12-29
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-29 (afternoon sync; #E090 VERDICT — the carrier arm SUPPORTED on every registered bar: exp092 s880 two-run 49.06 (r9f 49.56/0.810/99.3 — the highest read and lowest failed on record; r9c 48.56/0.804/102.7; +5.2*/+3.4* vs its s832 base) = THE NEW CHAMPION over M2's 47.67; zero unpadded on both nine-blocks, R3 12.96, R1 6.00, DATE decode 93.9%, cap 1%, exchange strongly positive; #E087 PARTIAL — exp090 s910 r9f 41.1, +2.5 over its GRPO sibling, NOT adopted, SCPO banked, r9c re-fired and finishing, exp093 routing open; #E092 champion-blend probes pre-registered and RUNNING — entry count 89 → 90; devlogs unchanged at 5,764 lines)
+last_edited: 2026-12-30
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-30 (midnight sync; #E092 VERDICT — the champion blends read a STATISTICAL TIE: c3 (exp092 0.7 ⊕ s832 0.3) r9f 50.56 ±1.81/0.814/98.4 = the highest read on record, trigger fired, r9c 47.89 → two-run 49.22 vs the champion's 49.06 = +0.16 n.s. both nine-blocks — exp092 s880 STANDS, c3 the family-blend base candidate; c1 49.11 / c2 49.33 < 49.5 dilution band → the divergent-parent merge program PAUSES; 0-unpadded fragile under blending; xero_quote the dilution canary. #E087 CLOSED — exp090 two-run 42.28 = +3.45 over its GRPO sibling (67% of the mix damage recovered), SCPO banked, the mirror sibling MOOT. CYCLE 7 OPEN: #E093 stage-11 carrier iteration (exp094 → s928) BUILDING, #E094 OPD-3T (exp097) gated open by the T7 census, #E095 GCPO pair with the k=8 pre-flight confirmed; P11 + T7 + energy16 landed; batch-9 authoring live — entry count 90 → 93; devlogs 5,764 → 5,793 lines)
 ---
 
 # finance-rl — experiment register
 
 Compact, sanitized register of every experiment in the finance-rl project, condensed
-from the private append-only register. Ids #E001–#E092 span 2026-10-03 → 2026-12-29
+from the private append-only register. Ids #E001–#E095 span 2026-10-03 → 2026-12-30
 (ongoing); #E044 was cancelled before registration and #E055 was never issued, so
-there are 90 recorded entries. Run ids (exp002–exp093) are the training/eval arms;
+there are 93 recorded entries. Run ids (exp002–exp094+) are the training/eval arms;
 the entry id (#Ennn) is the canonical key.
 
 Two protocol eras, never compared directly: **October** numbers are single-run
@@ -134,6 +134,9 @@ E required content, F required record. Eval protocol and decision rules:
 | #E090 | exp092 | RUNNING (build) | The carrier arm from exp089 s832 (steps 833-880, 40-60 steps NOT 130 — the registered response to the last-78-steps damage; funded by the s832 confirm 44.7 ≥ ~44): zero-pad carrier rows SCHEDULED at ~10% so probe-solved rows are never dropped (the stage-9 failure mode was the re-band removing mastered rows), probe-failed rows at 2x multiplicity, f9body REMOVED, one at-bar surface construct at 6%, four late-gain target families at 17% (≥ 100 rows each); per-family stop-draw kill-switch (za > 0.30 OR reward > 0.90 from step 1), ≤ 4-epoch participation caps, prev10 canary; bars: two-run ≥ 44.7, exchange rate ≥ 1:1 (≥ +2 dev task-eq conversions, ≤ 1 pt band loss), padded-ID probe 0, late-gain holds, HARM-W; the SCPO sibling (exp093) gates on exp090's s910 tree (also −5 ⇒ no sibling; less ⇒ launches same-mix; flat+ ⇒ SCPO becomes primary) | — (build in flight: re-band done, batch-8 authoring + probe waves live, mix locked, stop-draw patch validated) |
 | #E091 | merges (M1a/M1b/M2/M3) | RUNNING | Merge-exploration portfolio (the GPU-free direction, pre-registered under directive #3 as the high-priority race lane): round-1 r9f probes on champion blend B — M1a B+s832 uniform 0.5/0.5, M1b B+scpo832 uniform 0.5/0.5, M2 B+s832 B-weighted 0.7/0.3, M3 B+s832+scpo832 TIES-merge (sign-consensus + magnitude trim, a new mode in the averaging script); unexplored dimensions: weighted blends, 2-way pairings, merge ALGORITHM (naive SVD-average vs TIES vs DARE); any r9f ≥ 47.5 advances to r9c, > 48 triggers immediate r9c and becomes the family-blend base; ~4 CPU merges + 4 eval-lane hours, ZERO training GPU | — (round-1 probes in flight) |
 | #E092 | merges (C1/C2/C3) | RUNNING | Champion-blend probes — the #E091 round-3 compounding move applied to the new champion: exp092 s880 (0.7, the heavy parent) ⊕ {M2, blend B, exp089 s832} (0.3), all SVD rank-16; the drift diagnostics span the aligned-vs-divergent axis in one round (row-space cosine vs exp092's delta: 0.9996 for C3, nearly collinear, vs 0.978-0.979 for C1/C2, divergent lineages); gates all PASS and better than the #E091 family's (C3's 0.00151 recon the best on record); decision rules pre-registered: any blend r9f ≥ 50 → IMMEDIATE r9c (the >48 trigger extended against the 49.06 two-run champion), best blend becomes the family-blend base candidate; a diluting read (r9f < 49.5) says the champion's wins are self-contained — the merge program PAUSES and the training program (from the new champion) leads; CPU merges + sequential eval-lane nine-blocks, ZERO training GPU; padded-ID probe per blend (the champion's 0-unpadded property must survive) | — (probes in flight) |
+| #E093 | exp094 | RUNNING (build) | Stage-11 carrier iteration from exp092 s880 (steps 881-928, 48-60 steps; the cycle-7 H1 and the only significant frontier left open after the #E092 dilution verdict): prot11 (the 4 regressed surfaces as protected sources, reduced-weight) + prev11/rev11 protected canaries; the bar-contingent stop-draw 0.30→0.50 for the unconverted named target families; FORM-level routing gates (a named family ships only if frontier+stuck ≥ 30 rows AND ≥ 30% of probed — same-form rows that master instantly do not ship); (a)-slice carriers (intercompany-exclusion rows, verbatim status tokens) + dev-twin analogs + llc11 (the hidden-check LLC-inclusion knowledge carriers, doubling as the OPD state-coverage fix); bars: two-run ≥ 54.06 (champion+5) or failed ≤ −15; the named per-task bars; R3 ≥ 11.7, R1 ≥ 5.4; padded probe 0; xero_quote canary ≥ 5/18; cap ≤ 12-16%; HARM-W | — (build in flight: anchor11 re-band done on the champion's own rollouts, protscan 308 rows, stop-draw patch v2, config locked at 7 sources with the s904 mid-stage decision read; batch-9 authoring + form-gate probes live) |
+| #E094 | exp097 | PLANNED (behind T7 + the LLC pre-pass) | OPD-3T re-based (the cycle-7 H2; student = the champion): owner-routed multi-teacher on-policy distillation from the 7-teacher census set (exp089 s910 added — it owns forex .94 / airtable .44; a banned blend's vendor-credit rate corrected to the scpo arm's .22; xero_quote unroutable — the carrier channel owns it; one arm's stored rollouts excluded as own-policy data — they contain another arm's verbatim); native per-source OPD machinery + a ~150-250 LoC hybrid patch at the SCPO locus; success-masking + merge-guided down-weighting + a self-retiring teacher schedule; bars: ≥ +5 two-run / failed ≤ −15; union capture ≥ 50% of the 14-arm union; the knowledge members close ≥ 50% of champion→owner gaps; CAPTURE-REFUTED branch registered | — (T7 census done; the LLC pre-pass in flight; measured cost ≈ 28-38 H100-hours, inside the registered 25-40 band) |
+| #E095 | exp095 + exp096 | PLANNED (pre-flight PASS) | The GCPO matched pair (the cycle-7 H3, the orthogonal-specialist arm): staged-base from exp092 s880 + fresh LoRA r16 with the champion-complement projection (delta-SVD top-k=8) vs a plain staged-base sibling; O_excess per-step on both arms; MECHANISM-SUPPORTED = churn ≤ half the sibling's at conversions ≥ sibling −1 task-eq; GUARD-FAIL hard stop (unrelated-family drop > 2 tasks); the energy16 pre-flight confirmed k=8 (the champion's delta concentrates 81.5% of per-module energy in the top-8 singular directions, effective energy rank ~6.4, at 0.5% update-space cost; k=12 the registered fallback for the MLP/k_proj tail) | — (pre-flight confirmed; falls back to 2 arms first if the sibling lane is contended, confound-flagged) |
 
 ## Experiment families
 
@@ -213,6 +216,10 @@ E required content, F required record. Eval protocol and decision rules:
   cycle-5 ids #E084–#E087 likewise reuse exp-series run names from stages 7-8
   (their runs are exp089/exp090 and measurement merges) — the entry id stays
   canonical.
+  The cycle-6 conditional SCPO sibling was pre-registered under run id exp093
+  but mooted by #E087's closure before running; the #E093 ENTRY id is the
+  cycle-7 stage-11 carrier iteration (run exp094) — the entry id is canonical
+  here too.
 - October-era single-run numbers and December-era nine-block means are not
   comparable: the same checkpoint (exp07 s210) moved pc 0.621 → 0.592 between
   single runs, and two nine-blocks of one checkpoint differ up to ~5 pts pass.
@@ -776,3 +783,99 @@ E required content, F required record. Eval protocol and decision rules:
   59.8; **gap +9.94**. Cycle 7 (the portfolio race) starts when the
   champion blends read. devlogs.md unchanged (5,764 lines). Entry count
   89 → 90 (#E092).
+- **2026-12-30 (midnight) — #E092 VERDICT: a statistical tie; the champion
+  stands; the merge program pauses. #E087 CLOSED; cycle 7 opens on three
+  pre-registrations.** The champion-blend probes read: c3 (exp092 0.7 ⊕
+  s832 0.3, the aligned ancestor at 0.9996 row-space cosine) r9f **50.56
+  ±1.81 / 0.814 / 98.4 failed — the highest read on record** (tightest CI
+  too); the pre-registered ≥ 50 trigger fired and its r9c ran immediately
+  (47.89 / 0.801 / 104.7) → **two-run 49.22 vs the champion's 49.06:
+  +0.16, n.s. on both nine-blocks** (r9f +1.00 [−2.35, +4.35] with a
+  held-out +5.11* that did not replicate; r9c −0.67 [−4.19, +2.86]) — by
+  the coronation standard (task-level significance on both nine-blocks)
+  **exp092 s880 STANDS**; c3 becomes the family-blend base candidate.
+  c1 (⊕ M2) 49.11 / 95.9 failed and c2 (⊕ B) 49.33 / 98.2 sit in the
+  < 49.5 dilution band → **the divergent-parent merge program PAUSES; the
+  training program (from exp092) leads** — a 0.3 share of a divergent
+  parent (cos 0.978-0.979) washes out that parent's own exclusives
+  (c1 loses M2's intercompany_balance_recon 7→2 + wave_freelance 6→2; c2
+  loses B's invoice_recon 6→2 + wave_freelance 5→2) while the aligned
+  ancestor acts as REGULARIZATION, not union-capture (s832: zero exclusive
+  wins vs the champion; c3 keeps 4/4 champion exclusives; each divergent
+  blend still posts ONE beyond-both win — c1 vendor_1099_prep 6/9, c2
+  inventory_valuation 6/9 — real complementarity worth ~+1 task). The
+  padded probe: the champion's 0-unpadded property is FRAGILE under
+  blending — c3's r9c posted 1 unpadded emission on the registered set
+  (the first registered-coverage violation since the channel was fixed);
+  c1 leaked 4 on a non-registered task; c2 clean — a stop-condition on any
+  further merge lane. xero_quote_to_invoice is the dilution canary (5/9 →
+  1-2/9 under ANY 0.3 second parent). Ops: 3 CPU merges (~8 min) + 4
+  sequential nine-blocks (~5.5 lane-hours), zero training GPU, zero
+  errors, cap ≤ 1.4% everywhere. **#E087 CLOSED (~23:55 UTC):** exp090
+  s910 r9c 43.44 / 0.787 / 110.4 → **two-run 42.28 = +3.45 over its
+  plain-GRPO sibling (67% of the mix damage recovered)** — the "credit
+  protects" branch; zero ordering violations, read-conditional protection
+  held to the endpoint; the SCPO algorithm is banked as validated
+  machinery for a healthy mix and the conditional mirror sibling (run-id
+  exp093) is MOOT — the stage-9 mix, not the credit, was the failure.
+  **Cycle 7 (hard gate passed, ~00:30 UTC Dec 30):** the gap +9.94 = 12
+  GLM-gap tasks (knowledge 5.4 / carrier 2.1 / search 1.6); consolidation
+  maxes at 51.9 — new learning mandatory; the oracle 60.1-60.9 sits below
+  the ~61-62 double-clear line — family growth mandatory; merge PAUSED;
+  the bar-question clause ARMED (an oracle ≤ ~61 after stage 11 + OPD-3T's
+  first read is a logged decision point). Pre-registered: **#E093** the
+  stage-11 carrier iteration (exp094 from exp092 s880 → s928, 48 steps;
+  bars two-run ≥ 54.06 or failed ≤ −15), **#E094** OPD-3T re-based (exp097,
+  student = the champion, behind T7 + the LLC pre-pass), **#E095** the
+  GCPO matched pair (exp095 + exp096). Prerequisites landed: **P11**
+  pass@(16,T) on the growth targets' dev twins under the champion
+  (cost_center_allocation 16/16 SOLVED → expense_split amplifies via that
+  form only; expense_policy_violation 0/16 information-bound → stepping
+  stones; vendor_1099 6/16 — the LLC-inclusion gate has base support;
+  qb_void 12/16, qb_customer_onboard 12/16, icbr 7/16, qb_bill 3/16,
+  xero_quote 3/16, wave_client 3/16, vendor_credit 1/16; the minimum
+  oracle path +1.22 ALIVE; the growth rows GO at 150 specs each); **T7**
+  the teacher census (conflict mass low-moderate — max per-token KL .070
+  vs the .17-.29 pooled-conflict band, mode-conflict 0.0 on every pair →
+  plain owner-routing per the pre-registered rule, per-family hotspots
+  flagging where rank-gating could matter if ever pooled; the teacher set
+  ruled at SEVEN with exp089 s910 added for its forex .94 / airtable .44;
+  a banned blend's vendor-credit rate corrected — the best true teacher is
+  the scpo arm's .22; xero_quote unroutable — no teacher beats the
+  champion; one arm's stored rollouts excluded as own-policy data — they
+  contain another arm's verbatim over 129k states; the single-member-LLC
+  inclusion state is 0-rows-ever across all 35 training sources (the 1099
+  doses all teach the exemption direction) — llc11's ≥100-row floor
+  justified; measured cost ≈ 28-38 H100-hours, inside the registered
+  25-40 band — pooling all teachers would multiply the scoring term ~6×);
+  **#E095 pre-flight** (the champion's delta concentrates 81.5% of
+  per-module energy in the top-8 singular directions, effective energy
+  rank ~6.4; k=8 blocks only 0.5% of the update space — CONFIRMED, k=12
+  the registered fallback for the MLP/k_proj tail). **#E093 build in
+  flight:** anchor11 re-band done on the champion's own s833-880 rollouts
+  (pool 4,926 → 4,679 rows: frontier 142 / easy 269 / stuck 4 / unseen
+  4,511 — the champion solved more than stage 10's re-band: frontier −78,
+  stuck −11); protscan 308 protected-candidate rows (4 surfaces, cap
+  80 each); the bar-contingent stop-draw patch v2 (PROTECTED =
+  anchor11/prot11/prev11/rev11; canary prev11; trips persist across
+  preemption resumes); config locked (7 sources: anchor11 50% with the
+  pc softcap / prot11 6% / prev11 8% / rev11 1% / carrier11 15% / llc11
+  8% / target11 12%; lr 4e-5, 8192 cap, GDN LoRA r16; resume s880 → s928,
+  ckpt interval 8 with the s904 mid-stage decision read); watchers staged
+  (resume loop, stop-draw ledger, mid-stage + s928 reads, prot11
+  draw-presence). **Batch-9 authoring live:** llc11 exported 221 rows (260
+  specs → 232 packaged → 222 oracle-accepted (85%) → 221, zero drops; the
+  no-rule-anywhere gate rejected 28 authoring attempts that explained the
+  LLC rule — the hidden-check discipline working; 11 gold-solve rejects);
+  the graded airtable surface's gold-solve wall DIAGNOSED + BROKEN (its
+  assertions matched only fields the agent itself set — rowId-keyed
+  updates never carried the record ID, the exact mechanism that shipped
+  zero rows in batch 8; fixed by request-side record-ID retention +
+  fields-only assertions + a Pending-seed gate; s11a exported 144 rows —
+  the form's FIRST authorable batch; an export-time world-mutation bug
+  found + fixed, 58 false drops recovered); s11x exported 213 rows (0
+  drops); s11p mid-wave; carrier/llc form-gate probes running. Standings:
+  **exp092 s880 49.06 (CHAMPION)** ≈ c3 49.22 two-run (family-blend base)
+  > c2 49.33 r9f > c1 49.11 r9f > M2 47.67 > B 46.83 > family 46.28 >
+  s832 44.7; oracle 59.8; **gap +9.94**. devlogs.md 5,764 → 5,793 lines.
+  Entry count 90 → 93 (#E093, #E094, #E095).

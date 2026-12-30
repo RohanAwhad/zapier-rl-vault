@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-29
+last_edited: 2026-12-30
 ---
 
 # Research — literature index
@@ -1433,9 +1433,24 @@ sync), and 2026-12-28 (afternoon sync).
     named collapse cause beside the three cycle 6 instrumented — exp090, still
     training past its mid-stage shape with lengthening late-stage episodes
     (~23 min/step at s892), is the live hazard window, while exp092's 48-step
-    cap is the registered avoidance; L-IPG (arXiv:2612.34288) enters the
-    cycle-7 portfolio as the optimizer-side retention member — neither
-    data-side (replay/mixing), regularizer-side, nor merge-side.
+     cap is the registered avoidance; L-IPG (arXiv:2612.34288) enters the
+     cycle-7 portfolio as the optimizer-side retention member — neither
+     data-side (replay/mixing), regularizer-side, nor merge-side.
+     *Update (2026-12-30 midnight sync — triage fold from the night tools
+     pass + local read):* the call-suppression half of the coupling now has
+     a published mechanism-level nearest — ANPO (arXiv:2612.44588, ICLR
+     2027, [tool-use-training.md](tool-use-training.md)) documents
+     trajectory-penalty call suppression (proper tool-call decisions zeroed
+     by later-stage failure) and answers it with necessity-keyed
+     stage-separated decision credit; it is visual-domain MLLM, so
+     breadth-retention coupling at 4B/LoRA/partial-credit stays a dated
+     null (the pass's own re-search). Locally the decoupling question now
+     rides exp094 (cycle 7's stage-11 carrier iteration from the champion,
+     R3 ≥ 11.7 = 0.9x of 12.96 pre-registered) — the first repeat of the
+     exp092 pattern that converted AND restored breadth; the #E092
+     dilution verdict closed the merge-side consolidation route (the
+     aligned ancestor regularizes, divergent parents dilute), leaving the
+     training axis as the only live decoupling channel.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1811,12 +1826,32 @@ sync), and 2026-12-28 (afternoon sync).
    full-solution support × atomic primitive coverage (amplification /
    composition-limited / acquisition-limited regimes), and its finding that
    "primitive mastery alone does not guarantee that RL can learn a
-   composition" — checkpoints executing every primitive reliably fail to
-   improve when complete solutions are never sampled — pre-registers the
-   never-pass pool's decisive split: composition-limited tasks need the
-   constraint-legal nonzero-support machinery (stepping stones, prefix
-   replay, splice targets) before GRPO can pay; acquisition-limited tasks
-   need exposure. Measure both axes when the probe runs.
+    composition" — checkpoints executing every primitive reliably fail to
+    improve when complete solutions are never sampled — pre-registers the
+    never-pass pool's decisive split: composition-limited tasks need the
+    constraint-legal nonzero-support machinery (stepping stones, prefix
+    replay, splice targets) before GRPO can pay; acquisition-limited tasks
+    need exposure. Measure both axes when the probe runs.
+    *Update (2026-12-30 midnight sync — triage fold from the night tools
+    pass + local reads):* two zero/low-training repairs for the
+    information-bound residue are now registered. Lightweight Tool Probing
+    (arXiv:2611.36974, [tool-use-training.md](tool-use-training.md))
+    builds a frozen evidence bank of raw tool responses probed once per
+    toolset — observation-side argument-constraint coverage, BFCL
+    41.75%→49.75% at 1.09× tokens — the published zero-training form of
+    the observation-side dose our P11 probe just priced locally
+    (expense_policy_violation 0/16 under the champion: the unstated
+    Approved-convention is information-bound → stepping stones, not call
+    shaping; cost_center_allocation 16/16 SOLVED → same-form
+    amplification). CORA (arXiv:2612.07560, same note) gives the
+    branch-from-turn counterfactual probe a training-side form (repair
+    agents supervised by paired counterfactual terminal outcomes — the
+    correcting-vs-recovering split). The hidden-check authoring arm is
+    live locally: llc11 exported 221 rows (the LLC-inclusion rule stated
+    NOWHERE; the T7 census found the state 0-rows-ever across all 35
+    training sources — the existing 1099 doses all teach the exemption
+    direction, so the champion's inclusion-boundary error was never
+    presented).
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -2849,6 +2884,29 @@ sync), and 2026-12-28 (afternoon sync).
       inherit by OPD, resume GRPO) that resets the acquisition/forgetting balance —
       the response class for exp090-style late-stage collapse. All registered in
       [distillation-and-warm-start.md](distillation-and-warm-start.md).
+      *Update (2026-12-30 midnight sync — local read):* the T7 teacher
+      census landed and the OPD-3T gate is open. Conflict mass on
+      measurable support is low-moderate (max per-token KL .070 vs the
+      .17-.29 pooled-conflict reference band; mode-conflict 0.0 on every
+      pair — teacher disagreement is action-level, which owner-routing
+      handles by construction) → plain owner-routing per the
+      pre-registered rule, with per-family hotspots (audit_sample_selection,
+      expense_split, qb_void, cost_center) flagging where rank-gating could
+      matter IF ever pooled. The teacher set is ruled at SEVEN: exp089 s910
+      joins for its forex .94 / airtable .44 (owner quality, not aggregate
+      pass, routes); a banned blend's vendor-credit rate was corrected (the
+      best true teacher is the scpo arm's .22); xero_quote stays unroutable
+      (no teacher beats the champion — the carrier/data channel owns it);
+      and one arm's stored rollouts are excluded as its own-policy data
+      (they contain another arm's verbatim over 129k states). The measured
+      cost model checks the registered estimate (owner-routed ≈ 28-38
+      H100-hours vs 25-40; pooling all teachers would multiply the scoring
+      term ~6× — route-never-pool is the cost control as well). The merge
+      lane it raced is now PAUSED (#E092's dilution verdict), so OPD-3T
+      (exp097) and the stage-11 carrier arm are the live consolidation
+      candidates, with the student = the champion (exp092 s880, a trained
+      checkpoint — the weighted-blend merge-init candidate of the midnight
+      update is mooted by the pause).
       *Update (2026-12-29 evening distillation pass):* the menu's scoring half is
       now under a three-paper diagnosis — KL/log-ratio signals neither localize
       errors nor push probability off erroneous tokens even with privileged
