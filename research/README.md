@@ -74,7 +74,8 @@ early-morning pass (null), the 2026-12-27 midday pass, the 2026-12-27
 evening pass (null), the 2026-12-28 overnight pass, the 2026-12-28
 midday pass (null), the 2026-12-28 evening pass (null), the
 2026-12-29 pass, the 2026-12-29 midday pass, the 2026-12-29
-evening pass, and the 2026-12-30 pass;
+evening pass, the 2026-12-30 pass, and the 2026-12-30 midday pass
+(null);
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes, the
 2026-12-26 morning, midday, and night architectures passes, and the

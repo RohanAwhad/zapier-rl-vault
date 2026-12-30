@@ -1851,6 +1851,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; 1,093 hits, newest a Dec-29
   third-party systems paper) — still all third-party uses of the models.
   Watch stays at minimal.
+  **Still absent as of 2026-12-30 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,093 hits, newest Dec-29
+  third-party papers) — still all third-party uses of the models. Watch
+  stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1917,6 +1921,14 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   training will be released soon. Stay tuned!" verbatim; the arXiv query
   ("Cascade-3" AND "Nemotron") still returns zero entries. The watch
   re-dates.
+  **Re-checked (2026-12-30 midday pass; official page):** still pending —
+  "A technical report with full details on our data curation and model
+  training will be released soon. Stay tuned!" verbatim again; the arXiv
+  query ("Cascade-3" AND "Nemotron") still returns zero entries, and a
+  newest-first ti:"Nemotron" sweep surfaces no Cascade-3 entry — its only
+  new first-party item is the retrieval-family Nemotron 3.5 Embed and
+  Rerank TR (arXiv:2612.02850; embed/rerank models, off the agentic
+  recipe lens). The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -2370,3 +2382,29 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   No new fully-RL small-model recipes; the family stays at six and the
   DPPO-vs-GRPO local run and the LoRA replication point stay the
   family's missing local pieces.
+
+- **The 2026-12-30 midday pass: both re-checks null; dated null.** Both
+  standing re-checks null (Qwen3.5 text TR absent — the arXiv "Qwen3.5"
+  sweep's 1,093 hits are all third-party, newest Dec-29; Cascade-3's own
+  TR still pending on the official page, sentence verbatim, the arXiv
+  query zero) and three honest sweeps — the no-SFT phrase query (14 hits;
+  newest still OPAL, arXiv:2609.31947, cross-registered in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md)), a technical-report +
+  RL/post-training sweep (newest RL-adjacent items: the judged-out
+  FactorLLM1.0, arXiv:2612.41077, beside the registered INTELLECT-4 v2,
+  plus off-lens speech/omni/robot TRs), and a Kimi/GLM/DeepSeek-V5
+  lineage sweep (third-party kernels, scheduling, serving, and statistics
+  false-positives only; the web-search backend rate-limited again, so the
+  sweeps ran on the arXiv API and a web index) — surfaced nothing
+  registerable. Judged-out surfacings: Nemotron 3.5 Embed and Rerank
+  (arXiv:2612.02850 — first-party Nemotron TR but retrieval models, no
+  RL recipe), OMNIVIA (arXiv:2612.45296 — a Russian full-duplex speech
+  dialogue TR, off-lens), dots.scribe (arXiv:2612.37240 — a
+  Qwen3-Omni-30B-A3B SA-ASR model whose GSPO-token post-training is
+  "stabilized by ... truncated importance correction (IcePOP)"; speech
+  domain, no change to the optimizer-knob thread), and KMed-31B
+  (arXiv:2611.28719 — a medical MOPD² recipe whose second base is
+  Qwen3.8-27B; distillation-note territory if any). No new fully-RL
+  small-model recipes; the family stays at six and the DPPO-vs-GRPO
+  local run and the LoRA replication point stay the family's missing
+  local pieces.
