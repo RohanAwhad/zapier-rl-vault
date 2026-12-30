@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 seed: private loop literature note
 ---
 
@@ -1949,6 +1949,15 @@ entry stays in the synthetic-data note.)
    fixed-author constraint; ACE, arXiv:2612.40227, resurfaced and is
    cross-registered in the synthetic-data note), tech reports, and
    off-lens domains; the restart-control arm remains ours.)*
+   *(2026-12-30 overnight: re-swept the same space plus the re-band/
+   data-refresh vocabulary (re-banding, task/pool/data refresh) via the
+   arXiv API after the web-search backend rate-limited again — dated
+   null again: RLRS (2026-12-14) stays the newest on-lens posting (the
+   round's only December movement is AdaC-GRPO v3 and MARPO, both
+   already passed over off-lens), the refresh round's single on-lens hit
+   is ArtRL (arXiv:2612.21970, registered in the synthetic-data note),
+   and nothing is a staged-vs-single ablation at agent scale; the
+   restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -1987,6 +1996,13 @@ entry stays in the synthetic-data note.)
    (arXiv:2611.07639, arXiv:2607.09709) plus an LLM exam-grader study
    (arXiv:2609.29333, grader-side, off-lens); still nothing bands or
    selects by partial-credit statistics.)*
+   *(2026-12-30 overnight: re-ran the same partial-credit round — dated
+   null again: the two on-file hits (arXiv:2611.07639, arXiv:2607.09709)
+   resurface beside fresh grader/benchmark entries (a geotechnical-FEM
+   agent benchmark, arXiv:2612.09252, and an expert-authored SWE
+   benchmark with weighted partial-credit graders, arXiv:2611.13246 —
+   benchmarks-note territory if ingested anywhere); still nothing bands
+   or selects training tasks by partial-credit statistics.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2095,6 +2111,12 @@ entry stays in the synthetic-data note.)
     neither family-keyed nor a dose-floor estimator; family-keyed caps,
     late-phase rotation, tail-of-stage scheduling, and minimum-dose floors
     remain unpublished and locally designed.)*
+    *(2026-12-30 overnight: re-checked in the same API round — dated null
+    again: no new allocation/exposure posting reaches the lens (the
+    curriculum×GRPO sweep's newest hits are registered or off-lens);
+    RLRS stays the nearest published form, and family-keyed caps,
+    late-phase rotation, tail-of-stage scheduling, and minimum-dose
+    floors remain unpublished and locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2460,5 +2482,24 @@ entry stays in the synthetic-data note.)
      hierarchy), and the quantum-circuit optimizer (2611.35822). Dated
      nulls: staged-vs-single at our scale; partial-credit banding;
      family-keyed exposure caps and dose floors.)*
+     *(2026-12-30 overnight pass: null — no entries added; the note
+     holds at 77. Three arXiv API search rounds after the web-search
+     backend rate-limited again (the standing curriculum×GRPO/RLVR
+     sweep; a re-banding/task-refresh/pool-refresh/data-refresh round
+     prompted by the live stage-11 re-band; the partial-credit ×
+     curriculum/banding/task-selection round); all descriptions quoted
+     from the API abstracts fetched this pass. Search hygiene: AdaC-GRPO
+     (2610.13184, v3 2026-12-29) resurfaced and stays unregistered
+     (ZPD-tracked visual-sudoku curriculum, off-lens, confirmatory to
+     the registered cadence set); the refresh round's one adjacent
+     unregistered shape — difficulty-stratified candidate pools
+     refreshed during training under a signal-to-curvature score
+     (2602.01207) — is offline preference optimization (constraint-
+     banned, no group-relative structure); the partial-credit round's
+     fresh hits are grader/benchmark entries (2612.09252, 2611.13246,
+     2608.20521, 2607.02432 — benchmarks/grader territory if ingested
+     anywhere). Dated nulls: staged-vs-single at our scale;
+     partial-credit banding; family-keyed exposure caps and dose
+     floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
