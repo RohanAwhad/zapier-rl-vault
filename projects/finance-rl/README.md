@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-30
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (midnight sync; #E092 VERDICT — the champion blends read a STATISTICAL TIE: c3 (exp092 0.7 ⊕ s832 0.3, the aligned ancestor) r9f 50.56 ±1.81/0.814/98.4 = the highest read on record, trigger fired, r9c 47.89 → two-run 49.22 vs the champion's 49.06 = +0.16 n.s. both nine-blocks — exp092 s880 STANDS, c3 the family-blend base candidate; c1 49.11 / c2 49.33 < 49.5 dilution band → the divergent-parent merge program PAUSES, the training program leads; 0-unpadded fragile under blending; xero_quote the dilution canary. #E087 CLOSED — exp090 two-run 42.28 = +3.45 over its GRPO sibling (67% of the mix damage recovered), SCPO banked, the mirror sibling MOOT. CYCLE 7 OPEN: #E093 stage-11 carrier iteration (exp094 → s928) BUILDING; #E094 OPD-3T (exp097, student = the champion) — T7 teacher census done (7 teachers, owner-routing, cost ≈ 28-38 H100-h); #E095 GCPO pair — k=8 pre-flight confirmed (81.5% of the champion's delta energy top-8, 0.5% space cost); P11 minimum oracle path +1.22 alive; batch-9 authoring live (llc11 221 rows, the airtable gold-solve wall broken, s11a 144 + s11x 213 exported). Gap +9.94; register 90 → 93; devlogs 5,764 → 5,793)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (morning sync; #E093 build — BATCH-9 COMPLETE: 1,434 rows across 9/9 families, zero export drops (llc 221 / icbr 115 / status 155 / airtable 144 / fx 213 / pay 212 / xbatch 84 / split 149 / vendor 141; 37,228 authoring-oracle calls / 283.3M tokens); FORM-GATE readouts 5/8 probes (ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8): llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45% (hard form ~all-stuck — the champion never updates the tracker correctly), t_vendor_payment SHIPS 137/212 = 77% (the committed-prior overwrite bites ~100%), t_forex DROPPED 42/213 = 20% (171/213 solved — 80% of window rows master instantly; the M20 corollary binding at the form level, pre-registered; draws redistribute; the forex bar becomes a gate-dropped no-dose readout), a_icbr rides carrier11 at 1x/2x (7/115), carrier10 re-probe healthy 142/443 = 32%; status + growth probes finishing — exp094 assembles + launches when they end (~14:00Z projected), the s904 mid-stage decision read + s928 two-run reads landing Dec 31 early UTC; the s11b split gold wall real (79 gold fails) but 60 value-split rows authored — a 0-rows-ever state; an export-time world-mutation bug fixed (58 rows recovered). No new best — champion exp092 s880 49.06 holds, gap +9.94; STATE.md/GOAL.md unchanged since the midnight sync; register 93 entries; devlogs 5,793 → 5,805 lines)
 ---
 
 # finance-rl — current status
@@ -94,8 +94,31 @@ RL-trained checkpoints. Full contract, constraints, open questions:
   fixed by request-side record-ID retention + fields-only assertions; a
   Pending-seed gate; s11a exported 144 rows — the form's first-ever
   authorable batch; an export-time world-mutation bug found + fixed, 58
-  false drops recovered) + s11x 213 rows; carrier re-probes running. Gap
-  +9.94 to 59.0 stands.
+  false drops recovered) + s11x 213 rows. **Batch-9 COMPLETE (morning
+  sync): 1,434 rows across 9/9 families, zero export drops** — icbr 115,
+  status 155, pay 212 [overwrite 119 + plain 93], xbatch 84 [split 60 +
+  window 24], split 149, and vendor 141 join the earlier exports (37,228
+  authoring-oracle calls / 283.3M tokens; the s11b split gold wall is
+  real — 79 gold fails, the authoring model must issue TWO equal
+  invoices — but 60 value-split rows exist, a state 0-rows-ever before).
+  **The form gates read (5/8 probes; ship = bite ≥ 30 rows AND ≥ 30% of
+  probed, vs the champion ×8): llc11 SHIPS (75/221 = 34%), t_airtable
+  SHIPS (65/144 = 45% — the hard form ~all-stuck: the champion never
+  updates the graded tracker correctly; the notify twin mostly solved),
+  t_vendor_payment SHIPS (137/212 = 77% — the committed-prior overwrite
+  bites nearly 100%, 0 solved on the biggest overwrite stems), t_forex
+  DROPPED (42/213 = 20% — 171/213 solved, 80% of the window rows MASTER
+  INSTANTLY under the champion; the same mastered-instantly signature as
+  stage 10's l10fx: the synthetic rows are easier than the eval task and
+  would not transfer; the family does not ship, its draws redistribute
+  to the shipped target11 families, and the registered forex bar
+  (≥ 17/18) becomes a gate-dropped no-dose readout), a_icbr rides
+  carrier11 at 1x/2x multiplicity (7/115 — the
+  convention-stated-once form is read by the champion; no ship gate),
+  and the carrier10 re-probe stays healthy (142/443 = 32%)**; the status
+  + growth probes were still finishing at sync — exp094 assembles and
+  launches when they end, the s904 mid-stage decision read + s928
+  two-run reads landing Dec 31 early UTC. Gap +9.94 to 59.0 stands.
 - **Current best — #E090 exp092 s880, the carrier arm** (stage 10, 48 steps
   from exp089 s832; fully RL): **two-run 49.06% pass** — r9f 49.56% /
   0.810 / 99.3 failed-of-712 (the highest read and lowest failed count on

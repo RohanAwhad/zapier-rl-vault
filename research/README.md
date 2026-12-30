@@ -2422,6 +2422,19 @@ sync), and 2026-12-28 (afternoon sync).
     protocol (four assistance conditions, correction/completion/state
     preservation/durability scored separately) is a zero-training recovery
     probe our deterministic mock world replicates from existing traces.
+    *Update (2026-12-30 morning sync — triage fold):* the standing
+    checkpoint-read acceptance gate (the padded-ID probe, graduated
+    2026-12-29) now has a published bounding instrument for the
+    dimensions it does not cover — the audited drift-certificate study
+    (arXiv:2612.46720, [prompt-optimization.md](prompt-optimization.md),
+    2026-12-30 pass: costly checks on a hidden random subset of accepted
+    edits + adaptive conformal inference bound how often a limit fitted
+    to the measured dimension misses change on dimensions no test covers
+    — a clean-article-fitted limit missed 24.6% of the change, the
+    audited certificate 7.0%, in a Qwen2.5-3B self-editing loop).
+    Single-turn prompt-edit evidence; the checkpoint-read transfer
+    (bounding what a two-run nine-block + padded probe misses on
+    uncovered dimensions) stays ours.
 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
@@ -3042,3 +3055,14 @@ sync), and 2026-12-28 (afternoon sync).
       critique-based self-distillation harming the 8B tier and helping only at
       32B (single-seed, dialog domain) — a pre-registration caution for any
       dense-signal arm at 4B.
+      *Update (2026-12-30 morning sync — triage fold):* the OPD-3T queue
+      gained a routed member the overnight distillation pass (a dated
+      null) predates: Agentic-OPD (arXiv:2611.12799 — surfaced by the
+      early-morning architectures pass in
+      [lora-peft-for-rl.md](lora-peft-for-rl.md) and routed here)
+      publishes the checkpoint-pool OPD mining directly relevant to
+      exp097 ("the union of problems solved across checkpoints far
+      exceeds any single one"; a 4B student surpassing frontier models
+      on deep search) — the same pool-ownership shape the T7 census just
+      measured locally. Pending the midday distillation pass; fold its
+      mining mechanics into the OPD-3T design menu when read.
