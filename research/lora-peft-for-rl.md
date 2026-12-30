@@ -1701,6 +1701,17 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   shipped hybrid. Recurrent-layer-target rank/LR guidance, intruder
   dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
   the 25-turn/712-assertion readout — all stay ours.)*
+  *(Midday pass 2026-12-30: re-searched via the arXiv API ("Gated
+  DeltaNet" phrase, newest-first, 156 total) — dated null on the
+  training-dynamics axis again; the 20 newest hits are all registered
+  one-liners, full entries, or judged-out items (Orbit, Forecast, TreeStack,
+  Blue-Decide-2B, the survival-arithmetic paper, the serving/speculative-
+  decoding set, Delta-Softmax, Beyond Loop Escape, NuFormer 2.0, and a
+  Vietnamese cultural-heritage multimodal model report, arXiv:2612.20962 —
+  application, no training content), none an RL-training or LoRA study on a
+  shipped hybrid. Recurrent-layer-target rank/LR guidance, intruder
+  dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
+  the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1767,6 +1778,17 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   ES-vs-GRPO 2604.01499) are registered in the loop-question re-search
   above and the leftovers below; the composition stays unclaimed, and
   #E095's k=8 pre-flight proceeds from the registered component set.)*
+  *(Midday pass 2026-12-30: the LoRA × GRPO newest-first re-sweep (105
+  total; the web-search backend rate-limited, so the arXiv API carried the
+  pass) returns no champion-complement instance either — its 25 newest hits
+  are registered, cross-registered, or off-lens, with LossSlice
+  (arXiv:2612.46746) re-surfacing as the infra entry
+  [agentic-rl-methods.md](agentic-rl-methods.md) registered this morning.
+  The sweep's one unregistered on-lens hit, the declared-change-envelope
+  paper (arXiv:2611.04192, one-liner in the leftovers below), supplies the
+  champion-preservation caution: narrow LoRA/GRPO updates are not
+  decision-local, so #E095's preservation readout stays decision-side
+  (nine-block parity), not parameter-side.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -2033,3 +2055,36 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   across checkpoints far exceeds any single one"; a 4B student surpassing
   frontier models on deep search), which is directly OPD-3T/exp097-relevant
   under the amended own-RL-parents-legal constraint.
+
+- **Midday-pass leftovers (2026-12-30):** the LoRA × GRPO newest-first sweep
+  surfaced one unregistered on-lens datapoint. Where Did the Update Go?
+  Certifying Declared Change Envelopes for Model Updates
+  ([arXiv:2611.04192](https://arxiv.org/abs/2611.04192); abstract fetched) —
+  update-locality certification across "LoRA and full fine-tuning, preference
+  optimization, reinforcement learning, and knowledge editing on models from
+  1.5B to 72B parameters": narrow updates leak widely ("domain and policy
+  LoRA updates keep only about 7-36% of the decisions they change inside the
+  declared scope"), and "across 256 trained variants, leakage tracks the
+  update's KL divergence to the incumbent on out-of-scope inputs (Spearman
+  0.94)"; "none of the customary remedies" certifies a rule-like update
+  without giving up much of its intended change, while "distilling the
+  incumbent's decisions on unlabeled prompts in the deployment format does:
+  anchored LoRA, GRPO, and (at a small learning rate) full fine-tuning
+  updates certify 5% leakage from a few hundred to a few thousand unlabeled
+  samples" — with the boundary that certificates "cover decision-like
+  outputs only" (on open-ended chat, re-batching alone changes 11-21% of
+  responses). Left as a one-liner because the primary content is a
+  certification methodology, but its two loads land on this note's live
+  axes: (a) parameter-narrow updates are not decision-local — out-of-scope
+  KL, not subspace placement, is the measured predictor of out-of-scope
+  decision change, the published law behind the parity-gate discipline the
+  #E095 champion-complement arm and every stage transition in the staged
+  curriculum already run (read decisions, not parameter geometry);
+  (b) the certifying anchor — distilling the incumbent's decisions on
+  unlabeled deployment-format prompts — is constraint-legal here under the
+  amended own-RL-parents ruling (the incumbent is our own RL champion),
+  making it the published form of an incumbent-anchor term for specialist
+  arms and stage transitions alike, composable with the retention-term and
+  negative-advantage-erosion guards already registered. Caveats:
+  deployment-safety framing, decision-like outputs only; models and update
+  families unnamed beyond the 1.5B-72B range (flagged); preprint.

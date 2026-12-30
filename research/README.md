@@ -84,7 +84,7 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 architectures pass, and the 2026-12-28 evening architectures pass
 (null), and the 2026-12-29 early-morning, midday, and evening
 architectures passes, and the 2026-12-30 early-morning architectures pass
-(null);
+(null), and the 2026-12-30 midday architectures pass (null);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
@@ -2352,6 +2352,25 @@ sync), and 2026-12-28 (afternoon sync).
      pretraining-architecture and memory-machinery one-liners (Forecast's
      write-decoupling ablation, Corrected Fisher's per-head memory-length
      correction); the 25-turn/712-assertion readout stays ours.
+      *Update (2026-12-30 midday architectures pass):* the LoRA × GRPO
+      newest-first re-sweep (arXiv API; web-search rate-limited) is null on
+      the rank/target-module/merging axes — all 25 newest hits registered,
+      cross-registered, or off-lens (LossSlice, 2612.46746, re-surfaces as
+      the infra entry agentic-rl-methods.md registered this morning) — and
+      the "Gated DeltaNet" phrase sweep re-ran null on the
+      training-dynamics axis. The sweep's one unregistered on-lens find is
+      the update-locality paper now one-lined in
+      [lora-peft-for-rl.md](lora-peft-for-rl.md) (arXiv:2611.04192): narrow
+      LoRA/GRPO updates keep only 7-36% of the decisions they change inside
+      a declared scope and leakage tracks the update's KL to the incumbent
+      on out-of-scope inputs (Spearman 0.94, 256 variants) — the published
+      law behind the parity-gate discipline #E095's champion-preservation
+      readout already runs, and a caution that parameter-subspace
+      narrowness alone does not certify preservation; its anchoring remedy
+      (distilling the incumbent's decisions on unlabeled prompts) is
+      constraint-legal under the amended own-parents ruling.
+      Recurrent-layer-target rank/LR guidance, intruder dimensions under
+      RL, and RL-side long-run dynamics on a shipped hybrid stay ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
