@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-29
+last_ingested: 2026-12-30
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -1525,6 +1525,30 @@ conflicting gradient updates in orthogonal subspaces" when interleaving
 imitation and RL — the only found RL-side orthogonal-separation use outside
 LLM post-training.
 
+**Re-search (2026-12-30 early-morning pass, #E095-relevant):** the
+champion-complement composition stays unclaimed. The exact-phrase "orthogonal
+subspace" × RL sweep returns only the two registered items (Weight-Space
+Geometry 2606.23740, IN-RIL 2505.10442), and the broader GRPO × (orthogonal |
+null-space | subspace-projection) sweep (31 hits, newest-first) returns
+registered entries and off-domain applications. Two new adjacent mechanism
+datapoints, registered as one-liners in the leftovers below: **Pion**
+(arXiv:2605.19282) supplies the optimizer-side survival caution — Muon's
+uniform spectral orthogonalization ("driving all singular values of the
+momentum matrix toward 1") "collapses to zero" under GRPO RLVR on
+Qwen3-1.7B/4B math, where "low-SNR gradients and the need to preserve
+per-head specialization from prior training make whitening unstable," while
+Pion's high-pass remedy (anchor dominant singular values at 1, suppress the
+tail, per-head mode) beats AdamW — i.e. spectral intervention on
+advantage-weighted updates survives when shaped and collapses when uniform,
+a design constraint for any LoRA-side implementation of the projection (the
+registered spectrum-flattening regularizer 2611.08414 is already the shaped
+form: it flattens only outside the current adapter span). **ES-vs-GRPO**
+(arXiv:2604.01499, COLM 2026) adds the connectivity half: the two optimizers'
+solutions are "linearly connected with no loss barrier, even though their
+update directions are nearly orthogonal" — near-orthogonality alone does not
+create a merging barrier (DPO's mode-connectivity barrier is family-specific),
+a datapoint for the parity-gate pre-flights and the paused blend lane.
+
 ## Open questions / gaps
 
 - **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
@@ -1668,6 +1692,15 @@ LLM post-training.
   rank/LR guidance, intruder dimensions under RL, and RL-side long-run
   dynamics on a shipped hybrid — the 25-turn/712-assertion readout — all
   stay ours.)*
+  *(Early-morning pass 2026-12-30: re-searched via the arXiv API ("Gated
+  DeltaNet" phrase, newest-first) — dated null on the training-dynamics
+  axis again; the sweep's new GDN hits are pretraining-architecture and
+  memory-machinery papers, registered as one-liners below (Forecast,
+  Corrected Fisher) or judged out (Orbit, Solar Delta Attention,
+  Flash-GDN2, NuFormer 2.0), none an RL-training or LoRA study on a
+  shipped hybrid. Recurrent-layer-target rank/LR guidance, intruder
+  dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
+  the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1707,6 +1740,14 @@ LLM post-training.
   published repair to pre-register against blend dilution. Cross-expert
   pools, so same-run checkpoint averaging under verifiable rewards stays
   untested (the #E084 operation).
+  **Update (2026-12-30 early-morning pass):** the orthogonal sweep surfaced
+  two adjacent datapoints, registered as one-liners below — ES-vs-GRPO
+  (2604.01499: solutions "linearly connected with no loss barrier, even
+  though their update directions are nearly orthogonal") and Hyper-ES
+  (2608.05541: CMA-ES over layer-wise DARE-TIES merge coefficients inside
+  the descent subspace, beating GRPO-LoRA on math) — neither a same-run
+  checkpoint-averaging instance, so the #E084 operation stays untested in
+  print.
 - **Champion-orthogonal-complement specialist training under GRPO (new
   standing open, 2026-12-28 midday pass):** no published instance — the
   loop-question residual (see the loop-question section above). Every
@@ -1721,6 +1762,11 @@ LLM post-training.
   orthogonal-subspace × RL via the arXiv API — dated null; the query's two
   hits are both already registered here (Weight-Space Geometry 2606.23740,
   IN-RIL 2505.10442), so the composition stays unclaimed.)*
+  *(Early-morning pass 2026-12-30: re-searched both query forms — dated
+  null again; the sweep's two new mechanism datapoints (Pion 2605.19282,
+  ES-vs-GRPO 2604.01499) are registered in the loop-question re-search
+  above and the leftovers below; the composition stays unclaimed, and
+  #E095's k=8 pre-flight proceeds from the registered component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -1925,3 +1971,65 @@ LLM post-training.
   ([arXiv:2612.28376](https://arxiv.org/abs/2612.28376)) is an application
   paper with no rank or target-module content. The same-trainer
   r16-vs-DoRA ablation stays the cheapest decisive read.
+
+- **Early-morning-pass leftovers (2026-12-30):** the Gated DeltaNet and
+  orthogonal-subspace sweeps' new finds, all abstract-verified this pass.
+  Forecast ([arXiv:2612.46228](https://arxiv.org/abs/2612.46228)) — a
+  delta-rule write-mechanism result: because the arriving token participates
+  in constructing the write key, "the update residual can vanish even when
+  the preceding query failed to predict the incoming observation, decoupling
+  memory updates from actual prediction errors"; cross-step query tying
+  ("today's query is tomorrow's key") is the architectural repair, and
+  controlled ablations inside Gated DeltaNet confirm the tying "uniquely
+  improves perplexity, retrieval, and sensitivity to distant evidence." Left
+  as a one-liner: it sharpens the cluster's weak-write channel — the third
+  loss route for the carrier rule (beside Kwen's discrete overwrite and the
+  relevance-gate overshoot) — with a controlled in-GDN ablation;
+  pretraining-side architecture design, no RL, no LoRA. Corrected Fisher
+  ([arXiv:2612.12939](https://arxiv.org/abs/2612.12939)) — training-free
+  per-head state pruning: Fisher importance measured in a finite
+  calibration window "underestimat[es] the relative importance of heads
+  whose memory lengths are long compared with the window," a bias "largely
+  hidden in perplexity and zero-shot accuracy" and corrected by per-head
+  memory lengths (GDN 1.3B; the correction also improves retrieval on the
+  hybrid Qwen3.5-2B). Left as a one-liner: per-head memory length as the
+  allocation statistic is the inference-time cousin of the survival
+  arithmetic's mean-per-token-update ranking (2612.43991 above) and composes
+  with SpillKV's retention criterion — the heads that hold rules longest are
+  exactly the ones short-window importance estimates undervalue; no RL, no
+  LoRA. Hyper-ES ([arXiv:2608.05541](https://arxiv.org/abs/2608.05541)) —
+  CMA-ES over layer-wise DARE-TIES merge coefficients inside the span of a
+  run's own gradient descent directions, "consistently outperform[ing]
+  GRPO-LoRA by 1%" on math at three backbones: the automated, layer-wise
+  form of the 1-D weight-curve grids the blend rounds ran by hand (#E091
+  round 2); left out as a full entry because the evidence is math-domain
+  preprint and the divergent-parent merge lane is paused (#E092), the
+  aligned-ancestor family blends the only live consolidation merge. Pion
+  ([arXiv:2605.19282](https://arxiv.org/abs/2605.19282)) and ES-vs-GRPO
+  ([arXiv:2604.01499](https://arxiv.org/abs/2604.01499), COLM 2026) —
+  registered in the loop-question re-search above. Judged out: Orbit
+  ([arXiv:2612.47027](https://arxiv.org/abs/2612.47027)) — group-theoretic
+  state-tracking theory whose Orbit-O blocks beat Gated DeltaNet-2 test loss
+  at 250M/500M, pretraining-side architecture with no training content;
+  Solar Delta Attention ([arXiv:2612.08728](https://arxiv.org/abs/2612.08728))
+  and Flash-GDN2 ([arXiv:2612.14177](https://arxiv.org/abs/2612.14177)) —
+  decay-resolution and kernel/stability papers for GDN-2-class pretraining,
+  a generation ahead of our shipped GDN; Brainstacks
+  ([arXiv:2604.01152](https://arxiv.org/abs/2604.01152)) — MoE-LoRA stack
+  accumulation with randomized-SVD null-space projection against prior
+  directions, but SFT-family sequential training with RL (DPO/GRPO) only as
+  a post-hoc compatibility boundary; NuFormer 2.0
+  ([arXiv:2612.30145](https://arxiv.org/abs/2612.30145)) — a GDN+softmax
+  finance event-sequence foundation-model report (2B, credit-risk
+  prediction), no RL/LoRA/agent content; Learned Rotations
+  ([arXiv:2612.25732](https://arxiv.org/abs/2612.25732)) — orthogonal
+  activation-compression bases for pipeline-parallel GRPO, systems/infra.
+  Routed: Agentic-OPD ([arXiv:2611.12799](https://arxiv.org/abs/2611.12799))
+  — surfaced by the orthogonal sweep ("post-RL capability recovery as a
+  stage orthogonal to improvements in the RL algorithm"); judged out for
+  this note and flagged for the distillation pass:
+  [distillation-and-warm-start.md](distillation-and-warm-start.md) owns the
+  checkpoint-pool OPD mining it publishes ("the union of problems solved
+  across checkpoints far exceeds any single one"; a 4B student surpassing
+  frontier models on deep search), which is directly OPD-3T/exp097-relevant
+  under the amended own-RL-parents-legal constraint.
