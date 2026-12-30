@@ -1611,6 +1611,16 @@ budgets), real 100-task set held out as the transfer test throughout.
     accounting (model-dependent per RSIBench, cross-benchmark per NavRSI,
     OOD per SEAMS) with feedback granularity varied nowhere. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-29 night (seventeenth pass):* re-searched — dated null;
+    four arXiv API sweeps (phrase-anchored recency, the
+    overfitting/held-out/generalization cross, the agent-harness
+    vocabulary sweep, and the multi-turn/agentic cross; the web-search
+    backend rate-limited 429 again) surface nothing new on-lens — the
+    newest phrase-anchored posting remains Constant Share (2026-12-28)
+    and the vocabulary sweep's fresh 2026-12-28/29 postings are all
+    off-lens domains. Held-out-transfer evidence remains single-source
+    (2610.12601); the local per-assertion ablation on the real set
+    remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1740,6 +1750,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     models are unnamed in their abstracts (no 4B/25-turn evidence); prompt
     optimization under a hard turn cap and any 4B/25-turn prompt-optimization
     evidence remain unstudied.
+  - *2026-12-29 night (seventeenth pass):* dated null on both again —
+    the multi-turn/agentic cross resolves to already-ingested or
+    judged-out items only, and the vocabulary sweep's fresh postings
+    are off-lens (a sports-and-health product report,
+    model-driven-engineering agent evals, audio-grounded spoken QA,
+    VLM navigation, an embodied VLA model, a long-horizon translation
+    benchmark); prompt optimization under a hard turn cap and any
+    4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2152,3 +2170,31 @@ budgets), real 100-task set held out as the transfer test throughout.
   study 2612.44404, transcript checking 2612.37918, dedicated memory
   writers 2612.37536, the web-agent benchmark 2612.39754, the
   observational-policy framework 2612.42624).
+
+- Seventeenth pass (2026-12-29 night): null — no new entries. Web
+  search rate-limited (429) on the first batch, so the pass ran four
+  arXiv API sweeps: abs:"prompt optimization" sorted by submission
+  date (newest on-phrase posting still Constant Share, 2026-12-28 —
+  nothing new since the sixteenth pass); the
+  overfitting/held-out/generalization cross (no new on-lens hits);
+  the abs:"system prompt" OR abs:"agent harness" OR abs:"harness
+  optimization" vocabulary sweep; and the multi-turn/agentic cross
+  (already-ingested or judged-out items only, e.g. Buyer Agents
+  2612.41794, Model Specializer 2612.25603, NoteStradamus 2612.36386,
+  PluribusBench 2612.29306). Abstract-verified via the API feed and
+  judged out — the vocabulary sweep's only postings newer than the
+  sixteenth pass's hits: Keepace.ai 1.5 (arXiv:2612.46160 —
+  sports-and-health product tech report; its prompt-vs-weights
+  internalization split and its anecdote that domain training wears
+  instruction following away echo the IPD/eXTC family and the
+  capability-drift entry, but there is no methodology, protocol, or
+  benchmark accounting, and the self-distillation internalization
+  half routes to the distillation note's constraint ruling), CANVAS
+  (arXiv:2612.46038 — LLM-assisted model-driven engineering for
+  transactional business logic; coding-agent implementation, not
+  optimization methodology), PATH (arXiv:2612.46021 — RL policy
+  learning for audio-grounded spoken-QA tool use), MapNavBench
+  (arXiv:2612.45578 — VLM navigation benchmarking), AlphaBrain 2.0
+  (arXiv:2612.45040 — embodied VLA foundation model), and MT-Marathon
+  (arXiv:2612.44844 — long-horizon agentic translation benchmarking;
+  benchmarks-note domain if anything).

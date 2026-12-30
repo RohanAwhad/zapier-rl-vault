@@ -93,7 +93,7 @@ prompt-optimization in the
 2026-12-26 morning, afternoon, and night passes, and the 2026-12-27
 morning (null), afternoon, and night passes, and the 2026-12-28
 morning (null), afternoon, and night passes, and the 2026-12-29
-morning and afternoon passes;
+morning, afternoon, and night (null) passes;
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 2026-12-27 overnight, morning, and evening passes, and the 2026-12-28
