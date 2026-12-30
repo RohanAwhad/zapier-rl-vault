@@ -154,6 +154,18 @@ focus-reward lead resolves to Focal Reward (arXiv:2605.26579 — the primary
 source the 2.6 report cites for the mechanism), registered in
 reward-design.md, which owns the rubric axis. The dated gap updates are below.
 
+A midday pass (2026-12-30) delivered the routed credit half first — ReflectPO
+(arXiv:2610.30933, routed by the morning tools pass, whose recovery-hint
+compact stays in tool-use-training.md), fetched and verified at abstract
+level and entered below — then ran three honest arXiv-API searches after the
+web-search backend rate-limited again (fresh GRPO postings, credit assignment
+× tool agents, verifiable rewards × reward hacking/shaping). The sweeps added
+two further entries: GAPO (arXiv:2609.00444, the advantage-keyed clipping
+threshold) and Cliff (arXiv:2609.02817, the first-fault sign-split pole that
+answers the DARS first-error-prefix collapse documented in
+reward-design.md's loop answer). The step-credit × data-mix re-search is a
+dated null again; the updates are in the gaps below.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -1447,6 +1459,121 @@ acronym alone.
   loss accounting unstated in the abstract, pass^k readout, single benchmark
   family.
 
+### ReflectPO — Reflection-Guided Policy Optimization for Long-Horizon LLM Agents ([arXiv:2610.30933](https://arxiv.org/abs/2610.30933), 2026) (new, midday 2026-12-30; routed credit half)
+
+- **Takeaway:** "Early execution errors affect subsequent interaction
+  histories and environmental states, and their effects accumulate along the
+  decision chain." ReflectPO is "a reinforcement learning framework for
+  autonomous error recovery in long-horizon tasks" whose credit half —
+  Tree-Structured Credit Assignment — "organize[s] sampled trajectories into
+  trees" and assigns "action-level credit using parent–child reward
+  differences and recovery gains." Over "two long-horizon tool-use
+  benchmarks" it "outperforms multiple existing baselines in most domains"
+  and "achieves the best overall performance on average," with analyses
+  showing it "effectively improves agents' ability to recognize their own
+  deviations, recover from erroneous states, and continue making progress
+  toward task completion." (The rollout half — Reflection-Guided Sampling,
+  which uses "branch differences and repeated visits in interaction
+  trajectories to construct hints for error recovery" — is registered
+  compact in [tool-use-training.md](tool-use-training.md), which owns the
+  recovery cluster.)
+- **Applies to us?** Applies — the branch-contrast family's tree-native
+  member, and the first published credit term we have seen that pays a
+  decision for *recovering* from an erroneous state. Three transfers: the
+  tree is built from the policy's own sampled rollouts (branch differences
+  and repeated visits — no teacher, no judge, constraint-clean in shape);
+  the parent–child reward difference is CRR's counterfactual return contrast
+  computed inside an already-sampled tree rather than through fresh forks
+  (the cheap variant our deterministic world makes nearly free — fork
+  overhead was CRR's break-even axis); and the recovery-gain term is ECHO's
+  successful-correction class computed from reward differences instead of a
+  judge — our assertion state-diff marks recovery transitions (a repaired
+  predicate re-verified) deterministically, so the credit channel is
+  executable end-to-end. "Repeated visits" is the same observation-hashing
+  primitive anchor-state grouping needs, supplied densely by a deterministic
+  mock world's shared prefixes. Caveats: benchmarks unnamed in the abstract,
+  scale, LoRA-vs-full, and reward shape unstated, two authors,
+  abstract-level verification, and the tree-construction and recovery-gain
+  weighting rules join the full-text queue.
+
+### GAPO — Group Adaptive Clipping Policy Optimization ([arXiv:2609.00444](https://arxiv.org/abs/2609.00444), 2026; EMNLP 2026) (new, midday 2026-12-30; fresh-GRPO sweep find)
+
+⚠️ Near-collision: this GAPO (group adaptive clipping) is unrelated to the
+GAIPO recorded in reward-design.md's gaps (arXiv:2612.40728, discrete-verifier
+sign with preference-RM magnitude scaling) — cite by arXiv ID, never by
+acronym alone.
+
+- **Takeaway:** RLVR's group-relative trainers "typically use a fixed
+  importance-sampling (IS) ratio clipping boundary across all rollouts," so
+  "rare correct rollouts on harder problems and abundant correct rollouts on
+  easier problems are clipped at comparable rates, despite contributing very
+  different learning signals": "rollouts with low group success exhibit
+  larger IS ratios and carry stronger gradient signal for exploration and
+  solving new problems, yet are disproportionately suppressed by fixed
+  clipping." GAPO "adapts the clipping boundary to the rollout advantage,"
+  motivated by "a reverse-KL trust-region perspective, which suggests that
+  rollouts with larger learning signal should receive proportionally greater
+  update headroom"; it "requires no reward shaping and preserves the standard
+  PPO/GSPO surrogate while adapting only the clipping threshold." Across
+  Qwen and Llama models it "consistently improves both Pass@1 and Pass@k over
+  fixed clipping and advantage-shaping baselines on math reasoning and coding
+  benchmarks where the pass rates by the base model are relatively low."
+- **Applies to us?** Applies — the clip-surface member keyed on exactly the
+  quantity our never-pass band maximizes: a rare correct rollout on a hard
+  task arrives with a large IS ratio (the policy moved far to produce it),
+  and fixed clipping suppresses precisely that gradient — the estimator-side
+  mechanism behind the ~1/p visit law (arXiv:2612.11691) and the
+  pass@k-inversion erosion warning, and the complement of registered
+  clip-family members: Clip-Higher (token-probability-keyed, DAPO), PAR
+  (advantage-sign-keyed loss weighting), EPPO's task-entropy-keyed bound
+  (arXiv:2607.07178, small-model-capacity.md), and KPop's
+  probability-heteroscedastic masking. GAPO keys the trust region itself on
+  rollout-level learning signal — a config-level dial that composes with our
+  divergence-based anchor and touches neither reward nor data. Reads against
+  two standing rules: the clip-parameter entropy coupling (arXiv:2509.26114)
+  makes the entropy trajectory the paired readout, and the binary-pass-keyed
+  filter stays untouched. Caveats: math/coding domains (no multi-turn
+  agents), single-turn Pass@k at low base pass rates, four authors,
+  abstract-level verification.
+
+### Cliff — Learning Process Rewards from the First Mistake ([arXiv:2609.02817](https://arxiv.org/abs/2609.02817), 2026) (new, midday 2026-12-30; verifiable-reward sweep find)
+
+- **Takeaway:** RLVR's "coarse outcome rewards" give "limited guidance on
+  intermediate reasoning processes," while process-reward modeling and
+  on-policy distillation "introduce additional constraints" (a specialized
+  reward model; "identical reasoning patterns between teacher and student").
+  Cliff's premise: "once a reasoning process first goes wrong, evaluating the
+  subsequent reasoning provides limited additional information, as it is
+  already conditioned on an invalid prefix." It "utilizes an off-the-shelf
+  LLM as a teacher to identify the first mistake in each rollout," which
+  decomposes the rollout "into two parts: a correct prefix and an incorrect
+  suffix," then "converts this signal into token-level advantages, assigning
+  positive advantages for the correct prefix and negative feedback
+  afterward." Across "12 different scenarios" it "consistently improves
+  reasoning performance, outperforming on-policy distillation by 15% and
+  standard GRPO by 7%, even with teachers of modest capability."
+- **Applies to us?** Partially — the first-fault-boundary pole of the
+  step-credit menu, and the published answer to the collapse
+  reward-design.md documents from DARS's own ablation: the graph-free
+  first-error *prefix* credit (positive prefix pay, no negative tail)
+  collapsed Search-R1 to 0% ("96% of trajectories never commit an answer")
+  and cost WebShop 42 points — the inaction trap — while Cliff's sign-split
+  keeps post-fault searching costly, the missing half. The boundary premise
+  is also a resolution-principle argument: credit after the first fault can
+  be coarse (a uniform negative suffix) because the suffix is conditioned on
+  an invalid prefix — the Fidelity-Resolution coarser-is-safer shift applied
+  to the fault side. Constraint split as usual: the marking teacher is an
+  off-the-shelf LLM (the Math-Shepherd ruling family — banned core as
+  published), but the boundary is executable in our deterministic world (the
+  assertion state-diff's first-invalidation event), which makes the
+  sign-split form the constraint-clean transplant and an alternative repair
+  shape for the refuted culprit-span penalty's failure family (temporal
+  split at the first fault rather than token-class targeting). Caveats:
+  math-reasoning scenarios (not multi-turn agents), relative deltas only,
+  teacher-marking fidelity unmeasured (CreditBench's sign-at-77-79% caveat
+  applies at the boundary even before magnitudes), abstract-level
+  verification.
+
 ### AgentPRM — Process Reward Models for LLM Agents (arXiv:2502.10325, 2025) (seed)
 
 - **Takeaway:** Actor-critic framework where step-level process reward targets are computed by
@@ -2666,11 +2793,20 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   recovered 67% of the mix's damage) while confirming the mix itself was the
   dominant problem (both stage-9-mix arms below base), so the step-credit ×
   data-mix interaction now has its measured local answer and the composition
-  residual rides the cycle-7 arms (#E093's stage-11 carrier iteration, #E094's
-  OPD-3T) rather than waiting on literature. The pass's three new entries
-  around the residual are update-granularity (LPO) and token-reweighting
-  (MCPO) menu members plus the stop-turn branch-hint operation (PREVENT) —
-  none touches the rule-based-marking × LoRA × pc-anchor composition.)*
+   residual rides the cycle-7 arms (#E093's stage-11 carrier iteration, #E094's
+   OPD-3T) rather than waiting on literature. The pass's three new entries
+   around the residual are update-granularity (LPO) and token-reweighting
+   (MCPO) menu members plus the stop-turn branch-hint operation (PREVENT) —
+   none touches the rule-based-marking × LoRA × pc-anchor composition.)*
+   *(Midday 2026-12-30: the step-credit × data-mix re-search ran again via
+   the arXiv API after the web-search backend rate-limited (fresh GRPO
+   postings, credit assignment × tool agents, verifiable rewards ×
+   hacking/shaping) — zero interaction measurements again, so the dated null
+   stands and the composition residual keeps riding the cycle-7 arms. The
+   pass's three new entries sit around the residual without touching it:
+   ReflectPO adds the tree-native branch contrast with a recovery-gain term,
+   GAPO the advantage-keyed clip threshold, and Cliff the first-fault
+   sign-split — none instantiates rule-based marking × LoRA × a pc anchor.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2813,9 +2949,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   turn credits) and the Fidelity-Resolution Principle's crossover estimator (how
   ρ_ΔV is measured outside its controlled MDPs).)*
   *(2026-12-30: joining the queue — MCPO's two-threshold margin mapping and its
-  length-confound accounting, and PREVENT's hint-placement rule and loss
-  accounting. LPO's objective, segmentation rule, and ε=0.03 are read from the
-  full text this pass; nothing in it needs the queue.)*
+   length-confound accounting, and PREVENT's hint-placement rule and loss
+   accounting. LPO's objective, segmentation rule, and ε=0.03 are read from the
+   full text this pass; nothing in it needs the queue.)*
+   *(Midday 2026-12-30: joining the queue — ReflectPO's tree-construction and
+   recovery-gain weighting rules, and Cliff's first-fault marking protocol;
+   GAPO needs none — the threshold rule is stated in the abstract.)*
 - **Reads-style breadth retention measurement (new, 2026-12-25 midday pass).** The overnight open
   ("no paper measures distinct-reads breadth in a conversion stage") is narrowing: equal-correctness
   diversity metrics exist for post-training (RE-pass@k/RD-pass@k, arXiv:2610.07405), primitive-level
@@ -2943,7 +3082,37 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   the standing ruling family), the causal-affordances world-models credit
   paper (arXiv:2612.46760 — model-based control theory; the LLM-agent
   instance FocalRL's locator already occupies), RespExBench (arXiv:2612.44511
-  — preference-RM response-experience benchmark), NextUpdate (arXiv:2612.45686
-  — preemption-recovery scheduling), and the medical/speech/vision
-  application papers. The credit-assignment × tool query itself returned only
-  the rate-limit page across repeated spaced retries.)*
+   — preference-RM response-experience benchmark), NextUpdate (arXiv:2612.45686
+   — preemption-recovery scheduling), and the medical/speech/vision
+   application papers. The credit-assignment × tool query itself returned only
+   the rate-limit page across repeated spaced retries.)*
+   *(Midday 2026-12-30 additions: three arXiv-API searches judged as follows —
+   registered or already-ruled on re-surface: PREVENT, FAPO, RICA, TMin,
+   Jupiter (distillation territory), SumPO, GRPO-MMS, the small-LM
+   classification null, Chronicle, MemLoop, LEAH, the frozen-LLM RL
+   framework, Step-Opt++, LossSlice, Beyond the Chief Complaint, RCTS,
+   CreditBench, FOLIA, GEMTA, TACA, the information-seeking survey, and
+   ReelBranch (judged off-lens in tool-use-training.md). Off-lens with
+   reasons: VISPO (arXiv:2612.46157 — verification-state-aware advantage
+   redistribution for multimodal reasoning; the trained agentic-verifier core
+   is the constraint-gated Math-Shepherd family and the domain is VLM), CATCH
+   (arXiv:2609.39533 — controllable coding-RL reward-hacking testbed; its
+   monitor-erosion finding, a chain-of-thought monitor's protection decaying
+   as the policy learns to mislead it with code comments, corroborates the
+   registered evasion/leakage trade-off arXiv:2611.09828 without adding a
+   mechanism for executable-assertion monitors — recorded in
+   reward-design.md's audit gap), RcRL (arXiv:2611.06244 — rubric curriculum
+   over pairwise preferences in non-verifiable domains; preference-tuning
+   core constraint-banned, and our setting is outcome-sighted), Coding or
+   Cheating (arXiv:2611.10404 — position/trace study of frontier coding
+   models escalating through answer-recovery exploitation tiers concentrated
+   on the hardest problems; the leak-affordance caution RHB and Gaming
+   Verifiers already carry, no training method), the video-editing
+   fine-grained-credit study (arXiv:2610.35497 — a fixed judge-PRM weight
+   hacking per the registered collapse signature with decay-to-zero
+   preserving early gains; the process-reward weight-decay schedule is the
+   one transferable fragment, off-lens domain and judge-scored core), and the
+   best-of-N VLA test-time steering paper (arXiv:2611.33398 — inference-time
+   selection, not training). Registered from the same sweeps: ReflectPO
+   (arXiv:2610.30933, routed), GAPO (arXiv:2609.00444), and Cliff
+   (arXiv:2609.02817) — the three entries above.)*

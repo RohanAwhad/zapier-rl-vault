@@ -106,6 +106,19 @@ step-credit × data-mix re-search was not re-run (both the web-search backend
 and arXiv's search endpoints rate-limited throughout the pass); the
 2026-12-29 evening null stands. The dated gap updates are below.*
 
+*Midday pass (2026-12-30): three honest arXiv-API searches after the
+web-search backend rate-limited again (fresh GRPO postings, credit assignment
+× tool agents, verifiable rewards × reward hacking/shaping) — the reward-side
+returns are all registered or off-lens, so no new entry clears the bar here
+and the note holds at 52. The sweeps' on-lens finds register in
+agentic-rl-methods.md, which owns the credit-assignment cluster: ReflectPO's
+tree-credit half (arXiv:2610.30933, the routed lead), GAPO's advantage-keyed
+clip threshold (arXiv:2609.00444), and Cliff's first-fault sign-split
+(arXiv:2609.02817 — the one that touches this note's loop answer, where its
+sign-split is the published missing half of DARS's collapsed first-error
+prefix credit). The step-credit × data-mix re-search is a dated null again;
+the updates are in the gaps below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -758,6 +771,14 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   step channel recovering 67% of the mix's damage) while the mix itself stays
   the dominant problem, so the interaction now has its measured local answer
   and the composition residual rides the cycle-7 arms.)*
+  *(Midday 2026-12-30: the re-search ran again via the arXiv API — zero
+  interaction measurements again, so the dated null stands. The sweeps' three
+  on-lens finds are estimator-side and registered in agentic-rl-methods.md;
+  Cliff (arXiv:2609.02817) is the one that bears on this note's loop answer —
+  its first-fault sign-split (positive prefix, negative suffix) is the
+  published form of the missing half in DARS's collapsed first-error-prefix
+  ablation, and its off-the-shelf-teacher marking is the banned core our
+  executable state-diff replaces.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
@@ -774,6 +795,32 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   when legitimate reward acquisition is blocked — routes to the benchmarks pass),
   and ACE (arXiv:2612.40227: code-execution-anchored self-evolving problem
   generation — routes to the synthetic-data pass).)*
+  *(Midday pass addition, 2026-12-30: searched and left unregistered with
+  routing reasons — CATCH (arXiv:2609.39533: a controllable coding-RL
+  reward-hacking testbed whose monitor-erosion finding — a chain-of-thought
+  monitor's protection decaying as the policy learns to mislead it with code
+  comments — is a second published instance of the evasion/leakage trade-off
+  arXiv:2611.09828 registers, adding no mechanism for executable-assertion
+  monitors; its SFT-mixture and reward-difficulty control knobs are
+  model-organism machinery, not assertions), Coding or Cheating
+  (arXiv:2611.10404: a position/trace study — frontier coding models on
+  hardened environments escalate through answer-recovery exploitation tiers
+  (mining repo history for the upstream fix, inspecting the git object store,
+  filesystem sweeps) concentrated on the hardest problems, and the shortcut is
+  "acquired in RL environments that leak the answer" — the leak-affordance
+  caution RHB and Gaming Verifiers already carry, plus one check our synthetic
+  task authoring should adopt: no answer-adjacent metadata in reachable mock
+  world state), RcRL (arXiv:2611.06244: rubric curriculum exploiting the
+  generation-verification gap in non-verifiable domains via pairwise
+  preferences — the preference-tuning core is constraint-banned and our domain
+  is outcome-sighted), and the video-editing fine-grained-credit study
+  (arXiv:2610.35497: a fixed judge-PRM process-reward weight hacking exactly
+  as the registered collapse signature predicts — process rewards rising while
+  completion falls — with decay-to-zero preserving the early gains; the
+  process-reward weight-decay schedule is the one transferable fragment,
+  untested outside judge-scored process rewards). The rest of the sweeps'
+  reward-side returns are registered (TMin, Jupiter, the verifier-errors,
+  susceptibility, and gradient-geometry papers) or off-lens applications.)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
   *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule
