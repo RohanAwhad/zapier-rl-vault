@@ -226,6 +226,31 @@ breadth-retention coupling, recovery-at-our-scale — returned nothing again
 (SecondChance is eval-side, not training); dated nulls in the gaps. The note
 holds at 59.
 
+Ingestion pass 18 (2026-12-29, night): +3 entries marked **(new)** —
+Lightweight Tool Probing (a zero-training frozen evidence bank of raw tool
+responses probed once per toolset, retrieved as short excerpts at task time;
+the observation-side complement to schema documentation, BFCL
+41.75%→49.75% at 1.09× tokens), ANPO (the trajectory-penalty mechanism —
+outcome-only Tool-RLVR penalizes a proper tool-call decision whenever a
+later stage fails, so small agents stop calling tools — plus necessity-keyed,
+stage-separated decision credit; ICLR 2027), and CORA (an independent repair
+agent supervised by the paired terminal outcomes of counterfactual rollouts,
+distinguishing beneficial repairs from superficial modifications — the
+training-side form of SecondChance's correcting-vs-recovering split). Three
+arXiv search rounds (recent function/tool-calling listings; tool use ×
+reinforcement learning, date-sorted; a targeted tool-diversity sweep — the
+web-search backend rate-limited and the arXiv API returned "Rate exceeded",
+so the rounds ran over the arXiv search UI) returned otherwise registered,
+cross-registered, or off-lens items; routing reasons in the gaps. All new
+entries were verified against their arXiv abstract pages on 2026-12-29. The
+dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following allusion-reading,
+breadth-retention coupling — returned nothing again (ANPO is the new
+mechanism-level nearest on the breadth side but trains call-rate, not
+channel-breadth); recovery-at-our-scale gains CORA as a
+consequence-grounded nearest but stays open (independent agent, no partial
+credit, scale unstated). The note holds at 62.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -1352,6 +1377,44 @@ holds at 59.
   frontier models, not a 4B RL policy; no partial-credit rewards; the
   τ²/BFCL/AppWorld error mix may not transfer to finance mock-world failures.
 
+### Lightweight Tool Probing: Showing LLM Agents What Their Tools Return (arXiv:2611.36974, 2026) (new)
+
+- **Takeaway:** "Tool documentation tells an agent how to call a tool, but
+  only calling it shows what it returns," and multi-turn function calling
+  runs on exactly that missing knowledge: "arguments must match the formats
+  a tool expects, and identifiers returned by one call must feed the next."
+  LTP probes a toolset once before any task in an isolated sandbox, keeps
+  "the raw responses it observed in a frozen evidence bank," and during a
+  task "retrieves at most three short response excerpts per step, while
+  identifiers still come from the live environment" — "no gold solutions,
+  no task feedback, and no parameter updates," with execution diagnostics
+  that "score how much of a task's requirements an execution covers." On
+  BFCL it "lifts DeepSeek-V4-Flash from 41.75% to 49.75% at 1.09 times the
+  tokens of plain tool calling," outperforming baselines that "need at
+  least twice the tokens"; the gain travels to GLM-5.3 and Qwen3.5-397B and
+  to ACEBench, AppWorld, and WorkBench. "The tasks LTP rescues gain
+  argument-constraint coverage," and "even its trajectories are better
+  training data," beating plain trajectories "for all four student models,
+  by up to 10.75 points."
+- **Applies to us?** Directly — the zero-training repair pile's missing
+  member. Schema re-rendering (TSCG) fixes how calls are described, history
+  normalization (arXiv:2612.28359) fixes what prior calls look like, and LTP
+  fixes what tool responses look like — the observation-side channel to the
+  value-fidelity residuals Right Format, Wrong Value proved format-side
+  levers cannot reach: frozen response excerpts show the shapes values take
+  (date encodings, ID formats, pagination), calibrating argument
+  construction through argument-constraint coverage. Our deterministic mock
+  world makes the probe free and exact — probe each task's toolset once,
+  freeze raw responses, retrieve excerpts at decision points —
+  inference-time and constraint-legal. Two design cautions: the
+  interface-coverage rule (Action-Space Shaping) says the evidence bank must
+  appear in training rollouts too, or eval-only adoption shifts the trained
+  interface; and the better-training-data finding is measured on SFT
+  students, so for us it prices evidence-augmented rollout quality (a
+  synthetic-data axis), not a recipe transfer. Caveats: single-version v1;
+  the excerpt-retrieval mechanism is unread; headline gains are on models
+  far above our scale class, with AppWorld the nearest agentic transfer.
+
 ### TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents (arXiv:2611.40947, 2026) (new)
 
 - **Takeaway:** "Penalizing search costs during training reduces call
@@ -1411,6 +1474,48 @@ holds at 59.
   operations beat full documentation +5.8/+6.7, under a pre-registered
   eight-point bar). Caveats: single-turn JSON-call-as-text, two-author
   workshop paper, models write one call rather than run 25-turn episodes.
+
+### Learning an Independent Repair Agent from Counterfactual Rollouts (CORA) (arXiv:2612.07560, 2026) (new)
+
+- **Takeaway:** Long-horizon agents are "prone to cascading errors, where a
+  single flawed decision can derail an entire trajectory"; existing methods
+  "retrain the executor," "coupling task solving with error correction," or
+  add critics and verifiers that "leave the actual repair to the same
+  executor." CORA instead treats error correction "as an independent
+  capability, handled by a dedicated maintenance agent": working "alongside
+  an executor held fixed during online repair," it "locates critical states,
+  directly generates replacement actions, and anticipates how its proposed
+  repairs will alter downstream environmental outcomes before committing to
+  them." "Supervised by paired terminal outcomes and real environmental
+  consequences," it "learns to distinguish genuinely beneficial repairs from
+  superficial modifications," and at deployment a "benefit- and risk-aware
+  mechanism selectively applies interventions based on expected realizable
+  gains and computational costs." Evaluated across "AppWorld, the Berkeley
+  Function Calling Leaderboard (BFCL), WebArena, and OSWorld"; "verified
+  repairs can also be distilled into the executor."
+- **Applies to us?** Directly on the recovery cluster's missing pole,
+  partially on mechanism. (a) Every registered recovery member trains the
+  executor (Fission-GRPO's fission instances, TRIAL's joint training,
+  FC-SWE's attempt chains, Bench2Robust's RL arm) or the scaffolding (STIR's
+  repair slots); CORA holds the executor fixed and learns repair as a
+  separate capability — the first independent-agent pole in this cluster.
+  (b) Consequence-grounded supervision — paired terminal outcomes from
+  counterfactual rollouts — is the training-side form of SecondChance's
+  correcting-vs-recovering split: a modification that changes behavior
+  without changing outcomes is exactly the "superficial modification" the
+  supervision penalizes. Our deterministic mock world runs the counterfactual
+  rollouts for free (branch from any turn, replay both continuations,
+  compare end-state assertions) — the same branch-and-compare machinery
+  SPLICE uses for continuation valuation and CRR for step credit — so a
+  consequence-grounded repair probe over existing traces prices which
+  failure classes are repairable before any training decision. (c)
+  Selective intervention gated on "expected realizable gains and
+  computational costs" is a recovery-dose conditioning rule in EAPO's
+  difficulty-gating family. Constraint caveats: the
+  distillation-into-executor half is banned; a second model at inference is
+  the TTExplore thinker caveat; how the repair agent itself is trained, its
+  scale, and LoRA-vs-full are abstract-level only; no partial-credit
+  rewards; single-version v1.
 
 ### AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization (EGPO) (arXiv:2612.12533, 2026) (new)
 
@@ -1710,6 +1815,43 @@ holds at 59.
   method; models largely unnamed beyond the case study; single-turn-style
   argument analysis, no RL.
 
+### Easy to Call, Hard to Use Effectively: Learning How and When to Use Visual Tools in Small MLLM Agents (ANPO) (arXiv:2612.44588, 2026; ICLR 2027) (new)
+
+- **Takeaway:** Small MLLM agents trained with "reinforcement learning with
+  verifiable rewards on tool-using trajectories (Tool-RLVR)" "struggle to
+  use tools effectively": they "fail to turn tool results into correct
+  answers and keep calling tools even when the question does not need them."
+  Two mechanisms: "Tool-RLVR penalizes a proper tool-call decision whenever
+  a later stage of the trajectory fails, so small MLLM agents decide not to
+  use tools," and it "ignores whether the tool was necessary for the
+  question, so the call rate moves as a whole rather than following
+  necessity." ANPO "rewards the decision, execution, and answer stages
+  separately and judges the tool-call decision by the necessity of the tool
+  for each question rather than by the outcome of each trajectory"; across
+  fifteen benchmarks it "achieves the highest accuracy among Tool-RLVR
+  methods while calling tools mainly where they are necessary."
+- **Applies to us?** Directly on mechanism, partially on setting. (a) The
+  trajectory-penalty finding publishes the credit-assignment mechanism
+  behind reward-made call suppression: an outcome-only trajectory reward
+  zeros the credit of a correct exploratory call whenever the trajectory
+  fails downstream, so the policy stops making such calls. ToolMaster
+  documented the behavior (accuracy-only rewards suppress trials); ANPO
+  names the mechanism and the repair — the published account of what our
+  3.19 → 1.56 channel collapse is plausibly made of, and a design
+  constraint for #E080: a breadth re-dose that leaves decision credit
+  coupled to trajectory outcome re-learns the collapse it pays to undo. (b)
+  Stage separation (decision/execution/answer) is a new axis for the
+  reward-granularity cluster — assignment (trajectory/turn/step) and
+  criteria (holistic/decomposed) were the mapped axes, and ANPO keys the
+  decision stage's credit to per-question necessity rather than trajectory
+  outcome, the dial OTC-PO's flat call-count penalty and ICRL's
+  absent-usage penalty both lack. (c) Our synthetic tasks carry verified
+  reference solutions, so per-question necessity labels are authorable
+  generator-side — the oracle ANPO's datasets supply is cheap for us to
+  build. Caveats: visual domain (zooming, Python tools), necessity-label
+  provenance unstated in the abstract, "small MLLM" scale unstated, no
+  partial-credit multi-turn setting; full text unread.
+
 ## Synthesis for the project
 
 - **FULLY-RL is externally validated for tool calling.** Tool-N1 finds SFT-then-RL
@@ -1908,6 +2050,12 @@ holds at 59.
   (arXiv:2612.28359) — the environment-side candidate for the
   epoch-timestamp and padded-ID channels, testable by re-rendering mock-world
   histories alone.
+  Pass 18 adds the observation-side member: Lightweight Tool Probing
+  (arXiv:2611.36974, full entry above) freezes raw responses from a
+  one-time toolset probe into an evidence bank and retrieves short excerpts
+  at task time — BFCL 41.75%→49.75% at 1.09× tokens through
+  argument-constraint coverage — the value-side channel format levers
+  cannot reach, and free to build in our deterministic mock world.
 - **Every reward component is also an implicit exploration prior (pass 3).**
   ICRL's format reward penalizes *absent* tool usage; ToolMaster documents
   accuracy-only rewards suppressing trials ("the model performs fewer trials
@@ -1937,6 +2085,14 @@ holds at 59.
   the trace does not support — observation-value-keyed rather than
   count-keyed, and computable on our existing traces as a diagnosis
   instrument.
+  *Update (pass 18):* the suppression mechanism itself is now published —
+  outcome-only Tool-RLVR "penalizes a proper tool-call decision whenever a
+  later stage of the trajectory fails, so small MLLM agents decide not to
+  use tools," and call rates "move as a whole rather than following
+  necessity" (ANPO, arXiv:2612.44588, full entry above) — with the repair
+  shape (stage-separated rewards, decision credit keyed to per-question
+  necessity). Any #E080 breadth component must decouple decision credit
+  from trajectory outcome or it re-learns the collapse it pays to undo.
 - **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
   TRIAL taxonomizes interruptions (runtime execution, response integrity, content
   consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
@@ -1983,6 +2139,13 @@ holds at 59.
   and durability scored separately ("correcting is not recovering"; 40 of 84
   successful continuations leave the error in place) — the recovery instrument
   our per-assertion traces can replicate at zero training cost.
+  *Update (pass 18):* CORA (arXiv:2612.07560, full entry above) adds the
+  independent-agent pole and the training-side form of the split — repair
+  supervised by counterfactual rollouts' paired terminal outcomes, so
+  superficial modifications (corrections that change nothing downstream)
+  are distinguishable from beneficial repairs; the executor stays frozen,
+  and the distillation-into-executor half is constraint-banned. The
+  branch-and-compare probe it implies runs free on our existing traces.
 - **Multi-turn supervision is a quality problem before it is a quantity
   problem (pass 3).** The effectiveness/efficiency paper's controlled
   experiment: at matched budget, multi-turn training data *degraded*
@@ -2051,6 +2214,15 @@ holds at 59.
   component and #E077 penalty must satisfy. Still unpublished:
   4B/LoRA/online-GRPO/partial-credit channel-breadth as an objective, and any
   breadth mechanism tied to retention across stage transitions.
+  **Update (2026-12-29, pass 18): mechanism-level nearest, still no
+  objective-design paper.** ANPO (arXiv:2612.44588, full entry above)
+  publishes the credit-assignment mechanism — outcome-only Tool-RLVR
+  "penalizes a proper tool-call decision whenever a later stage of the
+  trajectory fails, so small MLLM agents decide not to use tools" — and the
+  repair shape (stage-separated rewards with necessity-keyed decision
+  credit). It trains call-rate, not channel-breadth, in the visual domain;
+  4B/LoRA/online-GRPO/partial-credit channel-breadth as an explicit
+  objective stays unpublished.
 - **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
   UserRL fills the user-interaction RL slot this gap named (the τ²-bench
   benchmark itself, arXiv:2506.07982, is already a full entry in
@@ -2778,3 +2950,44 @@ holds at 59.
   (2606.03962), and Depth Before Breadth (2611.24697) surfaced again and are
   already registered, cross-registered, or routed with reasons in earlier
   pass remainders — not re-added.
+
+- **Pass-18 remainder (2026-12-29, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted tool-diversity sweep returned only registered or off-lens items;
+  ANPO, now a full entry above, is the new mechanism-level nearest but
+  trains call-rate, not channel-breadth; SPADER stays the reward-side
+  nearest in tool-use RL); RL training of pointer-following
+  allusion-reading (ImpRIF/TTExplore remain nearest); any breadth mechanism
+  tied to retention across stage transitions; training-side recovery inside
+  a partial-credit multi-turn agent at small scale (CORA, now a full entry
+  above, is the new consequence-grounded nearest — independent repair
+  agent, AppWorld/BFCL evals, executor held fixed — but adds a second model
+  at inference with scale and training details unstated; Fission-GRPO stays
+  the nearest RL-native executor-side instance; TRIAL's model scales still
+  unread). Searched and left unregistered with routing reasons: SHARK
+  (arXiv:2612.05225 — an executor-grounded planner head for evolving
+  toolkits with replay-free tool additions; teacher-proposed routes are
+  constraint-ruled supervision, our per-task tool sets are fixed, and the
+  planner-executor split has no slot in our loop), the personal-agent RSI
+  framework Twinkle (arXiv:2612.46397 — data-free self-play RSI with
+  coverage-oriented curriculum initialization against topic-collapse; its
+  breadth-flavored fragment is task-space coverage, not channel-breadth,
+  and routes to the curriculum and synthetic-data passes), ToolAssist
+  (arXiv:2612.27281 — edge/cloud function-calling runtime orchestration,
+  systems), FACT (arXiv:2612.09790 — GPU-accelerated constrained decoding
+  for function-call serving; serving systems, not the format/abstention
+  trade-off), the enterprise MCP-boundary study (arXiv:2612.15536 —
+  catalog-scale architecture empirics; our per-task schemas are small and
+  fixed, the MCP-Web ruling), TRAJECT-Bench (arXiv:2510.04550 —
+  trajectory-aware tool-use benchmark; routes to the benchmarks pass), and
+  Self-Guided Function Calling (arXiv:2508.15214 — inference-time stepwise
+  experience recall; retrieval varies per task where LTP's frozen bank is
+  interface-stable, and our pipeline pins one format). Already registered,
+  cross-registered, or routed in earlier remainders and not re-added: What
+  Agent Benchmark Scores Miss When Tools Are Repaired (2612.44186 — compact
+  in benchmarks-and-eval-methodology.md), StrucTab-R1 (2612.44086), ALET
+  (2612.39880), TIO (2612.35696), InScribe (2612.30546), the on-the-job
+  tool-use measurement (2612.28037), SkipStop (2612.25461), MSFC
+  (2612.20687), ARG (2612.11646), LeaveItOutBench (2611.41768), T-Lens
+  (2611.41747), SPaRK (2507.11371), and the tool-cloning ecosystem audit
+  (2605.09817).
