@@ -88,7 +88,11 @@ small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 architectures pass, and the 2026-12-28 evening architectures pass
 (null), and the 2026-12-29 early-morning, midday, and evening
 architectures passes, and the 2026-12-30 early-morning architectures pass
-(null), and the 2026-12-30 midday architectures pass (null);
+(null), and the 2026-12-30 midday architectures pass (null),
+and the 2026-12-30 evening architectures pass (three one-liners: the
+autocurriculum burn-in theory paper in small-model-capacity.md, CoPES's
+ES-cluster datapoint in lora-peft-for-rl.md, and Guided-RLVR in
+reasoning-models-and-rl.md);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
@@ -2030,6 +2034,18 @@ sync), and 2026-12-28 (afternoon sync).
     signal-starvation frame (arXiv:2609.01245, glm-qwen-recipes.md) remains a
     training-side zero-variance argument, and the eval-side residual routes to
     retention doses (#E086) and step credit (#E087) instead.
+    *Update (2026-12-30 evening architectures pass):* the intervention menu
+    gains its token-injection member — Guided-RLVR (arXiv:2610.37041,
+    [reasoning-models-and-rl.md](reasoning-models-and-rl.md)): a lightweight
+    controller "strategically injects semantically meaningful steering
+    tokens into the sampling distribution" during RLVR rollouts,
+    "consistently outperform[ing] existing RLVR methods while producing
+    more diverse reasoning trajectories" on math/code — the
+    exploration-augmentation family's third form (beside S2L-PO's explorer
+    rollouts and PSN-RLVR's parameter-space noise, small-model-capacity.md),
+    same ruling flag (a modified sampling distribution is not the policy's
+    unmodified own sampling), still behind the local validity-aware
+    diagnosis that already routed entropy management off the watch list.
 8. **Frontier-lineage recipes and the base model's own report** (serves Q5 and
    calibrates the reference gap). Watch for a Qwen3.5 text-model technical report —
    named the highest-value single ingestion in
@@ -2447,6 +2463,22 @@ sync), and 2026-12-28 (afternoon sync).
       constraint-legal under the amended own-parents ruling.
       Recurrent-layer-target rank/LR guidance, intruder dimensions under
       RL, and RL-side long-run dynamics on a shipped hybrid stay ours.
+      *Update (2026-12-30 evening architectures pass):* the #E095-relevant
+      re-sweep re-ran via the arXiv search UI (the API and the web-search
+      backend both rate-limited): the LoRA × GRPO query (105 total, newest
+      50 examined) returns no champion-complement instance — its one
+      unregistered on-lens find is CoPES (arXiv:2608.02391, one-liner in
+      [lora-peft-for-rl.md](lora-peft-for-rl.md)): the ES cluster's third
+      member (beside ES-vs-GRPO 2604.01499 and Hyper-ES 2608.05541) and the
+      first to outperform LoRA-based GRPO "across all evaluated pass@k
+      metrics" at our base class (Qwen3.5-4B math, at a 16-update
+      checkpoint, under one-eighth the GPU memory of full-parameter GRPO) —
+      a geometry-alternative datapoint for the "which adapter geometry under
+      RL?" question, not an adapter method. The "linear attention" × GRPO
+      sweep re-ran null (two hits: Pacemaker, registered infra; ASI-Evolve,
+      off-lens), so recurrent-layer-target rank/LR guidance, intruder
+      dimensions under RL, and RL-side long-run dynamics on a shipped
+      hybrid stay ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);

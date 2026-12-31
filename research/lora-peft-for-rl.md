@@ -1712,6 +1712,14 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   shipped hybrid. Recurrent-layer-target rank/LR guidance, intruder
   dimensions under RL, and RL-side long-run dynamics on a shipped hybrid —
   the 25-turn/712-assertion readout — all stay ours.)*
+  *(Evening pass 2026-12-30: re-searched with a fresh query form after the
+  arXiv API and the web-search backend both rate-limited — the arXiv search
+  UI's "linear attention" × GRPO sweep returns two hits, both already
+  dispositioned (Pacemaker, the registered infra one-liner; ASI-Evolve, an
+  off-lens AI-for-AI discovery framework) — dated null on the
+  training-dynamics axis again; recurrent-layer-target rank/LR guidance,
+  intruder dimensions under RL, and RL-side long-run dynamics on a shipped
+  hybrid — the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1789,6 +1797,12 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   champion-preservation caution: narrow LoRA/GRPO updates are not
   decision-local, so #E095's preservation readout stays decision-side
   (nine-block parity), not parameter-side.)*
+  *(Evening pass 2026-12-30: the LoRA × GRPO re-sweep re-ran via the arXiv
+  search UI (105 total; the newest 50 examined) and returns no
+  champion-complement instance — its one unregistered on-lens find is
+  ES-family (CoPES, one-liner in the leftovers below), not
+  orthogonal-subspace; the composition stays unclaimed, and #E095's k=8
+  pre-flight proceeds from the registered component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -2088,3 +2102,27 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   negative-advantage-erosion guards already registered. Caveats:
   deployment-safety framing, decision-like outputs only; models and update
   families unnamed beyond the 1.5B-72B range (flagged); preprint.
+
+- **Evening-pass leftovers (2026-12-30):** the LoRA × GRPO newest-first sweep
+  (arXiv search UI; 105 total, newest 50 examined — both search backends
+  rate-limited, so the UI carried the pass) surfaced one unregistered on-lens
+  datapoint. CoPES ([arXiv:2608.02391](https://arxiv.org/abs/2608.02391);
+  abstract fetched, v3 Dec 6) — Cooperative Parameter-subspace Evolution
+  Strategy for resource-constrained agentic post-training: "Tool-using large
+  language model (LLM) agents produce long, multi-turn trajectories, making
+  gradient-based post-training memory-intensive," so ES-family full-parameter
+  updates re-enter the geometry menu at matched memory: "requiring less than
+  one-eighth the theoretical GPU memory of full-parameter GRPO on Qwen3.5-4B
+  math, CoPES recovers 92% of GRPO's validation-accuracy gain at 16 updates
+  within GRPO's peak GPU-hour budget" (versus 67% for standard ES), and "at
+  the 16-step checkpoint, it also outperforms standard ES and LoRA-based
+  GRPO across all evaluated pass@k metrics on five math benchmarks," with a
+  Qwen3.5-9B transfer arm and multi-hop QA arms at 4B. Left as a one-liner:
+  it is the ES cluster's third member (beside ES-vs-GRPO 2604.01499 in the
+  loop-question re-search above and Hyper-ES 2608.05541 in the early-morning
+  leftovers) and the first to beat the LoRA-GRPO baseline on pass@k at our
+  base class — a geometry-alternative datapoint for the "which adapter
+  geometry under RL?" question, not an adapter method (full-parameter
+  perturbation updates leave the base+LoRA serving contract); math and
+  multi-hop QA, no partial credit, no GDN-hybrid base, and the pass@k
+  comparison sits at a 16-update checkpoint (early-training regime).
