@@ -1,6 +1,6 @@
 ---
 topic: reward design for tool-agent RL (shaping, verifiable rewards, partial credit, reward hacking)
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: none — topic built from scratch
 ---
 
@@ -128,6 +128,15 @@ here and the note holds at 52; the day's routed lead (arXiv:2610.28785,
 bank-calibrated pre-generation rollout allocation) registers in
 agentic-rl-methods.md, which owns the zero-variance cluster. The sweep
 judgments and the dated gap updates are below.*
+
+*Overnight pass (2026-12-31): the routed diversity-preserving lead — ResRL
+(arXiv:2605.00380, routed here by the night tools pass as the breadth menu's
+optimizer-side member) — was fetched and verified first and registers below.
+One further on-lens find from the fresh-GRPO sweep (the web-search backend
+rate-limited again; the arXiv listing API carried the pass) registers beside
+it: the shield-in-the-loop restraint study at Qwen3-1.7B/4B under GRPO. The
+step-credit × data-mix and averaging-axis re-runs are dated nulls again; the
+sweep judgments and the dated gap updates are below.*
 
 ## Papers
 
@@ -438,6 +447,90 @@ alone.
   *preference* alignment — the RLHF pole, not verifiable rewards), model
   scales unstated in the abstract, twelve authors, preprint, single-turn
   generation; no executable-rubric instance exists.
+
+### ResRL: Boosting LLM Reasoning via Negative Sample Projection Residual Reinforcement Learning ([arXiv:2605.00380](https://arxiv.org/abs/2605.00380), 2026; ICML 2026) (new, 2026-12-31; routed lead)
+
+- **Takeaway:** RLVR "usually exhibits limited generation diversity due to the
+  over-incentivization of positive rewards," and the negative-sample repair
+  (NSR, upweighting penalty from negative samples) "may suppress the semantic
+  distributions shared between positive and negative responses." ResRL
+  "decouples similar semantic distributions among positive and negative
+  responses": it "theoretically link[s] Lazy Likelihood Displacement (LLD) to
+  negative-positive head-gradient interference," derives "a single-forward
+  proxy that upper-bounds representation alignment to guide conservative
+  advantage reweighting," then "projects negative-token hidden representations
+  onto an SVD-based low-rank positive subspace and uses projection residuals to
+  modulate negative gradients, improving reasoning while preserving diversity" —
+  outperforming strong baselines on average across "twelve benchmarks spanning
+  Mathematics, Code, Agent Tasks, and Function Calling," and "surpass[ing] NSR
+  on mathematical reasoning by 9.4% in Avg@16 and 7.0% in Pass@128."
+- **Applies to us?** Applies — the breadth menu's sixth form and its only
+  optimizer-side member: no reward change, no extra rollouts, and its target is
+  the search-breadth collapse (channels tried 3.19 → 1.56) with RLVR's
+  positive-reward over-incentivization named as the diversity-killer; function
+  calling sits in the eval suite (the menu's nearest domain — DIVER/DPEPO/PSE
+  are reasoning/embodied). Two load-bearing fragments. (a) The LLD mechanism is
+  a caution for the violation-penalty family this note owns: negative-sample
+  penalties (RLVP's path penalties, #E076's violation penalty, the
+  culprit-span family) suppress semantics *shared with positives* by
+  construction — blanket negative-advantage amplification can shrink exactly
+  the useful reads failing and passing rollouts share; ResRL's
+  projection-residual modulation is the published repair shape for that
+  failure, representation-level where ARG/TACA operate at token level. (b) The
+  Pass@128 gain is the breadth readout the R3 gate needs: diversity preserved
+  *at* improved accuracy, the entropy/breadth intervention menu's
+  optimizer-side datapoint. Pre-registrations for any local A/B: the
+  uniform-spreading control (arXiv:2609.02417) at matched concentration stays
+  the bar, and the binary-pass-keyed filter predicate stays untouched (ResRL
+  reweights advantages; it must not open the phantom-advantage channel).
+  Caveats: hidden-representation access plus an SVD subspace is real trainer
+  machinery (the single-forward proxy exists to keep the reweighting
+  conservative), model scales and parameterization unstated in the abstract,
+  math/code dominate the twelve benchmarks, nine authors, abstract-level
+  verification.
+
+### Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield? ([arXiv:2612.48328](https://arxiv.org/abs/2612.48328), 2026) (new, 2026-12-31; fresh-GRPO sweep find)
+
+- **Takeaway:** Tool-using LLM agents "must follow procedures, such as
+  verifying a customer before a refund. A runtime shield compiled from
+  temporal-logic rules can block a rule-breaking call and tell the agent why.
+  When it is active in training, no rule-breaking call runs. But do agents then
+  learn the rules, which would add a second layer of defense, or lean on the
+  shield?" Training with GRPO under the shield and removing it at test: "agents
+  trained with free blocks (no cost for a blocked call) had a gap in every
+  seed, 0.38 on average (untrained model: 0.29)" — shield-training *increased*
+  shield-dependence relative to untrained. Two repairs: fine-tuning on the
+  free-block run's joint-success episodes "with the blocked calls cut out of
+  these episodes instead of kept in the context" shrank the gap "0.09 against
+  0.26 on average" and lifted "mean joint success without the shield ... 0.82
+  against 0.60"; and "a cost for each blocked call" made the gap "on average
+  about two-thirds smaller than the 0.38." On τ²-bench telecom (Qwen3-4B)
+  cutting gave a smaller gap in each of three seeds (0.12 on average) with mean
+  shield-off joint success 0.84 vs 0.72, though the cost result there "rested on
+  one seed of three, and the cost did not teach one rule."
+- **Applies to us?** Strongly — the restraint axis' runtime-gate member, and
+  the training-time extension of the decoder-side grammar-restriction caution
+  (format gates repair format while deleting abstention, arXiv:2608.13959,
+  tool-use-training.md): a runtime gate that silently blocks violations during
+  rollouts does not merely fail to teach restraint — GRPO under a free shield
+  *actively increases* gate reliance (gap 0.38 vs 0.29 untrained), because
+  blocked-call trajectories never carry the violation's cost. That is a design
+  rule for any mock-world authoring that quietly makes violations
+  unexecutable: if the environment shields for free, the policy learns to lean,
+  and restraint does not transfer to the unshielded eval — the paired-twin
+  design prices violations instead, and this paper's free-block arm is the
+  counterfactual for that choice. The legal repair half is the
+  per-blocked-call cost — the binary history-level violation penalty
+  (arXiv:2611.12865) at per-call granularity, cutting the gap to ~1/3; the
+  cut-episodes fine-tuning repair is SFT-family (constraint-banned as
+  published; the transferable fragment is blocked-call removal — do not keep
+  blocked calls in the context the policy learns from). Composes with #E076's
+  twin pre-registrations: measure shield-dependence as the shield-off gap, and
+  price every blocked action the world prevents. Caveats: single author,
+  Qwen3-1.7B primary arm on a synthetic order desk (six seeds) plus the
+  Qwen3-4B τ²-bench telecom arm (three seeds), shield rules are
+  temporal-logic-compiled (assertion handlers are the analogue), LoRA
+  unstated, abstract-level verification.
 
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
@@ -793,6 +886,11 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   query family returns only the two previously judged off-lens entries
   (Chronicle, arXiv:2612.41890; PerceptRL, arXiv:2610.37471), so the dated
   null stands and the composition residual keeps riding the cycle-7 arms.)*
+  *(2026-12-31: the re-search ran again via the arXiv API — the exact
+  "step-level reward" × "data mixture" phrase pair returns zero and the
+  broader "process reward" × "data mixture" variant returns only the
+  previously judged off-lens PerceptRL (arXiv:2610.37471), so the dated null
+  stands and the composition residual keeps riding the cycle-7/8 arms.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
@@ -863,6 +961,18 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   (arXiv:2608.31075 — whose autonomy ladder's informal L0/L4 shorthand the
   Landscape survey entry already flags unverified). The rest of the sweeps'
   returns are registered or off-lens applications.)*
+  *(2026-12-31 pass addition: searched and left unregistered with routing
+  reasons — C2W (arXiv:2612.48423: label-free deliberative self-verification
+  replacing gold answers or unit-test sandboxes, a problem this stack does
+  not have — the 712-assertion verifiers are executable — with majority-vote
+  label-free rewards shown shrinking Pass@N by 1.3-2.7 points at
+  Qwen3-4B/8B, and its low-support rescue core consolidating from the
+  policy's own deliberative rollouts: the OPSD privileged-context family,
+  distillation-pass territory, constraint-banned here). The sweep's
+  estimator-side returns (Multi-Turn FlowBalance/FlowRL, Coverage Is Not
+  Credit, BeyondHit, PAGE) are judged with routing reasons in
+  agentic-rl-methods.md's gaps; ResRL and Shield-in-the-Loop (entries above)
+  are the pass's two registrations.)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
   *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule

@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: private loop literature note
 ---
 
@@ -176,6 +176,18 @@ rate-limited again (fresh GRPO postings, credit assignment × tool agents,
 verifiable rewards × reward hacking/shaping, and the step-credit × data-mix
 re-run) returned only registered, already-ruled, or off-lens material; the
 sweep judgments and the dated null are in the gaps below.
+
+An overnight pass (2026-12-31) ran the standing sweeps via the arXiv listing
+API (the web-search backend rate-limited again): fresh GRPO postings (30
+newest examined), the step-credit × data-mix re-run, and the averaging-axis
+re-run ("checkpoint averaging"/"checkpoint merging" paired with
+GRPO/RLVR/verifiable reward). The two re-runs are dated nulls again; the
+sweep's on-lens reward-side finds register in reward-design.md, which owns
+their clusters — ResRL (arXiv:2605.00380, the routed diversity-preserving
+lead) and Shield-in-the-Loop (arXiv:2612.48328) — and the sweep's
+estimator-side judgments (Multi-Turn FlowBalance/FlowRL, Coverage Is Not
+Credit, BeyondHit, PAGE) are recorded in the gaps below. No new entry clears
+the bar here and the note holds at 99.
 
 ## Papers
 
@@ -2873,6 +2885,11 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    so the dated null stands and the composition residual keeps riding the
    cycle-7 arms. The pass's one new entry, BRACE, is selection-side and does
    not touch it.)*
+   *(2026-12-31: the step-credit × data-mix re-search ran again via the
+   arXiv API — the exact phrase pair returns zero and the broader
+   process-reward × data-mixture variant returns only the previously judged
+   off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
+   composition residual keeps riding the cycle-7/8 arms.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2912,6 +2929,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   *(2026-12-30: not re-run — the search endpoints rate-limited throughout the
   pass; the 2026-12-29 overnight null stands, and same-run LoRA-checkpoint
   averaging under verifiable rewards stays untested in print.)*
+  *(2026-12-31: re-searched via the arXiv API — "checkpoint averaging" paired
+  with GRPO/RLVR/RL returns only an OPSD-family privileged-representation
+  distillation paper (arXiv:2610.14001, where the phrase means
+  final-checkpoint accuracy, not weight averaging) and an OCR tech report
+  using averaging and task arithmetic as an engineering step
+  (arXiv:2601.14251), while "checkpoint merging" paired with
+  GRPO/RLVR/verifiable-reward returns zero — so same-run checkpoint
+  averaging under verifiable rewards stays untested in print (dated null
+  again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -3210,3 +3236,30 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    agents; the step-credit menu plus the uniform-spreading control's question
    in an already-covered domain). The rest of the fresh-GRPO returns are
    medical/speech/vision-domain applications of registered mechanics.)*
+   *(2026-12-31 additions: the fresh-GRPO sweep's estimator-side returns,
+   judged and left unregistered with reasons — Multi-Turn FlowBalance/FlowRL
+   (arXiv:2612.48151: outcome-grounded targets that "score only policy
+   actions against a frozen reference" and are "carried into training
+   segments through fixed group offsets and action-token weights"; the
+   frozen-reference scoring is the TRACE standing-ruling family and the
+   target-carrying is distillation-shaped, so the legal estimator half is
+   inseparable from the banned core without the full text; +4.69/+5.91 over
+   GRPO on ALFWorld/AppWorld across eight model-environment settings),
+   Coverage Is Not Credit (arXiv:2612.48111) with its method twin
+   BeyondHit/DC-GRPO (arXiv:2612.48115: on a nine-panel product-advertising
+   layout task, GRPO and advantage amplification both fail to learn a rare
+   stop action while constructed groups forcing every legal action label
+   learn it — the RC-GRPO conditioning family — and the audit's
+   sampling-vs-weighting-vs-outcome rule, "coverage is not credit," with late
+   effective branch count 1.02-1.15 by base weight, is OMA's
+   outcome-multiplicity accounting plus the span-routing trade-off in an
+   off-lens advertising domain; the audit frame is recorded here, the papers
+   are not), PAGE (arXiv:2612.48089, EMNLP 2026: progress rewards extracted
+   from successful trajectories with LVLM-driven subtask segmentation for GUI
+   agents — the learned-estimator pole in a VLM domain), and C2W
+   (arXiv:2612.48423: label-free deliberative verification replacing gold
+   labels — not this program's problem; recorded with its routing reason in
+   reward-design.md's gaps). The rest of the sweep's returns are
+   already-registered entries (ReAscent, GoodRUA, MemDist, SwitchPoint,
+   RespExBench) or dLLM/speech/vision-domain applications of registered
+   mechanics.)*
