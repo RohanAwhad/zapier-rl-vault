@@ -2255,6 +2255,13 @@ entry stays in the synthetic-data note.)
     (Cog-DRIFT, RCEA, entries above) are a single-pool reformulation
     curriculum and an entropy diagnostic, none a staged-vs-single ablation
     at agent scale; the restart-control arm remains ours.)*
+     *(2026-12-31 morning: re-swept the same space plus a newest-first
+     curriculum-title sweep via the arXiv API — dated null again: nothing
+     on-lens posted since the overnight pass (the newest titles are
+     off-lens — combinatorial-optimization Ising decomposition, a grokking
+     order/exposure/support disentanglement, ligand-design reward-entry
+     timing, VLM self-evolution curriculum synthesis); the restart-control
+     arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2323,6 +2330,12 @@ entry stays in the synthetic-data note.)
     assertion redundancy under a fixed policy but does not band or select
     by partial-credit statistics; reward-design/synthetic-data territory
     if ingested anywhere.)*
+     *(2026-12-31 morning: re-ran the "partial credit" × curriculum/banding/
+     task-selection round — dated null again: three hits total, all
+     previously judged (the pre-registered SFT-vs-verifier-RL marginal-value
+     study, the LLM exam-grader study, The Verifier is the Curriculum);
+     still nothing bands or selects training tasks by partial-credit
+     statistics.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2334,6 +2347,13 @@ entry stays in the synthetic-data note.)
   (VisualReasoningGym, entry above). Nothing publishes a family-level gate that chooses among
   them under partial credit — the ≥30-rows/≥30%-bite ship rule and its no-dose fallback stay
   locally designed. *(Raised 2026-12-30 morning pass.)*
+  *(2026-12-31 morning: re-checked via the zero-variance sweep — dated null
+  on the rule itself: the round's saturation-adjacent finds (adaptive
+  temperature increase on all-correct residual prompts, arXiv:2511.04800;
+  entropy-modulated direct rewarding of zero-variance groups, RL-ZVP,
+  arXiv:2509.21880) are confirmatory to the registered recycle and
+  de-zeroing menus, and nothing publishes a family-level ship/drop rule
+  under partial credit.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2464,6 +2484,10 @@ entry stays in the synthetic-data note.)
     protected-source share, or a minimum-dose floor; RLRS
     (arXiv:2612.22677) stays the nearest published form, and the dose
     design stays locally run.)*
+     *(2026-12-31 morning: re-checked in the same rounds — dated null again:
+     the zero-variance and title sweeps return no allocation/exposure
+     posting that reaches the lens; family-keyed caps, protected-source
+     shares, and dose floors remain unpublished and locally designed.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2983,5 +3007,49 @@ entry stays in the synthetic-data note.)
       previously judged. Dated nulls: staged-vs-single at our scale;
       partial-credit banding; family-keyed exposure caps,
       protected-source shares, and dose floors.)*
+       *(2026-12-31 morning pass: null — no entries added; the note holds
+       at 84. Five arXiv API search rounds after the web-search backend
+       rate-limited again (the standing curriculum×GRPO sweep; a
+       diversity×curriculum×reinforcement round aimed at the live
+       dose-breadth question; the "partial credit" × curriculum/banding/
+       task-selection round; a zero-variance × reinforcement round; a
+       newest-first curriculum-title sweep); all descriptions quoted from
+       the API abstracts fetched this pass. Search hygiene: the zero-
+       variance round surfaced an unregistered de-zeroing cluster, all
+       estimator- or distillation-side and left unregistered — RL-ZVP
+       (2509.21880, ICLR 2026; entropy-modulated direct rewarding of
+       zero-variance groups — the Sign-advantage/AVSPO family, binary
+       rewards, agentic-rl-methods territory), ERPO (2511.04800; adaptive-
+       temperature variance manufacture on all-correct residual prompts —
+       a different paper from the registered AutoForge/ERPO 2512.22857,
+       and confirmatory to Save Your Saturated Data's negative
+       recycling), MDP-GRPO (2606.06058, ACL 2026; z-score-normalization
+       pathology formalization under discrete multi-constraint rewards
+       with dual-anchor/multi-temperature repairs), Prompt Replay
+       (2603.21177; pass-rate-0.5-keyed prompt-only reuse, confirmatory
+       to Prioritized Replay/VCRL/GRESO), EP-GRPO (2605.04960), CAST
+       (2606.00172), and the steering-vector advantage repair
+       (2610.40998, NeurIPS 2026) — credit-assignment/estimator territory
+       owned by agentic-rl-methods.md; RSTG (2608.00782) and SKALD
+       (2608.09826) — teacher-guided and skill-anchored de-zeroing
+       through distillation channels, distillation-note territory;
+       EmoGavel (2610.13353) — off-lens emotion-preference domain. LUA
+       (2612.21273) left unregistered — curriculum-as-unit-test-selection:
+       a learned informativeness score choosing which generated unit
+       tests score RL rollouts, check-level selection beside the
+       verifier-diversity instrument (2612.29096), verifier/reward-side
+       territory; C-Vis (2612.15338) left unregistered — VLM
+       self-evolution with autonomous curriculum synthesis, excluded
+       under the fixed-author constraint; the grokking order/exposure/
+       support disentanglement (2612.13412) left unregistered —
+       algorithmic-task pretraining dynamics, off-lens. The
+       diversity×curriculum round returns only registered or off-lens
+       hits, so the dose-breadth frontier keeps exactly its two published
+       edges (Cog-DRIFT's pass@k-raising reformulation, RCEA's
+       outcome-conditioned breadth instrument) and the
+       convert-without-breadth-loss mechanism at agent scale stays
+       locally designed. Dated nulls: staged-vs-single at our scale;
+       partial-credit banding; family-keyed exposure caps,
+       protected-source shares, and dose floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
