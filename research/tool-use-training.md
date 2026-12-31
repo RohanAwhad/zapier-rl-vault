@@ -296,6 +296,20 @@ allusion-reading, breadth-retention coupling — returned nothing again
 (VERSA is inference-side); recovery-at-our-scale gains the
 harness-reporting fragment but stays open. The note holds at 65.
 
+Ingestion pass 21 (2026-12-30, night): null pass — no entries added; the
+note holds at 65. Three search rounds over the arXiv API (the web-search
+backend rate-limited again): a recent function-calling × RL listing sweep,
+a date-sorted tool-use × RL sweep, and a targeted tool-diversity/breadth
+round. Everything on-lens was already registered here or cross-registered
+elsewhere (Twinkle, the checking-evidence bound, InScribe, TRIAL, ANPO,
+Bench2Robust, CreditBench, MORL, GEMTA, ECHO, CCTU, SYNTHAGENT, the
+tool-cloning audit, and the pass_X@k estimator among them); four
+unregistered finds were left unregistered with routing reasons in the
+gaps. The dated opens — channel-breadth as an explicit objective at
+4B/LoRA/partial-credit, RL training of pointer-following
+allusion-reading, breadth-retention coupling, recovery-at-our-scale —
+returned nothing again; dated nulls in the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -3395,3 +3409,39 @@ harness-reporting fragment but stays open. The note holds at 65.
   (arXiv:2510.10197), already in
   [curriculum-and-staged-rl.md](curriculum-and-staged-rl.md) and
   [synthetic-data-and-environments.md](synthetic-data-and-environments.md).
+
+- **Pass-21 remainder (2026-12-30, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted tool-diversity/breadth sweep returned only registered or
+  off-lens items; nearest unchanged from pass 20: ANPO at the mechanism
+  level, SPADER on the reward side in tool-use RL); RL training of
+  pointer-following allusion-reading (ImpRIF/TTExplore remain nearest);
+  any breadth mechanism tied to retention across stage transitions;
+  training-side recovery inside a partial-credit multi-turn agent at
+  small scale (Fission-GRPO stays the nearest RL-native executor-side
+  instance; TRIAL's model scales still unread). Searched and left
+  unregistered with routing reasons: ResRL (arXiv:2605.00380, 2026; ICML
+  2026 — negative-sample projection residual RL that decouples negative
+  from positive semantic distributions to preserve generation diversity
+  under RLVR, function calling among its four eval domains; optimizer-side
+  advantage/gradient reweighting, so it belongs with the
+  diversity-preserving menu in [reward-design.md](reward-design.md), not
+  with formats/parsers/schemas), Video-GRASP (arXiv:2612.17699, 2026 —
+  compositional tool-query RL for video understanding whose reward
+  measures improvement over tool-free answering plus the answer's
+  sensitivity to measured evidence; visual domain, and the
+  counterfactual observation-value family is already registered via
+  TAR/AOVO), ThinkMorph-MiHa (arXiv:2612.27115, 2026 — one model learning
+  visual-imagination and visual-tool routes with failure-switching
+  trajectories, SFT+RL; visual domain, the route-switching fragment
+  already carried by Bench2Robust's switch arm and Diversity Over
+  Frequency), and CA2 (arXiv:2605.13918, 2026 — code-aware agent for
+  game testing, off-lens). The robot-manipulation papers (Grasp2Use
+  arXiv:2612.36388, REUSE arXiv:2612.16579, PER-DDP arXiv:2610.08532) and
+  the RSI/systems finds (Gödel Forest arXiv:2609.36675; WholeSight
+  arXiv:2612.24837 — already judged off-lens in the pass-15 remainder)
+  stay off-lens. Twinkle (arXiv:2612.46397), the checking-evidence bound
+  (arXiv:2612.40924), the tool-cloning audit (arXiv:2605.09817), and the
+  pass_X@k estimator (arXiv:2611.08666) surfaced again and are already
+  registered, cross-registered, or routed with reasons in earlier pass
+  remainders — not re-added.
