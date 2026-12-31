@@ -2262,6 +2262,17 @@ entry stays in the synthetic-data note.)
      order/exposure/support disentanglement, ligand-design reward-entry
      timing, VLM self-evolution curriculum synthesis); the restart-control
      arm remains ours.)*
+      *(2026-12-31 evening: re-swept via the arXiv API after the web-search
+      backend rate-limited again — a "stage transition"×curriculum×RL round
+      aimed at the locally measured stage-11 exchange read (what a targeted
+      dose gains on its dosed families vs what it costs retained ones at a
+      boundary), plus the standing curriculum×GRPO/RLVR sweep newest-first —
+      dated null again: the exchange-rate round returns zero hits, so no
+      published design prices a stage transition's conversion gains against
+      its retention losses, and the sweep's newest on-lens posting remains
+      Twinkle (2612.46397, registered as a compact in the synthetic-data
+      note); the restart-control arm and the exchange-rate pricing stay
+      ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -3051,5 +3062,46 @@ entry stays in the synthetic-data note.)
        locally designed. Dated nulls: staged-vs-single at our scale;
        partial-credit banding; family-keyed exposure caps,
        protected-source shares, and dose floors.)*
+        *(2026-12-31 evening pass: null — no entries added; the note holds
+        at 84. The web-search backend rate-limited (429); four arXiv API
+        search rounds (a "stage transition"×curriculum×RL round aimed at the
+        locally measured stage-11 exchange read; the standing
+        curriculum×GRPO/RLVR sweep, newest-first; a curriculum×retention
+        round; a curriculum×trade-off×RL×LLM round), all descriptions quoted
+        from the API abstracts fetched this pass. The exchange-rate round
+        returns zero hits — no published design prices a stage transition's
+        conversion gains against its retention losses — and the standing
+        sweep's newest on-lens posting remains Twinkle (2612.46397,
+        registered as a compact in the synthetic-data note), with everything
+        else registered or previously passed over (RLRS, TSC, RIDGE, StaGPO;
+        MARPO, OneModel, KuaFu-Credit, DLaR, PGB, MGE-PO, VSR,
+        ClosedLoopGaussian, PhysEvolve, MTA-Zero). Search hygiene: KGPS
+        (2607.27610) left unregistered — its Kalman-filtered latent
+        success-rate tracking with process noise coupled to the magnitude of
+        policy updates, plus posterior-expected-utility selection with
+        uncertain-prompt revisits (rollout-free; DeepSeek-R1-Distill-7B
+        math/planning/geometry), is confirmatory to the registered
+        cadence/selection set (ARCUS's Kalman-filtered per-prompt tracking,
+        2609.38018 in agentic-rl-methods.md; Aperture's split prior; GAS's
+        difficulty-conditioned staleness pricing) and single-turn
+        binary-reward, so the partial-credit cadence build stays ours; SPEAR
+        (2509.22601) resurfaced and stays registered in the distillation
+        note (self-imitation buffer, constraint-gray); the rounds' remaining
+        hits are off-lens — KernelZero (2609.33074), a self-evolving
+        proposer-coder co-training framework, excluded under the fixed-author
+        constraint; VI-CuRL (2602.12579), confidence-first verifier-free
+        selection; GRAB (2604.04415), video multi-objective balancing;
+        BACM-RL (2604.01664), context-budget compression; INS-S1
+        (2603.14463), SFT+RLAIF recipe; MemSifter (2603.03379), memory
+        retrieval; ChipSeek (2507.04736), EDA; LT-OPD (2609.32353),
+        token-compression OPD; TMS (2602.03073), reward-free SFT; LegalOne
+        (2602.00642), mid-training recipe; classic multi-task RL forgetting
+        (2503.01941) — and AMFT (2508.06944) is withdrawn under an
+        academic-misconduct investigation. The dose-breadth frontier keeps
+        exactly its two published edges (Cog-DRIFT, RCEA), so the
+        exchange-rate pricing and the convert-without-breadth-loss mechanism
+        at agent scale stay locally designed. Dated nulls: staged-vs-single
+        at our scale; partial-credit banding; family-keyed exposure caps,
+        protected-source shares, and dose floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.

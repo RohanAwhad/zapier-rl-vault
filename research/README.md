@@ -141,7 +141,7 @@ and the 2026-12-30 evening pass (one entry: the quantile-threshold
 rare-constraint curriculum), and the 2026-12-31 overnight pass (two
 entries: the answer-preserving format-reformulation curriculum and the
 reward-conditioned entropy diagnostic), and the 2026-12-31 morning pass
-(null);
+(null), and the 2026-12-31 evening pass (null);
 synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the
