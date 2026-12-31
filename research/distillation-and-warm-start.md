@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: none
 ---
 
@@ -277,6 +277,26 @@ used). The sweeps are dated nulls: every new hit is already-registered,
 cross-registered, or judged-out (rationales in the gaps). The ninth pass's
 dated opens stay open (the reality-check full text re-fetched — still v1,
 no HTML).*
+
+*Overnight pass 2026-12-31 (twenty-first pass on this note): four further
+entries appended below the evening set, each marked (overnight) — same
+verification standard, abstract pages fetched this pass. Search priorities:
+the routed lead first — MDSKILL [2611.05313, left by the 2026-12-30 night
+prompt-optimization pass: OPSD internalization of skill memory; its
+memory-poisoning half was judged out there and held in kind by Honest Lying,
+but the OPSD-internalization half routes here] — fetched, verified, and
+landed; C2W [2612.48423] arrived the same way (routed by the 2026-12-31
+overnight RL pass with its OPSD half named "distillation-pass territory")
+and surfaced independently in this pass's own sweep; then fresh
+self-distillation / on-policy-distillation / multi-teacher / warm-start × RL
+sweeps (the web-search bridge was rate-limited (429) again; arXiv API sweeps,
+the same fallback the prior passes used). Two further sweep finds landed:
+Pedagogical RL [2612.47284] and SM-OPD [2612.47903]. Judged out from the new
+stratum with reasons in the gaps: T2I-OPSD [2612.47972], Reprise
+[2612.48999], and the VLM/text-to-image hits [2612.49023, 2612.47983,
+2612.48368]. The multi-teacher sweep is a dated null (all hits registered or
+judged out), and the ninth pass's dated opens re-date below (the
+reality-check full text re-fetched — still v1, no HTML).*
 
 ## Papers
 
@@ -3790,6 +3810,155 @@ no HTML).*
   evidence; no venue listed; full text unread this pass (the KMed deployment
   reads its mechanism).
 
+### MDSKILL: Learning to Internalize Skill Memory through Multi-View Distillation for Efficient Dynamic Agent Self-Evolution (arXiv:2611.05313, 2026) (overnight)
+
+- **Takeaway:** The routed lead, verified. Skill memories "encode past
+  experiences as textual prompts to improve reinforcement learning (RL) for
+  self-evolving agents," and OPSD provides "dense, fine-grained supervision to
+  internalize knowledge from skill-guided trajectories" — but "self-generated
+  memories often contain noisy supervision and functionally entangled,
+  redundant, or conflicting knowledge, making direct distillation difficult.
+  Under limited training budgets, these issues can hinder knowledge
+  internalization and even degrade performance." MDSKILL organizes skill
+  memories "into three complementary functional views (state grounding, action
+  planning, and execution control)," selects high-quality skills "using dynamic
+  metrics to construct view-specific and integrated reasoning branches," and
+  OPSD then "transfers and consolidates complementary experiential knowledge
+  across these branches into a shared policy." Evaluated "against RL,
+  skill-augmented, and self-distillation baselines that do not rely on stronger
+  external teacher models," it "improves upon SOTA performance by up to 7.1% and
+  8.1% on ALFWorld and WebShop" "without additional computational overhead."
+- **Applies to us?** Partially — the skill-extraction pole's [Skill-SD
+  2604.10674, OPID 2606.26790, VIVID 2612.38171, CoCo-Alpha 2612.23219] newest
+  member, and both halves the routing flagged are new. (a) The memory-noise
+  diagnosis is published where the cluster only implied it: self-generated
+  skill memory is noisy AND "functionally entangled, redundant, or conflicting,"
+  and direct distillation "can hinder knowledge internalization and even
+  degrade performance" under limited budgets — beside HINT's "roughly a third of
+  self-generated hints are incorrect or vacuous" [2606.11559], a published
+  caution for the ReplayBank's parked reuse routes (#E089) and any future
+  memory/hint arm: raw memory banks are predicted to degrade when distilled
+  directly at our compute scale. (b) The three-view functional decomposition
+  (state grounding / action planning / execution control) is a new
+  content-organization axis for guidance authoring — a candidate taxonomy for
+  the granted hint arm's content screen (guidance sorted by function, not
+  trajectory position), with the dynamic metric selection joining reflection
+  contrast [2612.40749], gradient alignment [2611.32390], and the offline
+  critique screen [2612.45732] as the family's fourth pre-arm content filter.
+  Constraint status: OPSD's privileged-context ruling class (skill-conditioned
+  teacher branches, token-level loss) — pending ruling, illegal as a recipe.
+  Caveats: ALFWorld/WebShop short-horizon (third benchmark unnamed); backbones,
+  scales, and LoRA unstated in the abstract; no partial credit; margins face
+  the reality-check bar [2610.19789]; twelve authors, no venue listed.
+
+### Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information (arXiv:2612.47284, 2026) (overnight)
+
+- **Takeaway:** On-policy post-training algorithms are "notoriously
+  sample-inefficient on tasks beyond the LLM's capabilities," and privileged
+  information ("e.g., labeled final answer or execution feedback") is used only
+  to "evaluate rollouts but not for finding rollouts worth learning from in the
+  first place." Pedagogical RL is "a simple recipe for training LLMs to convert
+  access to privileged information into self-teachable rollouts, i.e. correct
+  attempts whose every step is reachable by the model without privileged
+  information." It "outperforms on-policy RL and on-policy self-distillation on
+  reasoning and agentic tasks that are difficult for the LLMs being trained, in
+  most cases improving 3B-14B models by over 10-40% in regression, coding, and
+  competition math and by over 170-200% in molecule generation and agentic
+  search."
+- **Applies to us?** Yes — the generation-side q≈0 conversion machinery this
+  note's hardest open design point kept asking for. (a) The self-teachable
+  criterion is PEAR's state-alignment axis [2602.01058] and the manifold
+  reachability result [2612.11322] made operational as a rollout *generation
+  filter*: PI may steer generation only where the result stays fully reachable
+  without it — the discriminator the erasure bracket [2605.22731] says
+  separates warm-start content that persists from content RL discards, and a
+  published acceptance gate for the granted hint arm (#E081): hint-guided
+  rollouts enter training only if every step survives a hint-free check (our
+  deterministic world runs that as a branch-from-turn probe). (b) It beats
+  OPSD on hard tasks — the privileged-context pole's hard-band weakness
+  [2610.18613; Agentic-OPD's OPSD control, 2611.12799] with a generation-side
+  answer: spend PI on *finding* rollouts, not scoring tokens. Constraint
+  status: PI enters the rollout-generation channel — the granted hint arm's
+  sampler-only contract family [PSP 2609.29051, ZPPO 2606.18216], with the loss
+  form the abstract leaves unstated governing the final ruling. Caveats:
+  single-turn regression/coding/math/molecule plus agentic search; 3B-14B;
+  LoRA, partial credit, and the loss form unstated in the abstract; six
+  authors, no venue listed.
+
+### Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution [C2W] (arXiv:2612.48423, 2026) (overnight)
+
+- **Takeaway:** Routed here by the 2026-12-31 overnight RL pass and surfaced
+  independently by this pass's sweep. RLVR "relies on gold answers or unit-test
+  sandboxes"; when label-free methods "replace them with fast-mode majority
+  voting or token confidence, they reinforce wrong pluralities and shrink Pass@N
+  by 1.3 to 2.7 points on Qwen3-4B and Qwen3-8B." Yet "reliable verification is
+  not missing from the policy: under deliberative thinking, the same weights
+  verify and repair candidate derivations 9.6 to 11.1 points more accurately
+  than majority voting across Qwen3-4B and Qwen3-8B (89.1%-89.3% overall), and
+  even solve up to 22.6% of prompts where all fast rollouts fail." C2W combines
+  "(1) a unanimity-gated blind deliberative self-audit that skips mastered
+  unanimous prompts while stripping vote counts and shuffling distinct
+  candidates on ambiguous prompts, and (2) same-weight Self-LUFFY consolidation
+  that rescues low-support prompts under bounded policy shaping alongside
+  KL-free DAPO." Across eight math/code/PhD-science benchmarks it "outperforms
+  all label-free RLIF and self-distillation baselines on Qwen3-4B and
+  Qwen3-8B, adding 3.3 to 5.8 points on competition math while expanding Pass@N
+  by 5.8 to 7.3 points," and "even surpasses supervised Oracle GRPO-GT by 2.2
+  points on both scales."
+- **Applies to us?** Partially — the zero-label motivation is not our problem
+  (the 712-assertion verifiers are executable; the routing pass said as much),
+  so its value is three transfers. (a) The majority-vote/token-confidence
+  erosion datapoint extends the amplification-vs-erosion trade [2612.33415,
+  2507.14843] with the self-consistency pole: label-free pseudo-rewards shrink
+  Pass@N at our exact family and scale — a published caution for any arm
+  tempted to substitute self-consistency scoring for expensive verification
+  (never our design, but the fallback's price is now quoted). (b) The
+  deliberative recovery — the same weights solving up to 22.6% of all-fast-fail
+  prompts under deliberation — is the information-bound conversion angle via
+  own compute alone (MinCPSD [2612.17933] without the black-box teacher): the
+  frozen-self two-context contrast [EpiC 2612.40749] applied to verification,
+  and the cheapest pre-hint readout for the information-bound five: run the
+  deliberation probe before spending hint-authoring. (c) Pass@N expansion
+  alongside pass@1 gains is the dense-signal family's first published
+  counter-datapoint to the erosion trade — under bounded policy shaping (the
+  GRSD/RLSD sign-preservation family [2607.28076, 2604.03128]). Constraint
+  status: same-weight self-distillation consolidation — the OPSD
+  privileged-context ruling class (deliberation context as the privileged
+  view). Caveats: single-turn math/code/GPQA; the Self-LUFFY baseline is
+  unregistered and its mechanics unread; four authors, no venue listed.
+
+### SM-OPD: Style-Matched On-Policy Distillation by Steering the Teacher (arXiv:2612.47903, 2026) (overnight)
+
+- **Takeaway:** OPD teacher scores "judge how the student writes as well as
+  what it derives, so a student whose teacher writes differently takes on the
+  teacher's connectives and layout and can fall below its initial accuracy,
+  also under existing OPD variants." SM-OPD "steers the teacher toward the
+  student's writing style with a direction estimated from content-matched
+  rewrites"; "the steered teacher can be used with any OPD loss in which the
+  teacher scores the student's rollouts" (Cal-OPD by default). "On two
+  thinking-model pairs, the direction raises the six-benchmark mean of Cal-OPD
+  by 2.69 and 3.38 points, with a gain at every training seed," and "steering
+  also brings the teacher's style preferences closer to the student's, and on
+  these pairs the student's overall word use stays farther from the teacher's
+  than under any baseline."
+- **Applies to us?** Partially — teacher-based OPD (design intel, not recipe).
+  (a) The style-contamination channel is SelfSCRIBE's style-drift forgetting
+  mechanism [2612.34439] measured on the teacher-scoring side: per-token scores
+  carry layout/connective mass that can drop a student below its initial
+  accuracy. For OPD-3T this is a degradation channel distinct from the
+  outcome-sign erosion guards already stacked [SPOD 2610.25034, Merge-Guided
+  MOPD 2612.28478, Robota-PD's Boost 2612.46308]: our frozen parents hold
+  heterogeneous emission styles across arms (the padded-ID and value-fidelity
+  behaviors differ per stage), so per-token parent scoring imports style mass
+  alongside competence mass. (b) The repair is adoptable on frozen parents —
+  steering is inference-time (a direction estimated from content-matched
+  rewrites), so a parent-scoring pass can be style-corrected without
+  retraining, and the pre-registered readout for any per-token parent-KL arm
+  is: measure whether parent-favored tokens carry style-only mass the
+  student's verifier-passing rollouts disfavor. Caveats: math benchmarks on
+  thinking-model pairs; scales, families, and LoRA unstated in the abstract;
+  seven authors, no venue listed.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4355,6 +4524,34 @@ nearest published teacher-set topology to our task-family modes. None of the
 three is at 4B/LoRA/partial-credit/25-turn; every margin faces the
 reality-check bar [2610.19789], and the ninth pass's three opens stay open.
 
+**2026-12-31 overnight pass.** The middle path's binding constraint has
+shifted from supervision legality to supervision *content* — and every named
+contaminant now has a published filter. Four same-window entries converge on
+the diagnosis from different sides: self-generated dense supervision carries
+mass that degrades — noisy, "functionally entangled, redundant, or conflicting"
+skill memory [MDSKILL 2611.05313], teacher style mass (connectives and layout)
+that can drop a student below its initial accuracy [SM-OPD 2612.47903], and
+wrong-plurality majority-vote pseudo-rewards that shrink Pass@N at
+Qwen3-4B/8B [C2W 2612.48423] — and each comes with a content filter:
+functional-view organization plus dynamic metric selection [2611.05313],
+inference-time teacher style-steering [2612.47903], unanimity-gated blind
+deliberation [2612.48423]. Pedagogical RL [2612.47284] states the positive
+form: privileged information pays when it finds rollouts "whose every step is
+reachable by the model without privileged information" — the self-teachable
+criterion — beating both RL and OPSD on hard tasks (agentic search +170-200%).
+Three consequences. (a) The granted hint arm's content screen is now a named,
+multi-filter stack — reflection contrast [2612.40749], gradient alignment
+[2611.32390], the offline critique screen [2612.45732], functional views
+[2611.05313], self-teachability [2612.47284] — every filter computable on our
+own traces before an arm is funded. (b) C2W's deliberative probe (the same
+weights solving up to 22.6% of all-fast-fail prompts under deliberation) is
+the cheapest next readout for the information-bound five: run the frozen-self
+deliberation probe before spending hint-authoring. (c) The erosion trade
+[2612.33415] gains its first published within-family counter-datapoint:
+bounded-policy-shaping consolidation that expands Pass@N (+5.8-7.3)
+alongside pass@1. None of the four is at 4B/LoRA/partial-credit/25-turn;
+every margin faces the reality-check bar [2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4449,6 +4646,19 @@ rewards and advantages; the beyond-teacher Boost as the mode-preservation
 guard). The discrete-mode same-domain residual — siblings holding disjoint
 task-family wins on one benchmark, our T7 configuration — and
 overlapping-state composition beyond routing/gating/fusion both stay open.
+
+*Addendum (2026-12-31 overnight pass):* the menu gained one loss-form
+caution and one generation-side use. SM-OPD [2612.47903] shows per-token
+teacher scoring carries style mass (connectives/layout) that can drop a
+student below its initial accuracy — a degradation channel the outcome-sign
+erosion guards [2610.25034, 2612.28478, 2612.46308] do not cover, and
+relevant to OPD-3T's frozen parents, whose emission styles differ across
+arms; its inference-time steering repair applies to frozen parents without
+retraining. Pedagogical RL [2612.47284] contributes the generation-side
+counterpart: privileged information spent on *finding* self-teachable
+rollouts (every step reachable without it) beats OPSD on hard tasks — a
+candidate channel for parent/verifier information beyond scoring. The
+discrete-mode same-domain and overlapping-state residuals stay open.
 
 ## Open questions / gaps
 
@@ -4548,6 +4758,12 @@ overlapping-state composition beyond routing/gating/fusion both stay open.
    KMed-31B's pipeline SFT-seeds only its rubric branch — the exact 25-turn
    partial-credit ablation stays unpublished; exp048/exp030 remains the closest
    evidence.*
+   *One-line update (2026-12-31 overnight pass): the routed lead and the sweep
+   finds add OPSD skill-memory internalization, PI-to-self-teachable-rollout
+   generation, zero-label self-evolution, and style-matched OPD datapoints —
+   none runs an SFT-warm-start-vs-pure-RL ablation on a multi-turn
+   partial-credit agent, so the exact 25-turn ablation stays unpublished;
+   exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -4731,6 +4947,11 @@ overlapping-state composition beyond routing/gating/fusion both stay open.
    own RL checkpoint against a frozen same-init teacher; KMed's student starts
    from the same shared init as its specialists), so warm-start-vs-cold-start
    identical re-convergence stays unreported anywhere.*
+   *One-line update (2026-12-31 overnight pass): the sweeps and routed leads
+   add no init-swap or re-convergence report either (Pedagogical RL's
+   self-teachable criterion predicts which warm-start content persists but
+   runs no init-swap), so warm-start-vs-cold-start identical re-convergence
+   stays unreported anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -4872,6 +5093,10 @@ overlapping-state composition beyond routing/gating/fusion both stay open.
    *One-line update (2026-12-30 evening pass): re-fetched this pass — still
    v1, no HTML (PDF and TeX source only); the method list, model sizes, and
    LoRA status stay unread, and the single-benchmark caveat stands.*
+   *One-line update (2026-12-31 overnight pass): re-fetched this pass —
+   still v1, no HTML (PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat
+   stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -5210,6 +5435,44 @@ FeatMode [2612.26988], CoTAG [2612.20154], CARE-OPD [2612.16783], and
 WeMM-Embedding [2612.15097] (all previously excluded or off-lens); the
 self-distillation sweep's one new-but-off-lens hit was Closed-Book Thinking
 [2612.28085, registered off-lens by the tools pass]. No fresh warm-start or
+erasure material in the stratum.
+
+*(2026-12-31 overnight pass, new)* Transfer unknowns on this pass's four
+entries: MDSKILL's backbones, scales, and LoRA status are unstated in the
+abstract (ALFWorld/WebShop named, the third benchmark unnamed); Pedagogical
+RL is single-turn across regression/coding/math/molecule plus agentic search
+at 3B-14B with its loss form, LoRA, and reward shape unstated; C2W is
+single-turn math/code/GPQA with the Self-LUFFY baseline unregistered and its
+mechanics unread; SM-OPD evaluates math benchmarks on thinking-model pairs
+with scales, families, and LoRA unstated. None of the four touches
+4B/LoRA/partial-credit/25-turn — the local replication gap is unchanged, and
+the ninth pass's three opens stay open.
+
+*(2026-12-31 overnight pass, new)* Judged out from the sweeps' new
+December 29-30 stratum, with reasons: T2I-OPSD [2612.47972 — text-to-image
+OPSD; its reflection-conditioned self-teacher and reference-centered
+residual interpolation are carried in kind by HINT [2606.11559], EpiC
+[2612.40749], and the OPD-side reference anchors [2612.44503, 2612.42984]];
+Reprise [2612.48999 — architectural conversion of post-trained models into
+looped models via initial-policy distillation on own traces; the ReDAPT
+ruling (2612.44397, architecture surgery with a distillation stage,
+off-lens)]; Judge the Image, Not the Words [2612.49023 — VLM judge
+debiasing, off-lens]; the focal-length VLM study [2612.47983 — off-lens];
+and FlowMentor [2612.48368 — text-to-image generative critic, off-domain].
+
+*(2026-12-31 overnight pass, new)* Dated nulls: the multi-teacher ×
+distillation sweep returned only registered, judged-out, or off-lens entries
+(FlowMentor, ModuleFit [2612.44671], RPDrive [2612.42345], FORTE
+[2612.41916], AMScale-D [2612.41739], the soft-prompt interference theory
+[2612.40580], Experts-Generalists [2612.36734], the MOPD benchmark
+[2612.36522], ConfluxNav [2612.34907], SingVL [2612.33738], GMOPD
+[2612.32062], Merge-Guided MOPD [2612.28478], Depth-MOPD [2612.28238], RITE
+[2612.31749 — field-robot perception, off-lens], FeatMode [2612.26988]) — no
+fresh OPD-3T material; the warm-start × RL sweep returned only
+previously-excluded or registered entries (SIEVE [2612.39601], GenEAES
+[2612.33064], PATH-GRPO [2612.32529], DStreamer [2612.04814], CasePlay
+[2610.24952], CAFT [2610.19367], GAPD [2605.29584], GeoSVG-RL [2605.25447],
+Abstract-CoT [2604.22709], plus pre-2025 hits) — no fresh warm-start or
 erasure material in the stratum.
 
 ## Verification notes
@@ -5764,3 +6027,46 @@ erasure material in the stratum.
   MF-OPD [2612.41128], FlexVLMs [2612.40807], Closed-Book Thinking
   [2612.28085], MP-OPD [2612.38821], Driving-OPD [2612.38396], CacheFlow
   [2612.38695], and the streaming-video, moderation, and speech hits).
+
+- Overnight pass 2026-12-31: all four new entries verified against arXiv
+  abstract pages fetched this pass (2611.05313 v1, 2612.47284 v1, 2612.48423
+  v1, 2612.47903 v1); quotes are taken directly from those pages; none lists
+  a venue. Routed-lead provenance: MDSKILL was left by the 2026-12-30 night
+  prompt-optimization pass (judged out there for its memory-poisoning half,
+  "held in kind by Honest Lying," with the OPSD-internalization half routed
+  here); C2W was routed by the 2026-12-31 overnight RL pass
+  ([reward-design.md](reward-design.md) gaps: "the OPSD privileged-context
+  family, distillation-pass territory, constraint-banned here") and surfaced
+  independently in this pass's self-distillation sweep. The web-search bridge
+  was rate-limited (429) on the attempt; the searches ran as arXiv API sweeps
+  (self-distillation, all categories, newest 30; on-policy distillation, all
+  categories, newest 25; multi-teacher × distillation, newest 15; warm-start ×
+  RL × cs.CL, newest 20), the same fallback the prior passes used. T2I-OPSD
+  [2612.47972] and Reprise [2612.48999] were abstract-verified via the API
+  feed and judged out with reasons in the gaps. The reality-check re-fetch
+  [2610.19789] is still v1 with no HTML. Checked and excluded as already
+  registered or cross-registered: Keepace.ai 1.5 [2612.46160], PREVENT
+  [2612.45922], ReKey [2612.45908], the critique-scale study [2612.45732],
+  MemDist [2612.44208], CroTab [2612.43552], RICA [2612.42666], FS-OPSD
+  [2612.42611], the KL-clipping study [2612.42562], Sharpen-OPSD [2612.42559],
+  SparseOPD [2612.45180], ReAscent [2612.45062], ModuleFit [2612.44671],
+  GoodRUA [2612.44628], the advantage-signs study [2612.44503], LiveOPD
+  [2612.42984], the gradient analysis [2612.40441], the soft-prompt
+  interference theory [2612.40580], the MOPD benchmark [2612.36522],
+  ConfluxNav [2612.34907], Experts-Generalists [2612.36734], CGPL
+  [2612.46251], Lightning Vision [2612.46155], NextUpdate [2612.45686], Tiny
+  Chess Networks [2612.45989], ShiftMind [2612.44685], SVG-OPD [2612.42597],
+  and the prior passes' off-lens exclusions, which re-surfaced unchanged
+  (Mochi 2 [2612.44398], d3LLM-v2 [2612.44293], HyperPrune [2612.42791],
+  ReferAnything [2612.42564], the video-embeddings study [2612.44878], the
+  Speed-Accuracy-Diversity trilemma [2612.41707], the 2KB token [2612.40502],
+  the storage-precision paper [2612.39602], MMHealAgent [2612.38997],
+  streaming video [2612.36752], moderation [2612.36593], Duet-OPD
+  [2612.42664], MF-OPD [2612.41128], FlexVLMs [2612.40807], MP-OPD
+  [2612.38821], Driving-OPD [2612.38396], CacheFlow [2612.38695], ForeRoute
+  [2612.43259], LiveHuman-Omni [2612.42025], the diffusion-policy papers
+  [2612.44457, 2612.36909], ReDAPT [2612.44397], SIEVE [2612.39601],
+  GenEAES [2612.33064], DStreamer [2612.04814], CasePlay [2610.24952],
+  GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], RPDrive [2612.42345],
+  AMScale-D [2612.41739], FORTE [2612.41916], FeatMode [2612.26988], RITE
+  [2612.31749], and the warm-start sweep's pre-2025 hits).
