@@ -2061,6 +2061,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     5.2 points), but its ablation readout is churn, not held-out transfer,
     so granularity-×-transfer evidence remains 2610.12601 alone. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-31 afternoon (twenty-second pass):* re-searched — dated null
+    again. The phrase-anchored recency sweep and the
+    overfitting/held-out/generalization/transfer cross (the sweep that
+    surfaced RFDPO and RLPE last pass) resolve entirely to already-ingested
+    or previously-judged-out items — the newest on-phrase posting remains
+    the off-lens security paper arXiv:2612.47859 (2026-12-30) — so
+    granularity-×-transfer evidence remains 2610.12601 alone. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2227,6 +2235,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     items only, and none of the pass's four new items states turn caps or
     4B/25-turn evidence; prompt optimization under a hard turn cap and any
     4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2026-12-31 afternoon (twenty-second pass):* dated null on both again
+    — three arXiv API sweeps (phrase-anchored recency, the
+    transfer/overfitting cross, and the self-improving-agent/agent-harness/
+    prompt-search vocabulary sweep; the web-search backend 429'd) surfaced
+    no turn-cap or 4B/25-turn prompt-optimization paper, and none of the
+    vocabulary sweep's fresh postings states a small-model subject at all;
+    prompt optimization under a hard turn cap and any 4B/25-turn
+    prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2874,3 +2890,26 @@ budgets), real 100-task set held out as the transfer test throughout.
   FlowCred (arXiv:2610.18142 — text-to-video joint post-training). All
   other sweep hits were already ingested or judged out in passes six
   through twenty.
+
+- Twenty-second pass (2026-12-31, afternoon): null — no new entries. The
+  web-search backend rate-limited (429) on the first batch, so the pass
+  ran three arXiv API sweeps: abs:"prompt optimization" sorted by
+  submission date (30 newest — the newest on-phrase posting remains
+  arXiv:2612.47859, 2026-12-30, already judged out off-lens security by
+  the twentieth pass; everything else already ingested or judged out in
+  passes six through twenty-one); the
+  overfitting/held-out/generalization/transfer cross (25 hits — the sweep
+  that surfaced RFDPO and RLPE last pass now returns only registered or
+  previously-judged-out items); and the "self-improving agent"/"agent
+  harness"/"prompt search"/"prompt evolution"/"harness optimization"
+  vocabulary sweep (30 newest — every hit a registered entry, compact, or
+  a judged-out item from passes thirteen through twenty-one). The only
+  sweep hits not previously enumerated in this note are off-lens on their
+  abstracts — OpenXNav (arXiv:2612.39195 — robotics open-world
+  navigation), Active Spatial Reasoning (arXiv:2612.38762 — embodied
+  spatial intelligence), the ICLR AI-influence tracing study
+  (arXiv:2612.37726 — meta-science), and vision/biology domain matches
+  (arXiv:2612.01956 CLIP anomaly detection, arXiv:2611.35724 odor maps,
+  arXiv:2611.32591 virtual staining) — judged out on sight. No candidate
+  reached on-lens abstract verification; the note holds at 62 full
+  entries + 13 compact pointers and all dated residues hold unchanged.

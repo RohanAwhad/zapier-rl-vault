@@ -129,7 +129,7 @@ morning, afternoon, and night (null) passes, the 2026-12-30 pass, and
 the 2026-12-30 afternoon pass, and the 2026-12-30 night pass, and the
 2026-12-31 pass (three entries: the item-level transition accounting
 tool, the RL-trained prompt writer, and the adversarially-validated
-self-improvement loop);
+self-improvement loop), and the 2026-12-31 afternoon pass (null);
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 2026-12-27 overnight, morning, and evening passes, and the 2026-12-28
