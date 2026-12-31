@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1451,6 +1451,112 @@ budgets), real 100-task set held out as the transfer test throughout.
   than 25-turn partial-credit tool agents; model sizes unstated in the
   abstract.
 
+### Beyond Aggregate Accuracy: Item-Level Transitions in Prompt Optimization — RFDPO (arXiv:2610.19084, 2026)
+
+- **Takeaway:** The selection side's missing measurement layer: APO
+  "effectiveness is usually measured through overall scores, which do not
+  reveal which questions become correct, which previously correct answers
+  become wrong, or whether improvements extend to unseen questions." RFDPO
+  "tracks recoveries (incorrect to correct), regressions (correct to
+  incorrect), and churn (all changed outcomes)," feeds the transition counts
+  back into revision, and records prompt changes across optimization. Across
+  five benchmarks (law, knowledge, instruction following, mathematics,
+  privacy; GPT-5 optimizer, GPT-4o-mini and GPT-4.1 Mini solvers) "overall
+  accuracy can hide substantial changes: in five of nine configurations,
+  churn was at least five times the absolute net change, and a single-item
+  net change concealed up to 17 changed outcomes. Average validation gains
+  were 7.9 percentage points, compared with 5.2 points on held-out tests."
+  Controlled ablation: "item-level feedback reduced churn by 40% (p=0.024)
+  while maintaining similar net gains." Prescription: report "recovery,
+  regression, churn, and performance on unseen data alongside overall
+  accuracy."
+- **Applies to us?** Yes — the audit cluster's item-level member. Era-06's
+  decisive read was exactly this decomposition done post hoc (paired 43
+  regressed / 19 improved, ~24 net tasks lost behind a val gain); this
+  quantifies what the aggregate hid (a single-item net change concealing 17
+  changed outcomes is our SE-0.056 noise-floor mechanism at item level) and
+  makes the transitions the optimizer's own feedback signal. Its honest
+  val-vs-held-out gap (7.9 vs 5.2) replicates the era-06 val/real split shape
+  from a third party. The ablation is item-axis evidence adjacent to the
+  decomposed-feedback gap — but its readout is churn, not held-out transfer,
+  so the per-dimension × transfer claim stays single-source. Free import:
+  recovery/regression/churn tables are already computable from our per-task
+  logs and belong beside the >2-SE gate in any reopened line. Boundaries:
+  single-turn benchmarks, frontier API optimizer and solvers, no agents, no
+  4B, no turn caps. Posted 2026-10-13, before the ingestion passes began,
+  outside every prior sweep's recency window.
+
+### RLPE: Teaching LLMs to Prompt with Reinforcement Learning (arXiv:2610.19062, 2026)
+
+- **Takeaway:** Moves prompt writing into the weights of a trained writer:
+  existing LLM prompt-writers "either write prompts without observing how
+  the task model behaves, blind to the failure modes the prompt should
+  address, or must run alongside the task LLM at inference time, adding
+  overhead to every query." RLPE "trains a model to analyze traces of a
+  separate task model and write a prompt targeting the failures it
+  observes," rewarded "strictly on prompt performance"; "the prompt is
+  generated once and reused across the task, so inference does not require
+  the trained model." A "9B-parameter model... writes better prompts than
+  state-of-the-art frontier models (gpt-5.6-sol and claude-opus-5) and
+  prompt optimizers (GEPA and TextGrad) on 2/3 benchmarks" (Enigmata,
+  BIG-Bench Extra Hard, PlanBench); "the learned prompting capability also
+  generalizes, with the trained model improving task models 6x larger than
+  the one it trained with, including ones from entirely different model
+  families, and matching claude-opus-5 on a fourth benchmark held out from
+  training."
+- **Applies to us?** Partially — the optimizer-side-RL member of the
+  prompt-search-vs-RL axis: RL trains the writer while the task model stays
+  frozen, the same constraint-legal shape as CAPO's DCAPO rewriter (whether
+  an RL-trained writer artifact stays inside "stronger models only
+  author/validate/filter tasks" needs the same ruling DCAPO does). The
+  generalization finding is the optimizer-side counterpoint to
+  PromptBridge's Model Drifting: the *capability* of writing prompts
+  transfers across task-model families and scales where prompt *text*
+  drifts — and its trace-analyzing writer is the reflection-columns
+  reopener with the reflection channel trained rather than prompted.
+  Boundaries: reasoning benchmarks, no agents, no turn caps, no partial
+  credit, no 4B subject; held-out evidence is one held-out benchmark, not a
+  disjoint-transfer protocol. Posted 2026-10-13; surfaced by this pass's
+  transfer cross, outside every prior sweep's recency window.
+
+### SAGA: Self-Improving Agents with Guarantees under Adversarial Validation (arXiv:2612.47508, 2026)
+
+- **Takeaway:** Attacks the fixed-gate failure the acceptance stack lacked:
+  "Self-improving agents can reduce their loss by removing safeguards that
+  a fixed test suite never exercises." Adversarial validation has "an
+  attacker search[ing] for a failing test for each proposed agent"; safety
+  means incurring "no more violations than the trusted initial agent, or
+  founder." SAGA "checks each improving proposal against stored failures
+  and a fresh attack," "audits the deployed agent and rolls back to an
+  earlier agent when it detects a failure," and carries guarantees: "With a
+  perfect attacker, every deployed agent is safe"; with sufficient test
+  storage an optimal proposer "reaches a certified optimum"; and with
+  per-call unsafe-detection probability q > 0, a bound on the expected
+  number of unsafe-deployed rounds. Evidence: an unsafe agent deployed in
+  "0.3% of rounds with SAGA and in 24.8%-80.8% with selected ablations"
+  (synthetic); "on 43 programming tasks, the share was 5.6%-13.9% with SAGA
+  and 27.9% with a fixed suite"; under prompt injection, "audit and
+  rollback reduced the share from 63.7% to 2.6%."
+- **Applies to us?** Yes — the acceptance-gate stack's adversarial-validation
+  member, and the adoption-side form of the verifier-soundness theme: a
+  fixed gate (our 712-assertion suite; era-06's screened val with ~zero
+  negative assertions) never exercises the dimensions a self-improving edit
+  removes, so acceptance-by-fixed-suite admits safeguard-removing edits —
+  the mechanism the drift certificate bounds and the ±prohibition audit
+  probes, now with the gate itself made adaptive (search for the failing
+  test) and deployment made reversible (audit + rollback). EGE prices the
+  adoption statistics (fresh paired audits, non-inferiority, cumulative
+  degradation along a lineage); SAGA adds the operational half —
+  attacker-searched acceptance tests and rollback machinery —
+  constraint-legal throughout (weights untouched, all gate-side), and its
+  stored-failure bank is the same shape as our per-assertion failure
+  archive. Boundaries: theory-first, guarantees conditional on attacker
+  quality; violations are a safety/loss axis, not pc assertions; evidence
+  is programming tasks, prompt injection, and synthetic settings — no
+  multi-turn partial-credit agents, no 4B, no turn caps. Fresh posting
+  (2026-12-30), surfaced by the vocabulary sweep's "self-improving agent"
+  term.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1784,7 +1890,30 @@ budgets), real 100-task set held out as the transfer test throughout.
   prompt-opt-under-cap), and none of the new entries states 4B/25-turn
   evidence.
 
-## Open questions / gaps (updated 2026-12-30)
+- **Twenty-first pass (2026-12-31): the audit cluster gained its item-level
+  member, the acceptance stack its adversarial-validation member, and the
+  optimizer side its trained-writer datapoint.** RFDPO (arXiv:2610.19084,
+  full entry above) makes recovery/regression/churn the optimizer's own
+  feedback channel — a single-item net change concealing up to 17 changed
+  outcomes is the noise-floor mechanism at item level — and its 40%
+  churn-reduction ablation is item-axis decomposed-feedback evidence whose
+  readout is churn, not held-out transfer. RLPE (arXiv:2610.19062, full
+  entry above) is the DCAPO shape pushed further: an RL-trained 9B writer
+  beats GEPA/TextGrad on 2/3 benchmarks, and the learned prompting
+  capability generalizes across task-model families and scales where prompt
+  text drifts. SAGA (arXiv:2612.47508, full entry above) makes the
+  acceptance gate adaptive — attacker-searched failing tests plus audit and
+  rollback cut unsafe deployments to 0.3-13.9% of rounds against 27.9% for
+  the fixed suite. A vocabulary-sweep compact (the shared-decision-ontology
+  paper, arXiv:2612.48057) adds the externalization pole's
+  agent-interchangeability datapoint and its agent-drafted-rule
+  unsoundness rate (31/296 packages that pass every automatic check are
+  wrong). All three dated residues hold: decomposed-feedback transfer stays
+  single-source (RFDPO's ablation readout is churn), the multi-turn/agentic
+  cross surfaced nothing on prompt-opt-under-cap, and none of the four
+  states 4B/25-turn evidence.
+
+## Open questions / gaps (updated 2026-12-31)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -1925,6 +2054,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     gate), the adoption decision (EGE), and the memory content (Honest
     Lying), not feedback granularity. The local per-assertion ablation on
     the real set remains the reopener.
+  - *2026-12-31 (twenty-first pass):* re-searched — still single-source for
+    the per-dimension × held-out claim. RFDPO (arXiv:2610.19084, full entry
+    above) adds item-axis evidence (item-level feedback cuts churn 40% at
+    similar net gains) with honest held-out accounting (val 7.9 vs held-out
+    5.2 points), but its ablation readout is churn, not held-out transfer,
+    so granularity-×-transfer evidence remains 2610.12601 alone. The local
+    per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2086,6 +2222,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     entries evaluate under inference cost, not turn caps; prompt
     optimization under a hard turn cap and any 4B/25-turn
     prompt-optimization evidence remain unstudied.
+  - *2026-12-31 (twenty-first pass):* dated null on both again — the
+    multi-turn/agentic cross resolves to already-ingested or judged-out
+    items only, and none of the pass's four new items states turn caps or
+    4B/25-turn evidence; prompt optimization under a hard turn cap and any
+    4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2110,6 +2251,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     PromptBridge says model-tuned prompts drift), and SkillEvolBench's
     frozen-deployment instability is the skill-surface counterweight; the
     local base-vs-adapter prompt check remains unrun.
+  - *2026-12-31 (twenty-first pass):* adjacent evidence only — RLPE
+    (arXiv:2610.19062, full entry above) shows the *capability* of writing
+    prompts generalizing across task-model families and scales where
+    PromptBridge says prompt *text* drifts; the local base-vs-adapter
+    prompt check remains unrun.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
@@ -2260,6 +2406,31 @@ budgets), real 100-task set held out as the transfer test throughout.
   beside RSIBench's model-dependence. Seventeen authors, no venue listed;
   no 4B, no turn caps, no partial credit; registered for the
   frozen-deployment instability, not adoptability.
+
+- Compact pointer added 2026-12-31 (morning pass): the shared-decision-
+  ontology paper (arXiv:2612.48057) — the constraint-externalization pole's
+  agent-interchangeability instance: "a shared decision ontology that is
+  written once" (Decision Model and Notation requirements diagrams) that
+  any agent reads while "a deterministic core applies the rules, decides
+  and records," so "replacing the agent can then change a decision only
+  through the nodes left to agents." Four studies (17 models on SOPBench
+  and four on τ²-bench replayed against agent-drafted rules; four agents
+  on 200 Jira bugs; three agents on 207 enterprise approvals): "Where a
+  rule covers the case, agents converge: policy violations fall from
+  3.4-38.7% to 0.6-1.7% across the 17 models"; "Where no rule applies,
+  agents are no safer, and they do not become more accurate"; "an external
+  gate with the same rules matches the core on error rates; the core adds
+  a guarantee, a record and a replay"; "A core cannot repair what an agent
+  misreports" (one agent still differing from the reference in 28.5% of
+  approvals); and the weak point — "31 of 296 agent-drafted packages that
+  pass every automatic check are wrong." Two on-lens residues: the coverage
+  boundary of externalization (no gain where no rule applies — the
+  never-pass pool's implicit carriers sit exactly there), and the
+  agent-drafted-rule unsoundness rate, coupling the generated-verifier gap
+  ([reward-design.md](reward-design.md)) and the one-wrong-test sensitivity
+  (arXiv:2612.36177) to the externalization pole. cs.SE, six authors,
+  industry affiliation, no venue listed; no 4B, no turn caps, no partial
+  credit; registered for the datapoints, not adoptability.
 
 ## Verification notes
 
@@ -2672,3 +2843,34 @@ budgets), real 100-task set held out as the transfer test throughout.
   self-play environment/task generation for RL training; synthetic-data
   territory), and off-lens domains (physics search 2610.31244, opponent
   modeling 2610.17310, robotics 2606.26025 and 2609.13236).
+
+- Twenty-first pass (2026-12-31): three new full entries verified against
+  their arXiv abstract pages (arXiv:2610.19084 — submitted 2026-10-13,
+  cs.LG/cs.AI/cs.CL, two authors, no venue listed; arXiv:2610.19062 —
+  submitted 2026-10-13, cs.AI, three authors, 25 pages, no venue listed;
+  arXiv:2612.47508 — submitted 2026-12-30, cs.LG/cs.AI, three authors, no
+  venue listed; all quotes from those pages), plus one compact pointer
+  verified the same way (arXiv:2612.48057 — submitted 2026-12-30, cs.SE,
+  six authors, 12 pages, no venue listed). The two October postings
+  predate the ingestion passes and fall outside every prior sweep's
+  recency window (which reached only into early December); SAGA and the
+  ontology paper posted 2026-12-30, after the twentieth pass's sweeps,
+  with SAGA surfaced by the "self-improving agent" vocabulary term its
+  title carries. The web-search backend rate-limited (429) on the first
+  batch, so the pass ran four arXiv API sweeps: phrase-anchored recency
+  (newest on-phrase posting still arXiv:2612.47859, 2026-12-30, already
+  judged out off-lens security by the twentieth pass); the
+  transfer/overfitting/held-out cross (source of RFDPO and RLPE); the
+  "system prompt"/"agent harness"/"harness optimization"/"self-improving
+  agent"/"prompt search"/"prompt evolution" vocabulary sweep (source of
+  SAGA and the ontology compact); and the multi-turn/agentic cross
+  (nothing new). Abstract-verified via the API feed and judged out:
+  BrowSA (arXiv:2612.47797 — sparse-attention KV-cache packing for web
+  agents, systems), the Turn-Start Reset (arXiv:2612.47611 — mechanistic
+  control of interrupted generation), ActMirror (arXiv:2612.48047 —
+  robotics real2sim), the Dual-Tier Sentiment framework (arXiv:2611.27899
+  — multimodal UX attribution in web search), BrainwashedLLM
+  (arXiv:2611.04717 — adversarial-CoT jailbreaking, security), and
+  FlowCred (arXiv:2610.18142 — text-to-video joint post-training). All
+  other sweep hits were already ingested or judged out in passes six
+  through twenty.
