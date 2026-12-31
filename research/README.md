@@ -80,7 +80,8 @@ E-Bench benchmark half, SwitchPoint's mid-run strategy-switch protocol,
 and the routed ALET leaderboard instance), and the 2026-12-31 landscape pass
 (one full entry: the routed CCTU tool-use-under-constraints benchmark; two
 compacts: the routed MICAR-bench in-car reliability readout and the fresh-sweep
-MultiVerse harness-comparison null);
+MultiVerse harness-comparison null), and the 2026-12-31 midday
+methodology pass (null);
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, the 2026-12-27
@@ -3109,6 +3110,25 @@ sync), and 2026-12-28 (afternoon sync).
       (SwitchPoint's repeat-seed controls are same-config anchors),
       UGCS-under-pc stays unpublished (dated null again), and the
       base-model pass@k probe stays unrun and decisive.
+      *Update (2026-12-31 midday methodology pass):* dated null again — the
+      web-search backend 429'd, so three arXiv-listing-API sweeps (agent
+      evaluation × statistical significance; checkpoint selection × RL/LM;
+      intraclass correlation × LLM/agent) return only already-registered or
+      previously-judged-out entries (the ρ-saturation/ICC pair, the
+      beta-binomial judge-correction compact, Measurement Without Validity,
+      the Praxa audit, the proxy-evaluator regret theory, the VLA/
+      robot-checkpoint class, cross-benchmark transfer), with the
+      unregistered hits judge-side or off-domain and judged out on the
+      established rulings (RubricForge 2608.13564 — reward-free judge-rubric
+      induction whose false-pass-rate axis is the grader-precision class;
+      2609.14284 — ICC 0.79-0.87 with 50-64% of criteria changing marks
+      across five runs, the churn-beside-mean class; 2507.02950 —
+      run-to-run ICC reliability without expert-panel alignment, the
+      evaluator-choice class; plus medical/education ICC-grading and
+      robotics DPT-selection papers), so ρ-from-own-traces stays local-only,
+      the crossed-seed multi-turn pc run stays first-of-kind, UGCS-under-pc
+      stays unpublished, and the base-model pass@k probe stays unrun and
+      decisive (dated nulls again).
  12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
