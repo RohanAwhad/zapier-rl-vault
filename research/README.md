@@ -107,7 +107,8 @@ and the 2026-12-30 evening architectures pass (three one-liners: the
 autocurriculum burn-in theory paper in small-model-capacity.md, CoPES's
 ES-cluster datapoint in lora-peft-for-rl.md, and Guided-RLVR in
 reasoning-models-and-rl.md), and the 2026-12-31 early-morning
-architectures pass (null);
+architectures pass (null), and the 2026-12-31 midday architectures
+pass (null);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
@@ -2696,6 +2697,21 @@ sync), and 2026-12-28 (afternoon sync).
       pre-flight proceeds from the registered component set;
       recurrent-layer-target rank/LR guidance, intruder dimensions under
       RL, and RL-side long-run dynamics on a shipped hybrid stay ours.
+      *Update (2026-12-31 midday architectures pass):* the #E095-relevant
+      re-search re-ran via the arXiv API (the web-search backend
+      rate-limited): the exact-phrase "orthogonal subspace" × (GRPO or
+      RL) sweep returns only the two registered items plus one off-lens
+      cs.DB application posting (SVD merging inside a text-to-GQL system
+      report, arXiv:2611.39540), and the LoRA × GRPO newest-first sweep
+      (107 total, 25 examined) returns no champion-complement instance —
+      its newest hits registered, cross-registered, or off-lens — so the
+      composition stays unclaimed and #E095's k=8 pre-flight proceeds
+      from the registered component set; the "Gated DeltaNet" phrase
+      sweep re-ran null on the training-dynamics axis (all 20 newest
+      hits registered), and the thinking-tokens × RL sweep re-ran null
+      on the trainer axis. Recurrent-layer-target rank/LR guidance,
+      intruder dimensions under RL, and RL-side long-run dynamics on a
+      shipped hybrid stay ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);

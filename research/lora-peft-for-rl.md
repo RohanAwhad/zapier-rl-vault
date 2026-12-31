@@ -1731,6 +1731,17 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   hybrid. Recurrent-layer-target rank/LR guidance, intruder dimensions
   under RL, and RL-side long-run dynamics on a shipped hybrid — the
   25-turn/712-assertion readout — all stay ours.)*
+  *(Midday pass 2026-12-31: re-searched via the arXiv API ("Gated
+  DeltaNet" phrase, newest-first) — dated null on the training-dynamics
+  axis again; the sweep's 20 newest hits are all already registered here
+  or judged out (GGUFlash, CacheUp, Orbit, Forecast, TreeStack,
+  Blue-Decide-2B, the survival-arithmetic entry, APUS-Reflex4,
+  PlateauTree, TurboDecode, HALO, MKA, NuFormer 2.0, the bf16-stall
+  entry, StreamDelta, BLoCS-GDN, Varve, QVăn-30B), none an RL-training
+  or LoRA study on a shipped hybrid. Recurrent-layer-target rank/LR
+  guidance, intruder dimensions under RL, and RL-side long-run dynamics
+  on a shipped hybrid — the 25-turn/712-assertion readout — all stay
+  ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1820,6 +1831,23 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   registered, cross-registered, or off-lens (TIO 2612.35696 and LossSlice
   2612.46746 re-surface as cross-registered entries; ShaderArt, a VLM
   shader-code-generation paper, is off-lens), so the composition stays
+  unclaimed and #E095's k=8 pre-flight proceeds from the registered
+  component set.)*
+  *(Midday pass 2026-12-31: re-searched both #E095-relevant forms via
+  the arXiv API — the exact-phrase "orthogonal subspace" × (GRPO or RL)
+  sweep returns only the two registered items (Weight-Space Geometry
+  2606.23740; IN-RIL 2505.10442) plus one off-lens posting (a cs.DB
+  text-to-GQL system report whose "Orthogonal Subspace Merging" is SVD
+  merging of its own fine-tunes, arXiv:2611.39540), and the LoRA × GRPO
+  newest-first sweep (107 total, 25 examined) returns no
+  champion-complement instance either — its newest hits are registered,
+  cross-registered, or off-lens (the change-envelope paper 2611.04192
+  re-surfaces as the registered preservation-readout constraint; the
+  already-cut-listed prompt-internalization candidate 2612.10844
+  re-surfaces at v3 as distillation-family; the one fresh title, a
+  Bayesian-optimization-over-few-parameters comparison against GRPO
+  [arXiv:2610.18504], is tiny-parameter-regime stat.ML with no rank or
+  target-module content, judged out), so the composition stays
   unclaimed and #E095's k=8 pre-flight proceeds from the registered
   component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
