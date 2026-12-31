@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -1720,6 +1720,17 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   training-dynamics axis again; recurrent-layer-target rank/LR guidance,
   intruder dimensions under RL, and RL-side long-run dynamics on a shipped
   hybrid — the 25-turn/712-assertion readout — all stay ours.)*
+  *(Early-morning pass 2026-12-31: re-searched via the arXiv API ("Gated
+  DeltaNet" phrase, newest-first) — dated null on the training-dynamics
+  axis again; the sweep's two fresh postings (a GGUF speculative-decoding
+  inference engine, arXiv:2612.48743; a checksum-pinned multimodal
+  decision-head architecture report on a 35B-A3B GDN-hybrid spine,
+  arXiv:2612.41873) are serving- and application-side, and CacheUp
+  (arXiv:2612.48623) was already judged out cross-note as hybrid-serving
+  off-lens, so nothing here is an RL-training or LoRA study on a shipped
+  hybrid. Recurrent-layer-target rank/LR guidance, intruder dimensions
+  under RL, and RL-side long-run dynamics on a shipped hybrid — the
+  25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1803,6 +1814,14 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   ES-family (CoPES, one-liner in the leftovers below), not
   orthogonal-subspace; the composition stays unclaimed, and #E095's k=8
   pre-flight proceeds from the registered component set.)*
+  *(Early-morning pass 2026-12-31: the LoRA × GRPO newest-first re-sweep
+  (arXiv API; the web-search backend rate-limited) returns no
+  champion-complement instance either — its 20 newest hits are
+  registered, cross-registered, or off-lens (TIO 2612.35696 and LossSlice
+  2612.46746 re-surface as cross-registered entries; ShaderArt, a VLM
+  shader-code-generation paper, is off-lens), so the composition stays
+  unclaimed and #E095's k=8 pre-flight proceeds from the registered
+  component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
