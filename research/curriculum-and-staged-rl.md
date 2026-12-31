@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 seed: private loop literature note
 ---
 
@@ -65,6 +65,10 @@ protected-dose vocabulary round prompted by the live stage-11 mix, run beside th
 standing curriculum sweep after the web-search backend rate-limited again: a
 quantile-threshold target curriculum for rare-constraint training,
 abstract-verified);
+and the last two, ingested in the overnight pass on 2026-12-31 (a
+dose-breadth-frontier round prompted by the third local zero-sum reading: an
+answer-preserving format-reformulation curriculum for zero-signal problems and a
+reward-conditioned entropy diagnostic, both abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1721,6 +1725,69 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   self-calibrated quantile manufactures within-group variance on all-fail rows), with
   the pc-magnitude loss and G=8 quantile noise ours to pre-register.
 
+### Cog-DRIFT: Exploration on Adaptively Reformulated Instances Enables Learning from Hard Reasoning Problems (arXiv:2604.04767, 2026)
+
+- **Takeaway:** Names the q≈0 failure — "models cannot learn from problems that are too
+  difficult to solve under their current policy, as these yield no meaningful reward
+  signal" — and repairs it by *task reformulation*: hard open-ended problems become
+  "cognitively simpler variants -- such as multiple-choice and cloze formats -- that
+  preserve the original answer while reducing the effective search space and providing
+  denser learning signals". The variants "span a spectrum from discriminative to
+  generative tasks", staged by an adaptive curriculum from easier to harder formats so
+  "this knowledge transfers back to improve performance on the original open-ended
+  problems": originally unsolvable problems improve "absolute +10.11% for Qwen and
+  +8.64% for Llama", beating standard GRPO and "strong guided-exploration baselines",
+  and "Cog-DRIFT improves pass@k at test time, and the curriculum improves sample
+  efficiency" (abstract).
+- **Applies to us?** **Direct — a new constraint-clean rung in the q≈0 lever menu, and
+  the frontier's first pass@k-raising conversion datapoint.** The scaffold is an
+  authored task variant (same answer, smaller effective search space), never prompt
+  text or teacher tokens — the authoring channel covers it, training formats never
+  touch the eval contract, and it acts exactly where pass-rate banding is blind (a
+  never-pass row has no mixed group to find; a discriminative variant of the same row
+  manufactures one). The pass@k-at-test-time gain is published evidence that
+  conversion need not tax breadth — the dose-breadth frontier's missing datapoint,
+  single-turn though it is. Local transplant: reduced-search-space variants of
+  carrier tasks (e.g. a single-turn form with the deciding message explicit), staged
+  back toward the allusive multi-turn form, gated on probe-confirmed q≈0 families.
+  Caveats: single-turn reasoning across two model families (scale unstated in the
+  abstract); MC/cloze does not map literally to multi-turn tool agents; the
+  reformulation inherits the verifier-soundness gates — a variant that fails to
+  preserve the deciding rule manufactures the carrier-task trap in a new format.
+
+### Not All Entropy Is Equal: Reward-Conditioned Entropy Allocation in RLVR (RCEA) (arXiv:2611.09448, 2026)
+
+- **Takeaway:** Global token entropy "does not consistently track reasoning performance
+  across optimization objectives" because it "conflates uncertainty in successful and
+  failed trajectories, diversity across correct solution strategies, and variation
+  among realizations of the same strategy". RCEA, a hierarchical diagnostic,
+  "separates complete-trajectory entropy from average token entropy, conditions
+  uncertainty on verifier outcome and process validity, measures correct-solution-mode
+  retention, and connects these population-level quantities to local covariance-driven
+  updates". Controlled sweeps over six RLVR objectives at two model scales: entropy
+  trajectories "do not induce a stable ordering of reasoning accuracy"; token entropy
+  is higher for verifier-failed than successful trajectories (confidence intervals
+  exclude equality at 10 of 12 displayed endpoints); a local covariance approximation
+  "predicts the direction of adjacent-checkpoint entropy change in 95.5% of nonfailed
+  transitions"; and "every reportable trained endpoint exhibits some contraction in
+  independently audited correct-solution-mode breadth". Conclusion: "entropy collapse
+  should be diagnosed by which uncertainty is removed, rather than by global entropy
+  alone" (abstract).
+- **Applies to us?** **Partial — the breadth instrument the dose-breadth frontier
+  needs, not a mechanism.** "Correct-solution-mode retention" is the published
+  entropy-level form of our R3 reads gate, and the outcome-conditioned split dissolves
+  the confound our single entropy number (0.46 → 0.31) carries: breadth among correct
+  modes, exploration noise among failures, and same-strategy churn become separable
+  quantities. The breadth-contraction-at-every-endpoint finding is the published
+  single-turn form of our reads-collapse readings. Drop-in dashboard: log per-band
+  entropy conditioned on verifier outcome at the standing 20-30-step checkpoint grid,
+  beside the R3 reads — a zero-training readout for whether a conversion dose is
+  taxing breadth before the endpoint read pays for it. Caveats: diagnostic only (no
+  repair); single-turn reasoning at two unstated scales; binary verifier outcomes —
+  the partial-credit analogue conditions on pc bands, and multi-turn first-action
+  entropy (the entrance-narrowing readout,
+  [arXiv:2608.29188](https://arxiv.org/abs/2608.29188)) is our build.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1870,6 +1937,18 @@ their seed verdicts; new finds are marked new.)
    distribution-approximation closeness, not task success, so the base-model pass@k
    probe still decides which never-pass rows can pay a quantile threshold at all; the
    group-relative transplant is ours to design.
+
+   **Addendum (2026-12-31 overnight pass):** the lever menu gained its first
+   *answer-preserving format* rung — a too-hard task reformulated into a
+   cognitively simpler variant (multiple-choice, cloze) that "preserve[s] the
+   original answer while reducing the effective search space", staged
+   discriminative→generative so knowledge "transfers back to improve performance
+   on the original open-ended problems" (+10.11% Qwen on originally unsolvable
+   problems; Cog-DRIFT, [arXiv:2604.04767](https://arxiv.org/abs/2604.04767),
+   entry above) — constraint-clean task authoring beside stepping stones (SOAR),
+   hindsight relabeling (RESCUE), and boundary rewriting (Learning at the
+   Frontier), with the carrier-trap caution that the variant must preserve the
+   deciding rule, not just the answer.
 6. **Stage mechanics for our stack.** Constant LR across stages in every published staged recipe
    (ProRL 2e-6, Skywork 1e-6, AceReason 1e-6; LoRA LR ≈10× FullFT per the LoRA-Without-Regret blog).
    KL/reference resets are moot (no reference-model KL in our GRPO). Continuing past a peak collapses
@@ -2065,6 +2144,20 @@ their seed verdicts; new finds are marked new.)
    ordering (weighted-average > uniform > replay) stands, now bracketed by published
    paradigm-level evidence that isolation is not the load-bearing choice.
 
+   **Addendum (2026-12-31 overnight pass):** the zero-sum has now been measured
+   locally a third time (stage 11: the conversion dose converts its carrier
+   families while the guard readouts read negative), which makes the dose-breadth
+   frontier cycle 8's design question. The round contributes its two published
+   edges: the first registered q≈0 conversion lever whose gains come with pass@k
+   rising at test time (Cog-DRIFT, entry above — conversion and breadth gains in
+   the same run, single-turn), and the first breadth instrument conditioned on
+   verifier outcome (RCEA's correct-solution-mode retention, entry above — "every
+   reportable trained endpoint exhibits some contraction in independently audited
+   correct-solution-mode breadth" — a mid-stage dashboard readout for
+   dose-taxes-breadth before the endpoint read pays for it). Neither is multi-turn
+   partial credit at our scale; the frontier mechanism — a conversion dose that
+   does not tax the guard families — stays locally designed.
+
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
 ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
@@ -2156,6 +2249,12 @@ entry stays in the synthetic-data note.)
     AdaC-GRPO v3, and the protected round returns only off-lens hits
     (quantum error correction, humanoid falling, a 2021 network-security
     paper); the restart-control arm remains ours.)*
+    *(2026-12-31 overnight: re-swept the curriculum×RLVR space plus
+    breadth/diversity vocabulary after the web-search backend rate-limited
+    again — dated null on the ablation itself: the round's on-lens finds
+    (Cog-DRIFT, RCEA, entries above) are a single-pool reformulation
+    curriculum and an entropy diagnostic, none a staged-vs-single ablation
+    at agent scale; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2215,6 +2314,15 @@ entry stays in the synthetic-data note.)
     curriculum for the all-fail regime — but it stages the target under
     DPG, not band selection over tasks under GRPO; still nothing bands
     by partial-credit statistics.)*
+    *(2026-12-31 overnight: dated null again on banding — the round's nearest
+    new neighbor is a verifier-diversity instrument (arXiv:2612.29096:
+    groups a code test suite's tests by the pass/fail columns they produce
+    over twenty programs from a fixed checkpoint and counts distinct
+    columns, the "effective constraint count" — "if no sampled program
+    separates two tests, they state the same constraint"), which measures
+    assertion redundancy under a fixed policy but does not band or select
+    by partial-credit statistics; reward-design/synthetic-data territory
+    if ingested anywhere.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2351,6 +2459,11 @@ entry stays in the synthetic-data note.)
      scheduled solved/unsolved retest under partial credit, or a
      family-keyed exposure cap, so the stage-11 SCHEDULED/PROTECTED
      shares stay locally designed.)*
+    *(2026-12-31 overnight: re-checked in the same rounds — dated null
+    again: nothing publishes a family-keyed exposure cap, a
+    protected-source share, or a minimum-dose floor; RLRS
+    (arXiv:2612.22677) stays the nearest published form, and the dose
+    design stays locally run.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -2503,6 +2616,17 @@ entry stays in the synthetic-data note.)
     PSA, the sparsity curse, the moving-recipient arithmetic), and none
     selects parent weights for merged same-lineage checkpoints; the weight
     curve stays locally run.)*
+    *(2026-12-31 overnight: the instrument layer gained its reward-conditioned
+    member — RCEA (arXiv:2611.09448, entry above) conditions entropy on
+    verifier outcome and "measures correct-solution-mode retention", the
+    published quantity nearest the reads gate, and finds "every reportable
+    trained endpoint exhibits some contraction in independently audited
+    correct-solution-mode breadth" — but it is single-turn entropy, not
+    distinct-reads breadth inside a multi-turn episode, so the R3 readout
+    stays locally novel. The conversion side gained its first
+    pass@k-raising datapoint (Cog-DRIFT, arXiv:2604.04767, entry above),
+    still single-turn; the dose-breadth frontier mechanism at agent scale
+    remains unpublished and locally designed.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -2816,6 +2940,47 @@ entry stays in the synthetic-data note.)
       (2612.01942), DLaR (2611.33962), Option-GRPO (2611.23633), and
       PGB (2610.25704) resurfaced and stay passed over as previously
       judged. Dated nulls: staged-vs-single at our scale;
+      partial-credit banding; family-keyed exposure caps,
+      protected-source shares, and dose floors.)*
+      *(2026-12-31 overnight pass: two entries added; the note holds at 84.
+      The web-search backend rate-limited (429) again; five arXiv
+      search-UI rounds (the standing curriculum×RLVR sweep; a
+      curriculum×diversity×GRPO round; an RLVR×diversity sweep; a
+      breadth×curriculum round; a difficulty×diversity×curriculum
+      round), all descriptions quoted from the arXiv abstract pages
+      fetched this pass. Caveats —
+      Cog-DRIFT (2604.04767) leaves model scale unstated in the abstract
+      (two model families, six reasoning benchmarks) and its
+      reformulation-authoring details need the full text before any local
+      build; RCEA (2611.09448) is a diagnostic with binary verifier
+      outcomes at two unstated scales. Search hygiene: PICO (2610.36849)
+      left unregistered — its policy-compatible expert-guided joint
+      decoding for all-fail groups is expert-data-based
+      (constraint-excluded as a method), and its transferable law (a
+      hard-problem signal "must be both verifiably correct and
+      sufficiently compatible with the current policy" or updates "decay
+      into surface-level imitation rather than transferable reasoning")
+      is confirmatory to PSP's gradient-cosine 0.09, HiLL's hint
+      reliance, and Guided-OPD's compounding-drift warning; DeltaTTG
+      (2610.17666) left unregistered — token-to-go progress meter
+      redistributing advantages, agentic-rl-methods territory; RoAR
+      (2610.34951) left unregistered — rollout-agreement reward for
+      verified-correct rollouts, reward-design territory; the
+      verifier-diversity instrument (2612.29096) left unregistered here
+      (dated one-liner above; reward-design/synthetic-data territory);
+      PATH (2608.26469) and AdaCuRL (2511.09478) left unregistered —
+      curriculum-graph active learning and adaptive scheduling with
+      revisitation, confirmatory to the registered allocation/cadence
+      clusters; Limite 1B (2611.21646) left unregistered — from-scratch
+      1B math tech report with KD+SFT+RLVR, off-lens; Compete Then
+      Collaborate (2607.08255) left unregistered — teacher-competition
+      data curation whose SFT-degradation finding is confirmatory to the
+      distillation note; Twinkle (2612.46397), MARPO (2612.20757),
+      AdaC-GRPO v3 (2610.13184), RcRL (2611.06244), Unlocking the
+      Unsolvable (2609.13997), ArgGYM (2609.38409), QbQ (2608.01522),
+      ROAM-GRPO (2611.25926), and the illusion-of-diversity paper
+      (2611.15493) resurfaced and stay registered or passed over as
+      previously judged. Dated nulls: staged-vs-single at our scale;
       partial-credit banding; family-keyed exposure caps,
       protected-source shares, and dose floors.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
