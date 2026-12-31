@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-30
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-30 (afternoon sync; #E093 ASSEMBLY + LAUNCH — exp094 LIVE 15:39:43Z on the A100 training lane from the champion exp092 s880, steps 881-928 [48 steps, ~10 min/step, ckpt interval 8], all seven sources loaded; the FORM-gate verdicts FINAL at 8/8 probes [ship = bite ≥ 30 rows AND ≥ 30% of probed, vs the champion ×8]: llc11 SHIPS 75/221 = 34%, t_airtable SHIPS 65/144 = 45%, t_vendor_payment SHIPS 152/212 = 72% [refined from the morning's 137/77% as the probe completed — the committed-prior overwrite bites nearly 100%, 0 solved on the biggest overwrite stems], g_xero_batch SHIPS 50/84 = 60% [the first-ever growth dose]; DROPPED: t_forex 42/213 = 20% [the M20 mastered-instantly signature], g_expense_split 1/149 = 1%, g_vendor_insurance 7/141 = 5% — the growth outcome mirrors P11 exactly; a_icbr/a_status ride carrier11 scheduled, carrier10 re-probe healthy 142/443 = 32%; the final mix: anchor11 4,038 @50% softcap-only / prot11 308 @6% PROTECTED / prev11 280 @8% canary / rev11 64 @1% / carrier11 690 @15% scheduled / llc11 75 @8% / target11 267 @12% [t_airtable 65 + t_vendor_payment 152 + g_xero_batch 50] — 5,722 tasks, the bar-contingent stop-draw 0.50 live on the shipped families; the ≥100-routed-rows floors miss on 4 of 6 named families — launched with the miss logged per the stage-10 precedent; two fail-fast launch incidents caught with zero GPU waste [an assemble-flag overwrite bug; a contingency edit that mangled the config — killed, wiped, pristine 7-source config restored, relaunched clean]; watchers armed: the s904 mid-stage DECISION read ~19:40Z [band loss > 1 pt vs the champion's 49.56 r9f or any padded emission = the registered stop decision], s928 STABLE ~23:40Z, the decision reads [r9f + r9c + padded probes on both + prot11 draw-presence thirds] land ~02:00-03:00Z Dec 31 — none landed at this sync (~21:00Z); #E094 OPD-3T and #E095 the GCPO pair designed + gated, launching behind exp094's read per the lane plan. No new best — champion exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs 5,805 → 5,831 lines)
+last_edited: 2026-12-31
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (midnight sync; #E093 FIRST READS — exp094 s928 r9f 47.89 / 0.802 / 106.0 vs the champion exp092 s880's r9f 49.56 / 0.810 / 99.3 → pass −1.67 on the primary read; mid-stage s904 read 45.78 [the D3 band-loss check: the aggregate fell 3.8 at mid]; the targeted carriers WORK — vendor_1099 2→4/9 [+2, AT its 8/18-equivalent bar: the LLC knowledge carriers], qb_bill 1→4/9 [+3: the growth dose's first conversion], credit_limit held 8/9, the padded probe 0 unpadded on BOTH reads [value-fidelity held through the stage], DATE decode held 92.9%; the breadth guards MISSED — R3 12.96→10.32 [−2.64*, bar ≥ 11.7], R1 6.00→3.67 [−2.33*, bar ≥ 5.4] — and the xero_quote dilution canary TRIPPED 5→2/9 [bar ≥ 5/18]; the dose-breadth reallocation measured for the third time [stages 7, 9a, 11]: every stage that doses NEW families trades breadth for conversions — stage 10's strongly-positive exchange came from carriers/re-band only, the 20% combined target11/llc11 share pulled the R3/R1 base; the +2/+3 gains are real and specific, the −2.6 R3 loss aggregate; verdict trajectory WEAK-at-best with a clean mechanism readout — the knowledge carriers + the growth dose are validated delivery mechanisms, and cycle 8's design question is the dose-breadth frontier; the r9c replicate was running at sync (~2h out): the two-run verdict vs the registered bars [SUPPORTED ≥ 54.06 or failed ≤ −15; REFUTED < 49.06] follows its landing; #E094 OPD-3T + #E095 the GCPO pair still launch behind exp094's read. No new best — champion exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs unchanged at 5,831 lines; STATE.md/GOAL.md unchanged since the morning; no new loop-question entries)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -67,9 +67,17 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   mastered-instantly signature binding at the form level; the dropped
   draws redistribute and their bars become gate-dropped no-dose
   readouts), a_icbr/a_status riding the carrier source —
-  **exp094 LIVE since 15:39:43Z** (48 steps to s928; the s904 mid-stage
-  decision read lands ~19:40Z and the s928 two-run reads Dec 31 early
-  UTC — neither landed at this sync).
+   **exp094 LIVE since 15:39:43Z** (48 steps to s928; the first reads
+   landed overnight — s904 mid **45.78** [the D3 band-loss check: the
+   aggregate fell 3.8 at mid] and s928 r9f **47.89 / 0.802 / 106.0** [pass
+   −1.67 vs the champion's r9f 49.56]: the dosed carriers converted
+   [vendor_1099 2→4/9, at its 8/18-equivalent bar; qb_bill 1→4/9 — the
+   growth dose's first conversion] against the MISSED breadth guards
+   [R3 10.32, −2.64*, vs ≥ 11.7; R1 3.67, −2.33*, vs ≥ 5.4] and the
+   tripped xero_quote canary [5→2/9], with the padded probe 0 on both
+   reads and DATE decode 92.9%; the r9c replicate + the two-run verdict
+   vs the ≥ 54.06 / ≤ −15 bars still pending at this sync — see the
+   2026-12-31 midnight entry).
 - Previous best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
   0.3; SVD rank-16, zero training cost): two-run **47.67%** — r9f 48.67% /
   0.806 / 100.2 failed-of-712 (cap 1.3% — the fast lane; the highest single
@@ -927,3 +935,36 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   read per the lane plan. No new best — **exp092 s880 49.06 holds; gap
   +9.94 unchanged**; no new #E registrations (register stays 93);
   devlogs 5,805 → 5,831 lines.
+- **2026-12-31 (midnight):** #E093's first reads landed — **the stage-11
+  targeted carriers WORK; the breadth re-allocated again; the two-run
+  verdict pending.** exp094 s928 r9f: **47.89 / 0.802 / 106.0 failed** vs
+  the champion exp092 s880's r9f 49.56 / 0.810 / 99.3 → **pass −1.67 on
+  the primary read**; the mid-stage s904 read was **45.78** (the D3
+  band-loss check: the aggregate fell 3.8 at mid). The dosed mechanisms
+  delivered exactly as designed: **vendor_1099 2→4/9 (+2, AT its
+  8/18-equivalent bar — the LLC knowledge carriers worked)**; **qb_bill
+  1→4/9 (+3 — the growth dose's first conversion)**; credit_limit held
+  8/9; **the padded probe read 0 unpadded on BOTH reads** — the
+  value-fidelity channel held through the stage — and DATE decode held
+  (92.9%). The breadth guards FAILED: **R3 12.96 → 10.32 (−2.64*; bar
+  ≥ 11.7)**, **R1 6.00 → 3.67 (−2.33*; bar ≥ 5.4)**, and the dilution
+  canary tripped: **xero_quote 5→2/9 (bar ≥ 5/18)**. The recurring
+  nemesis is now precisely measured for the third time (stages 7, 9a,
+  11): **the dose-breadth reallocation** — every stage that doses NEW
+  families trades breadth for conversions; stage 10's strongly-positive
+  exchange came from carriers/re-band only, while stage 11's
+  target11/llc11 doses at 20% combined pulled the R3/R1 base. The +2/+3
+  gains are REAL and specific; the −2.6 R3 loss is aggregate. Verdict
+  trajectory: **WEAK-at-best** (below the champion on the aggregate)
+  with a CLEAN mechanism readout — the knowledge carriers and the growth
+  dose are validated delivery mechanisms, but the 20% combined dose
+  share was too high; **cycle 8's design question is the dose-breadth
+  frontier** (the za-threshold protected the shipped families but did
+  not protect R3's base). The r9c replicate was running at sync (~2h
+  out); the two-run verdict vs the registered bars (SUPPORTED ≥ 54.06 =
+  champion+5 or failed ≤ −15; REFUTED if two-run < 49.06) follows its
+  landing. #E094 (OPD-3T) and #E095 (the GCPO pair, k=8) stay queued
+  behind exp094's read per the lane plan. No new best — **exp092 s880
+  49.06 holds; gap +9.94 unchanged**; no new #E registrations (register
+  stays 93); devlogs unchanged (5,831 lines); STATE.md/GOAL.md
+  unchanged since the morning; no new loop-question entries.

@@ -1,6 +1,6 @@
 ---
-last_edited: 2026-12-30
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-30 (morning sync; #E093 build — BATCH-9 COMPLETE: 1,434 rows across 9/9 families, zero export drops; the form gates read 5/8: llc11 / t_airtable / t_vendor_payment SHIP, t_forex DROPPED (mastered instantly — draws redistribute; the forex bar becomes a gate-dropped no-dose readout), a_icbr rides carrier11; exp094 assembles + launches when the last probes finish, its reads Dec 31; no new best (exp092 s880 49.06 holds, gap +9.94) and no new #E entries — count stays 93; devlogs 5,793 → 5,805 lines)
+last_edited: 2026-12-31
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-31 (midnight sync; #E093 FIRST READS — exp094 s928 r9f 47.89 / 0.802 / 106.0 vs the champion's r9f 49.56 / 0.810 / 99.3 → pass −1.67; s904 mid 45.78 [aggregate −3.8 at mid]; the targeted carriers WORK [vendor_1099 2→4/9 at its bar, qb_bill 1→4/9, credit_limit held 8/9, padded 0 both reads, DATE 92.9%] but the breadth guards MISSED [R3 10.32 −2.64*, R1 3.67 −2.33*] and the xero_quote canary tripped [5→2/9]; the dose-breadth reallocation measured a third time — cycle 8's design question the dose-breadth frontier; the r9c replicate + two-run verdict [≥ 54.06 or failed ≤ −15] pending; no new best [exp092 s880 49.06 holds, gap +9.94] and no new #E entries — count stays 93; devlogs unchanged at 5,831 lines)
 ---
 
 # finance-rl — experiment register
@@ -956,3 +956,34 @@ E required content, F required record. Eval protocol and decision rules:
   they launch behind exp094's read per the lane plan. No new best —
   exp092 s880 49.06 (CHAMPION) holds; gap +9.94. No new #E entries —
   register stays 93. devlogs.md 5,805 → 5,831 lines.
+- **2026-12-31 (midnight) — #E093 FIRST READS: the targeted carriers
+  work; the breadth guards missed; the two-run verdict pending.**
+  exp094 s928 r9f read **47.89 / 0.802 / 106.0 failed** vs the champion
+  exp092 s880's r9f 49.56 / 0.810 / 99.3 (pass −1.67 on the primary
+  read); the mid-stage s904 read was 45.78 (the D3 band-loss check: the
+  aggregate fell 3.8 at mid). The dosed mechanisms delivered exactly as
+  designed: **vendor_1099 2→4/9 (+2, AT its 8/18-equivalent bar — the
+  LLC knowledge carriers worked)**; **qb_bill 1→4/9 (+3 — the growth
+  dose's first conversion)**; credit_limit held 8/9; **the padded probe
+  read 0 unpadded on BOTH reads** (value-fidelity held through the
+  stage); DATE decode held 92.9%. The breadth guards FAILED: **R3
+  12.96 → 10.32 (−2.64*; bar ≥ 11.7)**, **R1 6.00 → 3.67 (−2.33*; bar
+  ≥ 5.4)**, and the xero_quote dilution canary tripped (**5→2/9**; bar
+  ≥ 5/18). The dose-breadth reallocation is now measured for the third
+  time (stages 7, 9a, 11): every stage that doses NEW families trades
+  breadth for conversions — stage 10's strongly-positive exchange came
+  from carriers/re-band only; stage 11's target11/llc11 doses at 20%
+  combined pulled the R3/R1 base. The +2/+3 gains are real and
+  specific; the −2.6 R3 loss is aggregate. Verdict trajectory:
+  WEAK-at-best (below the champion on the aggregate) with a clean
+  mechanism readout — the knowledge carriers and the growth dose are
+  validated delivery mechanisms, but the 20% combined dose share was
+  too high; cycle 8's design question is the dose-breadth frontier (the
+  za-threshold protected the shipped families but did not protect R3's
+  base). The r9c replicate was running at sync (~2h out) — the two-run
+  verdict vs the registered bars (SUPPORTED ≥ 54.06 or failed ≤ −15;
+  REFUTED if two-run < 49.06) follows its landing; #E094 (OPD-3T) and
+  #E095 (the GCPO pair) still launch behind exp094's read per the lane
+  plan. No new best — exp092 s880 49.06 (CHAMPION) holds; gap +9.94.
+  No new #E entries — register stays 93. devlogs.md unchanged (5,831
+  lines).

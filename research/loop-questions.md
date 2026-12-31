@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-30
+last_edited: 2026-12-31
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -230,9 +230,21 @@ usernames, or credentials. Sanitize before writing.
    exchange rate strongly positive for the first time (stage 7's zero-sum
    ran 1:2.3 against). The dose-law design (only the at-bar surface
    construct + scheduled zero-pad carriers + the anchor re-band, ≤ 4-epoch
-   caps, stop-draw kill-switches) is what separated it from the refuted
-   retention mix; whether the decoupling generalizes past one stage is the
-   open question cycle 7 inherits.
+  caps, stop-draw kill-switches) is what separated it from the refuted
+  retention mix; whether the decoupling generalizes past one stage is the
+  open question cycle 7 inherits.
+   *Update (2026-12-31 midnight sync):* the stage-11 read re-coupled the
+   trade — exp094 s928 r9f 47.89 vs the champion's 49.56: the dosed
+   carriers converted (vendor_1099 2→4/9 at its bar, qb_bill 1→4/9) but
+   R3 fell 12.96 → 10.32 (−2.64*) and R1 6.00 → 3.67 (−2.33*) with the
+   xero_quote canary tripped 5→2/9 — the third dose-breadth
+   reallocation (stages 7, 9a, 11), and the first showing WHERE the
+   coupling lives: a NEW-family dose share (target11 + llc11 at 20%
+   combined) pulls the R3/R1 base that stage 10's carriers-only mix had
+   restored, so the exchange ran negative after stage 10's
+   strongly-positive read. Cycle 8's design question is the
+   dose-breadth frontier; the r9c replicate and the two-run verdict are
+   pending.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?

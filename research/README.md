@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-30
+last_edited: 2026-12-31
 ---
 
 # Research — literature index
@@ -1589,9 +1589,24 @@ sync), and 2026-12-28 (afternoon sync).
      rides exp094 (cycle 7's stage-11 carrier iteration from the champion,
      R3 ≥ 11.7 = 0.9x of 12.96 pre-registered) — the first repeat of the
      exp092 pattern that converted AND restored breadth; the #E092
-     dilution verdict closed the merge-side consolidation route (the
-     aligned ancestor regularizes, divergent parents dilute), leaving the
-     training axis as the only live decoupling channel.
+      dilution verdict closed the merge-side consolidation route (the
+      aligned ancestor regularizes, divergent parents dilute), leaving the
+      training axis as the only live decoupling channel.
+      *Update (2026-12-31 midnight sync — local read):* exp094's first
+      reads re-coupled the trade — s928 r9f **47.89 / 0.802 / 106.0**
+      vs the champion's r9f 49.56 (pass −1.67): the dosed carriers
+      converted (vendor_1099 2→4/9, at its 8/18-equivalent bar;
+      qb_bill 1→4/9 — the growth dose's first conversion) while the
+      registered breadth guards MISSED (**R3 12.96 → 10.32, −2.64*,
+      bar ≥ 11.7; R1 6.00 → 3.67, −2.33*, bar ≥ 5.4**) and the
+      dilution canary tripped (xero_quote 5→2/9). The third
+      dose-breadth reallocation (stages 7, 9a, 11) is now precisely
+      measured: stage 10's strongly-positive exchange came from
+      carriers/re-band only; stage 11's new-family dose share (target11
+      + llc11 at 20% combined) pulled the R3/R1 base — the za-threshold
+      protected the shipped families but not R3's base. Cycle 8's
+      design question is the dose-breadth frontier; the r9c replicate
+      and the two-run verdict are pending.
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,
@@ -1811,8 +1826,16 @@ sync), and 2026-12-28 (afternoon sync).
      them and a 48-step exposure dose did. The lever lives where
      rendering is ours (the synthetic mock world; any validator input —
      the eval environment is fixed), with the mock-world caution:
-     training-side renderings must match the eval convention or they
-     teach stated facts the eval never shows.
+      training-side renderings must match the eval convention or they
+      teach stated facts the eval never shows.
+      *Update (2026-12-31 midnight sync — local read):* the channel held
+      through a new-family stage — both of exp094's reads (s904 mid +
+      s928 r9f) read **0 unpadded** on the padded-ID probe with the
+      DATE decode held at 92.9%, so the value-fidelity gains survived a
+      20% targeted-dose share that cost aggregate breadth: two
+      consecutive stages trained clean on both digit-format-fidelity
+      surfaces, and the fragmentation pre-check stays registered for
+      any future surface.
 5. **Restraint rewards under verifiable rewards** (serves Q3). Elevate the pointer-only
    restraint/privacy cluster (CI-RL, PrivacyAlign, PrivacyChecker, PrivAct, DPF) to
    full entries; fetch full texts of the abstention-collapse paper and Agentic
@@ -2602,10 +2625,27 @@ sync), and 2026-12-28 (afternoon sync).
     to the measured dimension misses change on dimensions no test covers
     — a clean-article-fitted limit missed 24.6% of the change, the
     audited certificate 7.0%, in a Qwen2.5-3B self-editing loop).
-    Single-turn prompt-edit evidence; the checkpoint-read transfer
-    (bounding what a two-run nine-block + padded probe misses on
-    uncovered dimensions) stays ours.
-11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
+     Single-turn prompt-edit evidence; the checkpoint-read transfer
+     (bounding what a two-run nine-block + padded probe misses on
+     uncovered dimensions) stays ours.
+     *Update (2026-12-31 midnight sync — triage fold from the night
+     prompt-optimization pass):* the standing checkpoint-read gate stack
+     now has its published formalization — EGE (arXiv:2611.16378,
+     [prompt-optimization.md](prompt-optimization.md)) separates
+     candidate generation from confirmatory adoption exactly as the
+     registered bars do: fresh paired audits (the two-run nine-block),
+     reference-relative capability non-inferiority (the R3/R1 + canary
+     guards), evaluator calibration (grader precision/recall against
+     human labels), and bounded canary deployment (the graded
+     rollout-read pattern). The two pieces the local stack lacked, now
+     citable: a cumulative degradation bound along a versioned reference
+     lineage — the champion lineage the carrier arms extend is exactly
+     such a lineage, so champion-succession reads (exp094 vs exp092)
+     carry a bounded form — and bridge-tested reference replacement
+     (grader-version pinning across a lineage, not just per-selection).
+     Boundaries: single-author, a stylised statistics experiment, no
+     agents/4B/turn caps; the adoption layer is the transfer.
+ 11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
    held-out protocol template to measure between-training-seed variance for the first
@@ -2860,8 +2900,25 @@ sync), and 2026-12-28 (afternoon sync).
      the likelier null). Standing opens re-date unchanged: ρ-from-own-traces
      stays local-only, the crossed-seed multi-turn pc run stays
      first-of-kind, UGCS-under-pc stays unpublished (dated null again), and
-     the base-model pass@k probe stays unrun and decisive.
-12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
+      the base-model pass@k probe stays unrun and decisive.
+      *Update (2026-12-31 midnight sync — triage fold from the evening
+      landscape pass):* the churn discipline gained its trajectory-level
+      form — MISROUTE (arXiv:2612.45866, compact in
+      [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)):
+      neutral-repeat drift alone carries 72-74% of the raw
+      cross-condition route distance, so uncalibrated route comparisons
+      between checkpoints or prompt variants mostly measure repetition
+      noise; its permutation-null-checked route-excess statistic (over
+      tool names, canonical arguments, and functional stages) is
+      computable from stored nine-block rollouts at zero new spend — a
+      candidate trace-audit axis for the win-churn reads (blend
+      exclusives, carrier conversions) and the never-pass triage — and
+      its first-write divergence finding (91.5% of divergent write-pairs
+      separate at or before the first write) localizes diagnostic
+      signal at the earliest state-changing call. A protocol study on a
+      36-task conversational suite, not an agent-RL result; the
+      neutral-drift subtraction is the transferable rule.
+ 12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
     Tuning's confound, and TraceGym (re-source before citing) are the leads, and the
@@ -2928,9 +2985,28 @@ sync), and 2026-12-28 (afternoon sync).
      now has its live local counterpart: the ≥30-rows/≥30%-bite ship
      rule chose retire-and-redistribute for three families while keeping
      the row-level menu as the fallback registry for authored rows — the
-     family-level decision rule stays locally designed, and the first
-     re-saturation read arrives with exp094's s928 decision reads.
-13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
+      family-level decision rule stays locally designed, and the first
+      re-saturation read arrives with exp094's s928 decision reads.
+      *Update (2026-12-31 midnight sync — triage fold from the night
+      prompt-optimization pass + local read):* the ≥30-rows/≥30%-bite
+      ship rule now has its published acceptance-gate form — DAEDALUS
+      (arXiv:2610.08048, [prompt-optimization.md](prompt-optimization.md))
+      accepts a failure-derived heuristic into its memory bank only
+      after the solver repeatedly succeeds with it in context
+      (acceptance on repeated execution success, never val-metric
+      selection — the published repair for the era-06 reflection
+      failure), on our exact benchmark family with weights fixed; its
+      test-time deployment channel is excluded by the locked
+      single-trajectory eval contract, so the transferable half is the
+      acceptance rule at authoring/dose-selection time — which the
+      FORM-gate probe pipeline already runs (probe ×8 vs the champion
+      before any family ships). The first re-saturation datapoint
+      arrived with the s928 reads: the shipped families converted
+      (vendor_1099 +2 at its bar; qb_bill +3) with the gains real and
+      specific while the −2.6 R3 loss is aggregate — the exchange
+      priced at the new-family dose share, not family saturation; the
+      r9c replicate completes the read.
+ 13. **Conditional turn-budget shaping** (gates #E077, the soft-cap arm under its
     bounded hold; routed to the reward-design pass, thinking-token-budget angle to
     [reasoning-models-and-rl.md](reasoning-models-and-rl.md)). Any published agent-RL
     reward that penalizes turn count only on failing rollouts — DAPO's overlong
