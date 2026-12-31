@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-30
+last_ingested: 2026-12-31
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -309,6 +309,30 @@ gaps. The dated opens — channel-breadth as an explicit objective at
 4B/LoRA/partial-credit, RL training of pointer-following
 allusion-reading, breadth-retention coupling, recovery-at-our-scale —
 returned nothing again; dated nulls in the gaps.
+
+Ingestion pass 22 (2026-12-31, morning): +1 entry marked **(new)** — TAP
+(tail-aware post-training for safe tool use: with a single harmful tool
+call "often cannot be undone," mean-reward GRPO "averages these failures
+away and favors the shortcut" — leaving every evaluated agent less safe
+than its untrained base on benign tool-use tasks — while a
+certainty-equivalent objective with entropic-risk weighting over the
+worst rollouts, "a drop-in replacement for GRPO," lowers harm below both
+base and GRPO while "largely preserv[ing] task completion and general
+capability"; SafeTask, its benchmark, is the eval-side safety twin of the
+carrier shape — benign requests, hidden hazards). Three arXiv API search
+rounds (the web-search backend rate-limited again): a function-calling ×
+RL listing sweep, a date-sorted tool-use × GRPO sweep that surfaced the
+new entry, and a targeted breadth/diversity round. Everything else
+on-lens was already registered here or cross-registered elsewhere; the
+sweep's adjacent audit pair (Coverage Is Not Credit and its method twin
+BeyondHit/DC-GRPO) was already judged with reasons by the 2026-12-31
+overnight RL pass — routing reasons in the gaps. The new entry was
+verified against its arXiv abstract feed on 2026-12-31. The dated opens —
+channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention
+coupling, recovery-at-our-scale — returned nothing again (TAP's hidden
+hazards are risk-priced, not read); dated nulls in the gaps. The note
+holds at 66.
 
 ## Papers
 
@@ -1523,6 +1547,48 @@ returned nothing again; dated nulls in the gaps.
   the excerpt-retrieval mechanism is unread; headline gains are on models
   far above our scale class, with AppWorld the nearest agentic transfer.
 
+### Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training (TAP) (arXiv:2611.39004, 2026) (new)
+
+- **Takeaway:** Agents "execute code and operate on file systems, where a
+  single harmful tool call takes effect immediately and often cannot be
+  undone," and "much of this harm arises not from malicious requests but
+  while the agent carries out benign ones" — safety failures are tail
+  events, and "the mean reward that post-training methods such as GRPO
+  maximize averages these failures away and favors the shortcut." TAP
+  instead maximizes "the certainty equivalent of the user's satisfaction
+  under an exponential utility," standardizing rewards within each group
+  and applying "an entropic-risk weighting that concentrates the update on
+  the worst rollouts," as "a drop-in replacement for GRPO." On SafeTask —
+  "benign tool-use tasks with hidden hazards" — and CAPE-Bench, "GRPO
+  leaves every agent less safe than before training, while TAP lowers
+  harm below both the untrained model and GRPO in every case" while
+  "largely preserv[ing] task completion and general capability."
+- **Applies to us?** Partially — the restraint axis's first tail-event
+  objective, and a cautionary one. (a) The training-side datapoint is
+  direct: standard GRPO post-training made every evaluated agent *less
+  safe* than its untrained base on benign tool-use tasks — mean-reward
+  aggregation itself erodes restraint, the safety-axis twin of
+  ToolMaster's accuracy-reward trial suppression and ANPO's
+  trajectory-penalty call suppression (reward-made, not model-made). Our
+  agents make irreversible state-changing calls, so whether rare
+  violation-type assertion failures are averaged away inside our
+  partial-credit groups is a named, checkable risk. (b) The repair is
+  constraint-legal in shape and orthogonal to the penalty menu:
+  entropic-risk weighting changes *which rollouts dominate the update*
+  (worst-first, within the existing group) without teacher signal or new
+  reward components — a new member beside EAPO's difficulty-conditioned
+  penalties and ANPO's stage separation, in the same ruling family as
+  variance-aware rollout down-sampling (which "can even hurt" in
+  single-turn tool calling). (c) SafeTask's
+  benign-tasks-with-hidden-hazards design is the eval-side safety twin of
+  our carrier shape — a request that looks benign while the environment
+  hides the deciding constraint — but the mechanism is risk pricing, not
+  pointer-following reads, so allusion-reading stays untrained in print.
+  Caveats: the "three open models" are unnamed in the abstract, LoRA
+  unstated, the utility's reward channel is benchmark-scored harm rather
+  than executable assertions, no partial-credit multi-turn setting; full
+  text unread.
+
 ### TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents (arXiv:2611.40947, 2026) (new)
 
 - **Takeaway:** "Penalizing search costs during training reduces call
@@ -2146,6 +2212,15 @@ returned nothing again; dated nulls in the gaps.
   full entry above): the empty-success misread's decision-side handle, and a
   candidate terminal mechanism for our breadth loss (the episode ends before
   other channels are tried) — untested, but probeable on existing traces.
+  *Update (pass 22):* the objective side now has its safety-axis datapoint —
+  mean-reward GRPO left every evaluated agent less safe than its untrained
+  base on benign tool-use tasks with hidden hazards, and an entropic-risk
+  objective concentrating updates on the worst rollouts lowers harm below
+  both base and GRPO while preserving completion (arXiv:2611.39004, full
+  entry above): restraint erosion is an objective property of the
+  mean-reward aggregation itself — the same reward-made lesson the breadth
+  axis learned from ToolMaster/ANPO — with a constraint-legal
+  group-weighting repair that adds no penalty term.
 - **Eval noise is a documented field-wide property.** The ICML 2026
   effectiveness/efficiency paper independently reaches our protocol conclusions:
   single runs are unreliable, and the sensitivity sources are enumerable (seed,
@@ -3445,3 +3520,34 @@ returned nothing again; dated nulls in the gaps.
   pass_X@k estimator (arXiv:2611.08666) surfaced again and are already
   registered, cross-registered, or routed with reasons in earlier pass
   remainders — not re-added.
+
+- **Pass-22 remainder (2026-12-31, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted breadth/diversity sweep returned only registered or off-lens
+  items; nearest unchanged from pass 21: ANPO at the mechanism level,
+  SPADER on the reward side in tool-use RL); RL training of
+  pointer-following allusion-reading (TAP, now a full entry above, is the
+  safety-axis nearest — hidden hazards in benign requests, priced by a
+  risk-averse utility rather than read from alluded-to messages;
+  ImpRIF/TTExplore remain nearest); any breadth mechanism tied to
+  retention across stage transitions; training-side recovery inside a
+  partial-credit multi-turn agent at small scale (Fission-GRPO stays the
+  nearest RL-native executor-side instance; TRIAL's model scales still
+  unread). Searched and left unregistered with routing reasons: Coverage
+  Is Not Credit (arXiv:2612.48111) and its method twin BeyondHit/DC-GRPO
+  (arXiv:2612.48115) — the audit's sampling-vs-weighting-vs-outcome rule
+  and the constructed-group stop-action result are already registered
+  with reasons in [agentic-rl-methods.md](agentic-rl-methods.md), whose
+  credit-assignment cluster owns them; SONATINE (arXiv:2612.10637 —
+  spatial-audio tool-integrated reasoning, off-lens); GenViC
+  (arXiv:2612.01798 — audio-visual generation with commit-verify
+  mechanics, off-lens); and QS-Graph (arXiv:2612.04768 — large-scale tool
+  retrieval; ToolSearcher's catalog-scale ruling applies: our per-task
+  tool sets are small and named). Rootstock-1B (2612.45579), StrucTab-R1
+  (2612.44086), When Do Agents Go Wrong (2612.10794), Nanbeige4.3-3B
+  (2612.22025), Branch where it Matters (2612.30423), Seed-Evolve-X
+  (2611.38911), SLCA-GRPO (2609.29050), IAPO (2608.24588), IFFC
+  (2608.22472), the multilingual tool-use pair (2608.11715, 2606.31648),
+  and MADS (2610.12757) surfaced again and are already registered,
+  cross-registered, or routed with reasons in earlier pass remainders —
+  not re-added.
