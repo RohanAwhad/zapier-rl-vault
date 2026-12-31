@@ -319,6 +319,19 @@ passes used): all three dated nulls — every hit registered,
 cross-registered, or previously judged out. The ninth pass's dated opens
 stay open (the reality-check full text re-fetched — still v1, no HTML).*
 
+*Evening pass 2026-12-31 (twenty-third pass on this note): one further entry
+appended below the midday set, marked (evening) — same verification standard,
+abstract page and full arXiv HTML fetched this pass. Search priorities: the
+routed lead first — KAT-Coder-V2 [2603.27703, judged out by the 12:30
+frontier pass on its recipe half: base unnamed, no AutomationBench-family
+eval; its MOPD-fusion half routed here] — fetched, verified, and registered
+on the MOPD half; then fresh self-distillation / on-policy-distillation /
+multi-teacher sweeps (the web-search bridge was rate-limited (429) again;
+arXiv API sweeps, the same fallback the prior passes used). All three sweeps
+are dated nulls: every hit registered, cross-registered, previously judged
+out, or off-lens. The ninth pass's dated opens re-date below (the
+reality-check full text re-fetched — still v1, no HTML).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -4091,6 +4104,59 @@ stay open (the reality-check full text re-fetched — still v1, no HTML).*
   turn structure are unstated in the abstract; eleven authors, no venue
   listed; v4 fetched.
 
+### KAT-Coder-V2 Technical Report (arXiv:2603.27703, 2026) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass):** The routed lead
+  (via the 2026-12-31 12:30 frontier pass, which judged out its recipe half
+  — base unnamed, no AutomationBench-family eval — and routed the
+  MOPD-fusion half here). A Kuaishou agentic-coding deployment of the
+  Specialize-then-Unify paradigm: five orthogonal domain experts (SWE,
+  WebCoding, Terminal, WebSearch, General), each built by independent data
+  construction, supervised fine-tuning, and environment-feedback RL, then
+  "consolidated into a single model via on-policy distillation." The
+  consolidation section is the MOPD-relevant half: the unified student
+  "actively generates complete trajectories across mixed-domain prompts" and
+  is "jointly optimize[d]... using both a standard RL loss and an
+  expert-guided OPD loss" — sparse environment rewards for grounding plus
+  dynamically "select[ing] the best-performing expert for each specific task
+  to act as the Teacher," which "evaluates the Student's on-policy rollouts
+  and provides dense, step-level supervision via its log-probabilities,"
+  avoiding "computationally expensive full-logit distillation." Honest
+  disclosure: condensation "inevitably incurs a slight performance
+  degradation compared to the isolated experts, primarily due to capacity
+  constraints and cross-domain interference," with the joint optimization
+  "effectively mitigat[ing] catastrophic forgetting." Post-consolidation:
+  79.6% SWE-bench Verified, τ²-Bench Telecom 93.9, Terminal-Bench Hard 46.8.
+- **Applies to us?** Partially — a fourth industry deployment row for the
+  MOPD cluster (after MiMo-V2-Flash [2606.30406], Cascade-3, KMed-31B
+  [2611.28719]), and the first with multi-turn agentic evals held
+  post-consolidation: τ²-Bench Telecom 93.9 and Terminal-Bench Hard 46.8
+  (above Claude Opus 4.6 and GPT-5.4 on the former; above Claude, GLM-5, and
+  MiniMax M2.7 on the latter) is an unaudited deployment-scale datapoint
+  against the MOPD benchmark's "severe degradation on multi-turn agentic
+  tasks" warning [2612.36522], corroborating OPHD's published
+  counter-datapoint [2612.08251] — no ablation isolates the OPD
+  contribution, so it is weak evidence of the same class as the MiMo
+  deployment row. Mechanism parts are held in kind: dynamic
+  best-expert-per-task selection is HCN's owner-routing [2611.12799]; the
+  joint RL+OPD loss is the RL-backbone composition family [SDAR 2605.15155,
+  GRSD 2607.28076, OPHD 2612.08251]; log-probability-only scoring is MOPD's
+  top-k form [2606.30406]. Two fragments for the OPD-3T menu: the experts'
+  final stage is RL (the retention-favourable teacher provenance
+  [2610.25651]), and the degradation disclosure names the consolidation cost
+  — capacity constraints plus cross-domain interference — the pre-registered
+  readouts must measure, the dilution/zero-sum findings [2612.28478,
+  2612.45062] restated by a producer. The teacher topology is domain
+  specialists, so the discrete-mode same-domain residual stays open.
+  Constraint status: the per-expert SFT stage is banned as a recipe; the
+  consolidation channel is the amended-ban-legal own-RL-parent form in
+  deployment. Caveats: base model unnamed (continued post-training from
+  KAT-Coder-V1, arXiv:2510.18779; MoE implied — MCLA is MoE-specific);
+  coding-agent domain; no partial credit; 22-page technical report, no venue
+  listed; KwaiEnv (the sandbox fleet) and Tree Training [2511.00413] route
+  onward per the frontier pass's line — synthetic-data/infra territory, not
+  registered here.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4709,6 +4775,27 @@ high-divergence tokens), what to accept (GRPO-aligned, Fisher-admissible
 corrections) — none at LoRA/GRPO/partial-credit 4B, and every margin faces
 the reality-check bar [2610.19789].
 
+**2026-12-31 evening pass.** The specialize-then-unify MOPD paradigm gained
+its fourth industry deployment row — and this one holds the multi-turn
+agentic territory the benchmark flags. KAT-Coder-V2 [2603.27703] consolidates
+five SFT+RL domain experts through a joint RL+OPD loss (sparse environment
+rewards plus per-task best-expert log-probability supervision — the
+RL-backbone composition [SDAR 2605.15155, GRSD 2607.28076, OPHD 2612.08251]
+with HCN's dynamic owner-routing [2611.12799] in deployment form) and reads
+τ²-Bench Telecom 93.9 / Terminal-Bench Hard 46.8 post-consolidation — an
+unaudited datapoint against the MOPD benchmark's "severe degradation on
+multi-turn agentic tasks" warning [2612.36522], the same evidence class as
+the MiMo-V2-Flash row [2606.30406]. Its honest disclosure — condensation
+"inevitably incurs a slight performance degradation compared to the isolated
+experts, primarily due to capacity constraints and cross-domain
+interference" — names the consolidation cost in producer terms, the
+dilution/zero-sum findings [2612.28478, 2612.45062] restated from inside a
+deployment. Every mechanism piece is held in kind by the registered cluster;
+the row's value is existence proof: the amended-ban-legal consolidation
+channel is now deployed four times, none at LoRA/GRPO/partial-credit 4B. The
+discrete-mode same-domain, overlapping-state, and multi-turn
+partial-credit residuals stay ours.
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4926,6 +5013,12 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    2608.00782, SKALD 2608.09826, VERPO 2609.06100] but none runs an
    SFT-warm-start arm, so the exact 25-turn partial-credit ablation stays
    unpublished; exp048/exp030 remains the closest evidence.*
+   *One-line update (2026-12-31 evening pass): the routed KAT-Coder-V2
+   [2603.27703] adds a deployed RL+OPD joint-loss consolidation with
+   multi-turn agentic evals held (τ²-Bench Telecom 93.9, Terminal-Bench Hard
+   46.8) but no SFT-warm-start arm and no ablation isolating the OPD stage —
+   the exact 25-turn partial-credit ablation stays unpublished;
+   exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -5118,6 +5211,11 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    add no init-swap or re-convergence report either, so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2026-12-31 evening pass): the sweeps and the routed
+   lead add no init-swap or re-convergence report either (KAT's student
+   trains forward from its own unified pipeline only), so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5264,6 +5362,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
    *One-line update (2026-12-31 midday pass): re-fetched this pass —
+   still v1, no HTML (PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat
+   stands.*
+   *One-line update (2026-12-31 evening pass): re-fetched this pass —
    still v1, no HTML (PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
@@ -5689,6 +5791,35 @@ RPDrive [2612.42345] re-surface as off-lens; Experts-Generalists
 re-surface as registered) — the web-search bridge rate-limited (429)
 again, so the sweeps ran as arXiv API queries, the same fallback the prior
 passes used; no fresh warm-start or erasure material in the stratum.
+
+*(2026-12-31 evening pass, new)* The routed KAT-Coder-V2 lead [2603.27703,
+left by the 12:30 frontier pass, which judged out its recipe half — base
+unnamed, no AutomationBench-family eval — and routed the MOPD-fusion half
+here] is fetched (abstract + full HTML) and registered as a full entry
+above: the specialize-then-unify MOPD deployment row, judged Partially on
+the lens. Held in kind: dynamic best-expert-per-task selection (HCN
+[2611.12799]), the joint RL+OPD loss (the RL-backbone family [2605.15155,
+2607.28076, 2612.08251]), log-probability-only supervision (MOPD's top-k
+form [2606.30406]). Genuinely new: the multi-turn agentic deployment
+datapoint against the MOPD benchmark's degradation warning [2612.36522],
+and the producer-side degradation disclosure (capacity constraints +
+cross-domain interference). The teacher topology is domain specialists, so
+the discrete-mode residual stays open. KwaiEnv (the sandbox fleet) and Tree
+Training [2511.00413] route onward per the frontier pass's line —
+synthetic-data/infra territory, not registered here.
+
+*(2026-12-31 evening pass, new)* Dated nulls: the web-search bridge was
+rate-limited (429) on the attempt; three arXiv API sweeps (on-policy
+distillation, all categories, newest 25; self-distillation × cs.CL, newest
+25; multi-teacher × distillation, newest 15) returned registered,
+cross-registered, previously-judged-out, or off-lens entries only — Reprise
+[2612.48999], FlowMentor [2612.48368], CGPL [2612.46251], Keepace.ai 1.5
+[2612.46160], PREVENT [2612.45922], CroTab [2612.43552], and the MOPD
+cluster [2612.36522, 2612.32062, 2612.28478, 2612.28238, 2612.40580,
+2612.36734] re-surface as registered/judged-out/cross-registered; FORTE
+[2612.41916], RPDrive [2612.42345], AMScale-D [2612.41739], RITE
+[2612.31749], FeatMode [2612.26988], and the speech/embedding/safety/serving
+hits stay off-lens. No fresh warm-start or erasure material in the stratum.
 
 ## Verification notes
 
@@ -6330,3 +6461,44 @@ passes used; no fresh warm-start or erasure material in the stratum.
   SlotFree [2612.42548], HyperPrune [2612.42791], d3LLM-v2 [2612.44293],
   Mochi 2 [2612.44398], ReDAPT [2612.44397], and the diffusion-policy
   papers [2612.44457, 2612.36909]).
+
+- Evening pass 2026-12-31: the one new entry verified against its arXiv
+  abstract page and full arXiv HTML (v1) fetched this pass (2603.27703 v1, a
+  22-page technical report; no venue listed; model publicly available per
+  the abstract); quotes are taken directly from those pages ("dynamically
+  select the best-performing expert for each specific task", the joint-loss
+  composition, the log-probability supervision line, the degradation
+  disclosure, and the benchmark numbers). Routed-lead provenance: the
+  2026-12-31 12:30 frontier pass ([glm-qwen-recipes.md](glm-qwen-recipes.md)),
+  which judged out the recipe half (base unnamed, no AutomationBench-family
+  eval) and routed the MOPD half here; a grep of this note confirmed no
+  prior registration. KAT's cited OPD source (the Thinking Machines
+  on-policy-distillation blog) is a registered seed in
+  [reasoning-models-and-rl.md](reasoning-models-and-rl.md); Tree Training
+  [2511.00413] and KAT-Coder-V1 [2510.18779] (referenced in the fetched
+  text) stay unregistered — infra and predecessor-report territory off this
+  note's lens. The web-search bridge was rate-limited (429) on the attempt;
+  the searches ran as arXiv API sweeps (on-policy distillation, all
+  categories, newest 25; self-distillation × cs.CL, newest 25; multi-teacher
+  × distillation, newest 15), the same fallback the prior passes used. The
+  reality-check re-fetch [2610.19789] is still v1 with no HTML. Checked and
+  excluded as already registered or cross-registered: Reprise [2612.48999],
+  FlowMentor [2612.48368], SM-OPD [2612.47903], Pedagogical RL [2612.47284],
+  CGPL [2612.46251], Lightning Vision [2612.46155], Keepace.ai 1.5
+  [2612.46160], PREVENT [2612.45922], the critique-scale study [2612.45732],
+  CroTab [2612.43552], FS-OPSD [2612.42611], the KL-clipping study
+  [2612.42562], SparseOPD [2612.45180], ReAscent [2612.45062], ModuleFit
+  [2612.44671], the advantage-signs study [2612.44503], LiveOPD [2612.42984],
+  the gradient analysis [2612.40441], the soft-prompt interference theory
+  [2612.40580], the MOPD benchmark [2612.36522], ConfluxNav [2612.34907],
+  Experts-Generalists [2612.36734], SingVL [2612.33738], GMOPD [2612.32062],
+  Merge-Guided MOPD [2612.28478], and Depth-MOPD [2612.28238]; the off-lens
+  exclusions re-surfaced unchanged (RPDrive [2612.42345], FORTE [2612.41916],
+  AMScale-D [2612.41739], RITE [2612.31749], FeatMode [2612.26988], the 2KB
+  token [2612.40502], the storage-precision paper [2612.39602], Duet-OPD
+  [2612.42664], SVG-OPD [2612.42597], MF-OPD [2612.41128], FlexVLMs
+  [2612.40807], MP-OPD/Raster-200k [2612.38821], ForeRoute [2612.43259],
+  LiveHuman-Omni [2612.42025], ShiftMind [2612.44685], NextUpdate
+  [2612.45686], Tiny Chess Networks [2612.45989], Closed-Book Thinking
+  [2612.28085], SOFT [2612.25816], OASIS [2612.30186], and the
+  speech/embedding hits).
