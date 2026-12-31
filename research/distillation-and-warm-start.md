@@ -298,6 +298,27 @@ stratum with reasons in the gaps: T2I-OPSD [2612.47972], Reprise
 judged out), and the ninth pass's dated opens re-date below (the
 reality-check full text re-fetched — still v1, no HTML).*
 
+*Midday pass 2026-12-31 (twenty-second pass on this note): three further
+entries appended below the overnight set, each marked (midday) — same
+verification standard, abstract pages fetched this pass. Search priorities:
+the routed leads first — RSTG [2608.00782] and SKALD [2608.09826] (the
+de-zeroing cluster left by the 08:30 curriculum pass as "teacher-guided and
+skill-anchored de-zeroing through distillation channels, distillation-note
+territory"), VERPO [2609.06100, left by the midday RL pass as "the OPSD
+standing-ruling family, with the acceptance/locality wrapper as the one
+transferable fragment"], and daVinci-Searcher's loop-aware
+trajectory-filtering fragment [2612.29038, left by the 09:00 synthetic-data
+pass] — plus the RL pass's 2612.45732 pointer, which a grep of this note
+resolved to the 2026-12-30 overnight critique-scale entry (already
+registered; not re-entered). RSTG, SKALD, and VERPO verified and landed;
+daVinci-Searcher's fragment is registered in the gaps (SFT-only recipe; one
+transferable selection-time filter). Then fresh self-distillation /
+on-policy-distillation / multi-teacher sweeps (the web-search bridge was
+rate-limited (429) again; arXiv API sweeps, the same fallback the prior
+passes used): all three dated nulls — every hit registered,
+cross-registered, or previously judged out. The ninth pass's dated opens
+stay open (the reality-check full text re-fetched — still v1, no HTML).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -3959,6 +3980,117 @@ reality-check full text re-fetched — still v1, no HTML).*
   thinking-model pairs; scales, families, and LoRA unstated in the abstract;
   seven authors, no venue listed.
 
+### Distill Where You Fail: Recovering Learning Signals of Negative RL-Groups from Adaptive Teacher Guidance (RSTG) (arXiv:2608.00782, 2026) (midday)
+
+- **Takeaway:** Naively combining GRPO with OPD "leads to degraded
+  performance, due to three underlying causes: not all samples benefit from
+  distillation; fitting too quickly to the teacher undermines the
+  exploratory capacity of RL; and OPD's advantages are asymmetric,
+  suppressing most tokens." RSTG "applies distillation selectively and
+  precisely where it matters most": "at the sample level, OPD is restricted
+  to negative zero-variance prompts with each sample weighted by the
+  teacher's confidence score," while "at the token level, distillation
+  targets only tokens with high student entropy or large teacher-student
+  divergence," augmented by SFT on teacher-generated correct trajectories
+  "injecting positive gradient signals where RL yields none." RSTG
+  outperforms naive GRPO+OPD by +4.02% on math and +3.05% on code.
+- **Applies to us?** Partially — teacher-based OPD with an SFT leg (design
+  intel, not a recipe: external teachers banned, the SFT leg doubly so;
+  legal only in the own-RL-parent channel OPD-3T opens). Three transferable
+  laws. (a) The three-cause decomposition is the first published diagnosis
+  of why GRPO+OPD composition degrades — OPD-3T's GRPO backbone
+  pre-registers against all three (selectivity, teacher-fit pacing,
+  asymmetric advantage mass). (b) The sample-level routing rule — dense
+  supervision restricted to *negative zero-variance* prompts — is the
+  all-fail band de-zeroing form, composing with the T7 census's routing
+  (Agentic-OPD's both-zero exclusion [2611.12799]): route OPD to all-fail
+  groups a parent solves, with teacher-confidence weighting as the
+  per-sample dose. (c) The token-level rule (high student entropy or large
+  teacher-student divergence) is the allocation axis [SAFER 2612.23791,
+  gradient-norm 2612.40441] with an entropy-keyed selector — SCOUT-OPD's
+  student-uncertainty-prefix correction [2612.21617] with the selector made
+  explicit — and by our reading it sidesteps SM-OPD's style-mass channel
+  [2612.47903] (connectives/layout are low-entropy, low-divergence
+  positions). Caveats: math/code, teacher identity/scales/LoRA unstated in
+  the abstract, twelve authors, no venue listed.
+
+### Distill Skills into Weights, Not Prompts: Abstract Skills as Privileged Signals for On-Policy Self-Distillation (SKALD) (arXiv:2608.09826, 2026) (midday)
+
+- **Takeaway:** Uniform-reward groups "account for 63.0-68.0% of groups in
+  our experiments." SKALD uses "two context views of the same Qwen3-Base
+  model: a question-only student and a teacher conditioned on an abstract,
+  explicit-answer-filtered skill card," training the student on its own
+  prefixes "without privileged input at test time," stabilized by "an
+  annealed exponentially tilted objective that downweights teacher-preferred
+  tokens with very low student likelihood" (converging to teacher
+  cross-entropy as the tilt vanishes) and gated so "distillation [activates]
+  only when verified rollouts estimate a positive teacher advantage."
+  Across five held-out math benchmarks SKALD improves avg@8 over GRPO by
+  +2.46/+4.85/+12.01 at 0.6B/1.7B/4B; "at 1.7B, zero-variance-only
+  distillation recovers 84.7% of the full gain," stays +4.06 above
+  FLOP-matched GRPO, and "exceeds contextual skill exposure by +3.77."
+- **Applies to us?** Partially — OPSD's privileged-context form verbatim (a
+  conditioned-copy teacher; the token-level loss the granted hint arm's
+  contract omits), so it sits in the pending privileged-context ruling class
+  and stays constraint-illegal as a recipe. Three transferable findings.
+  (a) The zero-variance-only abstraction is the de-zeroing thesis
+  quantified: 84.7% of the full gain arrives from zero-variance groups
+  alone at 1.7B — the sharpest published datapoint that dense supervision
+  pays exactly where group-relative rewards die, the never-pass pool's
+  mechanism question. (b) The content rule — skill cards are
+  *explicit-answer-filtered* abstract skills — is the fact-not-answer gate
+  [2606.11559] as an authoring-time filter, and the +3.77 over contextual
+  skill exposure prices abstraction over exposure. (c) The tilt-annealing is
+  a published loss-form stabilization for context-induced distribution
+  mismatch — a sibling of SPOD's probability floor [2610.25034] and the
+  KL-cap's gradient semantics [2612.42562]: downweighting teacher-preferred
+  tokens where student likelihood is very low prevents exactly the
+  low-support pushes the OPD pass@k theory [2612.33415] warns suppress
+  hard-prompt successes. The avg@8 readout (positive at Qwen3-Base 4B)
+  joins the hard-band pass@k duty's evidence base. Caveats: mathematics
+  benchmarks only, Base (not post-trained) students, LoRA unstated, four
+  authors, no venue listed.
+
+### VERPO: Verified Evidence Regularized Policy Optimization (arXiv:2609.06100, 2026) (midday)
+
+- **Takeaway:** GRPO applies a sequence-level advantage "uniformly across
+  all tokens... without identifying which local decisions to preserve,
+  reinforce, or revise," while "evidence-conditioned self-distillation
+  provides denser token-level supervision, yet teacher imitation can
+  transfer stylistic artifacts and miscalibrated confidence that
+  destabilize training when misaligned with task success." VERPO "converts
+  evidence-conditioned guidance into reward-aligned token-level credit
+  assignment while retaining the outcome objective": it "decomposes teacher
+  guidance into an evidence-free reference term and signed, evidence-induced
+  corrections at each token," with "a stopped controller [combining]
+  selective acceptance, token-wise localization, and cost-aware scaling by
+  balancing alignment with the local GRPO update direction against Fisher
+  movement cost," plus a Fisher Evidence Contrast that "attenuates nuisance
+  shifts along an estimated evidence-presence direction." Across "five
+  scientific reasoning and tool-use tasks, VERPO prevents optimization
+  collapse and consistently achieves the highest multi-task average across
+  model backbones, yielding marked improvements particularly on smaller
+  models."
+- **Applies to us?** Partially — evidence-conditioned self-distillation is
+  the OPSD standing-ruling family (privileged context banned as published);
+  the acceptance/locality wrapper is the transferable fragment, as the
+  routing pass flagged. For the OPD-3T loss form it contributes the
+  acceptance rule the scoring-half diagnosis demanded [2610.13744,
+  2608.14945, 2610.28586]: a parent-KL arm that *accepts* teacher tokens
+  selectively — only where the signed correction aligns with the local GRPO
+  update direction and Fisher movement cost admits it — is a published
+  middle form between verifier-shaped advantage [2612.08251] and raw
+  per-token KL, and the alignment-plus-cost readout is computable on our
+  own traces as the pre-registered influence check any per-token parent-KL
+  arm needs. The style-artifact/miscalibrated-confidence diagnosis
+  independently corroborates SM-OPD [2612.47903] and the advantage-signs
+  decomposition [2612.44503], and "prevents optimization collapse" on
+  tool-use tasks at small scales is the multi-turn stability property the
+  MOPD benchmark warns is missing [2612.36522]. Caveats: the five
+  "scientific reasoning and tool-use" tasks, scales, families, LoRA, and
+  turn structure are unstated in the abstract; eleven authors, no venue
+  listed; v4 fetched.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4552,6 +4684,31 @@ bounded-policy-shaping consolidation that expands Pass@N (+5.8-7.3)
 alongside pass@1. None of the four is at 4B/LoRA/partial-credit/25-turn;
 every margin faces the reality-check bar [2610.19789].
 
+**2026-12-31 midday pass.** The de-zeroing question — where dense
+supervision pays — now has a measured answer at three granularities.
+SKALD [2608.09826] prices the group level: zero-variance-only distillation
+recovers 84.7% of the full gain at 1.7B (uniform-reward groups are
+63-68% of all groups), with the avg@8 readout positive at Qwen3-Base 4B —
+the never-pass pool's mechanism question (dense signal where GRPO has
+none) has its cleanest published datapoint, though on math under the
+pending privileged-context ruling. RSTG [2608.00782] prices the
+composition: naive GRPO+OPD degrades for three named causes (unselective
+samples, teacher-fit pacing, asymmetric advantage mass), and the repairs
+are gating laws — sample-level restriction to negative zero-variance
+prompts, teacher-confidence weighting, token-level entropy/divergence
+targeting — loadable into OPD-3T beside Agentic-OPD's LAD filter
+[2611.12799] and the allocation axis [SAFER 2612.23791]. VERPO [2609.06100]
+prices acceptance: teacher tokens enter only where signed corrections
+align with the local GRPO update direction under Fisher movement cost —
+the scoring-half diagnosis's [2610.13744, 2608.14945, 2610.28586] middle
+form, and a published stability property ("prevents optimization
+collapse") for the multi-turn regime the MOPD benchmark flags [2612.36522].
+Together the three fill the design menu's de-zeroing cell — where to route
+(zero-variance groups a parent solves), what to supervise (high-entropy,
+high-divergence tokens), what to accept (GRPO-aligned, Fisher-admissible
+corrections) — none at LoRA/GRPO/partial-credit 4B, and every margin faces
+the reality-check bar [2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -4764,6 +4921,11 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    none runs an SFT-warm-start-vs-pure-RL ablation on a multi-turn
    partial-credit agent, so the exact 25-turn ablation stays unpublished;
    exp048/exp030 remains the closest evidence.*
+   *One-line update (2026-12-31 midday pass): the routed de-zeroing entries
+   add GRPO-vs-dense-signal comparisons at zero-variance groups [RSTG
+   2608.00782, SKALD 2608.09826, VERPO 2609.06100] but none runs an
+   SFT-warm-start arm, so the exact 25-turn partial-credit ablation stays
+   unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -4952,6 +5114,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    self-teachable criterion predicts which warm-start content persists but
    runs no init-swap), so warm-start-vs-cold-start identical re-convergence
    stays unreported anywhere.*
+   *One-line update (2026-12-31 midday pass): the sweeps and routed leads
+   add no init-swap or re-convergence report either, so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5094,6 +5260,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    v1, no HTML (PDF and TeX source only); the method list, model sizes, and
    LoRA status stay unread, and the single-benchmark caveat stands.*
    *One-line update (2026-12-31 overnight pass): re-fetched this pass —
+   still v1, no HTML (PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat
+   stands.*
+   *One-line update (2026-12-31 midday pass): re-fetched this pass —
    still v1, no HTML (PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
@@ -5474,6 +5644,51 @@ previously-excluded or registered entries (SIEVE [2612.39601], GenEAES
 [2610.24952], CAFT [2610.19367], GAPD [2605.29584], GeoSVG-RL [2605.25447],
 Abstract-CoT [2604.22709], plus pre-2025 hits) — no fresh warm-start or
 erasure material in the stratum.
+
+*(2026-12-31 midday pass, new)* The routed 2612.45732 lead resolved to an
+already-registered entry — the critique-scale study is the 2026-12-30
+overnight pass's full entry above (the midday RL pass's routing note
+postdates its registration); cross-referenced, not re-entered.
+
+*(2026-12-31 midday pass, new)* The routed daVinci-Searcher fragment
+[2612.29038, left by the 2026-12-31 morning synthetic-data pass: "its
+loop-aware trajectory-filtering fragment is distillation-pass territory"]
+is registered here as a selection-time instrument, not a recipe: the paper
+identifies "looping reasoning in teacher trajectories, where excessively
+long assistant turns revisit the same hypotheses without progress," and
+its "loop-aware trajectory filtering uses maximum per-turn reasoning length
+as a proxy for looping and improves performance without requiring correct
+final answers" — a zero-cost, correctness-orthogonal contaminant filter for
+any own-trajectory supervision pool (the ReplayBank's content class; any
+parent-rollout mining), joining the content-filter stack [2612.40749,
+2611.32390, 2612.45732, 2611.05313, 2612.47284] as its sixth member.
+Caution for our stack: the 8192-token per-turn cap makes cap-hitting turns
+a false-positive risk under a max-length proxy (47/171 of our cap-hitting
+rollouts pass), so the filter needs the cap-census readout beside it. The
+paper itself stays passed over (SFT-only training leg; its authoring half
+is registered in synthetic-data-and-environments.md).
+
+*(2026-12-31 midday pass, new)* Transfer unknowns on this pass's three
+entries: RSTG is math/code with teacher identity, scales, and LoRA
+unstated and an SFT-on-teacher-trajectories leg (banned twice over);
+SKALD is math-only on Qwen3-*Base* students (not post-trained) with LoRA
+unstated; VERPO's five "scientific reasoning and tool-use" tasks, scales,
+families, LoRA, and turn structure are unstated in the abstract. None
+touches 4B/LoRA/partial-credit/25-turn — the local replication gap is
+unchanged, and the ninth pass's three opens stay open (the reality-check
+full text re-fetched — still v1, no HTML).
+
+*(2026-12-31 midday pass, new)* Dated nulls: the on-policy-distillation
+sweep (newest 25), the self-distillation sweep (newest 25), and the
+multi-teacher × distillation sweep (newest 15) all returned registered,
+cross-registered, previously-judged-out, or off-lens entries only (Reprise
+[2612.48999], FlowMentor [2612.48368], Judge-the-Image [2612.49023], and
+T2I-OPSD [2612.47972] re-surface as judged out; FORTE [2612.41916] and
+RPDrive [2612.42345] re-surface as off-lens; Experts-Generalists
+[2612.36734], ModuleFit [2612.44671], and the MOPD benchmark [2612.36522]
+re-surface as registered) — the web-search bridge rate-limited (429)
+again, so the sweeps ran as arXiv API queries, the same fallback the prior
+passes used; no fresh warm-start or erasure material in the stratum.
 
 ## Verification notes
 
@@ -6070,3 +6285,48 @@ erasure material in the stratum.
   GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], RPDrive [2612.42345],
   AMScale-D [2612.41739], FORTE [2612.41916], FeatMode [2612.26988], RITE
   [2612.31749], and the warm-start sweep's pre-2025 hits).
+
+- Midday pass 2026-12-31: all three new entries verified against arXiv
+  abstract pages fetched this pass (2608.00782 v1, 2608.09826 v1, 2609.06100
+  v4); quotes are taken directly from those pages; none lists a venue.
+  Routed-lead provenance: RSTG and SKALD were left by the 2026-12-31
+  morning curriculum pass ("teacher-guided and skill-anchored de-zeroing
+  through distillation channels, distillation-note territory"); VERPO by
+  the 2026-12-31 midday RL pass ([agentic-rl-methods.md](agentic-rl-methods.md):
+  "the OPSD standing-ruling family, with the acceptance/locality wrapper as
+  the one transferable fragment"); the daVinci-Searcher fragment by the
+  2026-12-31 morning synthetic-data pass (the paper itself passed over
+  there as SFT-only). The RL pass's 2612.45732 pointer was grep-checked
+  against this note before fetching: already registered (2026-12-30
+  overnight), so not re-entered. The web-search bridge was rate-limited
+  (429) on the attempt; the searches ran as arXiv API sweeps (on-policy
+  distillation, all categories, newest 25; self-distillation, all
+  categories, newest 25; multi-teacher × distillation, newest 15), the same
+  fallback the prior passes used. The reality-check re-fetch [2610.19789]
+  is still v1 with no HTML. Checked and excluded as already registered or
+  cross-registered: Reprise [2612.48999], FlowMentor [2612.48368], SM-OPD
+  [2612.47903], C2W [2612.48423], Pedagogical RL [2612.47284], Keepace.ai
+  1.5 [2612.46160], PREVENT [2612.45922], ReKey [2612.45908], the
+  critique-scale study [2612.45732], RICA [2612.42666], FS-OPSD
+  [2612.42611], the KL-clipping study [2612.42562], Sharpen-OPSD
+  [2612.42559], EpiC [2612.40749], MemDist [2612.44208], CroTab
+  [2612.43552], ReAscent [2612.45062], SparseOPD [2612.45180], ModuleFit
+  [2612.44671], GoodRUA [2612.44628], the advantage-signs study
+  [2612.44503], LiveOPD [2612.42984], the gradient analysis [2612.40441],
+  the soft-prompt interference theory [2612.40580], the MOPD benchmark
+  [2612.36522], ConfluxNav [2612.34907], Experts-Generalists [2612.36734],
+  SingVL [2612.33738], GMOPD [2612.32062], Merge-Guided MOPD [2612.28478],
+  and Depth-MOPD [2612.28238]; the off-lens exclusions re-surfaced
+  unchanged (Judge the Image [2612.49023], the focal-length VLM study
+  [2612.47983], T2I-OPSD [2612.47972], CGPL [2612.46251], Lightning Vision
+  [2612.46155], NextUpdate [2612.45686], Tiny Chess Networks [2612.45989],
+  ShiftMind [2612.44685], SVG-OPD [2612.42597], ReferAnything [2612.42564],
+  Duet-OPD [2612.42664], MF-OPD [2612.41128], FlexVLMs [2612.40807],
+  MP-OPD/Raster-200k [2612.38821], ForeRoute [2612.43259], FORTE
+  [2612.41916], AMScale-D [2612.41739], RPDrive [2612.42345], FeatMode
+  [2612.26988], RITE [2612.31749], LiveHuman-Omni [2612.42025], the
+  video-embeddings study [2612.44878], the Speed-Accuracy-Diversity
+  trilemma [2612.41707], the 2KB token [2612.40502], GeoPlan [2612.41410],
+  SlotFree [2612.42548], HyperPrune [2612.42791], d3LLM-v2 [2612.44293],
+  Mochi 2 [2612.44398], ReDAPT [2612.44397], and the diffusion-policy
+  papers [2612.44457, 2612.36909]).
