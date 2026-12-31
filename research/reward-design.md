@@ -152,6 +152,19 @@ here and the note holds at 54; the step-credit × data-mix re-run is a dated
 null again and the monitor menu gains one judged datapoint — both in the gaps
 below.*
 
+*Evening pass (2026-12-31): three arXiv-API searches after the web-search
+backend rate-limited again (fresh GRPO postings, credit assignment × tool
+agents, verifiable rewards × reward hacking/shaping) plus a turn-level
+credit sweep — the reward-side returns are all registered, already-ruled, or
+off-lens, so no new entry clears the bar here and the note holds at 54. The
+sweeps' two on-lens finds are estimator-side and register in
+agentic-rl-methods.md, which owns the credit-assignment cluster: CA-VAL
+(arXiv:2612.23691, the self-derived credit-signal audit) and CRISP
+(arXiv:2612.03272, cross-group credit from past decisions); CA-VAL's
+caution is cross-referenced in the step-credit gap below. The step-credit ×
+data-mix and averaging-axis re-runs are dated nulls again; the updates are
+in the gaps below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -909,6 +922,16 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   "process reward" × "data mixture" pair still returns only the previously
   judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and
   the composition residual keeps riding the cycle-7/8 arms.)*
+  *(Evening 2026-12-31: the re-search is a dated null again — the "process
+  reward" × "data mixture" pair still returns only the previously judged
+  off-lens PerceptRL (arXiv:2610.37471). CA-VAL (arXiv:2612.23691, entry in
+  agentic-rl-methods.md) bears on this note's loop answer from the
+  validation side: measured against Monte-Carlo oracle advantages, the best
+  self-derived credit signal reaches only 0.246 within-prefix correlation
+  and 54.5% direction accuracy — the published reason the composition
+  residual must stay anchored to rule-based marking (an external oracle)
+  rather than self-derived proxies, and the reading that self-derived-signal
+  gains need the uniform-spreading control before being read as credit.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.

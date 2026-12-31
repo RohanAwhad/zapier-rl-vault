@@ -204,6 +204,21 @@ and averaging-axis re-runs) added five further compacts: Selective Rollout
 (arXiv:2609.34296). The two re-runs are dated nulls again; the sweep
 judgments and the dated gap updates are in the gaps below.
 
+An evening pass (2026-12-31) re-ran the standing sweeps via the arXiv API
+(the web-search backend rate-limited again): fresh GRPO postings (30 newest
+examined), credit assignment × tool agents, verifiable rewards × reward
+hacking/shaping, and a turn-level/step-level credit sweep. The first three
+returned only registered, already-ruled, or off-lens material — the
+fresh-GRPO list is unchanged from the midday pass down to its newest
+matching entry, and the other two surface mobility/medical/DDoS/video-domain
+applications of registered mechanics. The turn-level sweep surfaced two new
+on-lens entries, both fetched and verified at abstract level: CA-VAL
+(arXiv:2612.23691, the self-derived credit-signal audit — the validation
+cluster's fourth member) and CRISP (arXiv:2612.03272, cross-group credit
+from past decisions). The step-credit × data-mix and averaging-axis re-runs
+are dated nulls again; the sweep judgments and the dated gap updates are in
+the gaps below. The note rises to 103.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -2190,6 +2205,71 @@ acronym alone.
   arm is math-domain (the supervised halves are SFT/distillation,
   off-constraint but separable), NeurIPS 2026, abstract-level verification.
 
+### CA-VAL — Can Language Models Themselves Provide Reliable Step-Level Credit Assignment Signals? ([arXiv:2612.23691](https://arxiv.org/abs/2612.23691), 2026) (new, evening 2026-12-31; turn-level-credit sweep find)
+
+- **Takeaway:** Audits the self-derived credit-signal family — "token entropy,
+  on-policy self-distillation (OPSD), and answer-belief probes, as
+  training-free proxies for token- or step-level credit" — along two axes:
+  "whether it faithfully captures a step's oracle advantage (its contribution
+  to final-answer success, estimated via independent Monte Carlo rollouts)"
+  and "whether it identifies mathematically erroneous reasoning steps."
+  Across "~3,000 candidate steps from ~200 math problems and two models,
+  existing self-derived signals struggle on both fronts": on the primary
+  OLMo-3-7B set "even the best signal reaches a within-prefix correlation of
+  only 0.246 with the Monte Carlo advantage estimate and at most 54.5%
+  balanced accuracy at predicting advantage direction, while specialized
+  credit signals do no better than plain likelihood at catching erroneous
+  steps." The authors' reading: "the empirical gains of such methods may stem
+  from mechanisms other than accurate credit assignment."
+- **Applies to us?** Strongly — the validation-layer datapoint the
+  estimator-side menu's self-derived members lacked, and the fourth member of
+  the validation cluster (CreditBench for judges, the replay-bank audit for
+  association-vs-ordering, the Fidelity-Resolution Principle for marker
+  fidelity). It prices the registered entropy-keyed (EP-GRPO) and
+  self-conditioned (SC-GRPO) poles directly: against an MC oracle the best
+  self-derived signal sits near chance on direction, so any local arm keyed
+  on such signals inherits the counterfactual-replay validation burden the
+  #E087 offline gate already runs — our 98.2% marking-fidelity readout is the
+  check, and rule-based assertion marking is an external oracle (the
+  favorable side of the paper's own split). Its gains-may-not-be-credit
+  reading also composes with the uniform-spreading control
+  (arXiv:2609.02417): self-derived-signal improvements must beat the
+  matched-concentration default before being read as credit. Caveats:
+  math-domain single-turn steps, OLMo-3-7B primary plus one more model, MC
+  estimates carry their own sampling noise, no multi-turn tool-decision
+  instance, five authors.
+
+### CRISP — Beyond the Rollout Group: Training Language Agents with Credit from Past Decisions ([arXiv:2612.03272](https://arxiv.org/abs/2612.03272), 2026) (new, evening 2026-12-31; turn-level-credit sweep find)
+
+- **Takeaway:** Names the anchor-scarcity failure our #E078 pre-check
+  measured — "the current rollout group can provide too few comparable
+  actions for informative step-level credit assignment" — and repairs it with
+  retrieval rather than within-group repetition: "inspired by instance-based
+  learning theory, CRISP retrieves comparable past turns using the decision
+  question and decision conditions, and relates their actions to the current
+  choice through a policy-conditioned action kernel," producing signed credit
+  that "reflects whether the current action aligns more strongly with actions
+  from successful or failed rollouts," so "the same historical references
+  [can] support different update directions for different current actions."
+  Historical comparisons "complement current-group supervision and provide
+  informative evaluations of newly sampled responses"; "competitive
+  performance across all three benchmarks" (WebShop, ALFWorld, Search QA; no
+  headline numbers in the abstract).
+- **Applies to us?** Partially — the replay cluster's credit-side member:
+  exp091 replays own trajectories for retention with no step credit, and
+  CRISP composes the same persisted-log resource with signed step credit
+  (past decisions as the comparability source). It is also the memory-based
+  substitute for the anchor-state route the #E078 pre-check failed —
+  comparability retrieved across groups instead of repeated within them —
+  and the replay-bank audit's association-≠-ordering caution
+  (arXiv:2608.19760) is its load-bearing pre-flight, since the
+  policy-conditioned kernel is exactly the matching mechanism a finite
+  replay bank needs. Read before build: whether the kernel is trained (the
+  Math-Shepherd constraint-ruling family) or computed from policy
+  log-probabilities (constraint-clean) decides buildability. Caveats: no
+  numbers in the abstract, ten authors, v1, no venue, retrieval-index cost
+  unstated.
+
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
 - **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
@@ -3117,6 +3197,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     "process reward" × "data mixture" pair still returns only the previously
     judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
     and the composition residual keeps riding the cycle-7/8 arms.)*
+    *(Evening 2026-12-31: the re-search ran again via the arXiv API — the
+    "process reward" × "data mixture" pair still returns only the previously
+    judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
+    and the composition residual keeps riding the cycle-8 arms. The pass's
+    turn-level-credit sweep added two entries around the residual — CA-VAL
+    (arXiv:2612.23691, entry above: the self-derived credit-signal audit, a
+    validation caution, not an interaction measurement) and CRISP
+    (arXiv:2612.03272, entry above: the cross-group credit source) — neither
+    instantiates rule-based marking × LoRA × a pc anchor.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3174,6 +3263,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    (arXiv:2610.14001), and off-lens robotics/recursive-SFT entries, so
    same-run checkpoint averaging under verifiable rewards stays untested in
    print (dated null again).)*
+   *(Evening 2026-12-31: re-ran with the query widened — "checkpoint
+   averaging"/"checkpoint merging"/"weight averaging" paired with
+   GRPO/RLVR/verifiable-reward — and the returns are the registered
+   moving-recipient arithmetic (arXiv:2612.17722), the already-judged
+   OPSD-family PreSO (arXiv:2610.14001), registered estimator entries
+   matching on terminology (GGPO, SC-GRPO, DelTA), and off-lens entries (a
+   DDoS-triage checklist-coverage study, an OCR tech report, a long-document
+   VQA similarity-weighted baseline), so same-run checkpoint averaging under
+   verifiable rewards stays untested in print (dated null again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -3525,3 +3623,16 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    stays passed over per the curriculum pass's off-lens ruling). The
    step-credit × data-mix and averaging-axis re-runs are dated nulls again
    (above).)*
+   *(Evening 2026-12-31 additions: the fresh-GRPO, credit-assignment ×
+   tool, and verifiable-reward sweeps' remaining returns are registered,
+   already-ruled, or off-lens applications — FMPI (arXiv:2612.48168:
+   flow-map-critic step credit for diffusion RL, dLLM domain), MARPO
+   (arXiv:2612.20757: margin-shaped classification rewards, passed over by
+   the curriculum pass), TACPO/MobiWeaver (arXiv:2612.24434: tool-anchored
+   action-level credit for POI-trajectory synthesis, registered mechanics in
+   an off-lens domain), CARE-3D (arXiv:2611.29969, VLM), MedPACT
+   (arXiv:2611.33777, registered in tool-use-training.md), LEAD-RL
+   (arXiv:2611.17041: multi-agent delegation credit, off our one-policy
+   surface), Intern-Med (arXiv:2611.37274), Loupe (arXiv:2611.31895), and
+   Open-OmniCoach/SEPO (arXiv:2611.31891, VLM domains). The fresh-GRPO
+   listing's newest matching entry is unchanged from the midday pass.)*
