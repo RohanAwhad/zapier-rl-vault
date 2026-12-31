@@ -92,7 +92,8 @@ midday pass (null), the 2026-12-28 evening pass (null), the
 2026-12-29 pass, the 2026-12-29 midday pass, the 2026-12-29
 evening pass, the 2026-12-30 pass, the 2026-12-30 midday pass (null),
 the 2026-12-30 evening pass (one entry: the routed Apriel Agent
-Preview), and the 2026-12-31 pass (null);
+Preview), the 2026-12-31 pass (null), and the 2026-12-31 midday pass
+(null);
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes, the
 2026-12-26 morning, midday, and night architectures passes, and the

@@ -1962,6 +1962,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; 1,104 hits, newest Dec-30
   third-party papers) — still all third-party uses of the models. Watch
   stays at minimal.
+  **Still absent as of 2026-12-31 (midday pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,104 hits, newest a Dec-30
+  confidence-estimator paper beside other third-party uses) — still all
+  third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -2046,6 +2050,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   details on our data curation and model training will be released
   soon. Stay tuned!"); the arXiv query ("Cascade-3" AND "Nemotron")
   still returns zero entries. The watch re-dates.
+  **Re-checked (2026-12-31 midday pass; official labs page + arXiv API):**
+  still pending — "A technical report with full details on our data
+  curation and model training will be released soon. Stay tuned!" verbatim
+  again; the arXiv query ("Cascade-3" AND "Nemotron") still returns zero
+  entries. The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -2576,3 +2585,43 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   serving papers — all off-lens). No new fully-RL small-model recipes;
   the family stays at six and the DPPO-vs-GRPO local run and the LoRA
   replication point stay the family's missing local pieces.
+
+- **The 2026-12-31 midday pass: both re-checks null; the routed
+  CompassMax-V3 lead evaluated and passed over; dated null.** Both
+  standing re-checks null (Qwen3.5 text TR absent — the arXiv "Qwen3.5"
+  sweep's 1,104 hits are all third-party, newest Dec-30; Cascade-3's own
+  TR still pending on the official labs page, sentence verbatim, the
+  arXiv query zero). The routed lead (arXiv:2512.07710, flagged by the
+  midday RL pass as frontier-recipes territory) is fetched and passed
+  over: CompassMax-V3-Thinking is a hundred-billion-scale MoE reasoning
+  model from the Shopee LLM team (affiliation verified via the PDF header
+  surfaced through a web index; no HTML full text, no HF paper page, no
+  open weights), with no tracked-lineage tie, no base-model or
+  parameterization statement, and "strong performance across both
+  internal and public evaluations" only — and its methods are held in
+  kind: Multi-Stage Zero-Variance Elimination is the registered
+  filter/selection menu ([agentic-rl-methods.md](agentic-rl-methods.md));
+  ESPO's entropy-adaptive importance sampling converges with ENTR's
+  registered low-entropy theory without changing the optimizer-knob
+  thread; and Router Replay is MoE-router train-infer consistency — the
+  principle the slime/IcePop/Tmax entries already carry, on a dense base
+  with no router to align. Three honest sweeps (the no-SFT phrase query —
+  15 hits, newest still the judged-out ZeroVLN and the cross-registered
+  OPAL; a cs.CL technical-report + RL listing; and a
+  Kimi/GLM/DeepSeek/Nemotron/Qwen lineage sweep; the web-search backend
+  rate-limited again, so the sweeps ran on the arXiv API plus a web
+  index) surfaced two previously-unsurfaced non-tracked TRs, both judged
+  out: Mach-Mind-4-Flash (arXiv:2607.09375 — an unnamed-org 35B-A3B
+  agentic recipe whose RL-experts-then-MOPD fusion and median-length
+  policy optimization are consolidation territory held in kind by
+  Cascade-2, Apriel, and the MOPD cluster) and KAT-Coder-V2
+  (arXiv:2603.27703 — a Kuaishou specialize-then-unify SFT+RL+OPD recipe
+  with a KwaiEnv fleet sustaining tens of thousands of concurrent
+  sandboxes; base unnamed, no AutomationBench-family eval, the
+  MOPD-fusion half distillation territory and the sandbox half
+  synthetic-data territory). The lineage sweep's new first-party Qwen
+  items are image/audio generation (Qwen-Image-2.1, Qwen-SVG, and the
+  previously judged-out Qwen-Audio-3.1-Captioner), off the text/agentic
+  recipe lens. No new fully-RL small-model recipes; the family stays at
+  six and the DPPO-vs-GRPO local run and the LoRA replication point stay
+  the family's missing local pieces.
