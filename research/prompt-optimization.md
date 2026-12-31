@@ -1319,6 +1319,138 @@ budgets), real 100-task set held out as the transfer test throughout.
   preregistration ancillaries) — registered for the protocol and the
   third-party null, not the numbers.
 
+### DAEDALUS: Bootstrapping Agent Memory from Self-Generated Tasks (arXiv:2610.08048, 2026)
+
+- **Takeaway:** Test-time agent memory built "from self-generated practice
+  without existing tasks or oracle verifiers": an explorer generates
+  "challenging yet solvable tasks" in the environment, a solver attempts
+  them, and "a heuristic is derived from each solver failure and accepted
+  only after the solver repeatedly succeeds with that heuristic in context,"
+  with solver outcomes feeding back to refine explorer difficulty;
+  "accepted heuristics are then consolidated into a memory bank for
+  test-time use." "Across AppWorld, τ²-bench, and AutomationBench, DAEDALUS
+  improves mean success rates by up to 15.9 points and pass^5 by up to 2.2x
+  over a no-memory baseline, and is competitive with methods using training
+  tasks, at a lower inference cost than most"; "performance gains already
+  emerge with a small exploration budget," and "its heuristics also benefit
+  agents from other model families." Ablations: "solver traces provide the
+  key information needed to derive effective heuristics, while factorizing
+  early discoveries makes exploration more cost-efficient."
+- **Applies to us?** Yes — the memory-optimization surface arrives on our
+  exact benchmark, constraint-legal by construction: weights are untouched
+  (a test-time memory bank, not training), so it composes with rather than
+  competes against the RL line. Three load-bearing pieces. (1) The
+  acceptance gate — a failure-derived heuristic enters memory only after
+  repeated demonstrated success with it in context — is the
+  positive-acceptance counterpart to RLMOpt's never-regress-to-seed and the
+  published repair for era-06's exact reflection failure (guardrails
+  accumulated from zero-score rollouts because nothing required a candidate
+  insight to demonstrate repeated success before entering context). (2) The
+  transfer structure is ours in miniature: knowledge built from a
+  self-generated practice distribution, read on the benchmark distribution,
+  with acceptance decided by repeated execution success rather than
+  val-metric selection — the protocol difference the selection audits
+  demand, on a pass^5 readout the unbiased-estimator discipline covers.
+  (3) Cross-family heuristic transfer is the environment-knowledge
+  counterpoint to PromptBridge's Model Drifting: operational heuristics
+  about the world transfer across model families where model-tuned prompt
+  phrasing drifts — a boundary condition for the base-vs-adapter prompt
+  question, untested locally. Registered here where CoMATE
+  (arXiv:2612.38711) was judged out as memory design: the contribution is
+  the acceptance-gated construction loop, not the memory store, and the
+  evaluation is our benchmark family. The explorer/solver generation half is
+  held in kind by the synthetic-data note's self-play cluster (whose
+  2026-12-30 evening pass-over routed this lead here), and the
+  benchmark-proxy half (generated tasks that "can serve as a proxy for
+  benchmark tasks when ranking models") is benchmarks territory. Caveats:
+  v1, six authors, no venue listed; explorer/solver model sizes unstated
+  (no 4B/25-turn evidence); "up to 15.9 points" is pooled across three
+  suites with no per-benchmark AutomationBench number in the abstract; no
+  turn caps, no partial credit. Routed to this pass as arXiv:2612.45296 —
+  that ID is the OMNIVIA speech TR the 2026-12-30 evening frontier-recipes
+  pass judged out; the synthetic-data pass's pass-over line carries the
+  correct ID (2610.08048), fetched and verified here.
+
+### Evidence-Governed Adoption of Self-Generated Updates in Autonomous AI Agents (arXiv:2611.16378, 2026)
+
+- **Takeaway:** The adoption-decision layer for self-improving loops:
+  "Autonomous agents modify prompts, memories, tools, workflows, and
+  policies using interaction histories," yet "a plausible modification is
+  not necessarily suitable for persistent adoption: candidate selection is
+  adaptive, evaluators may be imperfect, and local gains can hide
+  degradation against an earlier baseline." EGE "separates candidate
+  generation from confirmatory adoption, evaluates frozen candidates on
+  fresh paired audits, requires meaningful improvement on a prespecified
+  primary objective, protects declared capabilities through
+  reference-relative non-inferiority tests, and applies governance
+  constraints before bounded canary deployment," establishing "an
+  evaluator-calibrated simultaneous lower-bound construction for a
+  countable sequence of adaptively generated candidates" (candidate-wise
+  Hoeffding bounds plus independent calibration samples against a reference
+  procedure), and formalising "reference replacement through bridge tests,"
+  "a cumulative degradation bound along a versioned reference lineage," and
+  "an audit-planning condition relating effect-size margin, sample sizes,
+  and acceptance probability."
+- **Applies to us?** Yes — the formal statement of the acceptance
+  discipline the checkpoint-read gates already run by convention: fresh
+  paired audits are the paired nine-block, capability non-inferiority is
+  the R3 breadth gate and mastered-canary guards (adopt only when declared
+  capabilities hold), evaluator calibration is grader precision/recall
+  against human labels (the Goodhart-mirage prerequisite), and bounded
+  canary deployment is the graded rollout-read pattern. The two pieces the
+  gate stack lacked: the cumulative degradation bound along a versioned
+  reference lineage prices champion succession — the checkpoint lineage
+  behind the current carrier arm is exactly such a versioned reference
+  lineage — and bridge-tested reference replacement (what to do when the
+  reference itself must move) formalizes the grader-version-pinning problem
+  the benchmarks note carries per-selection but not across a lineage.
+  Boundaries: single-author, no venue listed; the Monte Carlo stress test
+  is "a stylised statistical experiment, not an evaluation of a deployed
+  agent"; guarantees conditional on "bounded paired scores, fresh sampling,
+  a valid reference-evaluation construct, and declared evaluation
+  distributions"; no agents, no 4B, no turn caps. The selection-statistics
+  half is adjacent to the methodology note's winner's-curse/TOST cluster —
+  registered here for the adoption layer it adds to the reopeners protocol,
+  not re-registered there.
+
+### Honest Lying: Understanding Memory Confabulation in Reflexive Agents (arXiv:2605.29463, 2026)
+
+- **Takeaway:** The memory-content member of the reflection audit:
+  "Reflexion-style agents rely on self-generated reflections as memory,
+  implicitly assuming that agents can accurately diagnose their own
+  failures. We show that this assumption can fail systematically: across
+  ALFWorld and HumanEval, agents store confident but incorrect
+  interpretations of the task and continue acting on them across trials,
+  even though the environment resets to the correct task each time" —
+  "memory confabulation," measured by the "Reflection Repetition Rate
+  (RRR), a log-based metric that detects repeated reliance on incorrect
+  reflective content" ("16 frozen environments in ALFWorld, where 0 of 121
+  reflections mention the correct target object"). The mitigation
+  "replaces open-ended self-diagnosis with programmatic extraction of
+  trajectory-level failure signals, increasing correct object mention from
+  0% to 86%, reducing RRR from 0.64 to 0.10, and solving 3 of 16 frozen
+  ALFWorld environments" — "reflective memory can reinforce false beliefs
+  rather than correct them."
+- **Applies to us?** Yes — it prices the content side of era-06's
+  reflection channel: reflection over zero-score rollouts accumulated
+  guardrails (the 95-line prompt that cut writes) because plausibility was
+  the only acceptance bar; this measures the stronger form — stored
+  reflections can be confidently wrong and self-reinforcing across trials,
+  so reflection value can never be assumed from fluency. The audit cluster
+  now spans all three failure channels: the Critic Can Hurt prices the
+  search side, Edit-or-Rerun the acceptance side, and this the memory
+  side; DAEDALUS's repeated-success acceptance gate (above) is the
+  adoption-side guard against the same failure, and this supplies the
+  content-side one. Two imports: RRR is a free log-based readout for any
+  reopened line's reflection archive, and the programmatic-extraction fix
+  is the published shape of the per-assertion reflection columns era-06
+  already built — structured trajectory-derived failure signals over
+  open-ended self-diagnosis. Boundaries: ICML 2026 workshop paper
+  (Failure Modes in Agentic AI), three authors; Reflexion-style trial
+  memory rather than prompt optimization; ALFWorld and HumanEval rather
+  than 25-turn partial-credit tool agents; model sizes unstated in the
+  abstract.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1620,6 +1752,38 @@ budgets), real 100-task set held out as the transfer test throughout.
   prompt-opt-under-cap unstudied, 4B/25-turn unstated — both new items
   are single-turn.
 
+- **Twentieth pass (2026-12-30 night): the routed lead landed with a
+  corrected ID, and the memory surface gained its acceptance, governance,
+  and audit members.** DAEDALUS (arXiv:2610.08048, full entry above —
+  routed as arXiv:2612.45296, which is the OMNIVIA speech TR the
+  2026-12-30 evening frontier-recipes pass judged out; the ID in the
+  synthetic-data pass's routing line is the correct one) puts test-time
+  memory on our exact benchmark: heuristics derived from solver failures
+  but "accepted only after the solver repeatedly succeeds with that
+  heuristic in context," evaluated on AppWorld, τ²-bench, and
+  AutomationBench — constraint-legal by construction, and the
+  positive-acceptance counterpart to the never-regress-to-seed gate: the
+  repair for era-06's guardrail-accumulating reflection channel is
+  requiring a candidate insight to demonstrate repeated success before it
+  enters context. EGE (arXiv:2611.16378, full entry above) formalizes the
+  adoption layer the checkpoint-read gates run by convention — fresh
+  paired audits, capability non-inferiority, evaluator calibration, and a
+  cumulative degradation bound along a versioned reference lineage with
+  bridge-tested reference replacement, the champion-succession problem in
+  estimator form. Honest Lying (arXiv:2605.29463, full entry above) prices
+  the memory-content side: stored reflections can be confidently wrong and
+  self-reinforcing (0/121 reflections naming the correct object), with
+  programmatic extraction of trajectory-level failure signals the repair —
+  the per-assertion columns' published shape. SkillEvolBench
+  (arXiv:2605.24117, compact below) is the surface's boundary-condition
+  benchmark: skill gains unstable under frozen deployment, raw-trajectory
+  reuse often beating distilled skills. All three dated residues hold: the
+  transfer/overfitting cross returned only already-ingested or judged-out
+  items (decomposed-feedback transfer stays single-source), the recency
+  sweep's one new on-phrase posting is off-lens security (nothing on
+  prompt-opt-under-cap), and none of the new entries states 4B/25-turn
+  evidence.
+
 ## Open questions / gaps (updated 2026-12-30)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -1754,6 +1918,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     and DPFR (arXiv:2612.41113, compact below) is evaluation-cost
     mechanics; the local per-assertion ablation on the real set remains
     the reopener.
+  - *2026-12-30 night (twentieth pass):* re-searched — still single-source
+    for held-out transfer. The transfer/overfitting cross (arXiv API)
+    resolves entirely to already-ingested or judged-out items; the pass's
+    new entries vary the acceptance channel (DAEDALUS's repeated-success
+    gate), the adoption decision (EGE), and the memory content (Honest
+    Lying), not feedback granularity. The local per-assertion ablation on
+    the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -1907,6 +2078,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     evolutionary-search record reuse). Prompt optimization under a hard
     turn cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
+  - *2026-12-30 night (twentieth pass):* dated null on both again — the
+    phrase-anchored recency sweep's only new posting (arXiv:2612.47859,
+    2026-12-30) is RL-based scratchpad compression for red-teaming
+    reasoning monitors (security domain; "prompt optimization" appears
+    only as the failed-elicitation baseline), and the memory-surface
+    entries evaluate under inference cost, not turn caps; prompt
+    optimization under a hard turn cap and any 4B/25-turn
+    prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -1925,6 +2104,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     programs "transfer to other models without further optimization," the
     gate-side counterpoint to PromptBridge's prompt drifting; the local
     base-vs-adapter prompt check remains unrun.
+  - *2026-12-30 night (twentieth pass):* adjacent evidence only — DAEDALUS's
+    accepted heuristics "also benefit agents from other model families"
+    (environment-level operational knowledge transferring where
+    PromptBridge says model-tuned prompts drift), and SkillEvolBench's
+    frozen-deployment instability is the skill-surface counterweight; the
+    local base-vs-adapter prompt check remains unrun.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
@@ -2053,6 +2238,28 @@ budgets), real 100-task set held out as the transfer test throughout.
   satisfies — a cost lever for any reopened line's evaluation bill, not a
   transfer or selection result. Phrase-hidden ("prompt search," never
   "prompt optimization"); no venue listed, five authors.
+
+- Compact pointer added 2026-12-30 (night pass): SkillEvolBench
+  (arXiv:2605.24117) — the transfer-vs-overfit question on the
+  procedural-skill surface: "180 tasks across six real-world agent
+  environments, organized into role-conditioned task families with shared
+  latent procedures," where agents "update an external skill library using
+  compacted trajectories and verifier feedback" and then face "frozen
+  deployment tasks testing context shift, adversarial shortcuts, and
+  composition." Across "ten model configurations and three agent
+  harnesses... current agents often adapt locally but rarely form robust
+  reusable skills"; skill-based gains "are unstable under frozen
+  deployment"; "raw-trajectory reuse frequently outperforms distilled
+  skills, suggesting that current abstraction procedures discard
+  contextual and procedural cues that remain useful"; and "writing more
+  skills or larger Tier-3 resource libraries is not sufficient: additional
+  updates can improve coverage while introducing episode-specific drift
+  and procedural clutter." The boundary-condition counterweight to
+  DAEDALUS's transfer claim and the era-06 shape on the skill surface —
+  consolidation gains that do not outlast their acquisition distribution —
+  beside RSIBench's model-dependence. Seventeen authors, no venue listed;
+  no 4B, no turn caps, no partial credit; registered for the
+  frozen-deployment instability, not adoptability.
 
 ## Verification notes
 
@@ -2426,3 +2633,42 @@ budgets), real 100-task set held out as the transfer test throughout.
   remaining sweep hits (2612.37610 evolving-user-intent harness, the
   arXiv:2611.18905 clarification ruling; MoMoBench 2612.43194 and
   MapNavBench 2612.45578, off-lens benchmark domains).
+
+- Twentieth pass (2026-12-30 night): three new full entries verified
+  against their arXiv abstract pages (arXiv:2610.08048 — v1 2026-10-06,
+  cs.AI/cs.CL/cs.LG, six authors, no venue listed; arXiv:2611.16378 — v1
+  2026-11-12, cs.AI/cs.MA, single author, no venue listed;
+  arXiv:2605.29463 — v1 2026-05-28, v2 2026-05-31, cs.LG/cs.AI, three
+  authors, ICML 2026 Workshop "Failure Modes in Agentic AI"; all quotes
+  from those pages), plus one compact pointer verified the same way
+  (arXiv:2605.24117 — v1 2026-05-22, cs.AI, seventeen authors, no venue
+  listed). Routed-lead ID correction on record: the routing named DAEDALUS
+  as arXiv:2612.45296, which is OMNIVIA (a Russian full-duplex speech TR),
+  already judged out off-lens by the 2026-12-30 evening frontier-recipes
+  pass; the correct ID (2610.08048, per the synthetic-data pass's own
+  pass-over line) was fetched and verified. The web-search backend
+  rate-limited (429) on the first batch, so the pass ran three arXiv API
+  sweeps: phrase-anchored recency (abs:"prompt optimization", 25 newest —
+  one new posting since the nineteenth pass: arXiv:2612.47859, 2026-12-30,
+  judged out off-lens security), the
+  overfitting/held-out/generalization/transfer cross (all hits already
+  ingested or judged out in passes six through nineteen), and a
+  self-generated-tasks/memory vocabulary sweep (26 results — the source of
+  all four registrations). Abstract-verified via the API feed and judged
+  out: SkillGrad (arXiv:2605.27760 — composes registered axes:
+  TextGrad-style textual gradients, MEMO-style momentum memory,
+  StePO-style layer-aware structural edits, on spreadsheet-QA benchmarks
+  with no transfer accounting), MDSKILL (arXiv:2611.05313 — OPSD
+  internalization of skill memory into weights; distillation-and-warm-
+  start territory, its noisy-self-generated-memory finding held in kind by
+  Honest Lying and the GEPA-Curator/MEMO curation cluster), CTE-Bench
+  (arXiv:2609.36647 — NeurIPS 2026 Datasets-track counterfactual trace
+  evaluation for stateful software simulators; benchmarks-note territory
+  if anything), the Self-Correction Illusion (arXiv:2606.05976 —
+  role-relabeling gates explicit error flagging; adjacent to the
+  failure-record surface but a self-correction mechanism study, not
+  optimization), OEP (arXiv:2605.18930 — reflection-memory poisoning;
+  security), SPADE (arXiv:2608.19197) and SearchMaster (arXiv:2608.01822 —
+  self-play environment/task generation for RL training; synthetic-data
+  territory), and off-lens domains (physics search 2610.31244, opponent
+  modeling 2610.17310, robotics 2606.26025 and 2609.13236).
