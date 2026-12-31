@@ -334,6 +334,24 @@ coupling, recovery-at-our-scale — returned nothing again (TAP's hidden
 hazards are risk-priced, not read); dated nulls in the gaps. The note
 holds at 66.
 
+Ingestion pass 23 (2026-12-31, afternoon): null pass — no entries added;
+the note holds at 66. Three search rounds over the arXiv listing API (the
+web-search backend rate-limited again): a function-calling × RL listing
+sweep (25 newest of 60), a date-sorted tool-use × GRPO sweep (20 newest of
+126), and a targeted breadth/diversity round. Everything on-lens was
+already registered here or cross-registered elsewhere (TRIAL, TIO,
+AnyTool-Agent, Anchored Feedback, TAR, TAP, STIR, MORL, InScribe, SkipStop,
+CIPR, Bench2Robust, AgentRobustBench, ResRL, Shield-in-the-Loop, AF-OPD,
+When the Loop Closes, Coverage Is Not Credit, the checking-evidence bound,
+Rootstock-1B, StrucTab-R1, SLCA-GRPO, IAPO, IFFC, MADS, OPHD, PaRe, DiPO,
+Thinkingbox, the multilingual post-training pair, and the
+augmentation-economics study among them); one off-lens find (VisTA) was
+left unregistered with routing reasons in the gaps. The dated opens —
+channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention
+coupling, recovery-at-our-scale — returned nothing again; dated nulls in
+the gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -3551,3 +3569,28 @@ holds at 66.
   and MADS (2610.12757) surfaced again and are already registered,
   cross-registered, or routed with reasons in earlier pass remainders —
   not re-added.
+
+- **Pass-23 remainder (2026-12-31, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted breadth/diversity round over the arXiv listing API returned only
+  registered, cross-registered, or off-lens items; nearest unchanged from
+  pass 22: ANPO at the mechanism level, SPADER on the reward side in
+  tool-use RL); RL training of pointer-following allusion-reading
+  (ImpRIF/TTExplore remain nearest); any breadth mechanism tied to
+  retention across stage transitions; training-side recovery inside a
+  partial-credit multi-turn agent at small scale (Fission-GRPO stays the
+  nearest RL-native executor-side instance; TRIAL's model scales still
+  unread). Searched and left unregistered with routing reasons: VisTA
+  (arXiv:2505.20289, 2025 — end-to-end GRPO teaching a visual agent to
+  "dynamically explore, select, and combine tools from a diverse library"
+  with "task outcomes as feedback signals" on chart/geometry QA;
+  visual-domain tool-selection RL, the CARTER/SVRL/RightCall class already
+  routed to the breadth/restraint menu in
+  [reward-design.md](reward-design.md), with ToolSearcher's catalog-scale
+  marginality applying to our per-task named tools, no
+  formats/parsers/schema-conditioning/reward-granularity content, and a
+  May 2025 posting predating the 18-month priority window). SPaRK, the
+  pass_X@k estimator, the tool-cloning audit, TRAJECT-Bench, and
+  Self-Guided Function Calling surfaced again in the breadth round and are
+  already registered, cross-registered, or routed with reasons in earlier
+  pass remainders — not re-added.

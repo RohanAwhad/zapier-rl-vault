@@ -117,8 +117,9 @@ tools passes, the 2026-12-28 morning, afternoon, and night tools
 passes (null), the 2026-12-29 tools pass, the 2026-12-29
 afternoon tools pass, the 2026-12-29 night tools pass, the
 2026-12-30 tools pass, the 2026-12-30 afternoon tools pass, the
-2026-12-30 night tools pass (null), and the 2026-12-31 morning tools
-pass (one entry: the fresh-sweep TAP);
+2026-12-30 night tools pass (null), the 2026-12-31 morning tools pass
+(one entry: the fresh-sweep TAP), and the 2026-12-31 afternoon tools
+pass (null);
 prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes, the
 2026-12-26 morning, afternoon, and night passes, and the 2026-12-27
