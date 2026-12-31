@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-31
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — the LLC knowledge carriers convert [vendor_1099 2→4/9], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO now THE critical arm [matched pair exp095 projection k=8 + exp096 plain sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel. No new best — exp092 s880 49.06 holds, gap +9.94; register stays 93; devlogs unchanged [5,831 lines]; no new loop-question entries)
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — the LLC knowledge carriers convert [vendor_1099 2→4/9], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO now THE critical arm [matched pair exp095 projection k=8 + exp096 plain sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel. No new best — exp092 s880 49.06 holds, gap +9.94; register stays 93; devlogs unchanged [5,831 lines]; no new loop-question entries; afternoon sync ~16:00: (no milestones) — no private-repo movement since the morning sync [last commit 00:42 EST = the cycle-8 context compile]; #E095 [exp095+exp096] and #E094 [exp097] remain pre-launch [no BUILD/LAUNCH entries, no artifacts]; exp092 s880 49.06 holds, gap +9.94, register stays 93; folded the context compile's oracle growth to 61.56 [stage 11 +0.50 despite the aggregate loss; two first-ever unique wins at 1/18] and its 1:1.55-against exchange-rate pricing)
 ---
 
 # finance-rl — current status
@@ -25,6 +25,20 @@ RL-trained checkpoints. Full contract, constraints, open questions:
 
 ## Status (2026-12-31)
 
+- **Afternoon sync (2026-12-31): (no milestones)** — the private loop is
+  quiet since 00:42 EST (its last logged act is the cycle-8 context
+  compile; STATE/EXPERIMENTS unchanged since 00:28). **Neither
+  critical-arm leg has launched**: #E095 GCPO (exp095 + exp096) and #E094
+  OPD-3T (exp097) remain at their pre-flight state (k=8 confirmed, T7
+  teacher set ruled) under the unchanged lane plan; champion / gap /
+  register / devlogs all unchanged (49.06 / +9.94 / 93 entries / 5,831
+  lines); no new loop questions. One fold from the context compile: the
+  family oracle grew to **61.56** (stage 11 added +0.50 despite losing
+  the aggregate — 8 unique wins including two first-evers,
+  expense_split_allocation and payment_fraud_detection at 1/18), brushing
+  the ~61-62 double-clear line; the stage-11 exchange rate is priced
+  **1:1.55 AGAINST** (gains +2.72 vs losses −4.22 task-eq; stage 10 ran
+  2.7:1 FOR), total reads −8.89*/rollout (30.25 → 21.36 pooled).
 - **Cycle 7 opened (2026-12-30 midnight sync) — the champion blends read:
   a statistical tie; the merge program pauses; the training program
   leads.** #E092's three probes (exp092 s880 0.7 ⊕ {M2, blend B, s832}

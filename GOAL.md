@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-31
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; guards final — R3 10.32 [−2.64*, bar ≥ 11.7] and R1 3.67 [−2.33*, bar ≥ 5.4] FAILED, the xero_quote canary tripped at 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; validated delivery mechanisms — the LLC knowledge carriers convert [vendor_1099 2→4/9, at its bar], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time [stages 7, 9a, 11] — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO is now THE critical arm [matched pair exp095 champion-complement projection k=8 + exp096 plain staged-base sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel [the dose-breadth frontier its central question]. No new best — exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs unchanged at 5,831 lines; STATE.md updated ~05:40 UTC; no new loop-question entries)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; guards final — R3 10.32 [−2.64*, bar ≥ 11.7] and R1 3.67 [−2.33*, bar ≥ 5.4] FAILED, the xero_quote canary tripped at 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; validated delivery mechanisms — the LLC knowledge carriers convert [vendor_1099 2→4/9, at its bar], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time [stages 7, 9a, 11] — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO is now THE critical arm [matched pair exp095 champion-complement projection k=8 + exp096 plain staged-base sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel [the dose-breadth frontier its central question]. No new best — exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs unchanged at 5,831 lines; STATE.md updated ~05:40 UTC; no new loop-question entries; afternoon sync ~16:00: (no milestones) — no private-repo movement since the morning sync [last commit 00:42 EST = the cycle-8 context compile; STATE/EXPERIMENTS unchanged since 00:28, devlogs 5,831 lines, GOAL.md unchanged since 2026-12-21]; #E095 [exp095+exp096] and #E094 [exp097] remain pre-launch — no BUILD/LAUNCH entries, no build artifacts; exp092 s880 49.06 holds, gap +9.94, register stays 93, no new loop questions; folded from the cycle-8 context compile [committed 00:42 EST, after STATE.md's 00:28 update — outside the morning sync's reading list]: the family oracle grew to 61.56 [stage 11 +0.50 despite the aggregate loss, two first-ever unique wins at 1/18], the stage-11 exchange rate priced 1:1.55 AGAINST [stage 10 ran 2.7:1 FOR], pooled-18 bar refinements — vendor_1099 4→8/18 at its bar, qb_bill 1→6/18, vendor_payment 2→5/18)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -1017,3 +1017,28 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   47.39 > B 46.83; oracle 60.1-60.9); no new #E registrations (register
   stays 93); devlogs unchanged (5,831 lines); no new loop-question
   entries.
+- **2026-12-31 (afternoon): (no milestones)** — the private loop is quiet
+  since its last commit at 00:42 EST (the cycle-8 context compile;
+  STATE.md and EXPERIMENTS.log unchanged since 00:28, devlogs.md
+  unchanged at 5,831 lines, GOAL.md unchanged since 2026-12-21).
+  **Neither critical-arm leg has launched**: no BUILD or LAUNCH entries
+  and no build artifacts exist for #E095 (the GCPO matched pair
+  exp095+exp096) or #E094 (OPD-3T exp097) — the pre-flight state stands
+  (energy16 k=8 confirmed; the T7 teacher set ruled), with the registered
+  lane plan launching both behind exp094's read. No new best — **exp092
+  s880 49.06 holds; gap +9.94 unchanged**; no new #E registrations
+  (register stays 93); no new loop-question entries. One connective fold
+  from the cycle-8 context compile (committed 00:42 EST, after STATE.md's
+  00:28 update — outside the morning sync's reading list): **the family
+  oracle grew to 61.56** (14-arm 60.94 → +exp091 61.06 → +s928 61.56) —
+  stage 11 raised the oracle +0.50 even while losing the aggregate, its 8
+  unique wins including two first-evers (expense_split_allocation and
+  payment_fraud_detection at 1/18 — never passed by any prior arm) — so
+  the oracle now brushes the ~61-62 double-clear line (the armed
+  bar-question clause waits on OPD-3T's first read). The stage-11
+  exchange rate priced: gains +2.72 : losses −4.22 task-eq ≈ **1:1.55
+  AGAINST** (stage 10 ran 2.7:1 FOR), with total reads −8.89*/rollout
+  (30.25 → 21.36 pooled) and turns −1.25*. Pooled-18 refinements of the
+  per-task bars: vendor_1099 4→8/18 (AT its ≥8/18 bar; llc11 mastered at
+  step 887), qb_bill_payment_batch 1→6/18 (g_xero_batch mastered at step
+  892), vendor_payment 2→5/18 (≥ its ≥4/18 bar).

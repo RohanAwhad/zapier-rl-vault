@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-31
-synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on all three reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — vendor_1099 2→4/9 [the LLC knowledge carriers], qb_bill 1→4/9 [the growth dose's first conversion], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a third time — the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO the critical arm [exp095 + exp096, same stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg; the cycle-8 analysis chain starts in parallel. No new best [exp092 s880 49.06 holds, gap +9.94] and no new #E entries — count stays 93; devlogs unchanged at 5,831 lines)
+synced_from: private autoresearch/EXPERIMENTS.log (append-only register), 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on all three reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — vendor_1099 2→4/9 [the LLC knowledge carriers], qb_bill 1→4/9 [the growth dose's first conversion], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a third time — the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO the critical arm [exp095 + exp096, same stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg; the cycle-8 analysis chain starts in parallel. No new best [exp092 s880 49.06 holds, gap +9.94] and no new #E entries — count stays 93; devlogs unchanged at 5,831 lines; afternoon sync ~16:00: (no milestones) — no movement since the morning sync [last private commit 00:42 EST = the cycle-8 context compile]; #E095/#E094 remain pre-launch; count stays 93; folded the context compile's pooled-18 refinements [vendor_1099 4→8/18 at its bar; qb_bill 1→6/18; vendor_payment 2→5/18] and the oracle growth to 61.56)
 ---
 
 # finance-rl — experiment register
@@ -1015,3 +1015,19 @@ E required content, F required record. Eval protocol and decision rules:
   best — exp092 s880 49.06 (CHAMPION) holds; gap +9.94 (standings:
   49.06 > M2 47.67 > stage-11 47.39 > B 46.83). No new #E entries —
   register stays 93. devlogs.md unchanged (5,831 lines).
+- **2026-12-31 (afternoon) — status note: (no milestones).** The private
+  loop is quiet since its last commit at 00:42 EST (the cycle-8 context
+  compile; STATE.md/EXPERIMENTS.log unchanged since 00:28; devlogs.md
+  unchanged at 5,831 lines). No BUILD/LAUNCH entries and no build
+  artifacts for #E095 (exp095+exp096) or #E094 (exp097) — both remain at
+  their pre-flight state (energy16 k=8 confirmed; T7 teacher set ruled),
+  launching behind exp094's read per the lane plan. No new best — exp092
+  s880 49.06 (CHAMPION) holds; gap +9.94. No new #E entries — register
+  stays 93. Fold from the cycle-8 context compile (pooled 18-rollout
+  refinements of #E093's per-task bars): vendor_1099 4→8/18 (AT its
+  ≥8/18 bar; llc11 mastered at step 887), qb_bill_payment_batch 1→6/18
+  (g_xero_batch mastered at step 892), vendor_payment 2→5/18 (≥ its
+  ≥4/18 bar), total reads −8.89*/rollout (30.25 → 21.36 pooled); the
+  family oracle grew to 61.56 (stage 11 +0.50 despite the aggregate loss
+  — two first-ever unique wins at 1/18), brushing the ~61-62 double-clear
+  line.
