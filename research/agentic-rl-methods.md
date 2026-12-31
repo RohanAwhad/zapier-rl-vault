@@ -189,6 +189,21 @@ estimator-side judgments (Multi-Turn FlowBalance/FlowRL, Coverage Is Not
 Credit, BeyondHit, PAGE) are recorded in the gaps below. No new entry clears
 the bar here and the note holds at 99.
 
+A midday pass (2026-12-31) delivered the de-zeroing cluster the 08:30
+curriculum pass routed here from its search-hygiene block — all six leads
+fetched and verified: RL-ZVP (arXiv:2509.21880) and the steering-vector
+advantage repair (arXiv:2610.40998) register as full entries below, and
+MDP-GRPO (arXiv:2606.06058), Prompt Replay (arXiv:2603.21177), EP-GRPO
+(arXiv:2605.04960), and CAST (arXiv:2606.00172) register as compacts. Six
+honest arXiv-API searches after the web-search backend rate-limited again
+(fresh GRPO postings, credit assignment × tool agents, zero-variance ×
+GRPO, reward hacking × verifiable rewards, plus the step-credit × data-mix
+and averaging-axis re-runs) added five further compacts: Selective Rollout
+(arXiv:2605.05802), ARCUS (arXiv:2609.38018), query recycling
+(arXiv:2606.10709), HiDiffTIR (arXiv:2608.21863), and Dr.Credit
+(arXiv:2609.34296). The two re-runs are dated nulls again; the sweep
+judgments and the dated gap updates are in the gaps below.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -2105,6 +2120,76 @@ acronym alone.
   is counted separately from the rollout savings, abstract-level verification,
   four authors, 21 pages.
 
+### RL-ZVP — No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping ([arXiv:2509.21880](https://arxiv.org/abs/2509.21880), 2025; ICLR 2026) (new, midday 2026-12-31; routed lead from the curriculum pass's search-hygiene block)
+
+- **Takeaway:** GRPO-style RLVR "rel[ies] only on problems where the model
+  responses to the same input differ in correctness, while ignoring those
+  where all responses receive the same reward." RL-ZVP argues such prompts
+  "are not useless but can, in fact, provide meaningful feedback for policy
+  optimization": it "directly rewards correctness and penalizes errors even
+  without contrasting responses, modulating feedback with token-level
+  characteristics to preserve informative, nuanced signals." Across six math
+  reasoning benchmarks it achieves "improvements of up to 8.61 points in
+  accuracy and 7.77 points in pass rate over GRPO, while consistently
+  outperforming other baselines that filter out zero-variance prompts."
+- **Applies to us?** Applies — the zero-variance cluster's
+  direct-signed-rewarding operation, an eighth beside filter (DAPO),
+  pre-generation selection (TSC), posterior banding (RIDGE), quality-spectrum
+  splitting (Prism-GRPO), replayed own groups (POPO), branch-labeled credit
+  (FinBACE), and rollout-side self-guidance (TRACE): it converts degenerate
+  groups into gradient by replacing group centering with outcome-keyed signs,
+  entropy-modulated per token. Two load-bearing reads. (a) It is a published
+  filter-vs-direct-reward comparison on one trainer — the config diff our own
+  stack has never run (our filter drops the 0.21–0.34 degenerate share after
+  paying for its rollouts; RL-ZVP instead pays those groups a signed
+  advantage), so it joins the decisive same-trainer config diff as the
+  estimator-side arm. (b) The keying caution stands: its rewards are binary
+  correctness — "directly rewards correctness" is task-outcome-keyed — and
+  under our pc composite the direct form must key on binary pass, never pc
+  spread, or it is the phantom-advantage channel (arXiv:2609.13866) with the
+  entropy modulation reshaping it. Reads against Gradient Starvation
+  (arXiv:2605.07689: the Sign advantage is binary-semantics-only and buys
+  search compression, not capacity) and "What Verified RL Cannot See"
+  (arXiv:2612.11691: the degenerate-group gradient this manufactures is
+  exactly what the ~1/p visit law prices). Caveats: single-turn math, models
+  and parameterization unstated in the abstract, ICLR 2026 camera-ready.
+
+### Steering Vectors as a Training Signal in LLM Post-Training ([arXiv:2610.40998](https://arxiv.org/abs/2610.40998), 2026; NeurIPS 2026) (new, midday 2026-12-31; routed lead — the steering-vector advantage repair)
+
+- **Takeaway:** Steering vectors are "residual-stream directions that shift
+  the behavior of LLMs when added to hidden states at inference time"; this
+  paper asks "whether the same directions can also guide parameter updates
+  during post-training," including an "advantage-repair mechanism on wrong
+  rollouts in GRPO": "applying a correctness-contrast direction as advantage
+  repair on wrong rollouts, including otherwise zero-gradient all-wrong
+  groups, recovers a learning signal that transfers to held-out math
+  benchmarks and acts as a composable auxiliary signal that adds to existing
+  zero-variance remedies such as entropy-aware advantage shaping." Three
+  failure boundaries: "code generation can break the direction,
+  cross-family layer transfer can break the placement, and inference-time
+  application on an SV-trained checkpoint can break the intervention
+  regime."
+- **Applies to us?** Applies — the de-zeroing menu's representation-level
+  member, and the only published all-wrong-group repair that operates on
+  advantages computed from the policy's own internal states rather than on
+  reward, selection, or rollouts: applied on wrong rollouts only (the
+  #E077 failing-only condition), explicitly composable with
+  entropy-aware-shaping remedies (the RL-ZVP/EP-GRPO family), and — as an
+  advantage-space signal — it puts no teacher tokens into the loss. The
+  failure boundaries are load-bearing for any transplant: the direction is
+  domain-fragile ("code generation can break the direction" — our tool-call
+  JSON surface is a different domain than the math it was built on),
+  placement is layer- and family-specific, and an SV-trained checkpoint
+  cannot be steered at inference the same way, so the trained artifact and
+  the steered artifact diverge — a caveat our single-artifact eval cannot
+  absorb. Pre-registrations for any local A/B: the binary-pass-keyed filter
+  stays untouched, and the uniform-spreading control (arXiv:2609.02417)
+  stays the bar at matched concentration. How the correctness-contrast
+  direction is extracted (probe fitting, mean-difference over own rollouts,
+  layer choice) joins the full-text queue before any build. Caveats: the RL
+  arm is math-domain (the supervised halves are SFT/distillation,
+  off-constraint but separable), NeurIPS 2026, abstract-level verification.
+
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
 - **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
@@ -2615,6 +2700,144 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   evaluations, 30B-A3B backbone, 13 authors. The routing closes: nothing here
   displaces registered machinery.
 
+### Also ingested this pass (2026-12-31 midday, compact — the routed de-zeroing cluster + fresh-sweep finds)
+
+- **MDP-GRPO — Stabilized Group Relative Policy Optimization for
+  Multi-Constraint Instruction Following**
+  (arXiv:[2606.06058](https://arxiv.org/abs/2606.06058), 2026; ACL 2026
+  Main; routed lead) — Formalizes "three pathologies of z-score group
+  normalization" under "discrete, low-dispersion rewards, where within-group
+  reward distributions are frequently homogeneous": low-variance
+  amplification, mean-centering blindness, and zero-variance collapse — the
+  nearest published formal statement of a many-check composite's
+  group-statistics regime, and confirmatory to the config we already run
+  (un-normalized Dr. GRPO advantages remove the amplification pathology; the
+  zero-advantage filter drops the collapse; CIPS registers the centering
+  half). Repairs are composites of registered families — multi-temperature
+  sampling to increase reward dispersion (the ERPO/arXiv:2511.04800
+  variance-manufacture form), dual-anchor advantages restoring gradients in
+  homogeneous groups (the Sign/RL-ZVP family), prospect-theoretic violation
+  shaping, asymmetric KL — with up to 5.0% strict constraint satisfaction
+  over GRPO on Llama-3.2-3B at FollowBench/IFEval and "stable convergence
+  with small group sizes while preserving general capabilities on MMLU and
+  ARC." Registered for the formalization under multi-constraint discrete
+  rewards, not the repairs.
+- **Prompt Replay — speeding up GRPO with on-policy reuse of high-signal
+  prompts** (arXiv:[2603.21177](https://arxiv.org/abs/2603.21177), 2026;
+  routed lead) — Selection-side buffer reuse that "reuses prompts only (not
+  trajectories), to preserve on-policy optimization," inserting
+  medium-difficulty prompts into a buffer and "prioritiz[ing] prompts closer
+  to a pass rate of 0.5 ... to maximize the advantage, thus learning
+  signal," with cooldown steps and max-reuse caps. Reduces zero-variance
+  prompts and shows faster initial accuracy gains, "yet, it plateaus and
+  converges with the baseline, as too aggressive configuration was used" —
+  the honest negative that prices the aggressiveness dial. Also observes
+  that "Qwen2.5-Math can exhibit spurious-reward effects that invalidates
+  ablations," independent corroboration of the random/constant-reward
+  control discipline (arXiv:2506.10947 / 2512.16912, reward-design.md).
+  Confirmatory to the selection-side menu (TSC/RIDGE/GoodRUA/BRACE); the
+  pass-rate-0.5 key is the published form of the ~50%-pass informative band
+  the re-banding already targets.
+- **Query recycling — recycling zero-variance queries during training**
+  (arXiv:[2606.10709](https://arxiv.org/abs/2606.10709), 2026; fresh
+  zero-variance sweep find) — The pool-return form of the same idea:
+  zero-variance queries go back to a mutable pool "so that the effective
+  training distribution co-evolves with the policy," with recycled queries
+  supplying "roughly three quarters of the effective batch by the end of
+  training" (1.7B agentic search, seven multi-hop QA benchmarks). The
+  co-evolution datapoint matters for #E090-style scheduled retests:
+  degenerate-group status is dynamic — queries flip between zero-variance
+  and signal-bearing states as the policy moves — so static banding
+  under-uses recoverable prompts.
+- **EP-GRPO — Entropy-Progress Aligned GRPO with Implicit Process
+  Guidance** (arXiv:[2605.04960](https://arxiv.org/abs/2605.04960), 2026;
+  routed lead) — Entropy-gated modulation of high-entropy "decision pivots"
+  plus "implicit process signals from policy divergence anchored to outcome
+  advantages" (SC-GRPO's self-conditioned-KL kin, no external reward models)
+  plus "cumulative entropy mapping that enables progress-aligned advantage
+  normalization, naturally maintaining gradient flow under zero reward
+  variance." The zero-variance half keys gradient-bearing normalization on
+  policy-side entropy rather than task-outcome semantics — the exact keying
+  the filter-metric rule (arXiv:2609.13866) warns against under composite
+  rewards — so it registers as the entropy-keyed pole with that caution
+  attached, not as a config candidate. Math-only preprint, no venue.
+- **CAST — Non-Privileged Clipped Asymmetric Self-Teaching with Advantage
+  Flipping for GRPO** (arXiv:[2606.00172](https://arxiv.org/abs/2606.00172),
+  2026; routed lead) — The OPSD family's answer-free boundary claim: "does
+  not require reference-solution-conditioned teacher scoring," keeps "the
+  verifier-grounded GRPO objective" while a stop-gradient self-teacher
+  shapes token-level advantages by trajectory correctness, with
+  "bidirectional local advantage sign reversal" (bounded: teacher-negative
+  tokens in correct trajectories can go negative, teacher-positive tokens in
+  incorrect ones can go positive); zero-variance groups get "bounded
+  sign-constrained base advantages" — the RL-ZVP/Sign operation again. Its
+  measured diagnostics ("OPSD signals behave differently on correct and
+  incorrect rollouts, with teacher-positive and teacher-negative gap signals
+  exhibiting different noise profiles") is the load-bearing fragment; the
+  self-teacher core is the standing constraint-ruling family
+  (CrEST/RICA/iStar), so as published it is not buildable here. Math-only,
+  10 pages, no venue.
+- **Selective Rollout — Mid-Trajectory Termination for Multi-Sample Agent
+  RL** (arXiv:[2605.05802](https://arxiv.org/abs/2605.05802), 2026; fresh
+  zero-variance sweep find) — The zero-variance cluster's mid-rollout
+  operation: "when the parallel rollouts have already converged on the same
+  action prefix, the group is on track to produce a single reward, and we
+  can stop early" — a one-parameter gate on the mean pairwise prefix edit
+  distance between partial action sequences. On ALFWorld GRPO (Qwen2.5-7B,
+  four seeds): 10.7% faster wall-clock (bootstrap CI excludes 0), +2.5 pp
+  held-out success, "with the held-out gain tracing to a measurable
+  reduction in zero-advantage gradient-batch dilution." Directly on-lens
+  for our rollout economics: a 25-turn episode is the expensive unit and
+  the 0.21–0.34 degenerate share is currently paid in full before the
+  filter drops it; the prefix-convergence gate is computable from our
+  sibling groups with no new machinery and pairs with T²PO's
+  resample-wasted-turns rule as its cheaper stop-side sibling. Caveats: two
+  authors, ALFWorld-only, 7B, no partial-credit arm.
+- **ARCUS — Prompts Live on an Arc: Gaussian Curricula in Fisher–Rao
+  Coordinates for Rollout-Efficient GRPO**
+  (arXiv:[2609.38018](https://arxiv.org/abs/2609.38018), 2026; fresh
+  zero-variance sweep find) — The selection-side menu's geometric member:
+  GRPO "comes with a natural coordinate for pass rates: the arc length
+  ψ=arcsin√p on the Bernoulli Fisher–Rao manifold," where "the probability
+  of a zero-variance group is bounded by two Gaussian boundary layers of
+  width 1/√(2G)" — a closed-form degenerate-group probability at group size
+  G that prices our G=16 setting against the group-std identity's sampling
+  corollary — and the pass@k and pass^k objective gradients are "Gaussians
+  whose center and width follow from k in closed form," so "choosing its
+  center amounts to choosing the objective" (the budget-objective dial BDRL
+  registers, in sampler form). Kalman-filtered per-prompt tracking plus an
+  objective-matched kernel; +2.8–2.9 over GRPO and 48–57% fewer rollouts
+  than dynamic sampling across six math benchmarks, three backbones. Joins
+  TSC/RIDGE/GoodRUA/DiPO/BRACE as a selection key; the boundary-layer bound
+  is the theory datapoint the cluster lacked.
+- **HiDiffTIR — Hierarchical Difficulty-Aware Policy Optimization for
+  Multi-Turn Tool-Integrated Reasoning**
+  (arXiv:[2608.21863](https://arxiv.org/abs/2608.21863), 2026; EMNLP 2026
+  Findings; fresh credit-assignment sweep find) — Turn-level menu member:
+  "difficulty-aware credit assignment at both trajectory and turn levels"
+  that distinguishes "trivial and challenging tool-use patterns" GRPO
+  treats equally, "without additional supervision, relying solely on
+  group-level statistics derived from standard RL rollouts." On-lens as the
+  supervision-free, group-statistics-keyed member (no judge, no
+  annotations, config-level); must clear the uniform-spreading control
+  (arXiv:2609.02417) at matched concentration, and PlanPO is its
+  efficiency-keyed sibling (both re-weight among same-outcome trajectories).
+  Three tool-using benchmarks; the difficulty estimator details join the
+  full-text queue.
+- **Dr.Credit — Rubric-Grounded Process Credit Assignment for Deep Research
+  Agents** (arXiv:[2609.34296](https://arxiv.org/abs/2609.34296), 2026;
+  fresh credit-assignment sweep find) — The first-hit-marking cluster's
+  rubric-history member: tool information is "assessed for the additional
+  support it provides toward satisfying each rubric relative to that
+  rubric's history of accepted support," so credit "distinguishes new
+  support from evidence already present in the trajectory while recognizing
+  partial support" — the single-use monotonic frontier (SCPO/STAMP/EG-GRPO)
+  generalized to graded partial support, combined with GRPO outcome
+  advantages at an 8B backbone. The nearest published shape to the
+  assertion-suite marking question (per-rubric accepted-support histories ≈
+  per-assertion state-diff tracking); deep-research domain, abstract-level
+  verification.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -2885,11 +3108,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    so the dated null stands and the composition residual keeps riding the
    cycle-7 arms. The pass's one new entry, BRACE, is selection-side and does
    not touch it.)*
-   *(2026-12-31: the step-credit × data-mix re-search ran again via the
-   arXiv API — the exact phrase pair returns zero and the broader
-   process-reward × data-mixture variant returns only the previously judged
-   off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
-   composition residual keeps riding the cycle-7/8 arms.)*
+    *(2026-12-31: the step-credit × data-mix re-search ran again via the
+    arXiv API — the exact phrase pair returns zero and the broader
+    process-reward × data-mixture variant returns only the previously judged
+    off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
+    composition residual keeps riding the cycle-7/8 arms.)*
+    *(Midday 2026-12-31: the re-search ran again via the arXiv API — the
+    "process reward" × "data mixture" pair still returns only the previously
+    judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
+    and the composition residual keeps riding the cycle-7/8 arms.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -2934,10 +3161,19 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   distillation paper (arXiv:2610.14001, where the phrase means
   final-checkpoint accuracy, not weight averaging) and an OCR tech report
   using averaging and task arithmetic as an engineering step
-  (arXiv:2601.14251), while "checkpoint merging" paired with
-  GRPO/RLVR/verifiable-reward returns zero — so same-run checkpoint
-  averaging under verifiable rewards stays untested in print (dated null
-  again).)*
+   (arXiv:2601.14251), while "checkpoint merging" paired with
+   GRPO/RLVR/verifiable-reward returns zero — so same-run checkpoint
+   averaging under verifiable rewards stays untested in print (dated null
+   again).)*
+   *(Midday 2026-12-31: re-ran "checkpoint averaging" against cs.LG — the
+   returns are pretraining-domain (Terminal Shrinkage Averaging,
+   arXiv:2609.25482, whose schedule-estimator interaction — the returned
+   model and the learning-rate schedule should be chosen together — is the
+   one adjacent off-domain fragment; Early Weight Averaging,
+   arXiv:2306.03241), the already-judged OPSD-family PreSO
+   (arXiv:2610.14001), and off-lens robotics/recursive-SFT entries, so
+   same-run checkpoint averaging under verifiable rewards stays untested in
+   print (dated null again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -3263,3 +3499,29 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    already-registered entries (ReAscent, GoodRUA, MemDist, SwitchPoint,
    RespExBench) or dLLM/speech/vision-domain applications of registered
    mechanics.)*
+   *(Midday 2026-12-31 additions: the routed de-zeroing cluster is delivered
+   — RL-ZVP and the steering-vector advantage repair (entries above) plus
+   MDP-GRPO, Prompt Replay, EP-GRPO, and CAST (compacts above); the fresh
+   sweeps' remaining returns judged and left unregistered with reasons —
+   Learning From Its Own Critique (arXiv:2612.45732: failure-routed
+   critique-based self-distillation vs GRPO across four Qwen3 scales,
+   single-seed, emotional-support dialog — OPSD territory, routes to the
+   distillation pass), VERPO (arXiv:2609.06100: evidence-conditioned guidance
+   decomposed into an evidence-free reference term plus signed
+   evidence-induced corrections, accepted by a stopped controller keyed on
+   local GRPO-update alignment and Fisher movement cost — the OPSD
+   standing-ruling family, with the acceptance/locality wrapper as the one
+   transferable fragment), ContextPilot (arXiv:2608.28476: proactive
+   context-management toolset with branch-sampled action-level advantages —
+   the toolset changes the eval surface (off our fixed harness), and the
+   branch-advantage mechanics are held in kind by CRR/ReflectPO/PaRe), ReNCE
+   (arXiv:2601.22432: noise-contrastive replacement of advantage estimation
+   — replaces the GRPO update rather than repairing it; math-only),
+   CompassMax-V3 (arXiv:2512.07710: hundred-billion-scale MoE RL framework
+   whose multi-stage zero-variance elimination and entropy-adaptive
+   importance sampling are held in kind by the registered filter/selection
+   menu — frontier-recipes territory, routes to glm-qwen-recipes.md), and
+   EmoGavel (arXiv:2610.13353, resurfaced by the zero-variance sweep —
+   stays passed over per the curriculum pass's off-lens ruling). The
+   step-credit × data-mix and averaging-axis re-runs are dated nulls again
+   (above).)*
