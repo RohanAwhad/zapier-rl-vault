@@ -156,7 +156,9 @@ and the terminal-agent data/verification failure-mode study), and the
 2026-12-31 pass (two compacts: the LOOM verifiable-task data-system design
 and the E-Bench authoring half), and the 2026-12-31 morning pass (one
 compact: the DataPraxis verified-workspace-evolution analytics task
-synthesis; the daVinci-Searcher candidate passed over as SFT-only).
+synthesis; the daVinci-Searcher candidate passed over as SFT-only), and the
+2026-12-31 evening pass (one compact: the PROPEL solver-amortized
+learnable-frontier task generator).
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -338,7 +340,7 @@ carries ~100 further papers as compact entries (seed + 2026-12-24 evening pass +
 morning, and evening passes + the 2026-12-27 overnight, morning, and evening
 passes + the 2026-12-28 pass + the 2026-12-28 morning and evening passes + the 2026-12-29 pass + the 2026-12-29 morning pass + the 2026-12-30 overnight
 pass + the 2026-12-30 morning pass + the 2026-12-30 evening pass + the
-2026-12-31 pass + the 2026-12-31 morning pass),
+2026-12-31 pass + the 2026-12-31 morning pass + the 2026-12-31 evening pass),
 [prompt-optimization.md](prompt-optimization.md) carries 13 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26 + 1 afternoon 2026-12-29 pass + 1 afternoon 2026-12-30
@@ -1871,6 +1873,12 @@ sync), and 2026-12-28 (afternoon sync).
     content-surface binding diagnosis and no surface-coverage repair
     measurement in tool-agent RL; CroTab stays nearest. Depreciation 0/9
     stays decisive.
+    *Update (2026-12-31 evening synthetic-data pass):* re-searched
+    (surface-form × RL × agent sweep via the arXiv API) — dated null
+    again: the sweep returns the same two off-lens hits (multilingual
+    search agents, a retail user simulator); no content-surface binding
+    diagnosis and no surface-coverage repair measurement in tool-agent
+    RL; CroTab stays nearest. Depreciation 0/9 stays decisive.
 4. **Temporal and format decoding under RL** (serves Q2; flagged absent in four
    notes). Targeted pass on date arithmetic, temporal grounding, and
    format-generalization in small models: Time-R1 full text (dynamic rule rewards),
@@ -3456,6 +3464,14 @@ sync), and 2026-12-28 (afternoon sync).
     pass's one new compact (DataPraxis) scales accumulated findings
     within a workspace under SFT, not database profiles per spec at fixed
     spec count; #E076 stays decisive.
+    *Update (2026-12-31 evening synthetic-data pass):* still no direct
+    S-axis ablation — the environment-diversity and environment-synthesis
+    re-sweeps (arXiv API; web search rate-limited again) return only
+    registered or already-passed-over papers, and the pass's one new
+    compact (PROPEL, arXiv:2606.18284) trains task generators toward a
+    targeted solve rate via a solver-amortized activation probe —
+    frontier-supply steering, not a profiles-per-spec diversity split;
+    #E076 stays decisive.
  15. **Multi-teacher on-policy distillation from RL-trained parents** (gates the
     cycle-7 specialist program — the human's directive amendment #2 legalizes
     the form; routed to the
