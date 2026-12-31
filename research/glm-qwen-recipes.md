@@ -1487,6 +1487,83 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   territory; the digital-universe and Docker-image environment half is
   synthetic-data territory.
 
+### Apriel Agent Preview: Efficient Post-Training for Enterprise Agents (arXiv:2612.25636, 2026; Apriel team; routed lead)
+
+- **Takeaway:** "an open-weight enterprise agent post-trained from
+  google/gemma-4-26B-A4B-it" on "a modest compute budget (approximately
+  12,500 GPU-hours)" — AutoSynthData generates "verifiable problems targeting
+  specific capability gaps, prioritizing tasks with controlled difficulty to
+  maximize the learnable signals"; "we stage training so that harder and more
+  specialized tasks build on a shared foundation"; and "Distillation and
+  merging then combine specialist improvements into one model." Specialized RL
+  teachers train with token-level GRPO "without reward standard-deviation
+  normalization," asymmetric clipping [0.8, 1.28], dual-clip PPO (c=10), and
+  "IcePop importance-sampling correction for differences between the training
+  and inference policies" ([0.5, 5.0]; KL = 0, G=8, lr 1e-6); their successful
+  trajectories then enter joint SFT as offline demonstrations. On
+  AutomationBench — "strict pass rate on its public task set," means over
+  three runs — the final model reads 38.83 ±1.20 from the base's 13.50 ±0.47,
+  tying Beam 1.0 (501B-A23B, 38.83) and behind Qwen4-35B-A3B (52.72) and
+  DeepSeek-V4.1-Flash-1017 (55.78) on the same table, where Nemotron 3.5
+  Super VL reads 8.78.
+- **Full text (read this pass):** Three ablations carry the lens weight.
+  (a) Harder-data timing on AutomationBench (Table 3): "we reserved those
+  examples for incremental SFT instead of including them in both stages,
+  AutomationBench rose from 21.83% to 34.00%" (15.50 for joint-only;
+  EnterpriseOps Gym v1.1 shows the same ordering, 55.53 → 58.85) — a
+  staged-introduction datapoint on our benchmark family. (b) The merge
+  (Table 6): joint SFT 24.00 → general incremental 37.00 → single-app
+  specialist 28.50 / cross-app specialist 34.00 → task-arithmetic merge 39.50
+  AutomationBench / 43.10 τ³-Banking, beating both specialists and the
+  generalist on all three; a model-guided second merge then "constructed the
+  final checkpoint with 32 generalist experts and 96 workflow-specialist
+  experts per layer," repairing a turn-limit regression (incident resolution
+  1.33 → 35.44 at near-held workflow success 35.71 vs 36.16). (c) The
+  RL-distillation price (Table 4, internal support benchmark): out-of-the-box
+  Gemma 58.44 → SFT only 74.7 → SFT + RL teacher 80.9 → SFT with
+  RL-distilled data 78.7 — offline demonstrations capture most but not all of
+  the RL teacher's gain. Compute: RL teachers 1,887 + 693 GPU-hours, joint +
+  incremental SFT 9,942, ~12,500 total, excluding data generation. Task
+  machinery: a 15-application stateful cross-app environment hardened by an
+  agent that "selects two to six techniques from a catalog of over 30"
+  shortcuts under the rule that "every decisive fact must stay readable
+  through ordinary reads before the first write that depends on it"; a
+  ten-axis single-app policy taxonomy (AUTH / SELECT / GATE / FOLLOWUP /
+  DEFAULT / DERIVE / PRESERVE / FORMAT / GROUND / RESOLVE); five spreadsheet
+  task families (formula recovery, composition, diagnosis, data-only, chained
+  reasoning) with perturbation-validated gold answers; and action-level
+  decontamination (state-change replay cards + TF-IDF + LLM judge).
+- **Applies to us?** Medium-high (lineage record + benchmark-family datapoint
+  + optimizer knobs; recipe constraint-banned). The AutomationBench-scoring
+  register gains its smallest-total-parameter entry (26B-A4B — 4B active, our
+  active class) and its first Gemma-lineage one: a complete SFT + RL-teacher +
+  merge recipe that both trains on AutomationBench-shaped synthetic tasks and
+  reports AutomationBench, pricing the demonstration pole at 13.50 → 38.83
+  under a strict-pass public-set protocol. The RL-teacher config is a new
+  convergent datapoint for the optimizer-knob thread — GRPO + IcePop
+  correction [0.5, 5.0] + asymmetric clip [0.8, 1.28] + dual clip + KL = 0 +
+  no-std-norm mean-centered advantages, with validity filtering,
+  context-overflow masking, judge-failure dropping, and a log-ratio error
+  filter — every knob published at 4B-active multi-turn enterprise agents.
+  The harder-data timing ablation is a direct stage-phasing input (broad
+  foundation first, harder data in the later phase), and the merge results
+  join the averaging axis (task arithmetic at α=1; MoE expert-slice
+  composition) as the full-parameter form our LoRA blends approximate. The
+  honest-limitation line — "The model can struggle to follow some explicit
+  constraints consistently throughout a trajectory" — names our
+  restraint-vs-completion axis at the same failure site. Caveats: SFT +
+  distillation + merging is constraint-banned as a recipe (the fully-RL
+  family is unchanged at six); Gemma base (lineage otherwise untracked here),
+  multimodal MoE, full-parameter; strict-pass protocol not comparable to our
+  712-assertion partial credit; single-team self-reported numbers under a
+  task-specific runner, partly on their own EnterpriseOps-Gym v1.1 (Nemotron
+  3.5 Super VL's 8.78 on the same table shows the protocol sensitivity); the
+  AutoSynthData generation half is held in kind by the registered
+  failure-driven and banding clusters (2026-12-30 evening SDG pass-over).
+  Routing: the stage-timing ablation is curriculum-note territory; the merge
+  axis is distillation / lora-peft territory; the action-level decontamination
+  screen is benchmarks-note territory.
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1769,6 +1846,28 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   with specialist distillation, so the fully-RL 4B family and the LoRA
   replication curve are unchanged.
 
+- **(2026-12-30 evening pass) The AutomationBench-scoring register gains its
+  smallest entry, and the optimizer-knob thread a fifth convergent config.**
+  Apriel Agent Preview (arXiv:2612.25636, routed; full entry above)
+  post-trains Gemma-4-26B-A4B-it into an enterprise agent at ~12,500
+  GPU-hours: AutoSynthData task authoring → joint SFT with RL-teacher
+  demonstrations and base-model replay → incremental specialists →
+  task-arithmetic and model-guided merging. It reads 38.83 strict pass on
+  AutomationBench's public task set (base 13.50) at 4B active — the
+  register's first Gemma-lineage and smallest-total entry — and its RL
+  teachers run token-level GRPO + IcePop correction [0.5, 5.0] + asymmetric
+  clip [0.8, 1.28] + KL = 0 + no-std-norm advantages: the same knob family
+  GLM-5, FORGE, and the Ling/Ring line converge on, now with published
+  values in multi-turn enterprise agents at our active-parameter class.
+  Three transferable ablations: harder workflow data reserved for the
+  incremental phase beats early mixing on AutomationBench (34.00 vs 21.83);
+  the specialist merge beats both parents (39.50 vs 28.50 / 34.00) and a
+  routing-based expert-slice merge repairs a turn-limit regression (incident
+  resolution 1.33 → 35.44); RL-teacher distillation retains most but not all
+  of the RL gain (80.9 → 78.7 vs SFT-only 74.7). The recipe is SFT-family
+  end to end, so the fully-RL family is unchanged at six; the entry prices
+  the banned pole at our active scale.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1855,6 +1954,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; 1,093 hits, newest Dec-29
   third-party papers) — still all third-party uses of the models. Watch
   stays at minimal.
+  **Still absent as of 2026-12-30 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,093 hits, newest a Dec-29
+  GPU-power-modeling paper beside other third-party uses) — still all
+  third-party. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -1929,6 +2032,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   new first-party item is the retrieval-family Nemotron 3.5 Embed and
   Rerank TR (arXiv:2612.02850; embed/rerank models, off the agentic
   recipe lens). The watch re-dates.
+  **Re-checked (2026-12-30 evening pass; official labs page + arXiv API):**
+  still pending — "A technical report with full details on our data
+  curation and model training will be released soon. Stay tuned!" verbatim
+  again; the arXiv query ("Cascade-3" AND "Nemotron") still returns zero
+  entries. The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -2408,3 +2516,27 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   small-model recipes; the family stays at six and the DPPO-vs-GRPO
   local run and the LoRA replication point stay the family's missing
   local pieces.
+
+- **The 2026-12-30 evening pass: both re-checks null; the routed Apriel
+  Agent Preview lead registered.** Both standing re-checks null (Qwen3.5
+  text TR absent — the arXiv "Qwen3.5" sweep's 1,093 hits are all
+  third-party, newest Dec-29; Cascade-3's own TR still pending on the
+  official labs page, sentence verbatim, the arXiv query zero). The routed
+  lead (arXiv:2612.25636, passed over by the 2026-12-30 evening SDG pass
+  as frontier-recipes territory) is fetched, full-text-verified, and
+  registered as a full entry — a ServiceNow-stack SFT + RL-teacher + merge
+  recipe on Gemma-4-26B-A4B-it reading 38.83 strict pass on
+  AutomationBench's public task set, with a published GRPO + IcePop +
+  asymmetric-clip teacher config and an AutomationBench harder-data timing
+  ablation (34.00 vs 21.83 for early mixing); SFT-family, so the fully-RL
+  family is unchanged at six. Three honest sweeps (the no-SFT phrase query —
+  15 hits, newest the previously judged-out ZeroVLN and the cross-registered
+  OPAL; a cs.CL technical-report listing — newest on-lens items the
+  registered INTELLECT-4 v2 and the judged-out FactorLLM1.0, the rest
+  speech / ASR / GUI-trajectory / sovereign-LLM off-lens; a
+  Kimi/GLM/DeepSeek-V5 lineage sweep — third-party kernels, statistics
+  false-positives, and serving papers only; the web-search backend
+  rate-limited again, so the sweeps ran on the arXiv API and a web index)
+  surfaced nothing further registerable. No new fully-RL small-model
+  recipes; the family stays at six and the DPPO-vs-GRPO local run and the
+  LoRA replication point stay the family's missing local pieces.
