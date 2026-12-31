@@ -1669,7 +1669,22 @@ sync), and 2026-12-28 (afternoon sync).
       + llc11 at 20% combined) pulled the R3/R1 base — the za-threshold
       protected the shipped families but not R3's base. Cycle 8's
       design question is the dose-breadth frontier; the r9c replicate
-      and the two-run verdict are pending.
+      and the two-run verdict are pending. *Morning sync (2026-12-31):*
+      the verdict landed — **two-run 47.39 (r9c 46.89): #E093 REFUTED
+      on the aggregate; the champion stands**; the delivery mechanisms
+      are validated (carriers + growth dose convert; padded 0 on all
+      three reads), the data-mix gradient channel has a measured
+      ceiling, and the pre-registered routing promotes #E095 GCPO to
+      the critical arm (the champion-complement projection blocks the
+      dose's gradient from the champion's used subspace by
+      construction; MECHANISM-SUPPORTED = targets convert AND R3
+      holds) with #E094 OPD-3T as the no-gradient second leg — the
+      overnight finds land directly against this fork (Cog-DRIFT's
+      format-reformulation lever as the frontier's first published
+      convert-without-breadth-loss datapoint; RCEA's
+      verifier-outcome-conditioned entropy as the R3 instrument;
+      TAP's worst-rollout-first weighting as a constraint-legal
+      group-weighting knob).
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,

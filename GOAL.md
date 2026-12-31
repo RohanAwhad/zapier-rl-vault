@@ -1,6 +1,6 @@
 ---
 last_edited: 2026-12-31
-synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (midnight sync; #E093 FIRST READS — exp094 s928 r9f 47.89 / 0.802 / 106.0 vs the champion exp092 s880's r9f 49.56 / 0.810 / 99.3 → pass −1.67 on the primary read; mid-stage s904 read 45.78 [the D3 band-loss check: the aggregate fell 3.8 at mid]; the targeted carriers WORK — vendor_1099 2→4/9 [+2, AT its 8/18-equivalent bar: the LLC knowledge carriers], qb_bill 1→4/9 [+3: the growth dose's first conversion], credit_limit held 8/9, the padded probe 0 unpadded on BOTH reads [value-fidelity held through the stage], DATE decode held 92.9%; the breadth guards MISSED — R3 12.96→10.32 [−2.64*, bar ≥ 11.7], R1 6.00→3.67 [−2.33*, bar ≥ 5.4] — and the xero_quote dilution canary TRIPPED 5→2/9 [bar ≥ 5/18]; the dose-breadth reallocation measured for the third time [stages 7, 9a, 11]: every stage that doses NEW families trades breadth for conversions — stage 10's strongly-positive exchange came from carriers/re-band only, the 20% combined target11/llc11 share pulled the R3/R1 base; the +2/+3 gains are real and specific, the −2.6 R3 loss aggregate; verdict trajectory WEAK-at-best with a clean mechanism readout — the knowledge carriers + the growth dose are validated delivery mechanisms, and cycle 8's design question is the dose-breadth frontier; the r9c replicate was running at sync (~2h out): the two-run verdict vs the registered bars [SUPPORTED ≥ 54.06 or failed ≤ −15; REFUTED < 49.06] follows its landing; #E094 OPD-3T + #E095 the GCPO pair still launch behind exp094's read. No new best — champion exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs unchanged at 5,831 lines; STATE.md/GOAL.md unchanged since the morning; no new loop-question entries)
+synced_from: private autoresearch/GOAL.md + STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; guards final — R3 10.32 [−2.64*, bar ≥ 11.7] and R1 3.67 [−2.33*, bar ≥ 5.4] FAILED, the xero_quote canary tripped at 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; validated delivery mechanisms — the LLC knowledge carriers convert [vendor_1099 2→4/9, at its bar], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time [stages 7, 9a, 11] — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO is now THE critical arm [matched pair exp095 champion-complement projection k=8 + exp096 plain staged-base sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel [the dose-breadth frontier its central question]. No new best — exp092 s880 49.06 holds, gap +9.94; no new #E registrations — register stays 93; devlogs unchanged at 5,831 lines; STATE.md updated ~05:40 UTC; no new loop-question entries)
 ---
 
 # GOAL — beat GLM-5.3's 59.0% pass with a fully-RL Qwen3.5-4B
@@ -56,7 +56,8 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   bar-question clause armed: an oracle ≤ ~61 after stage 11 + OPD-3T's
   first read is a logged decision point): #E093 the stage-11 carrier
   iteration (exp094 from exp092 s880 → s928; bars two-run ≥ 54.06 =
-  champion+5 or failed ≤ −15) BUILDING, #E094 OPD-3T re-based (exp097,
+  champion+5 or failed ≤ −15) DECIDED — REFUTED on the aggregate (two-run
+  47.39; the champion stands), #E094 OPD-3T re-based (exp097,
   student = the champion) behind the completed T7 census, #E095 the GCPO
   matched pair (exp095 + exp096; the k=8 pre-flight confirmed); P11's
   minimum oracle path +1.22 alive; batch-9 COMPLETE (1,434 rows across
@@ -67,17 +68,31 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   mastered-instantly signature binding at the form level; the dropped
   draws redistribute and their bars become gate-dropped no-dose
   readouts), a_icbr/a_status riding the carrier source —
-   **exp094 LIVE since 15:39:43Z** (48 steps to s928; the first reads
-   landed overnight — s904 mid **45.78** [the D3 band-loss check: the
-   aggregate fell 3.8 at mid] and s928 r9f **47.89 / 0.802 / 106.0** [pass
-   −1.67 vs the champion's r9f 49.56]: the dosed carriers converted
-   [vendor_1099 2→4/9, at its 8/18-equivalent bar; qb_bill 1→4/9 — the
-   growth dose's first conversion] against the MISSED breadth guards
+   **exp094 ran to its verdict overnight** (launched 15:39:43Z, 48 steps
+   to s928; the reads — s904 mid **45.78** [the D3 band-loss check: the
+   aggregate fell 3.8 at mid], s928 r9f **47.89 / 0.802 / 106.0**, and the
+   r9c replicate **46.89 / 0.799 / 105.2** → **two-run 47.39 vs the
+   champion's 49.06: pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED
+   bar — #E093 REFUTED ON THE AGGREGATE; THE CHAMPION STANDS**. The dosed
+   carriers converted [vendor_1099 2→4/9, at its 8/18-equivalent bar;
+   qb_bill 1→4/9 — the growth dose's first conversion; credit_limit and
+   qb_void held under prot11] against the FAILED breadth guards
    [R3 10.32, −2.64*, vs ≥ 11.7; R1 3.67, −2.33*, vs ≥ 5.4] and the
-   tripped xero_quote canary [5→2/9], with the padded probe 0 on both
-   reads and DATE decode 92.9%; the r9c replicate + the two-run verdict
-   vs the ≥ 54.06 / ≤ −15 bars still pending at this sync — see the
-   2026-12-31 midnight entry).
+   tripped xero_quote canary [5→2/9], with the padded probe 0 on ALL
+   THREE reads and DATE decode 92.9%. The dose-breadth reallocation is
+   now measured for the third time [stages 7, 9a, 11]: the 20% combined
+   target/llc dose converts the named targets but pulls the R3/R1 base —
+   **the data-mix gradient channel has a measured ceiling**. Per the
+   pre-registered routing, both untested legs attack exactly this failure
+   mode, re-based to the champion: **#E095 GCPO is now THE critical arm**
+   (the matched pair exp095 [champion-complement projection k=8] + exp096
+   [plain staged-base sibling] running the SAME stage-11 mix — the
+   projection blocks the dose's gradient from the champion's used
+   subspace by construction; MECHANISM-SUPPORTED = the targets convert
+   AND R3 holds), with **#E094 OPD-3T (exp097)** the second leg
+   (per-token KL transfer, no data-mix gradient at all); the cycle-8
+   analysis chain starts in parallel — the dose-breadth frontier its
+   central question).
 - Previous best: **#E091 M2 — the weighted blend** (blend B 0.7 ⊕ exp089 s832
   0.3; SVD rank-16, zero training cost): two-run **47.67%** — r9f 48.67% /
   0.806 / 100.2 failed-of-712 (cap 1.3% — the fast lane; the highest single
@@ -968,3 +983,37 @@ confirmation nine-block** (independent eval runs of the same checkpoint).
   49.06 holds; gap +9.94 unchanged**; no new #E registrations (register
   stays 93); devlogs unchanged (5,831 lines); STATE.md/GOAL.md
   unchanged since the morning; no new loop-question entries.
+- **2026-12-31 (morning):** #E093's two-run verdict landed — **stage 11
+  REFUTED on the aggregate; the champion stands.** exp094 s928 two-run
+  **47.39%** (r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2) vs
+  the champion exp092 s880's 49.06: pass −1.67/−1.67, never near the
+  ≥ 54.06 SUPPORTED bar (the REFUTED < 49.06 branch fired). Guards
+  final: **R3 10.32 (−2.64*; bar ≥ 11.7) FAILED**; **R1 3.67 (−2.33*;
+  bar ≥ 5.4) FAILED**; the xero_quote canary tripped (2/9; bar ≥ 5/18);
+  the padded probe **0 on all three reads** (value-fidelity held through
+  the stage); DATE 92.9% held; cap ~2%. The stage's real output is its
+  validated delivery mechanisms: **the LLC knowledge carriers convert**
+  (vendor_1099 2→4/9 — the never-before-seen state dosed at 75 rows);
+  **the growth dose converts** (qb_bill 1→4/9 — the family's first-ever
+  movement); credit_limit and qb_void held under prot11.
+  The mechanism is measured for the third time (stages 7, 9a, 11): the
+  20% combined target/llc dose converts the named targets but pulls the
+  R3/R1 base — the exchange that was strongly positive in stage 10
+  (carriers-only at 10%) goes negative at the stage-11 dose profile, so
+  **the data-mix gradient channel has a measured ceiling** (it cannot
+  add knowledge without re-allocating breadth). The pre-registered
+  routing funds the two untested legs against exactly this failure mode,
+  both re-based to the standing champion: **#E095 GCPO is now the
+  critical arm** — the matched pair exp095 (the champion-complement
+  projection k=8) + exp096 (the plain staged-base sibling) running the
+  SAME stage-11 mix (MECHANISM-SUPPORTED = the targets convert AND R3
+  holds; the projection blocks the dose's gradient from the champion's
+  used subspace by construction — the dose-breadth tension's direct
+  solution) — with **#E094 OPD-3T (exp097)** the second leg (per-token
+  KL transfer, no data-mix gradient at all; the T7 teacher set ruled).
+  The cycle-8 analysis chain starts in parallel (the dose-breadth
+  frontier its central question). No new best — **exp092 s880 49.06
+  holds; gap +9.94 unchanged** (standings: 49.06 > M2 47.67 > stage-11
+  47.39 > B 46.83; oracle 60.1-60.9); no new #E registrations (register
+  stays 93); devlogs unchanged (5,831 lines); no new loop-question
+  entries.

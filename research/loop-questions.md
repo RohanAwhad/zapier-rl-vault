@@ -244,7 +244,23 @@ usernames, or credentials. Sanitize before writing.
    restored, so the exchange ran negative after stage 10's
    strongly-positive read. Cycle 8's design question is the
    dose-breadth frontier; the r9c replicate and the two-run verdict are
-   pending.
+   pending. *Update (2026-12-31 morning sync):* the verdict landed —
+   two-run 47.39 (r9c 46.89): **#E093 REFUTED on the aggregate; the
+   champion stands**. The generalization question is answered: the
+   decoupling does NOT survive a new-family dose under the data-mix
+   gradient channel — the targeted carriers converted exactly as
+   designed while the breadth guards failed a third time, and stage
+   10's strongly-positive exchange is localized to carriers/re-band
+   only. The pre-registered routing attacks the frontier head-on:
+   **#E095 GCPO is now the critical arm** (the champion-complement
+   projection blocks the dose's gradient from the champion's used
+   subspace by construction; MECHANISM-SUPPORTED = targets convert
+   AND R3 holds), with **#E094 OPD-3T** (per-token KL transfer, no
+   data-mix gradient at all) as the second leg — and the literature
+   menu for the frontier is live (Cog-DRIFT's answer-preserving
+   format-reformulation converts q≈0 with pass@k rising; ResRL's
+   optimizer-side projection modulates negative gradients; RCEA's
+   verifier-conditioned entropy instruments the breadth channel).
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
