@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -371,6 +371,25 @@ pointer-following allusion-reading, breadth-retention coupling,
 recovery-at-our-scale — returned nothing again; dated nulls in the
 gaps.
 
+Ingestion pass 25 (2027-01-01, morning): +1 entry marked **(new)** — EGPO /
+Entropy-Guided Policy Optimization (arXiv:2508.05118; a second EGPO acronym
+beside AnyTool-Agent's Execution-Grounded Policy Optimization, so cite by
+arXiv ID: CoT entropy integrated into the GRPO advantage with a clipping
+constraint, single-criteria binary reward, trained on Llama-3.2-3B and
+Qwen3-4B-Instruct-2507 — BFCL Multi-Turn Overall 56.25 at 4B vs 15.75 for
+the untrained base). One compact registration added in the gaps — R2IF
+(composite function-calling rewards with a CoT-effectiveness component).
+Three search rounds: two web-search queries (recent tool-calling RL;
+tool-agent GRPO training), a GRPO × function-calling arXiv API sweep that
+surfaced both finds, and a newest-stratum arXiv search-UI round after the
+API rate-limited. All new items were verified against their arXiv abstract
+pages on 2027-01-01. The dated opens — channel-breadth as an explicit
+objective at 4B/LoRA/partial-credit, RL training of pointer-following
+allusion-reading, breadth-retention coupling, recovery-at-our-scale —
+returned nothing again (EGPO trains reasoning-path diversity, not
+channel-breadth); dated nulls and routing reasons in the gaps. The note
+holds at 67.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -512,6 +531,46 @@ gaps.
   Verification caveat: the abstract carries no headline numbers, the
   diversity signal is model-judged rather than executable, and the full
   text is unread.
+
+### Reasoning through Exploration: A Reinforcement Learning Framework for Robust Function Calling (EGPO, arXiv:2508.05118, 2025; rev. v4 2025-10) (new)
+
+- **Takeaway:** SFT "fail[s] to instill robust reasoning, and traditional
+  Reinforcement Learning (RL) struggles with inefficient exploration" in
+  function calling. EGPO ("Entropy-Guided Policy Optimization" — a second
+  EGPO acronym beside AnyTool-Agent's Execution-Grounded Policy Optimization
+  [2612.12533]; cite by arXiv ID, the TRACE precedent) is "built upon Group
+  Relative Policy Optimization (GRPO)": its core is "an entropy-enhanced
+  advantage function that integrates the entropy of the model's
+  Chain-of-Thought (CoT) into the policy gradient computation,"
+  encouraging "the generation of diverse reasoning strategies," with the
+  entropy bonus "carefully constrained by a clipping mechanism" to maintain
+  optimization direction, complemented by "a strict, binary reward signal"
+  (a single-criteria format+accuracy reward). Trained on Llama-3.2-3B and
+  Qwen3-4B-Instruct-2507, "a 4B-parameter model trained with EGPO sets a new
+  state-of-the-art among models of comparable size, surpassing a range of
+  strong competitors, including GPT-4o and Gemini-2.5" on BFCL — Multi-Turn
+  Overall 56.25 vs 15.75 for the untrained Qwen3-4B base (ToolACE-MT 8B:
+  40.25; GPT-4o: 42.50), with the gains concentrated in the "critical
+  Multi-Turn evaluation, which requires complex state tracking and error
+  recovery."
+- **Applies to us?** Directly on mechanism and scale, partially on setting.
+  (a) The exploration lever is new to this note's breadth menu in both form
+  and scale: CoT entropy enters the *advantage function* (not a reward
+  bonus, not a token mask), at our exact base class (Qwen3-4B + GRPO),
+  clipped to preserve the optimization direction — a config-level,
+  constraint-legal candidate beside SGE's strategy-space sampling and the
+  reward-side menu, aimed at the entropy-decay/breadth-collapse pair. It
+  still trains reasoning-path diversity, not channel-breadth: the dated open
+  at 4B/LoRA/partial-credit stands. (b) The Multi-Turn concentration is the
+  interesting shape — the entropy bonus paid most where state tracking and
+  error recovery were required, the regime our carrier failures occupy —
+  though BFCL Multi-Turn is not a 25-turn partial-credit episode. (c) The
+  single-criteria binary reward is the sparse pole our partial credit
+  densifies; the uniform-spreading default and the collapse-signature guards
+  govern any adoption. Caveats: LoRA-vs-full unstated; instruct base rather
+  than our hybrid; BFCL-leaderboard class (the registered sensitivity
+  warnings apply); vendor self-reported; the entropy term's interaction with
+  group normalization is full-text material we have not read.
 
 ### Advancing SLM Tool-Use Capability using Reinforcement Learning (arXiv:2509.04518, 2025)
 
@@ -2409,6 +2468,14 @@ gaps.
   shape (stage-separated rewards, decision credit keyed to per-question
   necessity). Any #E080 breadth component must decouple decision credit
   from trajectory outcome or it re-learns the collapse it pays to undo.
+  *Update (pass 25):* the exploration side gained its advantage-function
+  member at our scale class — EGPO (arXiv:2508.05118, full entry above)
+  pays CoT entropy into the GRPO advantage with clipping (Qwen3-4B BFCL
+  Multi-Turn 15.75 → 56.25), the first published
+  entropy-bonus-inside-GRPO datapoint in function calling: keyed to
+  reasoning-path diversity rather than channel-breadth, binary-scored and
+  BFCL-leaderboard-evaluated, but a constraint-legal config-level
+  candidate the breadth re-dose and the entropy-decay watch had lacked.
 - **Tool-response failure is a trainable behavior class, not eval noise (pass 4).**
   TRIAL taxonomizes interruptions (runtime execution, response integrity, content
   consistency) and trains recovery jointly with clean-trajectory tool use under GRPO,
@@ -2557,6 +2624,16 @@ gaps.
   credit). It trains call-rate, not channel-breadth, in the visual domain;
   4B/LoRA/online-GRPO/partial-credit channel-breadth as an explicit
   objective stays unpublished.
+  **Update (2027-01-01, pass 25): a 4B/GRPO advantage-side member, still
+  not channel-breadth.** EGPO (arXiv:2508.05118, full entry above)
+  integrates CoT entropy into the GRPO advantage with clipping at
+  Qwen3-4B-Instruct-2507 — exploration diversity as an advantage-function
+  term in function calling, the nearest published
+  entropy-bonus-inside-GRPO instance at our scale class, with the gains
+  concentrated in BFCL Multi-Turn state tracking and error recovery. It
+  trains reasoning-path diversity, not tool-channel breadth, under binary
+  single-criteria rewards; 4B/LoRA/online-GRPO/partial-credit
+  channel-breadth as an explicit objective stays unpublished.
 - **Carrier tasks: partially covered (2026-12-24, pass 2; extended pass 3).**
   UserRL fills the user-interaction RL slot this gap named (the τ²-bench
   benchmark itself, arXiv:2506.07982, is already a full entry in
@@ -2872,6 +2949,24 @@ gaps.
   the wrong call cannot silently succeed), plus the maximally-permissive
   principle (block only what the requirement forbids — the environment-side
   twin of the decoder-side abstention-preservation ruling).
+
+- **R2IF registered compact (2027-01-01, pass 25):** Aligning Reasoning with
+  Decisions via Composite Rewards for Interpretable LLM Function Calling
+  (arXiv:2604.20316, 2026; v2 2026-06) — a composite reward integrating
+  "format/correctness constraints, Chain-of-Thought Effectiveness Reward
+  (CER), and Specification-Modification-Value (SMV) reward, optimized via
+  GRPO," reporting up to +34.62% over baselines (Llama3.2-3B on BFCL) with
+  "positive Average CoT Effectiveness (0.05)." Kept compact because the
+  granularity cluster already maps the decomposition space (ToolRL's
+  type/scale/granularity sweep, ToolRLA's multiplicative ablation, CM2's
+  assignment/criteria axes): the new fragments are the reasoning-alignment
+  components — CER scores the CoT's effectiveness and SMV prices
+  specification-following state modification — but the abstract leaves both
+  components' computation unstated (model-judged vs executable is
+  undecidable from the page), the eval is single-turn BFCL/ACEBench, and
+  the full text is unread. A candidate datapoint for the
+  additive-vs-multiplicative-vs-gated ablation only if the components
+  verify executable.
 
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
@@ -3644,3 +3739,46 @@ gaps.
   (arXiv:2508.01222, 2025 — an 870-task web data-science benchmark with
   tool-based operations; eval-only and web-agent domain, so
   benchmarks-pass territory rather than this note).
+
+- **Pass-25 remainder (2027-01-01, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (EGPO,
+  now a full entry above, is the new advantage-side nearest at our scale
+  class but trains reasoning-path diversity, not channel-breadth; ANPO
+  stays the mechanism-level nearest, SPADER the reward-side in tool-use
+  RL); RL training of pointer-following allusion-reading (ImpRIF/TTExplore
+  remain nearest); any breadth mechanism tied to retention across stage
+  transitions; training-side recovery inside a partial-credit multi-turn
+  agent at small scale (Fission-GRPO stays the nearest RL-native
+  executor-side instance; TRIAL's model scales still unread). Searched and
+  left unregistered with routing reasons: Close the Loop (arXiv:2512.23611 —
+  multi-agent role-play synthesis of tool-use data; routes to the
+  data-synthesis cluster in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md),
+  where the APIGen/LoopTool lineage already lives), the production-traffic
+  post-training study (arXiv:2609.01572 — building a self-hosted LLM to
+  cover a corporate request mix; a domain-deployment application with no
+  formats/parsers/schema/reward-granularity content), AgentTune
+  (arXiv:2610.13335 — a source-available training-lifecycle library for
+  tool-using agents; the Nacra infra ruling), ObsSpec (arXiv:2610.15246 — a
+  0.6B world model speculatively predicts tool outputs during RL rollouts,
+  retaining speculative work only on exact matches; rollout-serving infra,
+  the ST-DAG class, routes to the async-RL cluster in
+  [agentic-rl-methods.md](agentic-rl-methods.md)), LLMON (arXiv:2610.38120
+  — instruction/data separation via a structured notation with
+  distractor-infused tool-calling data, SFT+RL; the prompt-injection axis is
+  off our benchmark and the supervision is SFT-heavy), Caddie
+  (arXiv:2610.09858 — an outcome-trained natural-language advisor/critic
+  with the base model frozen; the second-model-at-inference caveat class
+  beside TTExplore's thinker, its credit/critic fragments route to
+  [agentic-rl-methods.md](agentic-rl-methods.md) and
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)),
+  SWE-Ladder (arXiv:2610.33667 — stage-specific privileged
+  self-distillation for SWE agents at Qwen3-4B; the OPSD/PATH-GRPO ruling
+  family, a routed lead for
+  [distillation-and-warm-start.md](distillation-and-warm-start.md)), and
+  the domain applications Zephyrus-R1 (arXiv:2610.25625, weather reporting)
+  and TIR-EC (arXiv:2610.21449, emergency-care prediction — both
+  Qwen3.5-4B tool-calling recipes in off-lens domains). CIGO
+  (arXiv:2612.48290) re-surfaced in the newest stratum and stays judged out
+  cross-note by the 2027-01-01 frontier-recipes pass; Ora (arXiv:2612.49210)
+  is robot foundation-model territory, off-lens.
