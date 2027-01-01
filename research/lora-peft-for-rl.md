@@ -1257,6 +1257,101 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   recurrent dominance (read them as different conditions); two-author
   preprint posted Dec 31 — weight accordingly.
 
+### Rethinking LoRA Initialization for Robust Asymmetric Learning Rates (initAA) (arXiv:2610.32142, 2026; NeurIPS 2026) (new, 2027-01-01 midday — routed from the 2027-01-01 morning curriculum pass)
+
+- **Takeaway:** Against LoRA-variant proliferation, the central practical
+  question is "reducing the cost and brittleness of LR selection": once tuned,
+  "vanilla LoRA can remain competitive with many proposed LoRA variants."
+  LoRA+'s asymmetric LRs ("a larger LR for the up-projection matrix B than for
+  the down-projection matrix A") make the ratio η_B/η_A itself a brittle
+  hyperparameter: "large ratios can improve adaptation, but under the standard
+  LoRA initialization they can also cause unstable training and
+  ratio-dependent performance collapse." A signal–noise decomposition of LoRA
+  dynamics identifies the source: under standard initA the update "contains an
+  initialization-induced noise term whose magnitude can be affected by the LR
+  for B, η_B, the initialization scale β, and the adapter rank r," and "this
+  non-vanishing noise can limit the performance gains expected from LoRA+
+  style asymmetric LRs" in practical fine-tuning. The proposed initAA "scales
+  the variance of A as σ_A² ∝ n⁻² while keeping B₀=0," reducing "the
+  initialization-noise energy by an additional factor of 1/n, stabilizing
+  asymmetric LoRA training while preserving zero initial adapter output."
+  Empirically it "substantially widens the stable LR region across
+  initialization scales, adapter ranks, and LoRA update multipliers," "reduces
+  best-ratio drift, prevents the high-ratio collapse observed with standard
+  initA," and makes the width-based guideline η_B ≈ n·η_A "a useful starting
+  point for finite pretrained models."
+
+- **Applies to us?** **Yes — the #E095 form-null's training-dynamics half now
+  has a published init-side account, and the fresh-form retry menu gains a
+  fourth, config-legal dial.** (a) The #E095 mechanism read — the fresh-LoRA
+  form's early dynamics (random A at the standing LR) destroying the staged
+  base — is exactly this paper's noise term under standard initA: a
+  non-vanishing perturbation riding every update, with magnitude set by
+  precisely the dials that arm varied (init scale, rank, the B-side LR). It
+  names the fresh-adapter retry candidates the verdict already listed
+  (warm-started A, much lower LR, a fraction of the steps) and adds a fourth:
+  the n⁻²-rescaled A variance, which shrinks the noise by 1/n at unchanged
+  zero-start (B₀ = 0) — an init change only, fully inside the base + LoRA
+  serving contract. (b) It composes with the rank×LR scaling regimes
+  (2602.06204 above): the regime is set by initialization and α, so any rank
+  or LR change must pin init first, and initAA is now the named init that
+  makes the pin robust. (c) Boundaries: fine-tuning-side evidence (no
+  policy-gradient/GRPO arm stated in the abstract — flagged); NeurIPS 2026
+  (peer-reviewed); whether GRPO's advantage-weighted updates carry the same
+  init-noise term, and whether the #E095 projection's validated protection
+  composes with an initAA init, are both untested — so the #E097 resume-form
+  routing stands; this prices the fresh-form retry, it does not reopen it.
+
+### Representation Drift in Continual Learning: LoRA versus N-gram Memory (arXiv:2610.14921, 2026) (new, 2027-01-01 midday — the fresh-adapter-vs-resume form round)
+
+- **Takeaway:** Asks "which part of a modern LLM should absorb continual
+  updates, by measuring how each choice changes the model's internal
+  representations." On a 48-layer mixture-of-experts model with a "native
+  pretrained N-gram memory," a seven-task chain is trained "under three
+  update mechanisms with identical data and budgets: updating only the
+  N-gram memory table, continually training one shared LoRA adapter, and
+  training a fresh LoRA per task that is merged into the backbone," capturing
+  "fixed-context representations at every layer and task boundary." Drift on
+  general math and code inputs: "26%/15% (relative RMS)" for the memory table,
+  "against 64%/35% for merged and 97%/39% for shared LoRA"; the memory drift
+  "does not grow with the number of tasks: it reaches 25% after the first task
+  and stays there for all seven, while both LoRA variants keep accumulating."
+  The memory form's cost: it "acquires new tasks more weakly and its stored
+  tasks interfere with one another, losing as much old-task NLL as shared
+  LoRA." The forgetting law: it "is governed by drift on the learned tasks'
+  own inputs, measured from the checkpoint at which each was learned, not by
+  generic drift (Spearman rho=0.85; rho=0.71 on Llama-3-8B)," with the exact
+  relation that "with a frozen head, every pairwise logit margin changes by
+  the projection of drift onto a head-difference direction." Design
+  conclusion: "write new knowledge only into the memory table and keep the
+  backbone fixed."
+
+- **Applies to us?** **Yes — the #E095/#E097 training-form question's first
+  published controlled A/B on the drift axis, and the published law behind the
+  nine-block-parity preservation readout.** (a) The form split: fresh-per-task
+  adapters merged into the backbone drift *less* than the shared/continued
+  adapter on generic inputs (64%/35% vs 97%/39%) — yet both forms accumulate
+  drift without bound, and the paper's forgetting law explains why the
+  generic-drift direction is the wrong readout anyway: forgetting tracks drift
+  on the *learned tasks' own inputs*, which is exactly what #E095's collapse
+  measured (the fresh adapter's destruction ran inside the champion's used
+  subspace) and what a generic-capability probe would have missed. The
+  bounded-drift third form (the memory table) is unavailable to us — no such
+  module in our base+LoRA contract — so the resume form's advantage remains
+  locally designed, now against a published drift accounting. (b) The exact
+  projection relation (logit margins change by drift projected onto
+  head-difference directions) is the mechanism-level form of the registered
+  leakage law (2611.04192, leftovers below): preservation is decided by
+  decision-side parity on the protected task distribution, not by
+  parameter-subspace narrowness — the discipline the #E095 preservation
+  readout already ran. (c) Boundaries: SFT continual learning, no RL, no
+  verifiable rewards, no partial credit; single author; the primary backbone
+  is an idiosyncratic N-gram-memory MoE (48 layers, above our band), with the
+  forgetting law replicated on Llama-3-8B; whether each fresh adapter trains
+  against the already-merged backbone or the original is not stated in the
+  abstract (flagged — the #E095 form trained against the staged base
+  directly).
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1483,6 +1578,27 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   system-prompt rules rather than mid-episode tool messages; the
   25-turn/712-assertion readout stays ours.
 
+- **(Midday pass 2027-01-01) The #E095 form-null gained its published
+  mechanism account and its first form A/B — the retry dial set is now four
+  wide, and the preservation readout has an exact law.** initAA (2610.32142
+  above) supplies the init-side account of the fresh-adapter collapse's
+  training-dynamics half: under standard initA every update carries a
+  non-vanishing noise term scaled by init variance, rank, and the B-side LR —
+  the exact dials the fresh arm varied — and the n⁻²-rescaled-A init shrinks
+  it by 1/n at unchanged zero-start, a config-legal fourth retry dial beside
+  warm-started A, lower LR, and fewer steps. The representation-drift A/B
+  (2610.14921 above) is the form question's first controlled comparison:
+  fresh-merged adapters drift less than shared-continued ones on generic
+  inputs, yet both accumulate, and forgetting tracks drift on the learned
+  tasks' own inputs (rho 0.85/0.71), not generic drift — the published reason
+  the #E095 collapse (learned-task destruction inside the champion's used
+  subspace) was invisible to any generic-capability reading, and the exact
+  law behind the nine-block-parity preservation readout the program already
+  runs. Neither paper is RL evidence (fine-tuning / continual-SFT; flagged),
+  so the #E097 resume-form routing stands; what the pass adds is the priced
+  retry menu should the fresh form ever be re-opened, and the readout
+  discipline for whichever form stage 12 runs.
+
 ## Loop question (2026-12-28): orthogonal-subspace LoRA training under RL
 
 *From [loop-questions.md](loop-questions.md), the standing directive's second
@@ -1641,6 +1757,22 @@ orthogonal-axis hit, Orthogonal Bottlenecks (arXiv:2605.26012, RLC 2026 — fixe
 orthonormal projection constraining deep-RL encoder features to a
 low-dimensional subspace), is classic model-free RL representation work:
 off-lens, judged out.
+
+**Re-search (2027-01-01 midday pass, #E095-verdict-relevant):** the
+champion-complement composition stays unclaimed. The LoRA × GRPO
+newest-first sweep (109 total, 25 newest examined) returns no
+champion-complement instance — its hits are registered, cross-registered, or
+off-lens (Scaffolding Compression, BB-GRPO, LossSlice, TIO, the
+small-GRPO-judge flag, Structure Over Scale, the change-envelope paper,
+MCPO, MinRSI, Twinkle, ShaderArt, plus off-lens applications) — and the
+form round's two finds are training-form papers rather than projection
+papers: initAA (2610.32142, full entry above) is the init-side account of
+why the fresh arm of the #E095 pair collapsed at fixed LR (the initA noise
+term), and the drift A/B (2610.14921, full entry above) supplies the
+forgetting law that keeps the preservation readout decision-side. With the
+fresh-LoRA form refuted, the projection's validated protection (halved
+damage in vivo) awaits a viable carrier form; the readout discipline
+transfers to the #E097 resume-form re-band unchanged.
 
 ## Open questions / gaps
 
@@ -1864,6 +1996,18 @@ off-lens, judged out.
    recurrent-layer-target rank/LR guidance, intruder dimensions under RL,
    and RL-side long-run dynamics on a shipped hybrid — the
    25-turn/712-assertion readout — all stay ours.)*
+   *(Midday pass 2027-01-01: re-searched via the arXiv API ("Gated
+    DeltaNet" phrase, newest-first, 158 total, 25 examined) — dated null on
+    the training-dynamics axis again; every hit is registered, previously
+    judged out, or serving/speculative-decoding/kernel content (GGUFlash,
+    CacheUp, Orbit, Forecast, TreeStack, Blue-Decide-2B, APUS-Reflex4,
+    PlateauTree, TurboDecode, the bf16-stall entry, StreamDelta, BLoCS-GDN,
+    Varve, Flash-GDN2, Delta-Softmax, the Qwen4 serving analysis). The
+    pass's two registrations (initAA, the representation-drift A/B) are
+    LoRA-training-form papers, not GDN-hybrid studies. Recurrent-layer-
+    target rank/LR guidance, intruder dimensions under RL, and RL-side
+    long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
+    readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1989,6 +2133,28 @@ off-lens, judged out.
     (Scaffolding Compression, 2612.51096) is cross-registered judged-out
     in agentic-rl-methods.md — so the composition stays unclaimed and the
     live read proceeds from the registered component set.)*
+    *(Midday pass 2027-01-01: re-searched while the #E095 verdict logs —
+     the LoRA × GRPO newest-first sweep (109 total, 25 examined) returns no
+     champion-complement instance; its hits are registered,
+     cross-registered, or off-lens, so the composition stays unclaimed. With
+     the fresh-LoRA staged-base form refuted, the projection survives as
+     validated protective machinery awaiting a viable carrier form, and the
+     question rides the #E097 resume-form re-band.)*
+- **Fresh-adapter vs resumed-adapter training form under staged RL (new
+  standing open, 2027-01-01 midday pass):** the #E095 form-null (fresh LoRA
+  on the staged champion base destroyed the model; the projection halved the
+  damage) has no published RL-side A/B — the 2027-01-01 morning curriculum
+  pass's training-form round and this pass's round both return none under
+  staged RL or GRPO. The nearest published pieces are registered this pass:
+  initAA's initialization-noise account (2610.32142, full entry above — the
+  init-side mechanism for why fresh random-A adapters are destructive at
+  fixed LR, with the rescaled-A init as the repair dial) and the
+  fresh-merged vs shared-LoRA drift A/B (2610.14921, full entry above — SFT
+  continual learning, generic-drift readout, both forms accumulating). Open
+  locally and ours: whether the resumed adapter (the #E097 form) avoids the
+  init-noise term by construction, and whether any fresh-form retry (initAA,
+  warm-started A, lower LR, fewer steps) can pass the two-run no-harm bar
+  the plain form missed by an order of magnitude.
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -2341,3 +2507,29 @@ off-lens, judged out.
   2026 — orthonormal bottleneck on deep-RL encoder features; classic
   model-free RL representation work, no LLM post-training, no
   protected-direction constraint).
+
+- **Midday-pass leftovers (2027-01-01):** surfaced by the
+  fresh-adapter-vs-resume form round and verified against abstracts.
+  ReCoLoRA ([arXiv:2607.07719](https://arxiv.org/abs/2607.07719); abstract
+  fetched) — spectrum-aware recursive consolidation for continual
+  fine-tuning: adapters "initialized from a randomized SVD of the pretrained
+  weight," per-layer effective ranks selected by an elbow criterion, and,
+  before each new task, the current effective weight re-decomposed (rather
+  than the original) "into a frozen residual, a slowly updated principal
+  component, and a fresh adapter (recursive consolidation), so every task
+  starts from the model that has already absorbed its predecessors"; best
+  final average on three of four 7-8B backbones over a six-task continual
+  GLUE sequence against rank-swept LoRA, PiSSA, AdaLoRA, and DoRA. Left as a
+  one-liner: it is a third training form for the #E097 lane
+  (consolidate-then-fresh — neither the refuted fresh-on-staged-base form
+  nor the pure resume), but SFT-side, GLUE-scale, single-author — and its
+  randomized-SVD init is PiSSA-family, the init class the registered
+  12-method RLVR evaluation found spectrally collapse-prone under RL
+  (2512.23165 above), so its GRPO transfer is contraindicated by registered
+  evidence, not merely untested. Judged out from the same round: the
+  red-teaming pair training a GRPO attacker against LoRA defender adapters
+  (Attacker Diversity Reduction, arXiv:2611.19680 — safety-adversarial, no
+  capability-training content) and the linear-attention architectures
+  comparative survey (arXiv:2607.07953 — pretraining-side mechanism
+  comparison across DeltaNet/GDN/KDA/GDN-2, the established
+  pretraining/serving/kernel class rule).
