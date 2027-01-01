@@ -190,6 +190,21 @@ estimator-side and register in agentic-rl-methods.md, which owns the
 credit-assignment cluster. The step-credit × data-mix re-run is a dated null
 again; the updates are in the gaps below. The note rises to 56.*
 
+*Evening pass (2027-01-01): three honest searches after the standing
+re-runs (fresh GRPO postings via the web-search round and the arXiv listing
+API, verifiable rewards × reward hacking, and the credit-assignment × tool
+× multi-turn sweep). The reward-side returns are all registered — the
+verifier-truth-gap (arXiv:2612.20932) and verifier-errors (arXiv:2609.35677)
+papers re-surface as full entries above — so no new reward-side entry
+clears the bar here and the note holds at 56. The sweep's on-lens finds
+register in agentic-rl-methods.md, which owns the credit-assignment
+cluster: RTPO (arXiv:2608.18682, the reverse-turn update order for the
+stability/async-drift triad) and CBPO (arXiv:2608.24300, the exact-prefix
+branch group that operationalizes the shared-prefix credit law) as full
+entries, plus the Who Selects? feature-exposure compact (arXiv:2612.20458).
+The step-credit × data-mix re-run is a dated null again; the updates are
+in the gaps below.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -1052,6 +1067,10 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   "process reward" × "data mixture" pair still returns only the previously
   judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and
   the composition residual keeps riding the cycle-8 arms.)*
+  *(2027-01-01 evening: the re-search ran again via the arXiv API — the
+  "process reward" × "data mixture" pair still returns only the previously
+  judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
+  and the composition residual keeps riding the cycle-8 arms.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value. *(2027-01-01: BB-GRPO, arXiv:2612.50540, entry above, is the second LoRA datapoint and the first for length shaping — Qwen3.5-4B with LoRA under an 8,192-token budget, rank unstated, single-turn math.)*
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.

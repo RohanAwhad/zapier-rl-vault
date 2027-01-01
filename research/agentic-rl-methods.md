@@ -257,6 +257,28 @@ in reward-design.md (Hack-Verifiable Environments, arXiv:2605.20744, which
 owns the hack-audit cluster). The two re-runs are dated nulls again; the
 sweep judgments and the dated gap updates are below. The note rises to 104.
 
+An evening pass (2027-01-01) ran the standing sweeps with the web-search
+backend answering and the arXiv listing API carrying the stratum check:
+fresh GRPO postings (the newest matching posting is unchanged from the
+overnight stratum — Premise-Lift, arXiv:2612.51113), the step-credit ×
+data-mix and averaging-axis re-runs (both dated nulls again), and a
+credit-assignment × tool × multi-turn sweep whose August-October stratum
+exposed the same recency-window failure that hid MURPHY and IGPO — four
+unregistered on-lens candidates, all fetched and verified at abstract
+level. Two clear the bar as full entries below — RTPO (arXiv:2608.18682,
+the reverse-turn update order for the stability/async-drift triad) and
+CBPO (arXiv:2608.24300, the exact-prefix branch group that operationalizes
+the shared-prefix credit law) — and one registers as a compact (Who
+Selects?, arXiv:2612.20458, the feature-exposure steering audit for
+within-group rollout selection, from the web-search round). Judged out
+with reasons in the gaps below: TreeHCA (arXiv:2610.12828 — a
+registered-pole combination whose reference-answer-likelihood keying our
+assertion-checked tasks cannot run) and Fair-MPO (arXiv:2609.33323 — a
+preference-optimization core, constraint-banned); CoworkEnv
+(arXiv:2610.24960) routes to the synthetic-data pass and Learned Rotations
+(arXiv:2612.25732) re-surfaces as already judged out in
+lora-peft-for-rl.md. The note rises to 106.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -2348,6 +2370,101 @@ acronym alone.
   unstated, no partial-credit composite, and the tree-construction and
   pruning rules join the full-text queue.
 
+### RTPO — Reverse-Turn Policy Optimization for Stabilizing Agentic RL Training ([arXiv:2608.18682](https://arxiv.org/abs/2608.18682), 2026) (new, evening 2027-01-01)
+
+⚠️ Near-collision: this RTPO (reverse-turn policy optimization) is
+unrelated to the registered T²PO (arXiv:2605.02178, uncertainty-guided
+exploration control) — cite by arXiv ID, never by acronym alone.
+
+- **Takeaway:** Multi-turn agentic RL "remains highly unstable, often
+  causing severe performance degradation as the number of turns
+  increases." The paper identifies "three tightly coupled sources of
+  instability: rollout-training context mismatch, weak turn-level credit
+  assignment under sparse terminal rewards, and asynchronous policy drift
+  when short and long trajectories are optimized under different policy
+  versions" — and shows they "share a common structural origin in
+  flattened trajectory optimization." RTPO "organizes multi-turn rollouts
+  as sparse reverse trees and performs turn-level policy updates in
+  temporal reverse order, aligning each decision with its downstream
+  continuation," which "enables causally consistent turn-level credit
+  assignment and on-policy continuation to control asynchronous drift."
+  Theory: the reverse-turn formulation "eliminates context mismatch and
+  asynchronous drift," "reduces credit bias," and "converges to recursive
+  optimality." On multi-turn agentic RL benchmarks it improves on
+  trajectory- and turn-level baselines by 21.50% and 10.76% respectively,
+  "highlighting its potential to support more stable training for
+  tool-using agents."
+- **Applies to us?** Applies — the turn-level menu's first member that
+  treats the *order of the update pass* as the credit/stability lever, and
+  the async cluster's first that repairs drift by restructuring the update
+  itself rather than by objective (GGPO), optimizer (NPO), trust region
+  (EPIC), masking (KPop), or a forward-KL term (REINFORCE-K). The third
+  instability source is exactly our regime — 10-25-turn episodes optimized
+  under mixed policy versions behind conservative off-policy caps, the
+  quantity the collapse monitor (arXiv:2612.39594) watches from the
+  training side. Reverse order means each turn is updated against its
+  already-refreshed downstream continuation — an on-policiness repair that
+  composes with, rather than replaces, the divergence-based trust region —
+  and the "flattened trajectory optimization" diagnosis is OMA's
+  outer-accounting audit named as a stability cause, not just an
+  accounting confounder. Honest boundaries: the restructure is trainer
+  surgery (reverse-order per-turn update scheduling plus sparse
+  reverse-tree rollout organization), the benchmarks/models/scales are
+  unstated in the abstract, parameterization and LoRA unstated, four
+  authors, v3, and the guarantees hold "under the proposed turn-level
+  formulation" — i.e., for stacks that adopt the formulation, not as an
+  add-on to ours.
+
+### CBPO — Contrastive Branch Policy Optimization ([arXiv:2608.24300](https://arxiv.org/abs/2608.24300), 2026) (new, evening 2027-01-01)
+
+- **Takeaway:** RLVR's "sparse outcome rewards provide no signal for
+  identifying which intermediate decisions are responsible for success";
+  branch sampling "induces local comparisons among alternative
+  continuations, but existing methods tend to conflate two distinct
+  problems: allocating a fixed rollout budget and translating branch
+  outcomes into token-level credit." CBPO "disentangles these two problems
+  and assigns a dedicated mechanism to each": "generation entropy screens
+  candidate branch positions across the entire response, while path-level
+  and node-level decay distribute a fixed budget across trajectories and
+  positions to prevent exploration from collapsing onto a few paths or
+  adjacent tokens." The estimator: "a parent trajectory together with the
+  branches that share an identical token prefix forms an exact-prefix
+  group, and the reward variation within this controlled group defines the
+  Contrastive Branch Value (CBV), an outcome-based estimate of local
+  decision sensitivity that rescales continuation advantages without
+  altering their sign." With multiple selected nodes per trajectory it
+  "partitions it into non-overlapping credit segments, thereby avoiding
+  duplicated gradients on shared tokens." "Requiring only outcome rewards
+  and no process-level annotation," it "consistently outperforms
+  state-of-the-art policy-optimization and branch-based methods" on ten
+  benchmarks (five mathematical reasoning, five knowledge-intensive
+  search) "across two model scales."
+- **Applies to us?** Applies — the branch-contrast family's
+  (CRR/FocalRL/PaRe/MURPHY) first member whose *grouping* is the design
+  object, and the published operationalization of the shared-prefix credit
+  law (arXiv:2612.50673): the law says a draw shared by n of G answers
+  retains (G−n)/(G−1) of its expected credit under group-mean centering
+  and descendant-excluding baselines restore it — CBPO's exact-prefix
+  group (parent + identical-token-prefix branches, reward variation within
+  that controlled group) is that repair built into the estimator, and it
+  is the grouping the #E087 offline gate's re-crediting machinery already
+  materializes for free in our deterministic world. Three further
+  transfers: the CBV is a sign-preserving rescaler (the RLPgR/TACE/ARG
+  family — cannot promote a failure above a success by construction);
+  entropy-screened branch positions are CRR's entropy-gated top-k
+  selection generalized to scan the whole response; and the path/node-level
+  decay against exploration collapse is a breadth-relevant budget rule for
+  any branch arm where rollouts are 25-turn episodes. Non-overlapping
+  credit segments answer OMA's duplicated-gradient concern at branch
+  level. Outcome rewards only — constraint-clean in shape, no judge, no
+  annotator. Caveats: math and knowledge-search domains (not stateful
+  workflow assertions), two model scales unstated in the abstract,
+  parameterization/LoRA unstated, seven authors, abstract-level
+  verification; and under a many-check pc composite the "reward variation"
+  CBV reads includes pc spread among failures — the phantom-advantage
+  channel — so any local transplant keys CBV's reward on binary pass, not
+  pc, per the standing filter-metric rule.
+
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
 - **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
@@ -3118,6 +3235,37 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   credit. Search-agent domain, eight authors, ICLR 2026, code released;
   models and parameterization unstated in the abstract.
 
+### Also ingested this pass (2027-01-01 evening, compact — sweep finds)
+
+- **Who Selects? — Covert Policy Steering through Rollout Selection in
+  Decentralized GRPO** (arXiv:[2612.20458](https://arxiv.org/abs/2612.20458),
+  2026; web-search find, fetched and verified) — Security analysis of
+  decentralized RL post-training where untrusted workers pick which
+  genuine rollouts to submit: the attack "preserved each group's reward
+  counts, matched the mean rollout length of the honest subset from the
+  same pool to within 3%, and caused no additional rejections," yet with
+  one adversarial worker out of four "one target pattern appeared in
+  94-100% of held-out answers across five attack runs, compared with 0-2%
+  under honest training" (Qwen2.5-0.5B); "on Gemma-3-1B, two other
+  patterns gained 23-81 percentage points." The paper "define[s] feature
+  exposure as a measure of association with GRPO advantages and derive[s]
+  its maximum for fixed reward counts"; the repairs remove worker choice
+  (fixed groups, or a public rule after commitment), and at matched
+  generated-token budget "training on fixed groups performed similarly to
+  training on groups selected by honest workers, within our measurement
+  precision." **For the selection-side menu:** the caution generalizes
+  beyond adversaries — within-group subset selection is never
+  efficiency-neutral, and its steering is invisible to reward-count and
+  length audits, so any filtering/selection arm (trajectory filtering,
+  TAO-RL's discard rule, dynamic sampling's within-group replacement, the
+  decisive filter-vs-selection config diff itself) carries a
+  feature-exposure readout to pre-register: which patterns gain advantage
+  mass beside the reward counts the accept-rule already audits. Off-lens
+  as evidence: decentralized untrusted-worker protocol, sub-1B models,
+  single-turn answers — no adversary exists in our single-node trusted
+  stack; registered for the audit axis and the honest-selection efficiency
+  null, not the attack.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -3421,6 +3569,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     (entry above) is the pass's one addition near the residual — the
     retrospective tree-credit form — and it instantiates neither rule-based
     marking nor a pc anchor.)*
+    *(2027-01-01 evening: the re-search ran again via the arXiv API — the
+    "process reward" × "data mixture" pair still returns only the previously
+    judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
+    and the composition residual keeps riding the cycle-8 arms. RTPO and
+    CBPO (entries above) are the pass's additions around the residual —
+    neither instantiates rule-based marking or a pc anchor.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3504,6 +3658,12 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     GUI-grounding model card whose "three-seed tail weight averaging" is an
     engineering step beside SFT + Coordinate GRPO, not a checkpoint-averaging
     study), so same-run checkpoint averaging under verifiable rewards stays
+    untested in print (dated null again).)*
+    *(2027-01-01 evening: re-ran the widened query via the arXiv API —
+    "checkpoint averaging" returns the already-judged PreSO
+    (arXiv:2610.14001, OPSD-family) and LightOnOCR (arXiv:2601.14251, the
+    previously judged OCR tech report), and "checkpoint merging" returns
+    zero, so same-run checkpoint averaging under verifiable rewards stays
     untested in print (dated null again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
@@ -3933,3 +4093,27 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     pre-December postings that fell outside every prior newest-30 window,
     the same recency failure the prompt-optimization pass documented for its
     own finds.)*
+    *(2027-01-01 evening additions: the credit-assignment × tool ×
+    multi-turn sweep exposed an August-October stratum no prior newest-30
+    window surfaced — the same recency failure, with the window's search
+    shape as the variable. Registered: RTPO (arXiv:2608.18682, entry
+    above), CBPO (arXiv:2608.24300, entry above), and the Who Selects?
+    compact above (from the web-search round). Judged out with reasons:
+    TreeHCA (arXiv:2610.12828 — hindsight-guided branching keyed on
+    "changes in reference-answer likelihood," the CIPS/IGPO answer-belief
+    pole our assertion-checked state tasks cannot run: no gold answer
+    string, and frozen-reference scoring is TRACE's standing-ruling family;
+    the tree backup is held in kind by ReflectPO/MURPHY/CRR and the
+    branching by ARPO/PaRe, leaving its inverse-hindsight importance
+    correction as estimator detail for an exploration bias we cannot key),
+    Fair-MPO (arXiv:2609.33323, NeurIPS 2026 — a multi-level *preference*
+    optimization framework, constraint-banned core; its data-imbalance
+    "fair" objective fragment is held in kind by the breadth menu's
+    diversity members), CoworkEnv (arXiv:2610.24960 — long-horizon cowork
+    training-environment synthesis, routes to
+    synthetic-data-and-environments.md), and the VLM pair (VisInteract,
+    arXiv:2609.15182; Beyond Single Videos, arXiv:2610.03099 — off-lens
+    domains). Learned Rotations (arXiv:2612.25732) re-surfaces as already
+    judged out in lora-peft-for-rl.md. The fresh-GRPO listing re-check: the
+    newest matching posting is unchanged from the overnight stratum
+    (Premise-Lift, arXiv:2612.51113).)*
