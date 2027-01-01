@@ -361,6 +361,22 @@ multi-agent: off our one-policy surface] — and the three sweeps are dated
 nulls beyond the routed leads. The ninth pass's dated opens re-date below
 (the reality-check full text re-fetched — still v1, no HTML).*
 
+*Evening pass 2027-01-01 (twenty-sixth pass on this note): one further
+entry appended below the midday set, marked (evening) — same verification
+standard, abstract page and full arXiv HTML fetched this pass. Search
+priorities: the multi-teacher × distillation and warm-start × RL sweeps
+plus fresh agentic-distillation postings (the web-search bridge answered;
+three query sets, and both unregistered sweep candidates fetched and
+judged). One sweep find landed: TrustMOPD [2609.23697], the
+disagreement-resolution menu's first label-free token-level
+reliability-weighting member (v5 posted 2026-12-31). ReOPD [2612.26675]
+was fetched and judged out (robotics; off-lens by the standing class
+rule), and ReToolSQL [2608.27796] is logged as a one-liner on the
+standing ablation open rather than entered. The ninth pass's dated opens
+re-date below — with the reality-check blocker advanced from the paper's
+own released codebase (the ten methods and the three model sizes now
+named, fetched from the official repository).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -4430,6 +4446,69 @@ nulls beyond the routed leads. The ninth pass's dated opens re-date below
   adjacent to, not equal to, multi-tool information gathering; margins
   face the reality-check bar [2610.19789].
 
+### TrustMOPD: Distill What You Trust — Reliability-Aware Multi-Teacher On-Policy Distillation (arXiv:2609.23697, 2026; v5 2026-12-31) (evening)
+
+- **Takeaway (profiled from full arXiv HTML this pass):** Domain-routed MOPD
+  "select one teacher per example and keep it fixed throughout the response,"
+  which "both depends on domain labels that mixed training corpora often lack
+  and cannot adapt teacher selection when the expertise required changes
+  within a trajectory." The enabling observation: "each specialist deviates
+  more from a shared reference on in-domain prompts than on out-of-domain
+  prompts, on average" — reference-relative displacement as a reliability
+  signal. TrustMOPD "replaces example-level teacher selection with label-free,
+  token-level supervision allocation": at each student-generated prefix it
+  takes the L2 norm of each teacher's vocabulary-centered log-ratio against
+  the shared pre-RL reference, calibrates by the teacher's fixed offline mean
+  ("independent RL runs may differ in reward scale, regularization strength,
+  and update magnitude"), and power-normalizes (γ=7 default) the calibrated
+  scores into per-token weights over teacher-specific reverse-KL losses
+  (stop-gradient). With three same-init domain RL teachers of a SmolLM3-3B
+  SFT checkpoint (math/code/instruction following; the checkpoint doubles as
+  student init and reference), it "closes 91.5% and 98.0% of the
+  overall-score gap between the initial student and oracle-routed teachers"
+  on SingleCap/MultiCap vs "54.4% and 54.5% for the strongest label-free
+  baseline," approaching label-based MOPD on SingleCap (30.04 vs 30.18
+  overall). Load-bearing ablations: teacher-student divergence as the proxy
+  "performs close to Uniform on SingleCap and below it on MultiCap" (−3.06);
+  dropping calibration costs −1.28 on MultiCap; response-level (mean-weight)
+  allocation costs −0.05 on SingleCap but −0.92 on MultiCap — within-response
+  allocation pays exactly when prompts combine capabilities. Transfer to
+  DeepSeek-R1-Distill-Qwen-7B with three public RL teachers (+1.40/+1.15 over
+  Uniform); cost +7.3% GPU-hours over Uniform (reference scoring), 1.3
+  GPU-hours one-off calibration, no inference overhead; five seeds throughout.
+- **Applies to us?** Direct — the disagreement-resolution menu's fifth
+  published mechanism, and the first that neither routes, gates, fuses, nor
+  merge-references: per-token reliability weighting whose signal IS the
+  OPD²/Direct-OPD delta [2607.15161, 2607.05394] re-read as an allocation
+  proxy instead of a loss — for our parents the reference is the shared
+  fork-point, so per-parent displacement-vs-base is computable on stored
+  paired nine-block archives before any arm is funded. Three laws bear on the
+  live exp097 read. (a) Within-trajectory adaptation is the named failure
+  mode of fixed example-level routing ("cannot adapt teacher selection when
+  the expertise required changes within a trajectory"): a 25-turn rollout
+  crosses capability boundaries (carrier read → enumeration → action), so the
+  owner map's fixed per-family form carries a published caution —
+  SWE-Ladder's rule-based step router [2610.33667] and TrustMOPD's weighting
+  are the two published answers, and route-never-pool stays compatible (the
+  weights concentrate: E[max_k w] 0.74-0.83 at γ=7, near-one-hot soft
+  routing). (b) The proxy-selection law: the obvious alternative —
+  teacher-student divergence — fails (≤ Uniform on both training sets) while
+  displacement-from-shared-reference works; any owner-quality diagnostic
+  inherits the comparison, and the T7 census's owner routing keyed on owner
+  quality is the same signal class. (c) Calibration is load-bearing because
+  per-teacher displacement scales differ systematically (their code teacher's
+  raw displacement exceeds the math teacher's on math prompts, 6.33 vs 4.08)
+  — cross-teacher comparisons need the offline normalization. Boundary
+  conditions, from their own limitations paragraph: "our current experiments
+  do not establish transfer to these agent settings" (interactive agents with
+  tool feedback), and the formulation "assumes a shared pre-RL reference";
+  3B/7B full-parameter, single-turn math/code/IF, domain specialists; no
+  LoRA, partial credit, or multi-turn. The discrete-mode same-domain residual
+  stays ours, though calibrated weighting is the first published form for
+  *weighting* overlapping-state teacher signals rather than picking one.
+  Eleven authors (Tencent lab); margins face the reality-check bar
+  [2610.19789], mitigated by five-seed reporting.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -5127,6 +5206,25 @@ task-dependence order, with placement computable by rule. Neither entry is
 at LoRA/partial-credit/25-turn; every margin faces the reality-check bar
 [2610.19789].
 
+**2027-01-01 evening pass.** The disagreement-resolution menu gained its
+first member that neither routes, gates, fuses, nor merge-references:
+TrustMOPD [2609.23697] weights teacher-specific losses per token by
+calibrated displacement-from-shared-reference — the OPD² delta signal
+[2607.15161] re-read as a reliability proxy — approaching label-based
+routing label-free (91.5% of oracle-routed closure on SingleCap; 98.0% on
+mixed-capability MultiCap, where response-level allocation costs −0.92 and
+fixed routing has no unique label to use). Two laws transfer to the live
+exp097 read: the within-trajectory caution (fixed example-level routing
+"cannot adapt teacher selection when the expertise required changes within
+a trajectory" — the owner map's named failure mode on 25-turn traces that
+cross carrier-read → enumeration → action boundaries), and the
+proxy-selection law (teacher-student divergence fails as a reliability
+signal — ≤ Uniform on both training sets — while reference-relative
+displacement works, with cross-teacher calibration load-bearing). The
+standing opens re-date below; the reality-check blocker advanced from the
+paper's own released codebase (the ten methods and the three Qwen3.5
+model sizes now named).
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -5362,6 +5460,16 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    privileged-OPSD-vs-GRPO comparison at Qwen3-4B (binary pass@1, no
    SFT-warm-start arm) — the exact 25-turn partial-credit ablation stays
    unpublished; exp048/exp030 remains the closest evidence.*
+   *One-line update (2027-01-01 evening pass): ReToolSQL [2608.27796] adds
+   a same-paper SFT→RFT-vs-RFT-alone comparison on multi-turn text-to-SQL
+   tool trajectories at 31B (SFT on rejection-sampled traces claimed to
+   "expand[] the set of solvable questions (raising pass@k coverage on the
+   hardest cases)," which RFT then converts to single-pass accuracy;
+   74.32 vs 73.66 EX single-run, no variance reporting) — the
+   coverage-then-conversion mechanism is carried in kind by the
+   solution-shape coverage law [2612.49359] and the regime-routing rule
+   [2611.07639], so the exact 25-turn partial-credit ablation stays
+   unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -5571,6 +5679,12 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    trains forward from the base under one backbone), so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2027-01-01 evening pass): this pass's finds add no
+   init-swap or re-convergence either (TrustMOPD's student trains forward
+   from a shared init under fixed weighting rules; ReToolSQL compares
+   SFT-init vs base-init RFT endpoints, not re-convergence), so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5732,6 +5846,18 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    still v1, no HTML (PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
+   *One-line update (2027-01-01 evening pass): advanced from the paper's
+   own released codebase — the official repository
+   (github.com/aim-uofa/Self-Distillation-AgentRL, fetched this pass; its
+   citation block names eprint 2610.19789) lists the ten methods (GRPO+OPSD,
+   SDAR, Skill-SD, RLSD, OCSD, OVCSD, AgentOPSD, ADRS, ICSD, PCSD against
+   a GRPO baseline) and the three model sizes (Qwen3.5-2B/4B/9B) over
+   ALFWorld/ScienceWorld/Search-QA/WebShop at 100 training steps and eight
+   rollout seeds — so four of this note's full entries (SDAR, Skill-SD,
+   RLSD, ICSD) are among the re-graded set, at our model family including
+   4B; LoRA status stays unstated in the repository (full-parameter FSDP
+   commands), and the arXiv text itself stays unread (still v1, no HTML),
+   so the caveat is now per-method and pending the paper text.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -6269,6 +6395,42 @@ stratum; the web-search bridge answered this pass, and its returns were
 the two routed leads plus registered papers (HI-OPD [2612.37194], WorldOPD
 [2612.33946], Stage-1 entropy [2606.09059], the backtracking interplay
 [2505.24273]).
+
+*(2027-01-01 evening pass, new)* Transfer unknowns on this pass's one
+entry: TrustMOPD [2609.23697] is 3B/7B full-parameter with
+domain-specialist teachers (math/code/instruction following) and
+single-turn response-generation domains; its authors state "our current
+experiments do not establish transfer to these agent settings"
+(interactive agents with tool feedback) and the formulation "assumes a
+shared pre-RL reference"; LoRA, partial credit, and multi-turn are
+untested. The T-axis analog of its MultiCap split (within-response
+capability composition) is the closest published axis to our
+within-trajectory shifts, but it composes inside one response, not
+across tool calls.
+
+*(2027-01-01 evening pass, new)* Judged out from this pass's sweeps with
+reasons: ReOPD [2612.26675 — VLA robotic manipulation (cs.RO), off-lens
+by the standing robotics class rule (DriveOPD, FlowTether, MF-OPD);
+its teacher-to-environment priority shift that "retains secondary
+credits only when they favor the same policy update direction as the
+leading signal" is carried in kind by RetireOPD's self-retirement
+[2609.20784], VERPO's GRPO-aligned acceptance [2609.06100], the
+advantage-signs masking [2612.44503], and Robota-PD's
+advantage-channel form [2612.46308]]. ReToolSQL [2608.27796] is
+registered as a one-liner on the standing ablation open, not entered
+(single-run +0.66 EX with no variance reporting; the recipe is banned
+twice over — privileged-teacher rejection-sampled traces and an SFT
+stage; enterprise text-to-SQL leaderboard report, no venue).
+
+*(2027-01-01 evening pass, new)* Dated nulls: the multi-teacher ×
+distillation sweep returned the registered cluster (MOPD [2606.30406],
+GMOPD [2612.32062], the multi-teacher update study [2610.02179], HI-OPD
+[2612.37194], RL Starts before RL [2609.28145], MAS-OPD [2609.34234,
+judged out midday]) plus TrustMOPD as its one unregistered on-lens find
+(entered above); the warm-start × RL / self-distillation sweeps
+returned the registered set only (the reality check [2610.19789] via its
+reproduction pages, SDPO [2601.20802], ASTER [2602.01204]) — no fresh
+warm-start or erasure material in the stratum.
 
 ## Verification notes
 
@@ -7034,3 +7196,35 @@ the two routed leads plus registered papers (HI-OPD [2612.37194], WorldOPD
   [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], the
   storage-precision paper [2612.39602], the 2KB token [2612.40502], and
   the speech/embedding/VLM/serving hits).
+
+- Evening pass 2027-01-01: the one new entry verified against its arXiv
+  abstract page and full arXiv HTML fetched this pass (2609.23697 v5,
+  revised 2026-12-31; eleven authors, Tencent Shanghai Innovation
+  Institute; no venue listed; code link in the comments field); quotes are
+  taken directly from those pages (the routing critique, the
+  displacement/calibration/weighting definitions, the
+  91.5%/98.0%/54.4%/54.5% closure figures, the SmolLM3-3B OpenMOPD setup
+  and DeepSeek-R1-Distill-Qwen-7B transfer arm, the ablation deltas
+  (−3.06/−1.28/−0.05/−0.92), the γ=7 default with E[max w] 0.74-0.83, the
+  +7.3% GPU-hour and 1.3 GPU-hour calibration figures, the 6.33-vs-4.08
+  displacement example, and the limitations-paragraph quotes). ReOPD
+  [2612.26675 v1] was fetched from its abstract page and judged out
+  (cs.RO; reasons in the gaps). ReToolSQL [2608.27796 v1] was fetched from
+  its abstract page and logged as a one-liner on the standing ablation
+  open (its 74.32/73.66 EX figures and the coverage/conversion claim are
+  abstract-reported, single-run, no variance reporting). The
+  reality-check [2610.19789] re-fetch is still v1 with no HTML (PDF and
+  TeX source only); this pass additionally fetched the official codebase
+  README (github.com/aim-uofa/Self-Distillation-AgentRL, whose citation
+  block names eprint 2610.19789) for the method list and model sizes
+  logged in the gaps — repository-read, not paper-read, and flagged as
+  such. The searches: two web-search query sets (multi-teacher and
+  on-policy distillation × agents × RL; warm-start/SFT-vs-RL erasure;
+  self-distillation GRPO). Checked and excluded as already registered or
+  cross-registered: WorldOPD [2612.33946], MOPD [2606.30406], GMOPD
+  [2612.32062], the multi-teacher update study [2610.02179], HI-OPD
+  [2612.37194], RL Starts before RL [2609.28145], MAS-OPD [2609.34234,
+  judged out this day], the reality check [2610.19789], SDPO [2601.20802],
+  ASTER [2602.01204], and this note's SDAR, Skill-SD, RLSD, and ICSD
+  entries, which the fetched reality-check repository names among its
+  re-graded methods.
