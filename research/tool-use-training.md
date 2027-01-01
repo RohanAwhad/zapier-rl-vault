@@ -352,6 +352,25 @@ training of pointer-following allusion-reading, breadth-retention
 coupling, recovery-at-our-scale — returned nothing again; dated nulls in
 the gaps.
 
+Ingestion pass 24 (2026-12-31, night): null pass — no entries added;
+the note holds at 66. Three search rounds: one web-search round (three
+queries — recent tool-calling RL, tool-agent GRPO training, and a
+breadth/diversity query; the backend answered, no rate-limiting) plus
+two arXiv listing-API rounds (a function-calling × RL listing sweep,
+25 newest of 60, and a targeted tool-diversity round, 17 results).
+Everything on-lens was already registered here or cross-registered
+elsewhere (TIO, Anchored Feedback, CIPR, InScribe, SkipStop,
+SLCA-GRPO, IAPO, IFFC, Bench2Robust, AgentRobustBench, ResRL,
+Shield-in-the-Loop, the checking-evidence bound, ToolVerse, Coverage
+Is Not Credit, DIVE, CCTU, SYNTHAGENT, ECHO, TRUST, SPaRK,
+TRAJECT-Bench, CRITICTOOL, VisTA, and the pass_X@k estimator among
+them); three genuinely unseen finds were left unregistered with
+routing reasons in the gaps. The dated opens — channel-breadth as an
+explicit objective at 4B/LoRA/partial-credit, RL training of
+pointer-following allusion-reading, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again; dated nulls in the
+gaps.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -3594,3 +3613,34 @@ the gaps.
   Self-Guided Function Calling surfaced again in the breadth round and are
   already registered, cross-registered, or routed with reasons in earlier
   pass remainders — not re-added.
+
+- **Pass-24 remainder (2026-12-31, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 23: ANPO at the mechanism level, SPADER on
+  the reward side in tool-use RL); RL training of pointer-following
+  allusion-reading (ImpRIF/TTExplore remain nearest); any breadth
+  mechanism tied to retention across stage transitions; training-side
+  recovery inside a partial-credit multi-turn agent at small scale
+  (Fission-GRPO stays the nearest RL-native executor-side instance;
+  TRIAL's model scales still unread). Searched and left unregistered
+  with routing reasons: How Many Tools Should an LLM Agent See
+  (arXiv:2605.24660, 2026 — Bits-over-Random, a chance-corrected metric
+  for the depth of the tool shortlist a retrieval system shows an agent,
+  plus a deliberately simple RL agent that "nearly matches the coverage
+  of showing 50 tools (90.3% vs 90.8%) while presenting only 7 on
+  average" on BFCL's 370-tool registry, with registries of 20 to 3,251
+  tools; the evaluated object — retrieval shortlist depth — is
+  catalog-scale infrastructure our pipeline does not have, so the
+  ToolSearcher/QS-Graph marginality ruling applies (our per-task tool
+  sets are small, named, and always shown), and its downstream fragment
+  — shorter adaptive lists improve the LLM's own tool selection, 93.1%
+  vs 87.1% — is a presentation-size datapoint our fixed benchmark
+  surface cannot act on), MSARL (arXiv:2508.08882, 2025 — decoupling
+  reasoning from tool use across a reasoning agent plus per-tool
+  specialist agents trained by imitation learning then RL on math with
+  code execution; the ParaManager/MAS-Orchestra orchestration ruling —
+  no slot in our single-policy loop, SFT-based tool-agent training, and
+  no formats/parsers/schema/reward-granularity content), and WebDS
+  (arXiv:2508.01222, 2025 — an 870-task web data-science benchmark with
+  tool-based operations; eval-only and web-agent domain, so
+  benchmarks-pass territory rather than this note).
