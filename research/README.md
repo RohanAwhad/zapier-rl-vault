@@ -125,7 +125,7 @@ the 2026-12-30 evening pass (one entry: the routed Apriel Agent
 Preview), the 2026-12-31 pass (null), and the 2026-12-31 midday pass
 (null), and the 2026-12-31 evening pass (one entry: the search-found
 no-SFT-stage Nemotron 3.5 Bolt E4B 4GB), and the 2027-01-01 pass
-(null);
+(null), and the 2027-01-01 midday pass (null);
 small-model-capacity, lora-peft-for-rl, and reasoning-models-and-rl in the
 2026-12-25 morning, midday, and evening architectures passes, the
 2026-12-26 morning, midday, and night architectures passes, and the

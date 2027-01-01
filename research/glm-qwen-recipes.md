@@ -2821,3 +2821,37 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   architectures pass). No new constraint-legal fully-RL Qwen3.5 recipes;
   the family stays at six and the DPPO-vs-GRPO local run and the LoRA
   replication point stay the family's missing local pieces.
+
+- **The 2027-01-01 midday pass: both re-checks null; dated null.** Both
+  standing re-checks null (Qwen3.5 text TR absent — the arXiv "Qwen3.5"
+  sweep's 1,119 hits are all third-party, newest a Dec-31 emotion-readout
+  study beside the cross-registered Encoding Is Not Control,
+  arXiv:2612.50760; Cascade-3's own TR still pending on the official labs
+  page, sentence verbatim, the arXiv query ("Cascade-3" AND "Nemotron")
+  zero entries). Three honest sweeps — the no-SFT phrase query and its
+  variants (newest still the cross-registered OPAL, arXiv:2609.31947;
+  "reinforcement learning only" + "4B" returns zero hits), a cs.CL
+  technical-report + RL listing, and a
+  Kimi/GLM/DeepSeek/Nemotron/Qwen lineage sweep — surfaced nothing
+  registerable. Judged-out surfacings from the pre-window strata the
+  newest-first sweeps truncate past: Qwen-CUA (arXiv:2608.02352 — a
+  first-party Qwen TR, but computer-use/GUI domain, off the
+  text/agentic recipe lens per the GLM-5V-Turbo / Youtu-VL-GUI class
+  rule; its 40K-verifiable-task complete-trajectory RL and iterative
+  RL-task recalibration are held in kind by the environment-scaling and
+  re-banding clusters), ERNIE 5.0 (arXiv:2602.04705 — a multimodal
+  unified understanding/generation foundation report on a non-tracked
+  lineage with no agentic recipe content in the abstract; the family's
+  AutomationBench board presence is ERNIE 5.5 Flash Preview, already
+  cross-registered with its contamination caveat in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)),
+  UI-Venus-1.5 (arXiv:2602.09082 — the Venus team's GUI-agent sibling
+  of the registered Agent-Venus entry, author-group-verified;
+  mid-training + online full-trajectory RL in the judged-out NorthCUA
+  bucket), Ruyi2.5 (arXiv:2603.17311 — a multimodal camera-service
+  recipe on a non-tracked lineage), and Instella-MoE (arXiv:2609.00791
+  — a fully open 16B-A2.8B MoE whose SFT + DPO + RL-with-MOPD pipeline
+  is non-tracked and MOPD-cluster territory). No new constraint-legal
+  fully-RL Qwen3.5 recipes; the family stays at six and the
+  DPPO-vs-GRPO local run and the LoRA replication point stay the
+  family's missing local pieces.
