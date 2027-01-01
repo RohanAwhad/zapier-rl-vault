@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1557,6 +1557,44 @@ budgets), real 100-task set held out as the transfer test throughout.
   (2026-12-30), surfaced by the vocabulary sweep's "self-improving agent"
   term.
 
+### Waiting for Gödel: Do Self-Improving Agents Improve at Improving? (arXiv:2612.06167, 2026)
+
+- **Takeaway:** Separates the two roles inside recursive self-improvement —
+  "the editor making a modification and the target being modified" — on the
+  diagnosis that "benchmark improvements do not necessarily isolate changes
+  in a system's ability to produce further improvements": "by comparing
+  initial and self-modified agents as editors of the same targets, we can
+  quantify a model's capability to recursively self-improve." Applied "to
+  the self-modification of agent harnesses across five models and three
+  benchmarks": "self-modification improves validation task performance
+  across all models, but evolved editors do not consistently produce better
+  edits than their initial counterparts, even with explicit selection for
+  editor advantage. They do, however, generate fewer tokens per edit." And
+  the attribution control: "a simple prompt change substantially narrows
+  the reported advantage of evolved editors."
+- **Applies to us?** Yes — the harness-RSI cluster's missing measurement:
+  the loop improves the artifact, not the improver. RSIBench reads held-out
+  transfer of accepted revisions, Constant Share prices the stop rule, SAGA
+  secures adoption; none asks whether the editor's own capability compounds,
+  and this measures it and answers no — explicit selection for editor
+  advantage fails to move the trait (the meta-objective-collapse shape of
+  arXiv:2609.01615, now on the editor role), with the compounding gain
+  confined to token cost per edit. The prompt-change control imports the
+  attribution discipline of arXiv:2610.05533 into RSI measurement: a
+  reported editor advantage narrows under a cheap prompt-side confound, so
+  editor-side claims require a prompt-matched control before the evolved
+  editor is credited — the DCPS generate-and-select caution applied to the
+  editor rather than the optimizer. For the reopeners list this bounds
+  expectations twice: bank artifact-level gains, not compounding editor
+  gains; and never report an editor advantage without the prompt-matched
+  control. Constraint-legal throughout (weights fixed). Boundaries: five
+  models and three benchmarks unnamed in the abstract (no 4B/25-turn
+  evidence stated), harness edits rather than prompt search, validation-task
+  accounting for the improvement read, no turn caps, no partial credit.
+  Posted 2026-12-03 — outside every prior newest-30 sweep window (the same
+  window failure that hid RFDPO, RLPE, and Harnesses That Improve
+  Themselves); surfaced by this pass's web-search recency query.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1913,7 +1951,23 @@ budgets), real 100-task set held out as the transfer test throughout.
   cross surfaced nothing on prompt-opt-under-cap, and none of the four
   states 4B/25-turn evidence.
 
-## Open questions / gaps (updated 2026-12-31)
+- **Twenty-fourth pass (2027-01-01): the harness-RSI cluster gained its
+  editor-capability member — the compounding question is measured, and the
+  answer is no.** Waiting for Gödel (arXiv:2612.06167, full entry above)
+  splits the editor from the target in harness self-modification and finds
+  the artifact improving (validation performance, fewer tokens per edit)
+  while the editor's own improving capability does not — "even with
+  explicit selection for editor advantage" — and a "simple prompt change
+  substantially narrows the reported advantage of evolved editors" in prior
+  work. Two imports for the reopeners protocol: bank artifact gains, not
+  compounding editor gains; and treat any editor-side claim as
+  prompt-confoundable until the prompt-matched control runs (the 2610.05533
+  attribution discipline inside RSI measurement). All three dated residues
+  hold: the pass's searches surfaced nothing on decomposed-feedback transfer
+  (still single-source), prompt-opt-under-cap (still unstudied), or
+  4B/25-turn evidence (still unstated).
+
+## Open questions / gaps (updated 2027-01-01)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -2077,6 +2131,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     transfer/overfitting web cross resolved to already-ingested
     items. The local per-assertion ablation on the real set remains
     the reopener.
+  - *2027-01-01 (twenty-fourth pass):* re-searched — still single-source
+    for the per-dimension × held-out claim. The pass's one new registration
+    (Waiting for Gödel, arXiv:2612.06167, full entry above) measures
+    editor-capability compounding in harness self-modification, not
+    feedback granularity, and the phrase-anchored recency sweep shows no
+    new on-phrase posting since the twentieth pass's judged-out
+    arXiv:2612.47859 (2026-12-30). The local per-assertion ablation on the
+    real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2258,6 +2320,15 @@ budgets), real 100-task set held out as the transfer test throughout.
     compact below) is single-turn structured prediction; prompt
     optimization under a hard turn cap and any 4B/25-turn
     prompt-optimization evidence remain unstudied.
+  - *2027-01-01 (twenty-fourth pass):* dated null on both again — the
+    vocabulary sweep's fresh 2026-12-31 postings are off-lens here (a
+    local-serving system-prompt truncation audit, arXiv:2612.50961; an
+    error-state SWE recovery benchmark, arXiv:2612.50907; an on-device
+    weight-editing study, arXiv:2612.49590) or cross-registered elsewhere
+    (Encoding Is Not Control, arXiv:2612.50760, lora-peft-for-rl.md), and
+    the pass's one new entry states no turn caps and no 4B subject; prompt
+    optimization under a hard turn cap and any 4B/25-turn
+    prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2294,6 +2365,12 @@ budgets), real 100-task set held out as the transfer test throughout.
     provider-specific formatting require targeted adaptation") across
     different foundation models, still not same-model
     base-vs-finetuned weights; the local check remains unrun.
+  - *2027-01-01 (twenty-fourth pass):* adjacent evidence only — Waiting
+    for Gödel's editor-capability null (self-modified editors write no
+    better edits than their initial counterparts) is the editor-side
+    counterweight to RLPE's writer-capability transfer, still not
+    same-model base-vs-finetuned prompt transfer; the local check remains
+    unrun.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
@@ -2997,3 +3074,32 @@ budgets), real 100-task set held out as the transfer test throughout.
   used — the same window failure that hid RFDPO and RLPE until the
   twenty-first pass. The note holds at 62 full entries + 14 compact
   pointers; all three dated residues hold unchanged.
+
+- Twenty-fourth pass (2027-01-01): one new full entry verified against its
+  arXiv abstract page (arXiv:2612.06167 — submitted 2026-12-03, cs.AI, four
+  authors, 29 pages, no venue listed; all quotes from that page). Three
+  search shapes: a three-query web-search batch (prompt-optimization
+  recency; prompt-search transfer; self-improving-agent recency — the last
+  surfaced the registered entry); a phrase-anchored arXiv API recency sweep
+  (25 newest abs:"prompt optimization" — the newest on-phrase posting
+  remains the judged-out arXiv:2612.47859, 2026-12-30); and the
+  "self-improving agent"/"system prompt"/"agent harness"/"prompt
+  search"/"prompt evolution" vocabulary sweep (30 newest). The new entry's
+  2026-12-03 posting falls outside every prior newest-30 window — the same
+  window failure that hid RFDPO, RLPE, and Harnesses That Improve
+  Themselves. Abstract-verified via the API feed and judged out: the
+  local-serving truncation audit (arXiv:2612.50961, 2026-12-31 — serving
+  programs that silently cut system-prompt rules on overlong input while
+  llama.cpp/vLLM return errors; an infrastructure bug report with no
+  optimization methodology), SWE-Steer (arXiv:2612.50907 — error-state
+  recovery benchmarking; benchmarks-note domain), the on-device
+  weight-editing study (arXiv:2612.49590 — weight editing with a
+  20-dialogue eval, no methodology), the searched-intrinsic-rewards
+  tampering study (arXiv:2611.04838 — reward search and hacking, RL
+  territory, matched only via "searched"/"transfer"), and the
+  probe-direction property paper (arXiv:2608.13329 — interpretability).
+  Cross-registered elsewhere and not re-registered: Encoding Is Not Control
+  (arXiv:2612.50760, lora-peft-for-rl.md, the 2027-01-01 architectures
+  pass) and ReAgent (arXiv:2612.09394, synthetic-data-and-environments.md).
+  The note holds at 63 full entries + 14 compact pointers; all three dated
+  residues hold unchanged.
