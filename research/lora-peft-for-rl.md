@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -1201,6 +1201,62 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   base pairs GDN with full-attention layers); 9B/35B are above our band;
   preprint.
 
+### Encoding Is Not Control: Which System-Prompt Rules Do Hybrid LLMs Read from Their Recurrent State? (arXiv:2612.50760, 2026) (new, 2027-01-01 early-morning — routed from the 2027-01-01 frontier-recipes pass)
+
+- **Takeaway:** Hybrid models "keep a KV cache in only a few attention layers
+  and summarise the rest of the context in a fixed-size recurrent state,"
+  making it "tempting to evict old tokens, including the system prompt, from
+  the attention cache and rely on the state" — so which channel is
+  behaviorally *read*? Factorial position-aligned cache surgery — "the state
+  and the attention KV each come from a context with the target rule, a
+  neutral rule, or a contrary rule, and an interaction contrast separates
+  four regimes (recurrent-dominant, KV-dominant, cooperative, redundant)" —
+  across seven hybrids from four developers: "language rules are
+  recurrent-dominant in Qwen3.5-4B and 9B, cooperative at 2B, in OLMo-Hybrid
+  and in Nemotron, and KV-dominant in Granite"; "eight to sixteen heads in
+  the third quarter of the recurrent stack are necessary and sufficient for
+  the language in Qwen3.5-4B while the system prompt is visible," while
+  "capitalisation, literal prefixes and instructed personas are read from the
+  KV cache, alone or together with the state." The title result: "linear
+  probes on the state decode the requested language through unseen
+  paraphrases and negations at 100% in all four probed models, including
+  Granite, which reads the language from its KV cache, so encoding is not
+  control"; behaviorally, "on 150 System-IFEval prompts, the state alone
+  stays within two points of a neutral prompt, while the KV alone recovers
+  44-84% of the prompts the intact model satisfies." Design conclusion:
+  "the rules of the system prompt must stay pinned in the attention KV of
+  hybrid models, but the rest of the prompt need not."
+- **Applies to us?** **Yes — the GDN cluster's read-side leg, on our exact
+  base family.** (a) The carrier mechanism's write-side legs (Kwen's
+  overwrite-before-query, Selective Memory's relevance gating, the survival
+  arithmetic's per-head half-lives) now meet their missing readout frame: a
+  rule can be present in the recurrent state — probe-decodable at 100% —
+  without being behaviorally read, so every probe-based diagnostic in this
+  program (the residue probe's optimization-bound vs information-bound split,
+  the pending base-model pass@k probe and its top-5-alternatives readout)
+  certifies presence, not control; the read is a separate, trainable channel.
+  (b) The localization composes with the cluster's per-head instruments:
+  8-16 heads in the third quarter of the recurrent stack carrying the
+  language read is the same narrow-head-set shape as the survival
+  arithmetic's per-head half-life ranking and Corrected Fisher's per-head
+  memory lengths — the read channel is a small, findable head set inside our
+  adapter-target layers. (c) The rule-type split (language recurrent-dominant
+  at 4B/9B; formatting/persona KV-read; state-alone ≈ neutral on the mixed
+  System-IFEval set) makes eviction-style serving decisions
+  rule-type-dependent — beside the bf16 recurrent-state stall (2612.29580
+  above), the second serving-side audit member for our hybrid evals: a
+  mid-episode rule message pushed out of the attention KV loses most of its
+  behavioral force even when the state holds a decodable copy. (d) The
+  four-regime factorial is the first published instrument separating written
+  from read on a shipped hybrid; adapted to our episodes it asks whether the
+  trained policy reads the deciding rule from the state or from attention —
+  the write/read split the 25-turn/712-assertion readout lacks.
+  Boundaries: cache-surgery study, no RL, no LoRA, no training content;
+  system-prompt rules, not mid-episode tool messages; the abstract does not
+  reconcile the state-alone System-IFEval aggregate with the language rule's
+  recurrent dominance (read them as different conditions); two-author
+  preprint posted Dec 31 — weight accordingly.
+
 ## Synthesis for the project
 
 - **Rank capacity is very unlikely to be the wall.** Three independent lines converge:
@@ -1409,6 +1465,23 @@ entropy decay (0.46 -> 0.31), single-run eval noise of +-5-10 pts.
   missing") is the allusion-reading gap. Inference-time machinery on frozen
   9B/35B models: no RL, no LoRA evidence, not a recipe for a locked
   base+LoRA contract — the 25-turn/712-assertion readout stays ours.
+
+- **(Early-morning pass 2027-01-01) The GDN cluster gained its read-side leg
+  — and its probe family a discipline.** Encoding Is Not Control (2612.50760
+  above) factorially separates the state from the KV contribution to
+  rule-following on seven hybrids: language rules are recurrent-dominant in
+  Qwen3.5-4B/9B (8-16 heads in the third quarter of the recurrent stack
+  necessary and sufficient), formatting/persona rules are KV-read, and the
+  state decodes the requested language at 100% under linear probes in every
+  probed model while state-alone behavior sits within two points of neutral
+  on System-IFEval — encoding is not control. For the carrier pool this
+  deepens the mechanism one level past the write-side legs (overwrite, weak
+  write, relevance-gate overshoot): a surviving, decodable state trace still
+  needs a *read*, and the read is a narrow head set inside our
+  adapter-target layers — trainable surface, and the reason probe-based
+  diagnostics certify presence rather than control. No RL, no LoRA,
+  system-prompt rules rather than mid-episode tool messages; the
+  25-turn/712-assertion readout stays ours.
 
 ## Loop question (2026-12-28): orthogonal-subspace LoRA training under RL
 
@@ -1778,6 +1851,19 @@ off-lens, judged out.
    Models Part 4.2). Recurrent-layer-target rank/LR guidance, intruder
    dimensions under RL, and RL-side long-run dynamics on a shipped
    hybrid — the 25-turn/712-assertion readout — all stay ours.)*
+  *(Early-morning pass 2027-01-01: the routed Encoding Is Not Control lead
+   (arXiv:2612.50760, full entry above) is the cluster's read-side leg —
+   factorial position-aligned cache surgery finds language rules
+   recurrent-dominant in Qwen3.5-4B/9B with 8-16 heads in the third quarter
+   of the recurrent stack necessary and sufficient, formatting/persona rules
+   KV-read, and probe decodability at 100% without behavioral control
+   (state-alone within two points of neutral on System-IFEval); the
+   "Gated DeltaNet" phrase sweep re-ran via the arXiv API (158 total, 25
+   newest examined) and returned only registered or judged-out hits —
+   dated null on the training-dynamics axis again — so
+   recurrent-layer-target rank/LR guidance, intruder dimensions under RL,
+   and RL-side long-run dynamics on a shipped hybrid — the
+   25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1894,6 +1980,15 @@ off-lens, judged out.
    orthogonality is the group baseline, not a protected direction set),
    so the composition stays unclaimed and #E095's k=8 pre-flight
    proceeds from the registered component set.)*
+   *(Early-morning pass 2027-01-01: re-searched while the #E095 pair runs —
+    the exact-phrase "orthogonal subspace" × (GRPO or RL) sweep returns
+    three hits, all registered or off-lens (the cs.DB text-to-GQL report
+    2611.39540, Weight-Space Geometry 2606.23740, IN-RIL 2505.10442), and
+    the LoRA × GRPO newest-first sweep (109 total, 30 newest examined)
+    returns no champion-complement instance either — its one fresh posting
+    (Scaffolding Compression, 2612.51096) is cross-registered judged-out
+    in agentic-rl-methods.md — so the composition stays unclaimed and the
+    live read proceeds from the registered component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
