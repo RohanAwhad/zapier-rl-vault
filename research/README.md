@@ -84,7 +84,8 @@ and the routed ALET leaderboard instance), and the 2026-12-31 landscape pass
 compacts: the routed MICAR-bench in-car reliability readout and the fresh-sweep
 MultiVerse harness-comparison null), and the 2026-12-31 midday
 methodology pass (null), and the 2026-12-31 midday landscape pass
-(one compact: the payments-procedure BizAgentBench);
+(one compact: the payments-procedure BizAgentBench), and the 2026-12-31
+evening methodology pass (null);
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, the 2026-12-27
@@ -3184,6 +3185,20 @@ sync), and 2026-12-28 (afternoon sync).
       the crossed-seed multi-turn pc run stays first-of-kind, UGCS-under-pc
       stays unpublished, and the base-model pass@k probe stays unrun and
       decisive (dated nulls again).
+      *Update (2026-12-31 evening methodology pass):* dated null
+      again — the web-search backend answered this pass, and four
+      queries (evaluation statistics; checkpoint selection; pass^k
+      reliability; TOST equivalence) return only registered entries
+      plus two verified judged-out finds (ReliabilityBench 2601.06112,
+      a single-author pass^k/perturbation/fault-injection suite whose
+      axes are carried in kind by the reliability-floor,
+      paraphrase-invariance, and tool-failure entries; the
+      multi-level annotator-modeling study 2605.13801, the rater-side
+      class carried by the judge-saturation and beta-binomial
+      entries), so ρ-from-own-traces stays local-only, the
+      crossed-seed multi-turn pc run stays first-of-kind,
+      UGCS-under-pc stays unpublished, and the base-model pass@k
+      probe stays unrun and decisive (dated nulls again).
  12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
