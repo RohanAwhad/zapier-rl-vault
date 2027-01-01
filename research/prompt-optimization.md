@@ -1595,6 +1595,45 @@ budgets), real 100-task set held out as the transfer test throughout.
   window failure that hid RFDPO, RLPE, and Harnesses That Improve
   Themselves); surfaced by this pass's web-search recency query.
 
+### SCOPE: Prompt Evolution for Enhancing Agent Effectiveness (arXiv:2512.15374, 2025)
+
+- **Takeaway:** Frames context management as the static prompt's missing
+  capability in agents "deployed in environments that generate massive,
+  dynamic contexts": "their static prompts lack the mechanisms to manage it
+  effectively, leading to recurring Corrective and Enhancement failures."
+  SCOPE "frames context management as an online optimization problem,
+  synthesizing guidelines from execution traces to automatically evolve the
+  agent's prompt," with a "Dual-Stream mechanism that routes guidelines
+  between tactical memory (immediate error correction) and strategic memory,
+  which is continuously refined through conflict resolution, subsumption
+  pruning, and consolidation," plus "Perspective-Driven Exploration [that]
+  evolves multiple parallel prompts guided by distinct optimization
+  perspectives." On the HLE benchmark it "improves Pass@2 task success rates
+  from 14.24% to 38.64% without human intervention." AAAI 2027.
+- **Applies to us?** Partially — the reflection-memory surface gains the
+  store-management layer the guardrail stack lacked. Era-06's reflection
+  channel accumulated sample-specific guardrails (the 95-line prompt that cut
+  writes; the 12,179-char prompt with 79 hardcoded entities), and every
+  registered repair bounds a different stage: what enters the prompt (MEMO's
+  frequency threshold, GEPA-Curator's task/failure curation, DAEDALUS's
+  repeated-success gate) or how the prompt is organized (StePO's
+  measured-outcome structural moves). SCOPE adds explicit in-store
+  operations: conflict resolution between accumulated guidelines (StePO's
+  "redundant and contradictory rules" diagnosis made a merge operation),
+  subsumption pruning of specific rules under general ones (the store-side
+  counterpart of TextReg's scope-narrowness regularizer), and a two-timescale
+  tactical/strategic split (immediate corrections decay while strategies
+  consolidate — a distinction no registered memory entry carries).
+  Perspective-Driven Exploration is a diversity axis for the multi-prompt
+  population beside Breadth-or-Depth's parallel-root-revisions finding.
+  Boundaries: HLE only — one benchmark, in-distribution accounting, no
+  held-out-transfer claim (the selection audits' caution applies to the
+  24-point Pass@2 jump); subject models unnamed in the abstract; no turn
+  caps, no partial-credit multi-tool agents, no 4B. Registered for the
+  mechanism, not the numbers. Unrelated to the ingested SCOPE of
+  arXiv:2610.31062 (compiled policy programs) — a name collision like the
+  two PRISMs.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -1967,6 +2006,23 @@ budgets), real 100-task set held out as the transfer test throughout.
   (still single-source), prompt-opt-under-cap (still unstudied), or
   4B/25-turn evidence (still unstated).
 
+- **Twenty-fifth pass (2027-01-01, afternoon): the reflection-memory surface
+  gained its store-management member.** SCOPE (arXiv:2512.15374, full entry
+  above) routes execution-trace-derived guidelines between tactical and
+  strategic memory, refining the strategic store through conflict
+  resolution, subsumption pruning, and consolidation — the first ingested
+  mechanism with explicit contradiction-resolution and subsumption
+  operations on the accumulated-guideline store, rather than gating what
+  enters it (MEMO, GEPA-Curator, DAEDALUS) or restructuring the prompt
+  around it (StePO). For the reopeners protocol this is the missing middle
+  layer: guardrail contradictions of the era-06 kind (the 95-line prompt
+  that cut writes) would be resolved or pruned in-store rather than clamped
+  downstream. Its v1 posting (2025-12-17) predates every ingestion window —
+  surfaced via its v3 revision (2026-12-14) by the pass's web-search recency
+  query, the RFDPO/RLPE/Gödel window failure again. All three dated
+  residues hold: HLE-only in-distribution evidence (decomposed-feedback
+  transfer stays single-source), no turn caps, no 4B subject.
+
 ## Open questions / gaps (updated 2027-01-01)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
@@ -2139,6 +2195,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     new on-phrase posting since the twentieth pass's judged-out
     arXiv:2612.47859 (2026-12-30). The local per-assertion ablation on the
     real set remains the reopener.
+  - *2027-01-01 afternoon (twenty-fifth pass):* re-searched — still
+    single-source for the per-dimension × held-out claim. The pass's one
+    new entry (SCOPE, arXiv:2512.15374, full entry above) is
+    guideline-store organization (conflict resolution, subsumption
+    pruning, tactical/strategic routing) with HLE-only in-distribution
+    evidence; the local per-assertion ablation on the real set remains
+    the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2329,6 +2392,16 @@ budgets), real 100-task set held out as the transfer test throughout.
     the pass's one new entry states no turn caps and no 4B subject; prompt
     optimization under a hard turn cap and any 4B/25-turn
     prompt-optimization evidence remain unstudied.
+  - *2027-01-01 afternoon (twenty-fifth pass):* dated null on both again
+    — the phrase-anchored arXiv API recency sweep shows no new on-phrase
+    posting since the twentieth pass's judged-out arXiv:2612.47859
+    (2026-12-30), the "prompt evolution"/"self-improving agent"/"agent
+    harness"/"system prompt" vocabulary sweep returns only items the
+    twenty-fourth pass already enumerated (the 2026-12-31 posting set
+    2612.50961/2612.50907/2612.50760/2612.49590 among them), and SCOPE
+    states no turn caps and no 4B subject; prompt optimization under a
+    hard turn cap and any 4B/25-turn prompt-optimization evidence remain
+    unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -3103,3 +3176,23 @@ budgets), real 100-task set held out as the transfer test throughout.
   pass) and ReAgent (arXiv:2612.09394, synthetic-data-and-environments.md).
   The note holds at 63 full entries + 14 compact pointers; all three dated
   residues hold unchanged.
+
+- Twenty-fifth pass (2027-01-01, afternoon): one new full entry verified
+  against its arXiv abstract page (arXiv:2512.15374 — v1 submitted
+  2025-12-17, v3 revised 2026-12-14, cs.AI, seven authors, accepted by
+  AAAI 2027; all quotes from that page). Three search shapes: a
+  three-query web-search batch (prompt-optimization recency; prompt-search
+  transfer/overfitting; self-improving-agent recency — the first surfaced
+  SCOPE via its recently revised v3); a phrase-anchored arXiv API recency
+  sweep (25 newest abs:"prompt optimization" — the newest on-phrase
+  posting remains the judged-out arXiv:2612.47859, 2026-12-30; everything
+  else already ingested or judged out in passes six through twenty-four);
+  and the "prompt evolution"/"self-improving agent"/"agent harness"/"system
+  prompt" vocabulary sweep (30 newest — every hit a registered entry or an
+  item the twenty-fourth pass already enumerated, judged out, or
+  cross-registered, incl. the 2026-12-31 posting set 2612.50961/2612.50907/
+  2612.50760/2612.49590). The new entry's v1 posting (2025-12-17) predates
+  every prior sweep window — the RFDPO/RLPE/Gödel window failure again,
+  reached this time through a web-search recency query returning the
+  revised v3. The note holds at 64 full entries + 14 compact pointers; all
+  three dated residues hold unchanged.
