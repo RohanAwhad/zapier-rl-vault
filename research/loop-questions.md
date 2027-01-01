@@ -298,6 +298,24 @@ usernames, or credentials. Sanitize before writing.
     or a fraction of the steps), and OPD-3T (#E094 — which resumes from
     the champion, no fresh LoRA) remains the decisive leg; the formal
     verdicts + the lane pick log at the 12:00Z wake-up.
+    *Update (2027-01-01 afternoon sync):* the wake-up's decision is logged —
+    #E095 formal (the fresh-LoRA form REFUTED at lr 4e-5 stands; exp095's
+    endpoint reads deferred behind the launch, the verdict known from the
+    mid-read; stage 12's re-band rides the FORM-NULL branch as registered)
+    and **OPD-3T (exp097) LAUNCHED ~13:51 UTC**: the decisive leg runs 48
+    steps resuming from the champion (no fresh LoRA) over the 16-source
+    owner-routed mix with the 7 LoRA teachers served on one inference
+    server — the step-904 five-trigger D3 mid read, then the endpoint
+    reads as THE decisive evidence (the only solo-clearing scenario: the
+    published IND capture band 96-103%). The midday literature now
+    brackets those readouts: SWE-Ladder's privileged-content law
+    [2610.33667, distillation-and-warm-start.md] — stage-specific minimal
+    evidence routed rule-based to a frozen teacher, distilled in repair
+    order, reversal costing 5 points — is the same-scale published
+    counterpart of the owner-routed design, and the matched-supervision
+    null's protocol bar [2612.43771] (paired reads + matched-passes
+    accounting; seeds dominate small-n contrasts) governs how the reads
+    are judged.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?

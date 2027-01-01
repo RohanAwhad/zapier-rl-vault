@@ -3166,6 +3166,24 @@ sync), and 2026-12-28 (afternoon sync).
      lacked, instantiated on a text-game arena. The synthetic mock worlds
      are ours to instrument, so planted detect-by-construction affordances
      can join the standing padded-ID probe as routine audit readouts.
+     *Update (2027-01-01 afternoon sync — triage fold):* the standing
+     acceptance-gate stack gained its environment-fidelity bound from the
+     morning synthetic-data pass — the shared-drift audit
+     (arXiv:2612.49496,
+     [synthetic-data-and-environments.md](synthetic-data-and-environments.md)):
+     eight builder models count as ~1.5 independent ones (no majority vote
+     beats the best builder), and a generated environment can run without
+     error yet reward behavior its authors never intended, with
+     refine-against-its-verdicts drifting solvers away from the reference
+     while reported success rises. Two gate consequences: cross-builder or
+     cross-judge agreement is a weaker check than it looks (committee
+     acceptance cannot recover the best builder's fidelity — single-author
+     designs stay anchored to reference-conditioned gates, which is what
+     the gold-solve + assertion stack already is), and the
+     refine-against-verdicts drift names a published mechanism to check
+     whenever an environment-scaling arm reads train-reward-up/eval-flat —
+     judge acceptance against the reference's own rules, never the
+     generator's verdicts alone.
  11. **Eval and decision methodology** (serves Q7 and every checkpoint call). Fetch the
    τ³-bench primary paper (referenced by three 2026 papers, never located); apply ICC
    convergence and power-analysis formulas to nine-block sizing; adopt the 3-seed ×
@@ -3550,6 +3568,22 @@ sync), and 2026-12-28 (afternoon sync).
       stack gaining the probe protocol from the overnight distillation
       pass's reliability/coverage decomposition (plain shared prompt,
       coverage beside reliability, repeated runs).
+      *Update (2027-01-01 afternoon sync — triage fold):* the
+      matched-supervision null [2612.43771, registered by the midday
+      distillation pass] also anchors this item's Q7 axis with a measured
+      decomposition: at Qwen3-1.7B the GSPO-vs-matched-SFT contrast is
+      seed-dominated (seed share 0.62 at three seeds; seeds disagree on
+      the sign; "three seeds cannot support a decision"), so the
+      between-training-seed variance Q7 asks about is published as large
+      enough to dominate small-n contrasts — strengthening the paired
+      nine-block discipline and pricing any crossed-seed run's minimum
+      size — and TRL's GRPO-variant gradient-equivalence caution
+      (variants differing only in token/completion weights under equal
+      advantages) requires matched weighting accounting before
+      variant-vs-variant margins (our advantage-shaping and
+      filter-predicate diffs included) are read as signal. The
+      crossed-seed multi-turn partial-credit run stays first-of-kind and
+      ours.
  12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
@@ -4162,5 +4196,26 @@ sync), and 2026-12-28 (afternoon sync).
       only in token/completion weights under equal advantages — so the
       paired nine-block and matched-passes accounting stay mandatory, and
       variant-level margins get weighting-artifact skepticism. The
+      discrete-mode same-domain, overlapping-state, and
+      LoRA/GRPO/partial-credit-4B residuals stay ours.
+      *Update (2027-01-01 afternoon sync — local read):* the design menu's
+      local test is LIVE — exp097 (OPD-3T) launched ~13:51 UTC on the A100
+      training box (2+2 shape), one inference server carrying the 7 LoRA
+      teachers (loaded + smoked), all 16 sources (anchor11 + retain11 + 14
+      owner-routed per-teacher sources), 48 steps resuming from the champion
+      exp092 s880 (no fresh LoRA), the step-904 five-trigger D3 mid read,
+      and the endpoint reads as THE decisive evidence (the only
+      solo-clearing scenario: the published IND capture band 96-103%).
+      SWE-Ladder's laws [2610.33667] now name the live readout risks: the
+      owner map's fixed per-family routing sits in the same design class as
+      its rule-based stage router (no learned component; the teacher sees
+      only matched evidence — never pooled, which is also the cost
+      control), its stage-order law prices any future staged-supervision
+      ordering on our 25-turn traces (locate the deciding message →
+      reproduce the failure → act), and its full-patch OPSD control is the
+      pooled-KL counterfactual the route-never-pool rule already excludes
+      by construction. The matched-supervision protocol bar [2612.43771]
+      governs the reads: paired nine-blocks, matched-passes accounting,
+      and weighting-artifact skepticism on any variant-level margin. The
       discrete-mode same-domain, overlapping-state, and
       LoRA/GRPO/partial-credit-4B residuals stay ours.
