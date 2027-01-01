@@ -1564,6 +1564,87 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   axis is distillation / lora-peft territory; the action-level decontamination
   screen is benchmarks-note territory.
 
+### Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents (arXiv:2611.20771, 2026; NVIDIA; search-found)
+
+- **Takeaway:** An open ~4GB-footprint small model (Gemma-4-E4B backbone)
+  "further post-trained from Gemma-4-E4B-it and optimized for speed and
+  intelligence per GB of memory used for fast conversational agents," which
+  "carries forward Gemma's strong conversational capabilities and further
+  improves multi-turn tool use, instruction following, and input grounding."
+  Across 21 benchmarks it "achieves the highest average accuracy while
+  generating the fewest output tokens in both reasoning and non-reasoning
+  modes, compared with Gemma-4-E4B-it and Qwen3.5-4B." Post-training is
+  "multi-environment RLVR and RLHF" through the open NeMo-RL / NeMo-Gym
+  stack over seven environment families (tool-calling, tool-call schema,
+  instruction following, instruction hierarchy, structured outputs,
+  free-form formatting, GenRM), with "a global batch size of 256 with 8
+  rollouts per prompt," generation caps of 4,096 tokens (reasoning) / 1,024
+  (non-reasoning), and per-benchmark repeats sized "to limit score variation
+  to 1–2 percentage points."
+- **Full text (read this pass):** The no-SFT decision is explicit and priced
+  both ways: SFT on tool-calling datasets showed "we were able to improve
+  multi-turn tool-calling with SFT and then further RLVR to a higher ceiling
+  and with less RL training steps than with just RL-based post-training,"
+  but "SFT on data from diverse teachers resulted in a regression on
+  conversational qualities and verbosity of Gemma4-E4B-it, for which it was
+  used as a starting point. Hence, Nemotron-3.5-Bolt-E4B did not include an
+  SFT stage and was post-trained purely with RL." Verbosity is named as an
+  RL-emergent failure and repaired with a cyclic shaping schedule: "as RL
+  post-training progressed, there was a considerable increase in verbosity
+  for both reasoning and final answer tokens," controlled by "increasing
+  group-relative length penalties for reasoning and answer length in the
+  GenRM environment, as well as disabling overlong filtering," where
+  "tightening and loosening the length penalties, along with enabling and
+  disabling overlong filtering in a cycle as the training progressed helped
+  improve accuracy while still maintaining lower verbosity." Every training
+  sample runs in both reasoning and non-reasoning modes at "a deliberate
+  2 : 1 non-reasoning to reasoning samples ratio" per batch; Q4_K_M
+  quantization is importance-matrix-calibrated on "approximately 1M tokens
+  of RL rollouts from the training step that was selected as the BF16
+  checkpoint"; a DFlash speculative drafter gives 2.74x per-user decode at
+  concurrency 1. No LoRA, FSDP, or other parameterization statement appears
+  anywhere in the full text (grep-verified), and there is no
+  AutomationBench-family eval (the suite is conversational-agent
+  benchmarks: MultiChallenge, BFCL-v3, τ2-Bench, ToolSandbox, When2Call-MT,
+  IHEval, RelyToolBench, GaRAGe, and thirteen more).
+- **Applies to us?** High (calibration + recipe knobs). The register's first
+  frontier-lab *shipped-model* recipe stating no SFT stage — a 4B-class
+  product line trained from an already-post-trained base "purely with RL":
+  outside the Qwen3.5 family (Gemma base) and outside our constraint-legal
+  set (its RL includes an RLHF component), but the SFT-degrades pole gains
+  a fourth domain (conversational agents) and a second base family, with
+  the trade priced per-capability for the first time: SFT bought a higher
+  target-domain ceiling with fewer RL steps and was still dropped for
+  regressing the base's existing strengths — Tmax's "already strong
+  performance" mechanism made explicit. Two mechanics transfer directly:
+  the cyclic verbosity control (group-relative length penalties plus
+  scheduled enable/disable of overlong filtering) is a new published
+  conditional-shaping datapoint for the #E077 design space, joining
+  DeepSeek's effort-conditioned exponential penalty and Ling/Ring's
+  mode-dependent penalties, and it names the exact failure (RL-driven
+  verbosity growth) our log-length penalty manages; and dual-mode training
+  at a fixed 2:1 ratio is a one-policy-two-efforts datapoint for the
+  multi-effort-level knob the Kimi K3 entry flags us as lacking (beside
+  Hydra's cross-effort finding). The head-to-head against our exact base
+  localizes the restraint axis: Qwen3.5-4B dominates the dual-control
+  conversational tool-agent tasks (τ2-Bench 75.06 vs 55.10 reasoning, 73.46
+  vs 34.34 non-reasoning; BFCL-v3 70.95 vs 68.51; RULER-64K 95.15 vs
+  86.99) while Bolt wins the decision-policy and reliability clusters —
+  When2Call-MT response-policy selection 63.36 vs 37.85, IHEval
+  instruction-hierarchy 84.79 vs 60.57, RelyToolBench tool-failure
+  reliability 63.16 vs 43.35, GaRAGe grounding 42.61 vs 24.66 — the
+  published form of our restraint-vs-completion pain, moved at 4B-class by
+  multi-environment RL. Calibration: NVIDIA ships its 4B-class tier from a
+  Gemma base, not a Nemotron base (a Nemotron-3 Nano-4B column appears in
+  their comparison tables, table-reported only), so the Nemotron-architecture
+  small tier still does not exist. Caveats: conversational/voice-assistant
+  orientation rather than deep finance workflows; vendor-self-reported
+  numbers under their own NeMo-Gym harness with LLM judges; parameterization
+  unstated; the RLHF half is preference tuning (constraint-banned);
+  released Nov 16, 2026 and missed by the earlier newest-first
+  ti:"Nemotron" sweeps, which truncate before November (surfaced by this
+  pass's lineage sweep).
+
 ## Synthesis for the project
 
 - **Fully-RL at small scale has exactly one public precedent — encouraging, not
@@ -1868,6 +1949,27 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   end to end, so the fully-RL family is unchanged at six; the entry prices
   the banned pole at our active scale.
 
+- **(2026-12-31 evening pass) The no-SFT-stage small-model set gains its
+  first frontier-lab shipped model — and the SFT trade is now priced
+  per-capability.** Nemotron 3.5 Bolt E4B 4GB (arXiv:2611.20771,
+  search-found via the lineage sweep; full entry above) is NVIDIA's 4B-class
+  conversational-agent tier, post-trained from Gemma-4-E4B-it "purely with
+  RL" (multi-environment RLVR + RLHF) after its SFT+RL arm reached a higher
+  tool-calling ceiling with fewer RL steps but "resulted in a regression on
+  conversational qualities and verbosity" of the base — the SFT-degrades
+  pole's sharpest statement yet: SFT helps the target domain and hurts the
+  base's existing strengths, now on a second base family. Its cyclic
+  verbosity control (group-relative length penalties plus scheduled
+  enable/disable of overlong filtering) is a new conditional-shaping
+  datapoint for the #E077 design space, and its fixed 2:1 dual-mode training
+  joins the one-policy-many-efforts line (Hydra). The head-to-head against
+  our exact base localizes restraint: Qwen3.5-4B dominates τ2-Bench (75.06
+  vs 55.10) while Bolt wins instruction-hierarchy, response-policy, and
+  tool-failure-reliability clusters by 12-26 points — the
+  restraint-vs-completion axis moved at 4B-class by RL. The RLHF half
+  keeps it outside our constraint-legal set; the Qwen3.5 fully-RL family is
+  unchanged at six.
+
 ## Open questions / gaps
 
 - **No public Qwen3.5 text-model technical report exists yet.** Only Qwen3.5-Omni
@@ -1966,6 +2068,10 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; 1,104 hits, newest a Dec-30
   confidence-estimator paper beside other third-party uses) — still all
   third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2026-12-31 (evening pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,104 hits, newest Dec-30 third-party
+  papers — confidence-estimator, LoopEdit, CacheUp, MambaMolt) — still all
+  third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -2051,6 +2157,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   soon. Stay tuned!"); the arXiv query ("Cascade-3" AND "Nemotron")
   still returns zero entries. The watch re-dates.
   **Re-checked (2026-12-31 midday pass; official labs page + arXiv API):**
+  still pending — "A technical report with full details on our data
+  curation and model training will be released soon. Stay tuned!" verbatim
+  again; the arXiv query ("Cascade-3" AND "Nemotron") still returns zero
+  entries. The watch re-dates.
+  **Re-checked (2026-12-31 evening pass; official labs page + arXiv API):**
   still pending — "A technical report with full details on our data
   curation and model training will be released soon. Stay tuned!" verbatim
   again; the arXiv query ("Cascade-3" AND "Nemotron") still returns zero
@@ -2268,6 +2379,13 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   small-model recipes, so the family still numbers six and the curve
   still has exactly one LoRA point (rank-32, 12B-active); our rank-16
   sub-4B point stays alone.
+  **Update (2026-12-31 evening pass):** Nemotron 3.5 Bolt E4B 4GB
+  (arXiv:2611.20771, full entry above) — the register's first frontier-lab
+  shipped no-SFT-stage recipe at 4B-class — likewise leaves parameterization
+  unstated (grep-verified: no LoRA/FSDP mention), and its RL includes an
+  RLHF component on a Gemma base, so the constraint-legal Qwen3.5 family
+  stays at six and the curve still has exactly one LoRA point (rank-32,
+  12B-active); our rank-16 sub-4B point stays alone.
 - What produced our own starting checkpoint is undocumented (added 2026-12-24 evening
   pass). The Qwen3.5-4B post-trained model's SFT/RL history is exactly what a
   text-model technical report would reveal; until one ships, we cannot separate "what
@@ -2625,3 +2743,39 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   recipe lens. No new fully-RL small-model recipes; the family stays at
   six and the DPPO-vs-GRPO local run and the LoRA replication point stay
   the family's missing local pieces.
+
+- **The 2026-12-31 evening pass: both re-checks null; Nemotron 3.5 Bolt
+  E4B 4GB registered from the lineage sweep.** Both standing re-checks null
+  (Qwen3.5 text TR absent — the arXiv "Qwen3.5" sweep's 1,104 hits are all
+  third-party, newest Dec-30; Cascade-3's own TR still pending on the
+  official labs page, sentence verbatim, the arXiv query zero). Three
+  honest sweeps — the no-SFT phrase query, a cs.CL technical-report + RL
+  listing, and a Kimi/GLM/DeepSeek/Nemotron/Qwen lineage sweep (the
+  web-search backend rate-limited, so the sweeps ran on the arXiv API plus
+  direct fetches) — surfaced one registerable artifact: Nemotron 3.5 Bolt
+  E4B 4GB (arXiv:2611.20771, full entry above), released Nov 16 and missed
+  by the earlier newest-first ti:"Nemotron" sweeps, which truncate before
+  November. Judged-out surfacings: Nemotron-Labs-VisualCreation
+  (arXiv:2611.31358 — first-party Nemotron-Labs, but a visual-creation /
+  image-tokenizer framework, off the text/agentic recipe lens),
+  Nemotron-Labs-Diffusion-Uni (arXiv:2610.36466 — unified diffusion LLM,
+  visual, off-lens), Nemotron 3.5 Transcribe serving (arXiv:2611.20095)
+  and Nemotron 3 Diarization (arXiv:2611.12246 — speech), K-EXAONE 2.0
+  (arXiv:2608.04505 — LG lineage, untracked, no AutomationBench-family
+  eval), Cross-Domain Hybrid OPD for search agents (arXiv:2608.02101 —
+  Hunyuan base, OPD consolidation held in kind by the MOPD cluster),
+  VibeThinker-3B (arXiv:2606.16140 — SFT+RL+offline self-distillation,
+  June), Youtu-VL-GUI (arXiv:2612.48633 — GUI-only computer-use agent,
+  SFT+RL, non-tracked lineage, same bucket as the judged-out NorthCUA),
+  Kwen (arXiv:2612.28848 — GDN-to-KDA architecture conversion of
+  post-trained Qwen3.5 teachers, architectures territory), Rootstock-1B
+  (arXiv:2612.45579 — single-GPU pretraining project, SFT+RLVR),
+  MNN-Pocket-0.3B (arXiv:2611.12311 — edge-deployment TR), and the no-SFT
+  query's video/speech items (CIGO arXiv:2612.48290, SegDetail
+  arXiv:2612.48287, plus a July small-scale-agent robustness study,
+  arXiv:2607.25091, whose SFT + reward-model stages are methods territory).
+  MemDist (arXiv:2612.44208) re-surfaced and stays where it is (full entry
+  in [distillation-and-warm-start.md](distillation-and-warm-start.md)).
+  No new constraint-legal fully-RL Qwen3.5 recipes; the family stays at six
+  and the DPPO-vs-GRPO local run and the LoRA replication point stay the
+  family's missing local pieces.
