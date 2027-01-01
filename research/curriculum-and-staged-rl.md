@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: private loop literature note
 ---
 
@@ -69,6 +69,10 @@ and the last two, ingested in the overnight pass on 2026-12-31 (a
 dose-breadth-frontier round prompted by the third local zero-sum reading: an
 answer-preserving format-reformulation curriculum for zero-signal problems and a
 reward-conditioned entropy diagnostic, both abstract-verified);
+and the last two, ingested in the overnight pass on 2027-01-01 (a
+mechanism round run while the #E095 dose-breadth pair trains: an
+implicit-curriculum theory of RLVR training dynamics and a controlled
+pretraining/midtraining/RL interplay study, both abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1788,6 +1792,61 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   entropy (the entrance-narrowing readout,
   [arXiv:2608.29188](https://arxiv.org/abs/2608.29188)) is our build.
 
+### On the Emergence of Implicit Curriculum in RLVR Learning Dynamics (arXiv:2602.14872, 2026)
+
+- **Takeaway:** Theory of RLVR training dynamics for transformers on compositional reasoning
+  tasks: "mixed-difficulty training naturally induces an implicit curriculum: without any
+  explicit schedule, easier problems become learnable first and shape the frontier for harder
+  ones, creating a learning progression from easy to hard during optimization". The
+  curriculum's effectiveness "is governed by the smoothness of the difficulty spectrum": a
+  smooth spectrum yields "a well-behaved relay regime, in which persistent gradient signals on
+  easier problems make slightly harder ones tractable and keep training at the edge of
+  competence", while "abrupt discontinuities" produce "grokking-type phase transitions with
+  prolonged plateaus before progress recurs". Mechanisms validated "via controlled synthetic
+  experiments and real-model RLVR runs" (abstract; ICML 2026, v3 2026-06).
+- **Applies to us?** **Direct — a mechanism under two registered findings, and a dynamics
+  account of the stuck-task regime.** (a) The difficulty-ordering null (Rethinking E2H) and
+  our per-stage shuffle gain their training-dynamics explanation: a mixed pool self-organizes
+  the easy→hard progression wherever the spectrum is smooth, so explicit ordering is redundant
+  exactly where we don't order, and frontier banding is the external control that keeps
+  training "at the edge of competence" (the ~50% informative regime's dynamic form). (b)
+  Hypothesis: our 42 never-pass carrier rows sit at exactly the predicted failure case — the
+  allusive-deciding-rule form is a spectrum discontinuity (no authored task trains between
+  the restated and allusive forms of the same rule), so the relay regime cannot bridge it and
+  the row occupies a grokking-type plateau. That re-grounds the q≈0 lever menu as
+  *spectrum-smoothing*: stepping stones, format reformulations, and quantile thresholds all
+  insert bridgeable intermediates where the mixed pool's implicit curriculum breaks. Caveats:
+  theory via Fourier analysis on finite groups; real-model runs leave scale, parameterization,
+  and reward shape unstated in the abstract; single-turn compositional tasks, not multi-turn
+  partial credit.
+
+### On the Interplay of Pre-Training, Mid-Training, and RL on Reasoning Language Models (arXiv:2512.07783, 2025)
+
+- **Takeaway:** A "fully controlled experimental framework that isolates the causal
+  contributions of pre-training, mid-training, and RL-based post-training", built on synthetic
+  reasoning tasks with "explicit atomic operations, parseable step-by-step reasoning traces,
+  and systematic manipulation of training distributions", evaluated on extrapolative
+  generalization (more complex compositions) and contextual generalization (surface contexts).
+  Findings: "RL produces true capability gains (pass@128) only when pre-training leaves
+  sufficient headroom and when RL data target the model's edge of competence, tasks at the
+  boundary that are difficult but not yet out of reach"; "contextual generalization requires
+  minimal yet sufficient pre-training exposure, after which RL can reliably transfer";
+  mid-training "significantly enhances performance under fixed compute compared with RL
+  only"; process-level rewards "reduce reward hacking and improve reasoning fidelity"
+  (abstract).
+- **Applies to us?** **Partial — banding's load-bearing assumption gets its controlled causal
+  test, and the exposure open gets its first published floor.** (a) Edge-of-competence
+  targeting is shown *necessary* for true pass@128 capability gains (not pass@1
+  re-weighting) — published support for keeping the frontier band the selection default and
+  for reading banding outcomes at pass@k, not only pass@1. (b) "Minimal yet sufficient
+  pre-training exposure" is the nearest published form of a dose floor: below it RL fails,
+  above it RL transfers reliably — pretraining-side rather than curriculum-family-side, so
+  the family-keyed floors stay locally designed, but the floor's existence-and-saturation
+  shape is now on record. Boundaries: synthetic single-turn compositional reasoning, not
+  multi-turn partial-credit agents; the mid-training finding concerns the base model's
+  construction (outside a post-training-only constraint that starts from a given post-trained
+  base); the process-reward finding is reward-design territory.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -1855,6 +1914,16 @@ their seed verdicts; new finds are marked new.)
    [arXiv:2508.14094](https://arxiv.org/abs/2508.14094), seed full-text). Classic roots: PLR
    [arXiv:2010.03934](https://arxiv.org/abs/2010.03934), ACCEL
    [arXiv:2203.01302](https://arxiv.org/abs/2203.01302).
+   **Addendum (2027-01-01 overnight pass):** the ordering null now has a training-dynamics
+   mechanism — mixed-difficulty pools self-organize the easy→hard progression ("without any
+   explicit schedule, easier problems become learnable first and shape the frontier for
+   harder ones"), so ordering is redundant exactly where the difficulty spectrum is smooth
+   ([arXiv:2602.14872](https://arxiv.org/abs/2602.14872), entry above); and banding's
+   edge-of-competence default gains its controlled causal test — RL produces "true
+   capability gains (pass@128) only when pre-training leaves sufficient headroom and when RL
+   data target the model's edge of competence"
+   ([arXiv:2512.07783](https://arxiv.org/abs/2512.07783), entry above), so banding outcomes
+   should be read at pass@k, not only pass@1.
 4. **The partial-credit trap is our main deviation from this literature.** Every published filter —
    DAPO's dynamic sampling ([arXiv:2503.14476](https://arxiv.org/abs/2503.14476); AIME24 42→50, seed
    full-text), VCRL's variance band, GRESO's skip, MoPPS's Beta posteriors
@@ -1949,6 +2018,15 @@ their seed verdicts; new finds are marked new.)
    hindsight relabeling (RESCUE), and boundary rewriting (Learning at the
    Frontier), with the carrier-trap caution that the variant must preserve the
    deciding rule, not just the answer.
+   **Addendum (2027-01-01 overnight pass):** the boundary now has a dynamics account — a
+   spectrum with "abrupt discontinuities" breaks the relay regime that otherwise keeps
+   training at the edge of competence, leaving "grokking-type phase transitions with
+   prolonged plateaus before progress recurs" (arXiv:2602.14872, entry above). Our carrier
+   rows are the predicted discontinuity case (nothing trains between the
+   restated-deciding-rule and allusive-deciding-rule forms of the same rule), which
+   re-grounds the lever menu as spectrum-smoothing — authored intermediates give the relay
+   regime a bridgeable path — and suggests a cheap side-readout for any dosed family:
+   time-to-plateau-exit beside the pass-rate delta.
 6. **Stage mechanics for our stack.** Constant LR across stages in every published staged recipe
    (ProRL 2e-6, Skywork 1e-6, AceReason 1e-6; LoRA LR ≈10× FullFT per the LoRA-Without-Regret blog).
    KL/reference resets are moot (no reference-model KL in our GRPO). Continuing past a peak collapses
@@ -2273,6 +2351,11 @@ entry stays in the synthetic-data note.)
       Twinkle (2612.46397, registered as a compact in the synthetic-data
       note); the restart-control arm and the exchange-rate pricing stay
       ours.)*
+      *(2027-01-01 overnight: re-swept curriculum/staged/exposure postings via
+      web search — the round's two finds (arXiv:2602.14872, arXiv:2512.07783,
+      entries above) are a training-dynamics theory and a controlled
+      pretraining/RL interplay study, neither a staged-vs-single ablation at
+      agent scale; the restart-control arm remains ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2347,6 +2430,11 @@ entry stays in the synthetic-data note.)
      study, the LLM exam-grader study, The Verifier is the Curriculum);
      still nothing bands or selects training tasks by partial-credit
      statistics.)*
+     *(2027-01-01 overnight: dated null again — nothing bands or selects
+     training tasks by partial-credit statistics; the round's controlled
+     interplay find (arXiv:2512.07783, entry above) confirms the
+     edge-of-competence condition under fully controlled single-turn
+     conditions but bands nothing.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2365,6 +2453,9 @@ entry stays in the synthetic-data note.)
   arXiv:2509.21880) are confirmatory to the registered recycle and
   de-zeroing menus, and nothing publishes a family-level ship/drop rule
   under partial credit.)*
+  *(2027-01-01 overnight: re-checked the saturation/ship-drop vocabulary —
+  dated null on the rule itself; the family-level gate stays locally
+  designed.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2499,6 +2590,12 @@ entry stays in the synthetic-data note.)
      the zero-variance and title sweeps return no allocation/exposure
      posting that reaches the lens; family-keyed caps, protected-source
      shares, and dose floors remain unpublished and locally designed.)*
+     *(2027-01-01 overnight: the nearest published floor is now on record,
+     pretraining-side — "contextual generalization requires minimal yet
+     sufficient pre-training exposure, after which RL can reliably transfer"
+     (arXiv:2512.07783, entry above); nothing keys a floor or exposure cap to
+     curriculum task families during RL, so the family-keyed design stays
+     locally novel.)*
 - **Teacher/author-derived difficulty remains unvalidated as a learnability predictor** (our local
   ρ ≈ −0.2; no external replication). Worth one probe pass: correlate author-model solve stats with
   the trained policy's pass@8 on a held-out band.
@@ -3103,5 +3200,41 @@ entry stays in the synthetic-data note.)
         at agent scale stay locally designed. Dated nulls: staged-vs-single
         at our scale; partial-credit banding; family-keyed exposure caps,
         protected-source shares, and dose floors.)*
+         *(2027-01-01 overnight pass: two entries added; the note holds at 86.
+         Web search worked this round (three rounds: the standing curriculum
+         sweep plus a December-2026 check; an exposure/dose-floor and
+         saturation/ship-drop round; a re-banding/spectrum-smoothness round);
+         all descriptions quoted from the arXiv abstract pages fetched this
+         pass. Caveats — 2602.14872 is an ICML 2026 full-version theory paper
+         (v3 2026-06-29) whose real-model RLVR runs leave scale,
+         parameterization, and reward shape unstated in the abstract, with a
+         Fourier-analysis treatment of single-turn compositional tasks;
+         2512.07783 (v1 2025-12-08) is synthetic single-turn compositional
+         reasoning, and its mid-training finding concerns the base model's
+         construction, outside a post-training-only constraint. Search
+         hygiene: Anticipating the Consequences of Curriculum Decisions
+         (2610.04604) left unregistered — joins online learning-progress
+         estimates with LLM-informed estimates of downstream benefit and
+         current-progress likelihood for automatic curricula in classic RL
+         (Craftax, 256 textual goals), off-lens domain and confirmatory to
+         the registered cadence/selection estimators (Actor-Curator's
+         expected-policy-improvement objective); Training Foundation Models
+         with a Single Algorithm (2610.40564) left unregistered — a
+         likelihood-based unification placing pretraining/SFT/RL under one
+         trainer over mixed static+RL-generated data with "conventional
+         staged training as a special case", SFT-including so
+         constraint-excluded as a method and pretraining-lifecycle scale,
+         off-lens for difficulty-band staging; Learning on the Job
+         (2510.04786) left unregistered — test-time curriculum assembly for
+         targeted RL at deployment, off-lens (search-snippet-level only); the
+         reverse-curriculum R3 study (2402.05808) left unregistered —
+         pre-window (2024-02), start-state backtracking, confirmatory to the
+         stepping-stone rung; RUA-R1 (2612.41437) resurfaced and stays
+         cross-registered in the synthetic-data note; the rest of the round's
+         hits are registered (2612.09666, 2610.38568, E2H, boundary-aware
+         CRL, A Step Harder). Dated nulls: staged-vs-single at our scale;
+         partial-credit banding; family-keyed exposure caps and dose floors;
+         the family-level ship/drop rule; stage-transition exchange-rate
+         pricing.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
