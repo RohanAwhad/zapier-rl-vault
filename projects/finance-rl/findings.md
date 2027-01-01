@@ -1,8 +1,8 @@
 ---
-last_edited: 2026-12-26
+last_edited: 2027-01-01
 title: Established findings
 project: finance-rl
-source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24; stage-7 lines corrected 2026-12-25; stage-8 lines added 2026-12-26 (afternoon sync)
+source: era notes 01-11 (history/) + session-register audit, synced 2026-12-24; stage-7 lines corrected 2026-12-25; stage-8 lines added 2026-12-26 (afternoon sync); #E095 fresh-LoRA form refutation added 2027-01-01 (morning sync)
 ---
 
 # Established findings — finance RL
@@ -461,6 +461,24 @@ These are as valuable as the positives; each closed a line with a documented rea
   (13.2→21.8 at 4B) did not survive a hint-free eval. The #E083 soft-cap stack
   (exp088, 42.1% flat) contained the blowout (cap 18.1%) at no gain; hints are
   retired from stage 9 (hinted twins 77% vs primaries 24%).
+- #E095 (GCPO matched pair — the fresh-LoRA staged-base form) — REFUTED
+  at lr 4e-5: the plain sibling collapsed to two-run 10.39 (r9f 9.89 /
+  0.320 / 408.3; r9c 10.89 / 0.347 / 393.4 — destroyed by step 24, never
+  recovered) and the projected arm read 16.89 / 0.561 / 261.2 at its
+  step-24 mid-read: also collapsed, but the champion-complement projection
+  HALVED the damage (pc 0.330 → 0.561; failed 394.9 → 261.2 vs the sibling
+  at the same step). Mechanism: a training-dynamics failure (random A ×
+  lr 4e-5 on the staged base) whose destruction runs substantially INSIDE
+  the champion's used subspace — the projection blocks it by construction
+  (real, validated protection awaiting a viable form: a warm-started A, a
+  much lower LR, or a fraction of the steps) — the opposite geometry from
+  the resume-form dose updates (outside the used subspace), so the
+  fresh-LoRA destruction and the dose-breadth churn are different
+  failures. The pair's MECHANISM-SUPPORTED verdict was moot (both arms
+  order-of-magnitude below the two-run ≥ 49.06 no-harm bar); the
+  FORM-NULL branch routed stage 12 to the #E097 resume-form re-band, and
+  OPD-3T (#E094 — resuming from the champion, no fresh LoRA) stayed the
+  decisive leg.
 
 **Prompt optimization**
 - exp10 → exp021 (GEPA line) — optimized proxy-val noise (seed re-run SE 0.056) and

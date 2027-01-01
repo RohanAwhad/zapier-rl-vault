@@ -1865,6 +1865,22 @@ sync), and 2026-12-28 (afternoon sync).
       verifier-outcome-conditioned entropy as the R3 instrument;
       TAP's worst-rollout-first weighting as a constraint-legal
       group-weighting knob).
+      *Update (2027-01-01 morning sync — local read):* the fork's first
+      verdict is in and it reframed the arm before the mechanism bars
+      could read: the #E095 fresh-LoRA staged-base form is REFUTED at lr
+      4e-5 — the plain sibling collapsed to two-run 10.39 (fresh-LoRA
+      training destroyed the model by step 24) and the projected arm read
+      16.89 / 0.561 at its step-24 mid-read: the projection HALVED the
+      damage (pc 0.330 → 0.561; failed 394.9 → 261.2 vs the sibling at
+      the same step), so the fresh-LoRA destruction runs substantially
+      INSIDE the champion's used subspace — the OPPOSITE geometry from
+      the resume-form dose reallocation this item tracks (outside it),
+      and a training-dynamics failure distinct from the dose-breadth
+      churn. The MECHANISM-SUPPORTED contrast is moot (both arms
+      order-of-magnitude below the 49.06 no-harm bar); the FORM-NULL
+      branch routes stage 12 to the #E097 resume-form re-band, and the
+      frontier question rides #E094 OPD-3T (unaffected — it resumes from
+      the champion).
 3. **Surface-format binding in RL-trained agents** (gates stage-8 data design —
    surface-profile coverage; routed to the
    [synthetic-data-and-environments.md](synthetic-data-and-environments.md) pass,

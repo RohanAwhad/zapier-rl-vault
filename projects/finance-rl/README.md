@@ -1,6 +1,6 @@
 ---
 last_edited: 2027-01-01
-synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — the LLC knowledge carriers convert [vendor_1099 2→4/9], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO now THE critical arm [matched pair exp095 projection k=8 + exp096 plain sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel. No new best — exp092 s880 49.06 holds, gap +9.94; register stays 93; devlogs unchanged [5,831 lines]; no new loop-question entries; afternoon sync ~16:00: (no milestones) — no private-repo movement since the morning sync [last commit 00:42 EST = the cycle-8 context compile]; #E095 [exp095+exp096] and #E094 [exp097] remain pre-launch [no BUILD/LAUNCH entries, no artifacts]; exp092 s880 49.06 holds, gap +9.94, register stays 93; folded the context compile's oracle growth to 61.56 [stage 11 +0.50 despite the aggregate loss; two first-ever unique wins at 1/18] and its 1:1.55-against exchange-rate pricing); midnight sync 2027-01-01: the loop WOKE — cycle-8 chain completed + decided [three CEO verdicts Dec 31 evening; HARD GATE PROCEED ~00:45Z Jan 1; the stage-11 collapse NOT in the used subspace; MERGING DROPPED, OPD-3T THE decisive leg]; #E094/#E095 amended + NEW #E096/#E097 [register 93 → 95]; #E095 LIVE both arms [staged-base parity — retained 1.0016 / |Δlogp| 0.0069/token / greedy-64 0.85; exp095 projected 00:44Z, exp096 plain 01:24Z; step_48 endpoints ~09:30-12:00Z Jan 1]; #E094 built + validated [exp097 launch-ready behind the 12:00Z wake-up; owner-map 57/100 routed, ZERO always-band overlap; patch 17/17 tests; ~28-38 H100-h]; no new best [49.06 / +9.94 hold; oracle 61.56 stands]; devlogs unchanged [5,831]; STATE.md unchanged since 00:28 [movement is EXPERIMENTS.log-only]; no new loop questions
+synced_from: private autoresearch/STATE.md + EXPERIMENTS.log + devlogs.md, 2026-12-31 (morning sync; #E093 VERDICT — exp094 s928 two-run 47.39 [r9f 47.89 / 0.802 / 106.0; r9c 46.89 / 0.799 / 105.2] vs the champion exp092 s880's 49.06 → pass −1.67/−1.67, never near the ≥ 54.06 SUPPORTED bar → REFUTED on the aggregate, THE CHAMPION STANDS; R3 10.32 [−2.64*] and R1 3.67 [−2.33*] FAILED, the xero_quote canary 2/9, the padded probe 0 on ALL THREE reads, DATE 92.9% held, cap ~2%; the delivery mechanisms validated — the LLC knowledge carriers convert [vendor_1099 2→4/9], the growth dose converts [qb_bill 1→4/9, the family's first-ever movement], credit_limit + qb_void held under prot11; the dose-breadth reallocation measured a THIRD time — the 20% combined target/llc dose converts the named targets but pulls the R3/R1 base, the data-mix gradient channel has a measured ceiling; pre-registered routing — #E095 GCPO now THE critical arm [matched pair exp095 projection k=8 + exp096 plain sibling, SAME stage-11 mix; MECHANISM-SUPPORTED = the targets convert AND R3 holds], #E094 OPD-3T [exp097] the second leg [per-token KL transfer, no data-mix gradient]; both re-base to the champion; the cycle-8 analysis chain starts in parallel. No new best — exp092 s880 49.06 holds, gap +9.94; register stays 93; devlogs unchanged [5,831 lines]; no new loop-question entries; afternoon sync ~16:00: (no milestones) — no private-repo movement since the morning sync [last commit 00:42 EST = the cycle-8 context compile]; #E095 [exp095+exp096] and #E094 [exp097] remain pre-launch [no BUILD/LAUNCH entries, no artifacts]; exp092 s880 49.06 holds, gap +9.94, register stays 93; folded the context compile's oracle growth to 61.56 [stage 11 +0.50 despite the aggregate loss; two first-ever unique wins at 1/18] and its 1:1.55-against exchange-rate pricing); midnight sync 2027-01-01: the loop WOKE — cycle-8 chain completed + decided [three CEO verdicts Dec 31 evening; HARD GATE PROCEED ~00:45Z Jan 1; the stage-11 collapse NOT in the used subspace; MERGING DROPPED, OPD-3T THE decisive leg]; #E094/#E095 amended + NEW #E096/#E097 [register 93 → 95]; #E095 LIVE both arms [staged-base parity — retained 1.0016 / |Δlogp| 0.0069/token / greedy-64 0.85; exp095 projected 00:44Z, exp096 plain 01:24Z; step_48 endpoints ~09:30-12:00Z Jan 1]; #E094 built + validated [exp097 launch-ready behind the 12:00Z wake-up; owner-map 57/100 routed, ZERO always-band overlap; patch 17/17 tests; ~28-38 H100-h]; no new best [49.06 / +9.94 hold; oracle 61.56 stands]; devlogs unchanged [5,831]; STATE.md unchanged since 00:28 [movement is EXPERIMENTS.log-only]; no new loop questions; morning sync 2027-01-01 ~08:00 EST: the #E095 pair's first verdict — the ORTHOSPEC fresh-LoRA staged-base form REFUTED at lr 4e-5 [exp096 plain sibling COLLAPSED two-run 10.39 (r9f 9.89/0.320/408.3; r9c 10.89/0.347/393.4) — destroyed by step 24, never recovered; exp095 GCPO mid-read 16.89/0.561/261.2 — the projection HALVED the damage (pc 0.330→0.561, failed 394.9→261.2 vs the sibling at the same step); a TRAINING-DYNAMICS failure (random A × lr 4e-5) running substantially INSIDE the champion's used subspace — the projection blocks it by construction, the OPPOSITE geometry from the resume-form dose updates; the MECHANISM-SUPPORTED verdict MOOT (both arms order-of-magnitude below the 49.06 no-harm bar); the FORM-NULL branch FIRES → stage 12 routes to #E097 (the protection-preserving re-band, resume form); the projection survives as validated protective machinery awaiting a viable form; #E094 OPD-3T UNAFFECTED (resumes from the champion — no fresh LoRA) and REMAINS the decisive leg — formal verdicts + the lane pick at the 12:00Z wake-up]; no new best [49.06 / +9.94 hold]; no new registrations [register stays 95]; devlogs unchanged [5,831]; no new loop questions
 ---
 
 # finance-rl — current status
@@ -25,6 +25,37 @@ RL-trained checkpoints. Full contract, constraints, open questions:
 
 ## Status (2027-01-01)
 
+- **Morning sync (2027-01-01): the #E095 pair's first verdict — the
+  fresh-LoRA staged-base form REFUTED at lr 4e-5; the projection's
+  protection REAL; OPD-3T still the decisive leg.** The mid-reads + the
+  sibling's endpoints landed (logged ~08:24Z): **exp096 (the plain
+  sibling) COLLAPSED — two-run 10.39%** (r9f 9.89 / 0.320 / 408.3
+  failed-of-712; r9c 10.89 / 0.347 / 393.4) — fresh-LoRA training on the
+  staged champion base at lr 4e-5 destroyed the model by step 24 and
+  never recovered; **exp095 (GCPO, projected) read 16.89 / 0.561 / 261.2
+  at its step-24 mid-read** — also collapsed, but the projection HALVED
+  the damage (pc 0.330 → 0.561; failed 394.9 → 261.2 vs the sibling at
+  the same step). The mechanism split is the durable finding: a
+  TRAINING-DYNAMICS failure (random A × lr 4e-5 on the staged base) whose
+  destruction runs substantially INSIDE the champion's used subspace —
+  the projection blocks it by construction — the OPPOSITE geometry from
+  the resume-form dose updates (outside the used subspace), so the
+  fresh-LoRA destruction and the dose-breadth churn are different
+  failures and the pair's MECHANISM-SUPPORTED contrast is MOOT (both arms
+  order-of-magnitude below the two-run ≥ 49.06 no-harm bar; the collapse
+  replicates across the sibling's two nine-blocks, far outside the
+  ±5-10-pt single-run noise band). The pre-registered **FORM-NULL branch
+  FIRES: stage 12 routes to #E097** — the protection-preserving re-band
+  in the resume form (mastered rows kept at reduced weight, ≤ 10%
+  new-decision share, LR separation 2e-5/4e-5) — and the projection
+  survives as validated protective machinery awaiting a viable form (a
+  warm-started A, a much lower LR, or a fraction of the steps). **#E094
+  OPD-3T is UNAFFECTED** (exp097 resumes from the champion — no fresh
+  LoRA) and **REMAINS the decisive leg**; exp095's endpoint read
+  completes for the record, the formal verdicts + the lane pick logging
+  at the 12:00Z wake-up. No new best — **exp092 s880 49.06 holds (gap
+  +9.94)**; no new registrations (register stays 95); devlogs unchanged
+  (5,831 lines); no new loop questions.
 - **Midnight sync (2027-01-01): the loop woke — cycle 8 decided; the GCPO
   pair is LIVE; OPD-3T built.** After ~15h of silence the cycle-8 analysis
   chain completed (analysis → research → strategy + three CEO verdicts,

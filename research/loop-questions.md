@@ -268,11 +268,36 @@ usernames, or credentials. Sanitize before writing.
    projected), making this menu's optimizer-side-projection member the
    running local test: MECHANISM-SUPPORTED reads churn ≤ half the
    sibling's at conversions ≥ sibling − 1 task-eq with R3 ≥ 11.7 held;
-   endpoints land Jan 1 UTC morning. Cycle 8 decided the reframe:
-   MERGING DROPPED (the race rule) and **OPD-3T is the decisive leg**
-   (the only solo-clearing scenario; its machinery is built + validated,
-   launch-ready); #E096 (the reverse-axis descendant probe) and #E097
-   (the conditional stage-12 re-band) are registered.
+    endpoints land Jan 1 UTC morning. Cycle 8 decided the reframe:
+    MERGING DROPPED (the race rule) and **OPD-3T is the decisive leg**
+    (the only solo-clearing scenario; its machinery is built + validated,
+    launch-ready); #E096 (the reverse-axis descendant probe) and #E097
+    (the conditional stage-12 re-band) are registered.
+    *Update (2027-01-01 morning sync):* the pair's first verdict landed
+    and reframed the frontier before the mechanism bars could read:
+    **the fresh-LoRA staged-base form is REFUTED at lr 4e-5** — the plain
+    sibling (exp096) collapsed to two-run 10.39 (9.89 / 10.89; pc 0.320 /
+    0.347 — fresh-LoRA training on the staged champion base destroyed the
+    model by step 24) and the projected arm (exp095) read 16.89 / 0.561 at
+    its step-24 mid-read: also collapsed, but the projection HALVED the
+    damage (pc 0.330 → 0.561; failed 394.9 → 261.2 vs the sibling at the
+    same step). The mechanism finding splits this entry's coupling from
+    the new failure: the fresh-LoRA destruction is a TRAINING-DYNAMICS
+    failure running substantially INSIDE the champion's used subspace
+    (blocked by construction — the projection's protection is real), the
+    OPPOSITE geometry from the dose-breadth reallocation (stages 7/9a/11),
+    whose resume-form updates sit OUTSIDE the used subspace — so the
+    optimizer-side-projection lever and the zero-sum coupling were never
+    the same fight, and the MECHANISM-SUPPORTED contrast is MOOT (both
+    arms order-of-magnitude below the two-run ≥ 49.06 no-harm bar; the
+    collapse replicates across the sibling's two nine-blocks, far outside
+    the ±5-10-pt single-run noise band). The pre-registered FORM-NULL
+    branch FIRES: stage 12 routes to #E097 (the protection-preserving
+    re-band in the resume form), the projection survives as validated
+    machinery awaiting a viable form (a warm-started A, a much lower LR,
+    or a fraction of the steps), and OPD-3T (#E094 — which resumes from
+    the champion, no fresh LoRA) remains the decisive leg; the formal
+    verdicts + the lane pick log at the 12:00Z wake-up.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?
