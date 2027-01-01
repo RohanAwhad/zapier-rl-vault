@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: private loop literature note
 ---
 
@@ -2072,6 +2072,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   (arXiv API "Qwen3.5", newest-first; 1,104 hits, newest Dec-30 third-party
   papers — confidence-estimator, LoopEdit, CacheUp, MambaMolt) — still all
   third-party uses of the models. Watch stays at minimal.
+  **Still absent as of 2027-01-01 (this pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,119 hits, newest Dec-30/31
+  third-party papers — an emotion-readout study, a hybrid cache-surgery
+  study, a GUI-grounding recipe, hybrid-serving papers) — still all
+  third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -2166,6 +2171,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   curation and model training will be released soon. Stay tuned!" verbatim
   again; the arXiv query ("Cascade-3" AND "Nemotron") still returns zero
   entries. The watch re-dates.
+  **Re-checked (2027-01-01 pass; official labs page + arXiv API):** still
+  pending — "A technical report with full details on our data curation and
+  model training will be released soon. Stay tuned!" verbatim again; the
+  arXiv query ("Cascade-3" AND "Nemotron") still returns zero entries.
+  The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -2779,3 +2789,35 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   No new constraint-legal fully-RL Qwen3.5 recipes; the family stays at six
   and the DPPO-vs-GRPO local run and the LoRA replication point stay the
   family's missing local pieces.
+
+- **The 2027-01-01 pass: both re-checks null; dated null.** Both standing
+  re-checks null (Qwen3.5 text TR absent — the arXiv "Qwen3.5" sweep's
+  1,119 hits are all third-party, newest Dec-30/31; Cascade-3's own TR
+  still pending on the official labs page, sentence verbatim, the arXiv
+  query zero entries). Four honest sweeps — the no-SFT phrase query (14
+  hits; newest still the cross-registered OPAL, arXiv:2609.31947), a
+  cs.CL technical-report + RL listing (newest on-lens items the judged-out
+  OMNIVIA, arXiv:2612.45296, beside the registered INTELLECT-4 v2; the
+  rest speech/OCR/retrieval off-lens), a Kimi/GLM/DeepSeek/Nemotron/Qwen
+  lineage sweep (no new first-party text TR; the newest first-party Qwen
+  items stay image/SVG/audio), and a fresh web-search round — surfaced
+  nothing registerable. Judged-out surfacings: Nemotron 3.5 Bolt 74B-A9B
+  24GB (arXiv:2610.33039 — first-party Nemotron, but a
+  compression/deployment tier: Star Elastic compression plus 2-bit
+  quantization-aware distillation from the registered Super VL family and
+  a speculative drafter; no post-training RL recipe, the same judged-out
+  class as the Transcribe-serving report, and released Oct 15 — before
+  the November-truncating sweeps that surfaced Bolt E4B), Qwen3-TTS
+  (arXiv:2601.15621 — a first-party Qwen TR, speech synthesis, off the
+  text/agentic recipe lens), Matched Supervision Is a Hard Bar
+  (arXiv:2612.43771 — a pre-registered matched-SFT null for RL
+  post-training at Qwen3-1.7B on multi-label classification; not a
+  frontier recipe — distillation-note territory, flagged for the next
+  distillation pass), an industrial job-matching SFT-cold-start recipe
+  (arXiv:2612.04106 — SFT-first, off-lens domain), and Encoding Is Not
+  Control (arXiv:2612.50760 — a third-party factorial cache-surgery study
+  finding the system prompt's language rules recurrent-dominant in
+  Qwen3.5-4B/9B; architectures territory, flagged for the next
+  architectures pass). No new constraint-legal fully-RL Qwen3.5 recipes;
+  the family stays at six and the DPPO-vs-GRPO local run and the LoRA
+  replication point stay the family's missing local pieces.
