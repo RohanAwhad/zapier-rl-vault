@@ -2069,6 +2069,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     the off-lens security paper arXiv:2612.47859 (2026-12-30) — so
     granularity-×-transfer evidence remains 2610.12601 alone. The local
     per-assertion ablation on the real set remains the reopener.
+  - *2026-12-31 night (twenty-third pass):* re-searched — still
+    single-source for the per-dimension × held-out claim. The pass's
+    one new registration (arXiv:2612.45639, compact below) is
+    model-axis component decomposition — which prompt parts transfer
+    across foundation models — not feedback granularity; the
+    transfer/overfitting web cross resolved to already-ingested
+    items. The local per-assertion ablation on the real set remains
+    the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2243,6 +2251,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     vocabulary sweep's fresh postings states a small-model subject at all;
     prompt optimization under a hard turn cap and any 4B/25-turn
     prompt-optimization evidence remain unstudied.
+  - *2026-12-31 night (twenty-third pass):* dated null on both again
+    — the phrase-anchored API recency sweep shows no new on-phrase
+    posting since the twentieth pass's judged-out arXiv:2612.47859
+    (2026-12-30), and the pass's one new item (arXiv:2612.45639,
+    compact below) is single-turn structured prediction; prompt
+    optimization under a hard turn cap and any 4B/25-turn
+    prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2272,6 +2287,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     prompts generalizing across task-model families and scales where
     PromptBridge says prompt *text* drifts; the local base-vs-adapter
     prompt check remains unrun.
+  - *2026-12-31 night (twenty-third pass):* adjacent evidence only —
+    the cross-model prompt-translation framework (arXiv:2612.45639,
+    compact below) decomposes transferability by component ("semantic
+    directives transfer reliably, whereas schema enforcement and
+    provider-specific formatting require targeted adaptation") across
+    different foundation models, still not same-model
+    base-vs-finetuned weights; the local check remains unrun.
 - **Prompt search after RL, not before.** All ingested optimizers run on frozen models;
   whether an RL-trained checkpoint has a different optimal system prompt (or responds
   to prompt search at all) is unexamined — and interacts with the entropy/breadth pain
@@ -2447,6 +2469,40 @@ budgets), real 100-task set held out as the transfer test throughout.
   (arXiv:2612.36177) to the externalization pole. cs.SE, six authors,
   industry affiliation, no venue listed; no 4B, no turn caps, no partial
   credit; registered for the datapoints, not adoptability.
+
+- Compact pointer added 2026-12-31 (night pass): the cross-model
+  prompt-translation framework (arXiv:2612.45639) — the model-transfer
+  axis (PromptBridge's Model Drifting) gains its decomposition claim:
+  prompts as "portable programs" whose components split by
+  transferability — "transferable semantic components and
+  model-dependent structure and interface components" — with
+  adaptation optimizing "only the non-transferable parts via budgeted
+  search over system-level (L0) and template-level (L1) factors,"
+  under an objective combining task utility with "hard feasibility
+  constraints (schema validity, parseability, policy compliance)" and
+  "a risk penalty capturing output instability under stochastic
+  decoding." On a structured-prediction workload (128K labeled
+  instances, text and multimodal), automated translation "matches
+  expert human prompts while reducing manual iteration by 97%," and
+  the boundary-condition datapoint is the transfer pattern:
+  "semantic directives transfer reliably, whereas schema enforcement
+  and provider-specific formatting require targeted adaptation."
+  Three couplings to registered axes: freeze-what-transfers /
+  search-what-doesn't is OrderCover's content-preserving move on the
+  cross-model surface; the feasibility constraints are CAPO's
+  objective shape at the adaptation boundary; the instability risk
+  penalty is a pre-deployment regression gate in the EGE /
+  drift-certificate family. Boundary: this is cross-model — "target
+  models differ in chat-template conventions, multimodal interfaces,
+  context limits, and structured-output reliability" — not the
+  base-vs-adapter question, which stays ours. Single-turn structured
+  prediction, ICLR 2026 RSI-workshop poster, seven authors; no agents,
+  no turn caps, no 4B subject, no held-out-distribution transfer test
+  — the decomposed-feedback residue is untouched. Phrase-hidden from
+  every prior sweep: the abstract says "cross-model prompt
+  adaptation," never "prompt optimization" (the title carries the
+  phrase the abs: sweeps anchor on), and no vocabulary-sweep term
+  matches; surfaced by the pass's web-search recency query.
 
 ## Verification notes
 
@@ -2913,3 +2969,31 @@ budgets), real 100-task set held out as the transfer test throughout.
   arXiv:2611.32591 virtual staining) — judged out on sight. No candidate
   reached on-lens abstract verification; the note holds at 62 full
   entries + 13 compact pointers and all dated residues hold unchanged.
+
+- Twenty-third pass (2026-12-31, night): one new compact pointer
+  verified against its arXiv abstract page (arXiv:2612.45639 —
+  submitted 2026-12-28, cs.CL/cs.LG, seven authors, ICLR 2026
+  Workshop on Recursive Self-Improvement poster; all quotes from that
+  page). The web-search backend worked this pass: three query batches
+  (prompt-optimization recency; transfer/overfitting;
+  self-improving-agent harness) surfaced mostly registered items
+  (Decision Models, 2610.12601, Past the Plateau, ProPO) plus the two
+  candidates below; a phrase-anchored arXiv API recency sweep (25
+  newest abs:"prompt optimization") confirms no new on-phrase posting
+  since the twentieth pass's judged-out arXiv:2612.47859 (2026-12-30).
+  Abstract-verified and judged out: Harnesses That Improve Themselves
+  (arXiv:2611.22299 — submitted 2026-11-17, cs.AI, two authors, no
+  venue listed; a unifying framework whose four editable runtime
+  components, four-stage diagnose/patch/validate/deploy loop,
+  prompt-bloat and evaluator-tampering defenses, and
+  runtime-bug-vs-model-limit failure separation are all already
+  carried by registered entries — SEAMS's modular scope with
+  validation gates, PS-Harness's structural caps, SAGA's adversarial
+  validation plus the verifier-gate label-following result, and
+  GEPA-Curator's failure-source taxonomy — and its SWE-bench Lite
+  evidence adds no 4B, turn-cap, or partial-credit datapoint; the
+  MiniDots/CANVAS systems-paper ruling). Its 2026-11-17 posting falls
+  outside the newest-30 recency windows every prior vocabulary sweep
+  used — the same window failure that hid RFDPO and RLPE until the
+  twenty-first pass. The note holds at 62 full entries + 14 compact
+  pointers; all three dated residues hold unchanged.

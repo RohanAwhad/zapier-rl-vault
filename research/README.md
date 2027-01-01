@@ -138,7 +138,9 @@ morning, afternoon, and night (null) passes, the 2026-12-30 pass, and
 the 2026-12-30 afternoon pass, and the 2026-12-30 night pass, and the
 2026-12-31 pass (three entries: the item-level transition accounting
 tool, the RL-trained prompt writer, and the adversarially-validated
-self-improvement loop), and the 2026-12-31 afternoon pass (null);
+self-improvement loop), and the 2026-12-31 afternoon pass (null), and
+the 2026-12-31 night pass (one compact: the cross-model
+prompt-translation framework);
 curriculum-and-staged-rl in the 2026-12-24 evening and 2026-12-25 midnight,
 morning, and afternoon passes, the 2026-12-26 morning and evening passes, the
 2026-12-27 overnight, morning, and evening passes, and the 2026-12-28
@@ -356,10 +358,11 @@ morning, and evening passes + the 2026-12-27 overnight, morning, and evening
 passes + the 2026-12-28 pass + the 2026-12-28 morning and evening passes + the 2026-12-29 pass + the 2026-12-29 morning pass + the 2026-12-30 overnight
 pass + the 2026-12-30 morning pass + the 2026-12-30 evening pass + the
 2026-12-31 pass + the 2026-12-31 morning pass + the 2026-12-31 evening pass),
-[prompt-optimization.md](prompt-optimization.md) carries 13 compact pointers (2 seed +
+[prompt-optimization.md](prompt-optimization.md) carries 14 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26 + 1 afternoon 2026-12-29 pass + 1 afternoon 2026-12-30
-pass + 1 night 2026-12-30 pass + 1 morning 2026-12-31 pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
+pass + 1 night 2026-12-30 pass + 1 morning 2026-12-31 pass + 1 night
+2026-12-31 pass), and [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)
 registers 70 compact (2026-12-24 evening and landscape passes; 2026-12-25
 morning, landscape, midday, and evening passes plus the midday and evening landscape re-checks; 2026-12-26 methodology and landscape passes, the 2026-12-26 evening methodology pass, the 2026-12-27 landscape pass, the 2026-12-27 midday landscape pass, the 2026-12-28 early-morning methodology pass, the 2026-12-28 landscape pass, the 2026-12-28 midday methodology pass, the 2026-12-28 evening landscape pass, the 2026-12-29 early-morning methodology pass, the 2026-12-29 landscape pass, the 2026-12-29 midday methodology pass, the 2026-12-29 midday landscape pass, the 2026-12-29 evening methodology pass,
 the 2026-12-29 evening landscape pass, the 2026-12-30 methodology
