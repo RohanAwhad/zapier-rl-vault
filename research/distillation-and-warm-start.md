@@ -347,6 +347,20 @@ clipped-token suppression study [2612.50068]. The warm-start × RL sweep is a
 dated null again. The ninth pass's dated opens re-date below (the
 reality-check full text re-fetched — still v1, no HTML).*
 
+*Midday pass 2027-01-01 (twenty-fifth pass on this note): two further
+entries appended below the overnight set, each marked (midday) — same
+verification standard, abstract pages fetched this pass. Search priorities:
+the two routed leads first — Matched Supervision Is a Hard Bar [2612.43771,
+flagged by the frontier pass as distillation-note territory] and SWE-Ladder
+[2610.33667, routed by the tools pass as "the OPSD/PATH-GRPO ruling
+family"] — both verified and landed; then fresh self-distillation /
+on-policy-distillation / warm-start × RL sweeps (the web-search bridge
+answered again; arXiv API sweeps beside it, the same fallback the prior
+passes used). One bridge find was judged out — MAS-OPD [2609.34234,
+multi-agent: off our one-policy surface] — and the three sweeps are dated
+nulls beyond the routed leads. The ninth pass's dated opens re-date below
+(the reality-check full text re-fetched — still v1, no HTML).*
+
 ## Papers
 
 ### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948, 2025)
@@ -4335,6 +4349,87 @@ reality-check full text re-fetched — still v1, no HTML).*
   OLMo-3-7B-Think trend only "similar"), no agents, no LoRA stated, no
   venue.
 
+### Matched Supervision Is a Hard Bar: No Detectable Gain from RL Post-Training for Small-LM Multi-Label Classification (arXiv:2612.43771, 2026) (midday)
+
+- **Takeaway:** A routed lead (flagged by the frontier pass as
+  distillation-note territory; passed over by the 2026-12-29 overnight RL
+  pass as a credit/recipe item — the matched-SFT-vs-RL half is ours). A
+  single-author, pre-registered, 109-page audit asking whether RL beats
+  *matched* SFT — "same starting model, same prompts, at least as many
+  passes" — for small-LM multi-label classification: GSPO (the GRPO
+  variant selected on development data) vs matched SFT with twice GSPO's
+  passes, Qwen3-1.7B on the 28-label GoEmotions corpus. The confirmatory
+  contrast is undecided: "GSPO scored slightly lower in Macro-F1 on
+  average, but the seeds disagreed on the sign and dominated the
+  variance," with the registered sentence reading "the GSPO - matched SFT
+  contrast is seed-dominated (seed share 0.62), and three seeds cannot
+  support a decision; bootstrap [-0.0398, +0.0295], per-seed t-interval
+  [-0.0509, +0.0364]." A registered secondary contrast averaged over this
+  and two other corpora "shows no detectable gain and excludes all but
+  small ones." A gradient analysis adds a variant-level caution: "by
+  default in the library TRL, and for equal advantages, the gradients of
+  several GRPO variants differ only in token and completion weights," so
+  comparing RL variants with each other "can say little." Recommendation:
+  "matched supervision as the baseline and more than three seeds."
+- **Applies to us?** Partially — a protocol datapoint for the SFT-vs-RL
+  hinge, not a mechanism one. (a) The matched-supervision bar is now
+  published as a pre-registered design standard: any SFT-arm comparison
+  must match starting model, prompts, and passes — exp048/exp030 already
+  approximate this, and the bar makes it the explicit requirement for any
+  future warm-start revisit. (b) Seed-domination (seed share 0.62 at three
+  seeds; sign disagreement across seeds) is our single-run-vs-paired-blocks
+  discipline restated as a measured variance decomposition — and "three
+  seeds cannot support a decision" is the seed-count warning for every
+  small-n ablation we run. (c) The TRL gradient-equivalence finding warns
+  that variant-vs-variant comparisons (our advantage-shaping and
+  filter-predicate ablations included) may differ only in token/completion
+  weighting under equal advantages — variant-level gains need matched
+  accounting before they are read as signal. (d) Off-lens caveats:
+  single-turn 28-label classification, ~2,000 labelled examples, Macro-F1
+  metrics, no agents, no partial credit, LoRA unstated — the null itself
+  does not transfer to agentic RL; only the protocol does.
+
+### SWE-Ladder: Learning to Localize, Reproduce, and Patch via Progressive Privileged Self-Distillation (arXiv:2610.33667, 2026; v2 2026-11-23) (midday)
+
+- **Takeaway:** A routed lead (left by the tools pass: "stage-specific
+  privileged self-distillation for SWE agents at Qwen3-4B; the OPSD/PATH-GRPO
+  ruling family"). Turns the verified repair of each training instance into
+  stage-specific evidence: "the changed files and lines for localization,
+  the fail-to-pass tests for reproduction, and the diff for patching. A
+  rule-based router assigns each step of an end-to-end rollout to a stage
+  based on its tool call, a frozen teacher sees only the matching evidence,
+  and the stages are distilled in repair order while GRPO optimizes the
+  full trajectory." At Qwen3-4B-Instruct-2507 on SWE-bench Verified under
+  the R2E-Gym scaffold, SWE-Ladder "improves pass@1 from 9.6% to 16.4%,
+  compared with 10.4% for GRPO and 12.4% for OPSD with the full patch";
+  under OpenHands, "it improves pass@1 from 13.0% to 17.6%." Order is
+  load-bearing: "reversing the stage order under R2E-Gym reduces pass@1 to
+  11.4%."
+- **Applies to us?** Yes — the pending privileged-context ruling's
+  strongest same-scale multi-turn agentic datapoint, with four design
+  laws. (a) Content: stage-specific minimal evidence beats full-patch
+  privileged exposure at the same GRPO backbone (16.4 vs 12.4, GRPO 10.4 —
+  full-patch OPSD captures a third of the stage-routed gain) — the
+  diagnosis-not-demonstration law [2606.11559, 2612.19153] extended from
+  compressing guidance to *partitioning* it by stage. (b) Placement:
+  rule-based per-step routing keyed on the tool call is PREACT's
+  pre-commitment selection [2612.38783] at step level with no learned
+  router — directly transposable to our per-task named tool surfaces. (c)
+  Order: distilling stages in repair order (localize → reproduce → patch)
+  matters — reversal costs 5 points, so any staged supervision on our
+  25-turn traces must respect task-dependence order (our analog: locate
+  the deciding message → reproduce the failure → act). (d) Composition:
+  privileged OPSD composed with GRPO on the full trajectory is the
+  RL-backbone form [SDAR, GRSD, OPHD], and its multi-turn agentic margin
+  is a same-scale datapoint against the MOPD benchmark's multi-turn
+  degradation warning [2612.36522]. Caveats: the teacher's
+  identity/provenance is unstated in the abstract (if same-model frozen,
+  it is the self-conditioned privileged family — the pending ruling class,
+  and the recipe is ruling-gated either way); binary pass@1 rewards, no
+  partial credit; parameterization/LoRA unstated; SWE patch-repair is
+  adjacent to, not equal to, multi-tool information gathering; margins
+  face the reality-check bar [2610.19789].
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -5009,6 +5104,29 @@ answers, where ground-truth GRPO yields no gain — a ruling-gated
 never-pass candidate. None of the five is at 4B/LoRA/partial-credit/25-turn;
 every margin faces the reality-check bar [2610.19789].
 
+**2027-01-01 midday pass.** The SFT-vs-RL hinge gained its first
+pre-registered matched-supervision null, and the privileged-context cell its
+strongest same-scale multi-turn datapoint. The matched-supervision study
+[2612.43771] runs the comparison our exp048/exp030 approximates — same
+start, same prompts, matched passes — at Qwen3-1.7B on single-turn
+multi-label classification and finds no detectable RL gain over matched SFT,
+with seeds dominating the variance (share 0.62 at three seeds) and a
+registered recommendation of matched supervision plus more than three seeds
+as the baseline bar; its TRL gradient-equivalence finding (several GRPO
+variants differing only in token/completion weights under equal advantages)
+additionally warns that variant-level ablation margins can be weighting
+artifacts. The null does not transfer to agents — the protocol does.
+SWE-Ladder [2610.33667] partitions privileged evidence by stage
+(localization / reproduction / patching), routes each rollout step to its
+stage by tool call, and distils stage-matched evidence to a frozen teacher
+in repair order while GRPO optimizes the full trajectory at Qwen3-4B —
+beating both GRPO (10.4 → 16.4) and full-patch OPSD (12.4), with
+stage-order reversal costing 5 points: the content law extended from
+diagnosis-not-demonstration to minimal *stage-matched* evidence in
+task-dependence order, with placement computable by rule. Neither entry is
+at LoRA/partial-credit/25-turn; every margin faces the reality-check bar
+[2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -5237,6 +5355,13 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    tasks, dialog, multi-hop QA) — none runs an SFT-warm-start-vs-pure-RL
    ablation on a multi-turn partial-credit agent, so the exact 25-turn
    ablation stays unpublished; exp048/exp030 remains the closest evidence.*
+   *One-line update (2027-01-01 midday pass): the routed matched-supervision
+   null [2612.43771] is the first *pre-registered* matched-SFT-vs-RL
+   contrast at our scale class but single-turn multi-label classification,
+   and the routed SWE-Ladder [2610.33667] adds a multi-turn
+   privileged-OPSD-vs-GRPO comparison at Qwen3-4B (binary pass@1, no
+   SFT-warm-start arm) — the exact 25-turn partial-credit ablation stays
+   unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -5440,6 +5565,12 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    re-convergence, and no other entry this pass reports an init-swap, so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2027-01-01 midday pass): neither routed lead reports
+   an init-swap or re-convergence (the matched-supervision study compares
+   training recipes from a shared start forward; SWE-Ladder's student
+   trains forward from the base under one backbone), so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5594,6 +5725,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
    *One-line update (2027-01-01 overnight pass): re-fetched this pass —
+   still v1, no HTML (PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat
+   stands.*
+   *One-line update (2027-01-01 midday pass): re-fetched this pass —
    still v1, no HTML (PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
@@ -6094,6 +6229,46 @@ critique-scale study [2612.45732], CroTab [2612.43552], ImmuneCoT
 answered this pass (first time in several attempts), and its returns were
 the routed leads plus registered papers (WorldOPD, SDPO, SOD,
 Nanbeige4.3-3B).
+
+*(2027-01-01 midday pass, new)* Transfer unknowns on this pass's two
+entries: the matched-supervision null is single-author and single-turn
+(28-label classification, ~2,000 examples), the TRL-version pin behind its
+gradient-equivalence claim is unstated (the library default may change),
+and LoRA is unstated; SWE-Ladder's frozen teacher is unnamed in the
+abstract (same-model self-conditioned vs external teacher changes its
+ruling class), rewards are binary pass@1, parameterization/LoRA is
+unstated, and the eval is SWE-bench Verified under two scaffolds (one
+benchmark family). Neither touches 4B/LoRA/partial-credit/25-turn — the
+local replication gap is unchanged, and the ninth pass's three opens
+re-date above.
+
+*(2027-01-01 midday pass, new)* Judged out from this pass's searches with
+reasons: MAS-OPD [2609.34234, v2 2026-12-31 — on-policy distillation for
+LLM-based multi-agent systems; multi-agent is off our one-policy surface
+(the standing MultiAgent-OPD ruling [2610.23234]); its Role-Advantage
+Specialization (teacher-signal difference under target vs non-target role
+conditions) and Privileged Attribution for Coordination (an interaction
+conflict attributed to its source and supplied to the teacher alone as
+privileged information) are the single-agent privileged/contrast families
+[2606.11559, 2612.35151] at multi-agent granularity — carried in kind,
+off-architecture for us].
+
+*(2027-01-01 midday pass, new)* Dated nulls: the on-policy-distillation
+sweep (newest 25), the self-distillation × cs.CL sweep (newest 25), and
+the warm-start × RL × cs.CL sweep (newest 20) returned registered,
+previously-judged-out, or off-lens entries only — FlowTether [2612.50536],
+DriveOPD [2612.49845], and Tikhonov Adapters [2612.49813] re-surface as
+judged out by the overnight pass, and the December 30-31 stratum beyond
+them is robotics/VLM/serving (Reprise [2612.48999], FlowMentor
+[2612.48368]); the warm-start sweep's hits are the registered/excluded set
+(PATH-GRPO [2612.32529], CAFT [2610.19367], GAPD [2605.29584], SIEVE
+[2612.39601], GenEAES [2612.33064], DStreamer [2612.04814], CasePlay
+[2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], plus
+pre-2025 dialogue hits) — no fresh warm-start or erasure material in the
+stratum; the web-search bridge answered this pass, and its returns were
+the two routed leads plus registered papers (HI-OPD [2612.37194], WorldOPD
+[2612.33946], Stage-1 entropy [2606.09059], the backtracking interplay
+[2505.24273]).
 
 ## Verification notes
 
@@ -6818,3 +6993,44 @@ Nanbeige4.3-3B).
   [2612.39601], GenEAES [2612.33064], DStreamer [2612.04814], CasePlay
   [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], and the
   speech/embedding/diffusion-policy hits).
+
+- Midday pass 2027-01-01: both new entries verified against arXiv
+  abstract pages fetched this pass (2612.43771 v1, submitted 2026-12-27;
+  2610.33667 v2, revised 2026-11-23); quotes are taken directly from
+  those pages; neither lists a venue (2612.43771's comments field: "109
+  pages, 8 figures, 30 tables," with training/analysis code promised for
+  version 2; 2610.33667's: "18 pages, 11 figures" with a code link).
+  Routed-lead provenance: Matched Supervision was left by the 2027-01-01
+  frontier pass ([glm-qwen-recipes.md](glm-qwen-recipes.md): "not a
+  frontier recipe — distillation-note territory, flagged for the next
+  distillation pass"; previously passed over by the 2026-12-29 overnight
+  RL pass as "single-turn classification"), and SWE-Ladder by the
+  2027-01-01 tools pass ([tool-use-training.md](tool-use-training.md):
+  "the OPSD/PATH-GRPO ruling family, a routed lead"); a grep of this note
+  confirmed no prior registration of either. The SWE-Ladder full-text
+  route was attempted and is unavailable (no HTML for v2), so the
+  teacher's identity stays abstract-unstated and is flagged inline. The
+  reality-check re-fetch [2610.19789] is still v1 with no HTML (PDF and
+  TeX source only). The searches: one web-search query set (on-policy
+  distillation × agents × RL; matched supervision RL; warm-start SFT vs
+  RL erasure) plus three arXiv API sweeps (on-policy distillation, all
+  categories, newest 25; self-distillation × cs.CL, newest 25;
+  warm-start × RL × cs.CL, newest 20). Judged out this pass with reasons
+  in the gaps: MAS-OPD [2609.34234]. Checked and excluded as already
+  registered or cross-registered: FlowTether [2612.50536], DriveOPD
+  [2612.49845], Tikhonov Adapters [2612.49813], Keepace.ai 1.5
+  [2612.46160, v2 — the ruling recorded 2026-12-30 stands], SparseOPD
+  [2612.45180], ReAscent [2612.45062], the critique-scale study
+  [2612.45732], PREVENT [2612.45922], FS-OPSD [2612.42611], the
+  KL-clipping study [2612.42562], Sharpen-OPSD [2612.42559], SM-OPD
+  [2612.47903], Pedagogical RL [2612.47284], CroTab [2612.43552],
+  ImmuneCoT [2612.34353], OASIS [2612.30186], Closed-Book Thinking
+  [2612.28085], SOFT [2612.25816], SkipStop [2612.25461], CGPL
+  [2612.46251], Lightning Vision [2612.46155], NextUpdate [2612.45686],
+  Reprise [2612.48999], FlowMentor [2612.48368], ReDAPT [2612.44397],
+  PATH-GRPO [2612.32529], CAFT [2610.19367], GAPD [2605.29584], and the
+  prior passes' off-lens exclusions, which re-surfaced unchanged (SIEVE
+  [2612.39601], GenEAES [2612.33064], DStreamer [2612.04814], CasePlay
+  [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], the
+  storage-precision paper [2612.39602], the 2KB token [2612.40502], and
+  the speech/embedding/VLM/serving hits).
