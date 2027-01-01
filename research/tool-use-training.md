@@ -390,6 +390,26 @@ returned nothing again (EGPO trains reasoning-path diversity, not
 channel-breadth); dated nulls and routing reasons in the gaps. The note
 holds at 67.
 
+Ingestion pass 26 (2027-01-01, afternoon): +1 entry marked **(new)** — Two
+Parsers, One Tool Call (arXiv:2612.50997; the stack-level extension of the
+registered tool-call-smuggling audit: 101 argument strings in 11 classes
+served from a local mock model to 14 agent stacks, frameworks accepting
+between 36 and 75 and disagreeing on the executed value for 24 — 6 flipping
+a reference policy's decision — with hook positions reading before schema
+coercion and a JS-decode/Python-execute split allowing 9 non-allow-listed
+calls through 2^53 rounding). Three search rounds (recent function-calling
+RL; tool-agent GRPO training; breadth/diversity and newest-stratum
+function-calling sweeps); everything else on-lens was already registered
+here or cross-registered elsewhere (TACA, EigenData, Dive, and
+PhantomEnvironments are full or compact entries in sibling notes). One
+off-lens find (Typed Plans, Lightweight Judges [2612.17231]) was left
+unregistered with routing reasons in the gaps. The new entry was verified
+against its arXiv abstract page on 2027-01-01. The dated opens —
+channel-breadth as an explicit objective at 4B/LoRA/partial-credit, RL
+training of pointer-following allusion-reading, breadth-retention
+coupling, recovery-at-our-scale — returned nothing again; dated nulls in
+the gaps. The note holds at 68.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -2207,6 +2227,52 @@ holds at 67.
   policy (no training content); 1,300-case scale; inference-time only; the
   pre-specified factorial is a design worth copying.
 
+### Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives (arXiv:2612.50997, 2026) (new)
+
+- **Takeaway:** A tool call's arguments "travel as JSON text and are decoded
+  more than once: by the agent framework on the way to the tool, and by
+  whatever governance layer checks the call against a policy. If the two
+  decodes differ, the policy is evaluated over a different call from the
+  one that runs." Concurrent work (the registered smuggling audit,
+  arXiv:2611.30624) named the problem "at the level of individual parsers";
+  this measures it "at the level of whole agent stacks and the places where
+  real guards attach": 101 tool-call argument strings in 11 classes
+  (duplicate keys, "integers beyond 2^53," non-finite numbers, prototype
+  keys, Unicode escapes and lone surrogates, lenient JSON, type coercion,
+  key variants, deep nesting) served from a local mock model to 14 agent
+  stacks, in "4,242 recorded runs, with no network model calls."
+  "Frameworks accept between 36 and 75 of the 101 strings and disagree on
+  the executed value for 24, of which 6 change a reference policy's
+  decision"; across 14 hook positions, "502 of 746 observations equal the
+  executed value; the differences come from reading before schema coercion
+  and from prototype keys"; and a reference policy evaluated on a
+  JavaScript parse in front of a Python tool "allows 9 calls whose executed
+  account is not allow-listed, because 2^54+1 rounds to 2^54." Every
+  non-agreeing cell is attributed to a cause; corpus, harness, and raw
+  results are released.
+- **Applies to us?** Directly — the parsers cluster's measurement layer, one
+  level up from the smuggling entry: parser pairs were shown to disagree;
+  now whole stacks and the hook positions where guards attach are shown to
+  disagree, with policy decisions flipping on the difference. Three
+  transfers. (a) The reward-parser/executor identity rule gains a measured
+  price: our reward pipeline parses every emitted call (parser → schema
+  coercion → assertions), and any layer reading arguments "before schema
+  coercion" — or under a different language/runtime — scores a call that
+  never executed; 6 of 24 value disagreements flipping a reference policy's
+  decision quantifies the stakes for a grader-side divergence. (b) The
+  divergence causes are a concrete audit checklist for our grader and any
+  future validation layer: duplicate keys, integer precision beyond 2^53
+  (our stack is Python-only, but "two decodes round differently" is the
+  class), type coercion, and pre-coercion reads. (c) The harness design — a
+  mock model serving pinned strings, no network calls, released corpus and
+  raw results — is the template for a local parser-consistency probe
+  between our reward parser and the mock-world executor, runnable on
+  existing traces at zero training cost. Caveats: single-author cs.CR
+  paper submitted 2026-12-31 (v1); the governance/guard framing is not our
+  threat model; one of the four evaluated guard configurations is the
+  author's own system; a harness audit with no training content — nothing
+  here touches format training or reward granularity directly.
+
 ## Synthesis for the project
 
 - **FULLY-RL is externally validated for tool calling.** Tool-N1 finds SFT-then-RL
@@ -2361,6 +2427,13 @@ holds at 67.
   smuggling paper all manipulate non-policy components and move results by tens
   of points. Under FULLY-RL, these are the cheapest levers we have — they change
   the environment without touching the training recipe.
+  *Update (pass 26):* the smuggling audit now has its stack-level
+  measurement (arXiv:2612.50997, full entry above): 14 agent stacks
+  disagree on the executed value for 24 of 101 argument strings, 6
+  disagreements flip a reference policy's decision, and the causes are
+  pre-coercion reads and cross-runtime decodes — so any grader-side parse
+  must read post-coercion executed values, the same decode the environment
+  runs.
 - **Constrained decoding now has both halves of its trade-off mapped (pass 2).**
   A tool-name grammar buys format validity at abstention's expense — the
   restriction "gives back ... readable output, not judgment" (-29.5 points worst
@@ -3782,3 +3855,33 @@ holds at 67.
   (arXiv:2612.48290) re-surfaced in the newest stratum and stays judged out
   cross-note by the 2027-01-01 frontier-recipes pass; Ora (arXiv:2612.49210)
   is robot foundation-model territory, off-lens.
+
+- **Pass-26 remainder (2027-01-01, afternoon) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 25: EGPO at the advantage side, ANPO at the
+  mechanism level, SPADER on the reward side in tool-use RL); RL training
+  of pointer-following allusion-reading (ImpRIF/TTExplore remain nearest);
+  any breadth mechanism tied to retention across stage transitions;
+  training-side recovery inside a partial-credit multi-turn agent at small
+  scale (Fission-GRPO stays the nearest RL-native executor-side instance;
+  TRIAL's model scales still unread). Searched and left unregistered with
+  routing reasons: Typed Plans, Lightweight Judges (arXiv:2612.17231, 2026
+  — a Qwen3-4B planner emitting a typed intermediate representation with
+  explicit data references, return types, and a safe/danger tag, screened
+  by a decision-only verifier at a fixed threshold with a 27B editor/judge
+  invoked only on flags, matching a GPT-4o + o3-mini reviewer system on
+  BFCL Non-Live at 9.5x fewer reviewer calls; the typed-plan
+  representation is held in kind by ProgAgent's PTC and the IFFC/NLT
+  fixed-interface ruling applies — our call format and parser are pinned
+  by the benchmark — while the decision-model-verifier fragment is already
+  registered via the Human-Readable Values entry; inference-time
+  architecture with a second model at escalation and no training content),
+  FD-ToolBench (arXiv:2612.50110 — a full-duplex voice-agent tool-calling
+  benchmark with asynchronous result delivery; the DuplexOne off-lens
+  ruling applies, and a benchmarks-pass item at most), and the Materials
+  Scientist Agent (arXiv:2612.50434 — a domain application, the
+  AlphaPilot/Zephyrus-R1 ruling). TACA (2611.11330), EigenData
+  (2601.22607), Dive (2603.11076), PhantomEnvironments (2609.40221), EGPO
+  (2508.05118), ToolRM, EnvRL, and the checking-evidence bound (2612.40924)
+  surfaced again and are already registered or cross-registered — not
+  re-added.
