@@ -2365,6 +2365,14 @@ entry stays in the synthetic-data note.)
        hit registered, previously passed over, or off-lens), and nothing
        publishes a fresh-adapter-vs-continued-adapter A/B under staged RL, so
        the restart-control arm and the resume-form re-band stay ours.)*
+        *(2027-01-01 evening: re-swept via web search (the backend served
+        every round this pass) — the standing curriculum sweep plus
+        staged-vs-single, multi-teacher-staged-training, and
+        resume-vs-fresh-restart rounds — dated null again: every hit
+        registered, previously passed over, or off-lens, and nothing
+        publishes a fresh-adapter-vs-continued-adapter A/B under staged
+        RL, so the restart-control arm and the resume-form re-band stay
+        ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2444,6 +2452,11 @@ entry stays in the synthetic-data note.)
      interplay find (arXiv:2512.07783, entry above) confirms the
      edge-of-competence condition under fully controlled single-turn
      conditions but bands nothing.)*
+      *(2027-01-01 evening: re-ran the partial-credit × banding/
+      task-selection round via web search — dated null again: the
+      round's hits are registered filters and off-lens grader-side
+      entries; still nothing bands or selects training tasks by
+      partial-credit statistics.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2465,6 +2478,9 @@ entry stays in the synthetic-data note.)
   *(2027-01-01 overnight: re-checked the saturation/ship-drop vocabulary —
   dated null on the rule itself; the family-level gate stays locally
   designed.)*
+   *(2027-01-01 evening: re-checked the mastery/saturation ship-drop
+   vocabulary via web search — dated null again; the family-level gate
+   stays locally designed.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -3280,5 +3296,52 @@ entry stays in the synthetic-data note.)
           and dose floors; the family-level ship/drop rule;
           stage-transition exchange-rate pricing; the
           resume-vs-fresh-adapter form A/B.)*
+           *(2027-01-01 evening pass: null — no entries added; the note
+           holds at 86. Three web-search rounds (the standing curriculum
+           sweep plus a December-2026 staged-training check and a
+           staged-vs-single-ablation round; a fresh-vs-continued-adapter
+           × multi-teacher-staged-training × mastery-ship-drop round; a
+           resume-vs-fresh-restart × band-selection-under-graded-rewards
+           round); all descriptions quoted from the search results and
+           the fetched arXiv abstract pages. Search hygiene: TSR
+           (2607.15587) left unregistered — transfer-selective replay
+           for continual-SFT (a when-transfer-exists framework with
+           zero-training task-signature selection and distillation-side
+           stability), no RL or task-data staging, and the retention
+           menu's replay channel already holds the RL-side members;
+           μ-GRPO (2605.17570) left unregistered — its sequential
+           "stages" are generation-optimization staleness batching
+           (relaxed clipping plus negative-advantage veto, ~2×
+           wall-clock at GRPO parity), the M2PO/GAS staleness cluster's
+           lens, not task-data or difficulty staging. Resurfaced,
+           confirmed registered or previously judged out: 2612.04319
+           (Generative Curriculum Learning — passed over 2026-12-27
+           evening: progression written into synthetic pretraining data,
+           the authoring-time-progression idea already registered via
+           TRUSTEE), 2610.04604 (Anticipating the Consequences of
+           Curriculum Decisions — passed over 2027-01-01 overnight:
+           classic-RL domain, confirmatory to the cadence/selection
+           estimators), 2510.04786 (Learning on the Job — passed over
+           2027-01-01 overnight: test-time curriculum assembly),
+           2605.05802 (Selective Rollout — registered in
+           agentic-rl-methods.md), 2504.03380 (Online Difficulty
+           Filtering — seed entry above), 2602.14872 (entry above),
+           2610.14921 (Representation Drift — registered in
+           lora-peft-for-rl.md), 2607.25091 (small-scale RL robustness —
+           full entry in small-model-capacity.md), 2604.09459 (the
+           credit-assignment survey — full entry in
+           agentic-rl-methods.md), 2611.33102 (RL recovered from own
+           rollouts — held in the distillation note's hygiene chain),
+           and 2607.07719 (ReCoLoRA — registered in lora-peft-for-rl.md).
+           Off-lens: AgentSchool (2605.30144), the
+           LLM-agents-for-education survey (2503.11733),
+           continual-LoRA recommenders (2510.25093), in-context RL task
+           inference (2612.32402), and Agent-RLVR (2506.11425,
+           guidance-reward SWE training). The sweep's newest on-lens
+           postings remain the overnight pass's two entries. Dated
+           nulls: staged-vs-single at our scale; partial-credit banding;
+           family-keyed exposure caps, protected-source shares, and dose
+           floors; the family-level ship/drop rule; stage-transition
+           exchange-rate pricing; the resume-vs-fresh-adapter form A/B.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
