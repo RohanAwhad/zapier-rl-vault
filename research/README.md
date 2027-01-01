@@ -175,7 +175,8 @@ entries: the answer-preserving format-reformulation curriculum and the
 reward-conditioned entropy diagnostic), and the 2026-12-31 morning pass
 (null), and the 2026-12-31 evening pass (null), and the 2027-01-01 overnight
 pass (two entries: the implicit-curriculum RLVR dynamics theory and the
-controlled pretraining/RL interplay study);
+controlled pretraining/RL interplay study), and the 2027-01-01 morning pass
+(null);
 synthetic-data-and-environments in the
 2026-12-24 evening pass, the 2026-12-25 overnight, morning, and afternoon
 passes, the 2026-12-26 overnight, morning, and evening passes, the

@@ -2356,6 +2356,15 @@ entry stays in the synthetic-data note.)
       entries above) are a training-dynamics theory and a controlled
       pretraining/RL interplay study, neither a staged-vs-single ablation at
       agent scale; the restart-control arm remains ours.)*
+       *(2027-01-01 morning: re-swept the standing curriculum×GRPO/RLVR space
+       via the arXiv API after the web-search backend rate-limited, plus a
+       resume-vs-fresh-adapter training-form round prompted by the #E095
+       form-null (fresh-LoRA training from the champion's base destroyed the
+       model at lr 4e-5, so stage 12 routes to the resume form) — dated null
+       again: nothing on-lens posted since the overnight pass (every sweep
+       hit registered, previously passed over, or off-lens), and nothing
+       publishes a fresh-adapter-vs-continued-adapter A/B under staged RL, so
+       the restart-control arm and the resume-form re-band stay ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -3236,5 +3245,40 @@ entry stays in the synthetic-data note.)
          partial-credit banding; family-keyed exposure caps and dose floors;
          the family-level ship/drop rule; stage-transition exchange-rate
          pricing.)*
+          *(2027-01-01 morning pass: null — no entries added; the note
+          holds at 86. Three search rounds after the web-search backend
+          rate-limited the first query (the standing curriculum×GRPO/RLVR
+          sweep via the arXiv API, newest-first; a resume-vs-fresh-adapter
+          training-form round; a warm-start-vs-fresh-restart round); all
+          descriptions quoted from the API abstracts and the fetched
+          abstract pages. Search hygiene: the training-form round returns
+          nothing publishing a fresh-adapter-vs-continued-adapter A/B under
+          staged RL — the registered anchors stand alone (the ReLoRA/COLA
+          divergence for optimizer-reset-only restarts, the moving-recipient
+          maturity law (arXiv:2612.17722, entry above), and ReAscent's
+          re-init-and-inherit round (distillation note)), so the #E097
+          resume-form re-band stays locally designed. Surfaced, left
+          unregistered: arXiv:2610.32142 (an initialization-noise account
+          of unstable asymmetric-LoRA learning rates — init-side SFT
+          mechanics, lora-peft territory, not curriculum or RL).
+          Resurfaced, confirmed registered or previously judged out:
+          arXiv:2606.31813 (orthonormal LoRA initialization for RLVR —
+          already routed to lora-peft territory in the distillation note's
+          2026-12-25 hygiene block), arXiv:2606.09932 (SFT-to-RL plasticity
+          rejuvenation — full entry in the distillation note),
+          arXiv:2612.45686 (preemption-recovery infra), arXiv:2605.13405
+          (pretraining-scale warmstarting, off-topic), arXiv:2612.11854
+          (registered), and the standing sweep's passed-over set (MARPO,
+          OneModel, AdaC-GRPO v3, DLaR, Option-GRPO, MGE-PO, PGB, VSR,
+          KuaFu-Credit, Stackelberg, MTA-Zero). Off-lens: the 3D-MLLM
+          functional-reasoning curriculum (2610.32262), the quantum-circuit
+          optimizer (2611.35822), the Olmo-3 checkpoint study (2612.33300),
+          and decision-focused reward-cost RL (2611.25597). The sweep's
+          newest on-lens postings remain the overnight pass's two entries.
+          Dated nulls: staged-vs-single at our scale; partial-credit
+          banding; family-keyed exposure caps, protected-source shares,
+          and dose floors; the family-level ship/drop rule;
+          stage-transition exchange-rate pricing; the
+          resume-vs-fresh-adapter form A/B.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
