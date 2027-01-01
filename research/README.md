@@ -215,7 +215,9 @@ the Veritas verifier-generation harness and the app-as-gym answers-first
 partial-credit LoRA recipe), and the 2027-01-01 morning pass (two compacts:
 the routed validator-acceptance study's generator/prompting half and the
 search-found shared-drift environment-fidelity audit; the routed Close the
-Loop lead passed over as held in kind).
+Loop lead passed over as held in kind), and the 2027-01-01 evening pass
+(null; the TraceCraft trajectory-synthesis and Meta-Rubrics
+deployment-rubric-discovery leads fetched and passed over with rulings).
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
