@@ -1,6 +1,6 @@
 ---
 topic: reward design for tool-agent RL (shaping, verifiable rewards, partial credit, reward hacking)
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: none — topic built from scratch
 ---
 
@@ -164,6 +164,19 @@ agentic-rl-methods.md, which owns the credit-assignment cluster: CA-VAL
 caution is cross-referenced in the step-credit gap below. The step-credit ×
 data-mix and averaging-axis re-runs are dated nulls again; the updates are
 in the gaps below.*
+
+*Overnight pass (2027-01-01): the fresh-GRPO listing sweep (30 newest
+examined via the arXiv API, the Dec-29-31 stratum) surfaced the
+length-shaping family's first exact-configuration datapoint — BB-GRPO
+(arXiv:2612.50540, Qwen3.5-4B + LoRA under an 8,192-token budget), fetched
+and verified and entered below as a full entry. The stratum's other on-lens
+finds — EarliestBlame, the shared-prefix credit law, Premise-Lift, and the
+routed Hedge-Bench credit half — register in agentic-rl-methods.md, which
+owns the credit-assignment cluster; EarliestBlame's ordering-confound
+diagnosis is cross-referenced in the restraint gap below, and BB-GRPO in the
+#E077 and LoRA gaps. The step-credit × data-mix and averaging-axis re-runs
+are dated nulls again; the updates are in the gaps below. The note rises to
+55.*
 
 ## Papers
 
@@ -559,6 +572,41 @@ alone.
   temporal-logic-compiled (assertion handlers are the analogue), LoRA
   unstated, abstract-level verification.
 
+### BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression ([arXiv:2612.50540](https://arxiv.org/abs/2612.50540), 2026) (new, 2027-01-01)
+
+- **Takeaway:** Length-aware GRPO variants that "center the length signal"
+  give long-but-correct traces a negative advantage, and "under strong
+  compression such a rule loses accuracy: with the literal L-GRPO formula,
+  MATH-500 accuracy falls from 90.2% to 70.8% between 150 and 200 episodes."
+  BB-GRPO instead "adds a non-negative, non-centered brevity bonus to the
+  advantage of correct traces including in groups that also contain incorrect
+  ones, proportional to how much shorter a trace is than the longest correct
+  trace in its group; a single coefficient weights the bonus," with "the
+  bonus and the policy loss ... computed on reasoning tokens only." "With
+  Qwen3.5-4B and LoRA under an 8,192-token budget, BB-GRPO increases MATH-500
+  accuracy from 50.0% to 91.6-93.2% and cuts the median reasoning length from
+  7,475 to 508-534 tokens in two runs," is "2.7x shorter and 2.6-4.2 points
+  more accurate than the DDCA rule," and "matches or exceeds the best
+  checkpoints of L-GRPO and of the SCA think rule, both of which lose
+  accuracy by the end of the same training budget."
+- **Applies to us?** Strongly — the first length-shaping datapoint at our
+  exact configuration (Qwen3.5-4B, LoRA, 8,192-token budget, GRPO), and the
+  #E077 family's missing pole: an uncentered, non-negative bonus on correct
+  traces only. Being success-conditioned it inherits the safe side of
+  arXiv:2612.23441's collapse law (a bonus on correct traces cannot become
+  an all-fail group's only variance — the collapse mechanism the failing-only
+  ramp must guard against is excluded by construction), and it composes with
+  PlanPO's efficiency-among-successes (the within-group reference is the
+  longest correct trace) and Evo-CoT's sign-gating (positive only when
+  correct). Three design datapoints: centering the length signal is itself
+  the failure mode under compression (long-correct traces punished into
+  negative advantage); reasoning-token-only loss computation is the
+  forking-token granularity choice; and the uncentered form composes with
+  un-normalized advantages without touching the filter. Boundaries:
+  single-author, single-turn math (not 25-turn episodes), two runs, rank
+  unstated, and the MATH-500 readout sits in a saturated benchmark class —
+  read the mechanism transfer, not the headline numbers, against ours.
+
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
 - **Takeaway:** Survey proposing the Proxy Compression Hypothesis: reward hacking "arises from the interaction of objective compression, optimization amplification, and evaluator–policy co-adaptation," manifesting as "verbosity bias, sycophancy, hallucinated justification, benchmark overfitting" and evaluator manipulation, with evidence that "seemingly benign shortcut behaviors can generalize into broader forms of misalignment." Mitigations are organized by which of the three dynamics they intervene on.
@@ -815,6 +863,19 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   premature-completion readout the twin design should pre-register, and the
   branch+hint halves compose with the granted hint arm — only the
   self-distillation core is banned as published.)*
+  *(2027-01-01: EarliestBlame (arXiv:2612.50914, compact in
+  agentic-rl-methods.md) adds the ordering confound the twin design's
+  penalty shape lacked — an authorized action taken in the wrong order
+  makes sensitive access necessary, so penalizing the eventual read
+  discourages the action needed to finish; its replay-based earliest-blame
+  localization (find the step where the compliant path was lost) is
+  constraint-clean in our deterministic world, its
+  preference-construction core is banned as published, and its honest
+  boundary — premature closures 26 → 0 while sensitive access stayed at
+  14 runs because the agent opened records only after acquiring sufficient
+  evidence — is the pre-registration any ordering-side repair carries:
+  closing the hole moves the access, it does not remove it. LoRA ×
+  per-assertion partial credit stays unreplicated.)*
 - **Conditional turn-budget shaping (loop question, 2026-12-24 evening pass: partially answered; 2026-12-25 overnight pass adds the published mirror + the risk mechanism):** the failing-only conditional form (#E077's R = pc − β·ramp(turns) on failing rollouts) is *still unpublished* — that condition remains locally novel. New overnight evidence sharpens the design from both sides: arXiv:2612.23441 shows the outcome-conditioned penalty works only on the correct side (penalize-correct: 26% shorter, accuracy held; penalize-all: collapse to 3-token outputs while reward rises — the penalty became the only within-group variance in all-fail groups), and ALP (arXiv:2506.05256) shows per-prompt solve-rate gating keeps hard prompts unhindered while easy ones pay — the missing safeguard for #E077's riskiest arm (never-pass tasks with uniform pc). Pre-registered #E077 checks now: RLVP's four rules, the sigmoid ramp (2610.28409), a solve-rate gate on β, and the random-reward control for the collapse signature (reward rising while lenient accuracy falls). arXiv:2612.23441's formatting-sensitivity caution (42 vs 6.6 points under strict vs lenient scoring) also applies to our assertion-strictness debates. *(Midday 2026-12-26:)* the failing-only condition now has a token-level published instance — ARG (arXiv:2612.11646, agentic-rl-methods note) reweights only mixed-group failures (successes, zero-advantage groups, and parse failures stay uniform) with exact mean-one conservation, so by construction it avoids both the all-fail collapse mechanism (flat invariance) and sign-flips; it is the mean-preserving form of the span-credit idea, not an additive penalty. *(Morning 2026-12-27:)* the routed Hydra system (arXiv:2612.35149, compact in agentic-rl-methods.md) contributes a published fragment to the penalty-composition half: "pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut short by cost penalties" — i.e., the tied-group filter is load-bearing exactly where a cost penalty would otherwise be the only within-group variance; #E077's failing-only ramp inherits the same two guards (filter keyed on task outcome, penalty priced on one scale) and its novelty is unchanged.
   *(Overnight 2026-12-29: CAPS (arXiv:2612.43236, entry above) is the nearest
   published neighbor yet — its audit quantifies the collapse risk (charge-all
@@ -832,6 +893,14 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   alignment, but the per-criterion saturation reweighting is the
   constraint-legal half and generalizes from the length axis to the pc
   composite's whole component-weighting question.)*
+  *(2027-01-01: BB-GRPO (arXiv:2612.50540, entry above) supplies the
+  length-shaping family's first exact-config datapoint — Qwen3.5-4B + LoRA
+  under an 8,192-token budget — and its centered-signal collapse reading
+  (L-GRPO 90.2 → 70.8 under strong compression, because long-correct traces
+  take negative advantage) is the published instance of the centering trap
+  #E077's ramp shape must avoid; the uncentered non-negative-on-correct
+  bonus is the pole that cannot become an all-fail group's only variance.
+  The failing-only turn condition itself stays novel.)*
 - **Breadth-tied process rewards (2026-12-25 overnight pass: the "unpublished" claim is superseded).** The curriculum midnight pass registered "breadth-tied process rewards ... remain unpublished"; three now exist — DIVER (arXiv:2509.26209, potential-based diversity incentive, ICLR 2026), DPEPO (arXiv:2604.24320, step-level diverse-action/state-transition rewards, ACL 2026), PSE (arXiv:2610.25957, duplicate-observation penalty) — plus SCPO's new-progress credit (arXiv:2606.25852). Still unpublished, and still ours: tying them to retention across stage transitions, measuring distinct-reads breadth in a conversion stage, and their behavior at 4B/LoRA/partial credit. Full texts not yet read (DPEPO's reward formulas, PSE's state-memory definition, DIVER's anti-hacking heuristics). *(Midday update:)* a fifth form exists — the reference-perplexity novelty bonus on correct rollouts (arXiv:2605.29190), the only one that cannot become an all-fail group's only variance — and breadth *measurement* now exists at three levels (response-mechanism retention after post-training, arXiv:2610.07405; primitive suppression across SFT→RL stages with repair, arXiv:2605.29190; distinct prefix endpoints during curriculum expansion, arXiv:2611.24697 — both cross-listed in agentic-rl-methods.md). Reads-style breadth retained across stage transitions in a multi-turn partial-credit agent is still measured nowhere — R3 stays locally novel. *(2026-12-25 evening:)* SCPO's and DARS's full texts are now read — mechanics, anti-inaction anchors, and failure modes documented in the Loop-question section above; DPEPO's reward formulas, PSE's state-memory definition, and DIVER's anti-hacking heuristics remain unread.
 - **Step credit at our configuration (loop question, 2026-12-25 evening pass: mechanics answered, composition residual).** Rule-based predicate marking from executable assertions, LoRA, a partial-credit outcome anchor, and group-relative composition without anchor states are each unpublished in combination — no paper instantiates more than two at once. The Loop-question section carries the full derivation and the stage-9 design sketch; the nearest published pieces are VPR, PROVE, and RLVMR for rule-based rewards, RLPgR for bounded advantage rescaling, and CreditBench for pre-training validation of the marking. The stage-9 flank (#E080 data + rule-based DARS-style step credit anchored to pc, under the R3 guard) would be first-of-kind on exactly the composition, built entirely from published components. *(Midday 2026-12-26:)* ARG (arXiv:2612.11646, agentic-rl-methods note) adds a third wrapper option beside DARS's token interface and RLPgR's rescaling — failure-only centered reweighting with zero hyperparameters and zero new variance — and DRACO (arXiv:2609.04094, entry above) prices the rubric-verdict redistribution route (outcome-blind complement; frozen judge in the scoring path); neither touches the LoRA × pc-anchor residual, which stays ours. *(Evening 2026-12-26:)* the pass's searches add two published routes to the nearest-published list without touching the composition: CRR (arXiv:2609.33875, agentic-rl note) derives step credit from counterfactual replay contrasts — no marking at all, +5.0 over extended vanilla GRPO at equal wall-clock at 14B — and ToolVerse's TARA (arXiv:2607.15660, agentic-rl note) is a published rule-based per-turn marking, but golden-trace-referenced binary tool-call coverage rather than progress predicates, with a consistency gate that hard-zeroes future credit through a failed turn (the anti-distractor pole; in a multi-assertion world it would zero exactly the useful-reads-after-error credit SCPO pays). Rule-based predicate marking from executable assertion state-diffs, LoRA, and the pc outcome anchor stay unpublished; #E087's five-readout offline gate stays first-of-kind on the composition. *(Overnight 2026-12-27: exp090 — #E087's step-credit arm — is live from the exp085 s780 base, so the composition residual (LoRA × pc anchor × R3) is now under live test as the first-of-kind run; this pass's searches surfaced no new reward-side route (EG-GRPO's annotation-derived credit and CrEST's verifier-anchored sign are estimator-side, registered in agentic-rl-methods.md), so the step-credit menu is unchanged here. The new reward-side entry is the monitor-intervention study (arXiv:2611.09828), which adds the evasion/leakage trade-off to the hack-monitoring instruments above. ARG's tagger full-text read stays the queue item from the evening pass.)* *(Morning 2026-12-27: re-searched the retention half of the residual — does step credit change what a data mix or stage transition does to retained capability? Dated null: no published paper measures the interaction; the nearest hit is a VLA continual-RFT study (arXiv:2602.10503) whose process rewards include trajectory alignment with reference trajectories (imitation-adjacent, constraint-banned as published) in a robotics chunking domain — off-lens and left unregistered. The step-credit × retention isolation stays first-of-kind and live in the step-credit arm; ARG's tagger full-text read stays the queue item.)*
   *(Evening 2026-12-27: that queue item is closed — ARG's full text is read and
@@ -932,8 +1001,12 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   residual must stay anchored to rule-based marking (an external oracle)
   rather than self-derived proxies, and the reading that self-derived-signal
   gains need the uniform-spreading control before being read as credit.)*
+  *(2027-01-01: the re-search ran again via the arXiv API — the "process
+  reward" × "data mixture" pair still returns only the previously judged
+  off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
+  composition residual keeps riding the cycle-8 arms.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
-- **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value.
+- **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value. *(2027-01-01: BB-GRPO, arXiv:2612.50540, entry above, is the second LoRA datapoint and the first for length shaping — Qwen3.5-4B with LoRA under an 8,192-token budget, rank unstated, single-turn math.)*
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
 - **Unverified leads from this pass's searches** (fetch and vet next time): policy-invariant reward shaping from LLM feedback for hybrid RL agents ([arXiv:2608.18008](https://arxiv.org/abs/2608.18008) — potential-based shaping could densify while provably preserving the optimal policy); WebArbiter principle-guided web-agent PRM (arXiv:2601.21872); positive-advantage-token entropy analysis (arXiv:2511.05993); AI Safety Gridworlds reformulated for LM agents (arXiv:2606.15385). *(Evening pass addition:)* Beyond Static Evaluation (arXiv:2607.05773) — simulation environments whose "constraint adherence" enforces negative checks and side-effect detection; search-snippet only, and it belongs to the synthetic-environments pass as a full entry. *(Midday pass addition:)* the rubric-reward cluster around the new entries — protocol-level rubrics that resist judge gaming (arXiv:2609.38847), policy-aware rubric rewards (arXiv:2605.20164), and Rubric-Grounded RL with an LLM-judge checklist reward whose "reported GRPO checkpoint is selected by held-out rubric reward" (arXiv:2605.08061 — abstract verified; body-level selection detail, and the nearest published neighbor to UGCS-style selection under graded rewards, but validation-based, not uncertainty-ranked). *(Overnight pass addition, 2026-12-26: on-policy entropy-flow optimization (arXiv:2605.11491) was fetched, verified, and promoted to a full entry above.)*
   *(Overnight 2026-12-29 additions: searched and left unregistered with routing
@@ -1014,6 +1087,28 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   Credit, BeyondHit, PAGE) are judged with routing reasons in
   agentic-rl-methods.md's gaps; ResRL and Shield-in-the-Loop (entries above)
   are the pass's two registrations.)*
+  *(2027-01-01 pass addition: searched and left unregistered with routing
+  reasons — OneCritic (arXiv:2612.40984: self-evolving harness-RL
+  evaluation for omni-modal video generation; its evidence-set-matching
+  verifiable-RL half and frozen shared-anchor-prefix grouping are
+  registered-mechanics territory in an off-lens production video domain),
+  DORL (arXiv:2611.40092: decision-observable RL pricing audits that
+  reveal hidden events cued long before the decision — the carrier-shaped
+  formalization is this program's vocabulary, but the
+  audit-supervised-memory mechanism is constraint-gated and the evidence is
+  synthetic multi-event memory tasks; also judged out in
+  agentic-rl-methods.md's sweep judgments), Self-Critic RL (arXiv:2612.49345:
+  critic-task-only training transferring to generation without answer-token
+  gradients — the OPSD privileged-context family, routes to the distillation
+  pass), Overthinking Contagion Collapse (arXiv:2612.49677:
+  OPD-from-larger-teacher truncation-failure audit with a zero-teacher RL
+  recovery — distillation-pass territory), and When RLVR Sharpens and SFT
+  Expands (arXiv:2612.49359: a reliability-vs-coverage pass@64
+  decomposition of the amplifier debate — capacity/distillation territory).
+  The rest of the reward-hacking sweep's returns are registered (the
+  rubric-process, monitor, verifier-gap, susceptibility, and
+  gradient-geometry cluster; ArtRL; TMin) or off-lens (CuVerFlo's formal
+  verification harness, FantasticML's benchmark).)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
   *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule

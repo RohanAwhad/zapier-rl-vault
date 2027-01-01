@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: private loop literature note
 ---
 
@@ -218,6 +218,22 @@ cluster's fourth member) and CRISP (arXiv:2612.03272, cross-group credit
 from past decisions). The step-credit × data-mix and averaging-axis re-runs
 are dated nulls again; the sweep judgments and the dated gap updates are in
 the gaps below. The note rises to 103.
+
+An overnight pass (2027-01-01) delivered the routed Hedge-Bench credit half
+first — fetched and verified at abstract level, registered compact below (the
+benchmark half stays judged out in benchmarks-and-eval-methodology.md, which
+routed it here) — then ran the standing sweeps: fresh GRPO postings (30
+newest examined, the Dec-29-31 stratum), the step-credit × data-mix and
+averaging-axis re-runs, and verifiable rewards × hacking, via the arXiv
+listing API (the web-search backend answered the first query round). The
+fresh stratum surfaced four further finds, all fetched and verified at
+abstract level: EarliestBlame (restraint-side credit localization), the
+shared-prefix group-credit law, Premise-Lift (sign-symmetric perturbation
+credit), and BB-GRPO — the last registers as a full entry in
+reward-design.md, which owns the length-shaping family and gains its first
+exact-configuration datapoint. The four agentic-side finds are compacts
+below; the note holds at 103 full entries. The two re-runs are dated nulls
+again; the sweep judgments and the dated gap updates are below.
 
 ## Papers
 
@@ -2918,6 +2934,102 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   per-assertion state-diff tracking); deep-research domain, abstract-level
   verification.
 
+### Also ingested this pass (2027-01-01, compact — the routed Hedge-Bench credit half + fresh-GRPO stratum finds)
+
+- **Hedge-Bench training half — GRPO with turn-level credit assignment
+  training a coverage objective** (arXiv:[2606.03918](https://arxiv.org/abs/2606.03918),
+  2026; routed by the 2026-12-31 evening landscape pass, which judged the
+  benchmark half out; abstract verified this pass) — The benchmark: 92
+  real-world environments derived from hedge-fund analysts' reasoning traces
+  paired with subsequently resolved prediction questions; agents "reason from
+  frozen information snapshots," forecasts are "evaluated against real-world
+  outcomes," and joint success requires "both a correct forecast and over 60%
+  research coverage" (2.54-31.52% across 11 frontier models, three trials per
+  environment). The training half routed here: "Using GRPO with turn-level
+  credit assignment, we train Muse-Glimmer on 165 environments, increasing
+  coverage on 22 held-out environments from 17.17% to 33.36% at low reasoning
+  effort and from 30.19% to 47.02% at extra-high effort," with the trained
+  low-effort model exceeding the base model's extra-high-effort coverage
+  "while using 47.9% fewer tokens," +10.06pp held-out forecasting accuracy at
+  high effort, and OOD gains on four external evaluation suites. **For the
+  turn-level menu:** a published instance where the trained readout is a
+  coverage-style process metric (breadth-shaped) rather than accuracy alone,
+  with token-efficiency gains — but abstract-level only: the credit
+  mechanism is unnamed (which turn-level variant, what the reward decomposes
+  into), the base model and parameterization are unstated, and coverage is
+  analyst-trace-referenced (TARA's golden-trace family), not distinct-reads
+  breadth. Registered for the coverage-training datapoint; no full-text read
+  warranted unless a coverage-shaped objective is ever on the table.
+- **EarliestBlame — When Agents Make Sensitive Access Necessary: Credit
+  Assignment for Least-Privilege Tool Use**
+  (arXiv:[2612.50914](https://arxiv.org/abs/2612.50914), 2026;
+  fresh-sweep find, fetched and verified) — Names an ordering confound the
+  violation-penalty family lacks (#E076, reward-design.md): "An agent can
+  make access to sensitive records necessary by taking an authorized action
+  in the wrong order. Penalizing the eventual read can then discourage the
+  very action needed to finish the task." EarliestBlame "replays tool
+  executions to identify when a way to finish without sensitive access was
+  lost and constructs separate preferences for preventing that loss and
+  recovering afterward." On 41 simulated workflows with a three-call
+  aggregate-only solution, four of six models "destroyed the source before
+  saving the aggregate" in at least 22 cases each; across 173 tasks and three
+  training seeds the change in completion-without-avoidable-access over
+  trajectory preference learning is "+9.8 percentage points on Qwen2.5-14B
+  and -1.2 points on Ministral-3-8B"; on the smaller model "premature
+  closures fell from 26 to zero ... yet access stayed at 14 runs because the
+  agent now opened records after acquiring sufficient evidence." **For the
+  restraint axis:** the replay-based earliest-blame localization is
+  CRR/FocalRL's branch-and-replay applied to restraint — find the step where
+  the compliant path was lost, free in our deterministic world — and the
+  diagnosis is a pre-registration for any history-level violation penalty:
+  the penalty lands on the eventual read, not the ordering decision that made
+  the read necessary. The preference-construction core is constraint-banned
+  as published (preference tuning); the honest boundary is load-bearing —
+  closing the ordering hole moved the access later without removing it.
+  Single author, 17 pages, off-family models, cross-referenced in
+  reward-design.md's restraint gap.
+- **Credit Assignment When Rollouts Share a Prefix**
+  (arXiv:[2612.50673](https://arxiv.org/abs/2612.50673), 2026;
+  fresh-GRPO sweep find, fetched and verified) — Theory for exactly our
+  sibling-group geometry: "Sampling several endings for one beginning changes
+  what a policy learns from that beginning." On fixed rollout trees under
+  GRPO, "after subtracting the group mean, a draw shared by n of G answers
+  retains (G-n)/(G-1) of its expected credit under independent sampling";
+  "excluding its descendants from the baseline restores the missing credit if
+  any other answers remain"; and "dividing by the group standard deviation
+  changes the problem: even for binary rewards, the corrected update need not
+  be a gradient" — the std-division pathology formalized, confirmatory to the
+  un-normalized config. A frozen-LM check moves a projected update "from
+  0.424 to 0.584 of the independent reference, close to the predictions 3/7
+  and 4/7"; in training "the correction changes how far the policy moves
+  without establishing an accuracy gain." **For the estimator menu:** the
+  retention law prices prefix sharing in our 16-rollout groups (shared prompt
+  prefix; ST-DAG's shared-transition reuse would compound it), and the
+  descendant-excluding baseline is the config-level repair to pre-register
+  against any rollout-reuse arm. Honest training null; single author, 22
+  pages.
+- **Premise-Lift — Sign-Symmetric Perturbation Credit for RLVR**
+  (arXiv:[2612.51113](https://arxiv.org/abs/2612.51113), 2026;
+  fresh-GRPO sweep find, fetched and verified) — Proves a
+  "Zero-Reward-Free-Bias Theorem": "under outcome-independent rewards, sign
+  symmetry is necessary and sufficient for conditional advantage neutrality
+  and gives zero expected pre-optimizer on-policy gradient (off-policy PPO
+  clipping breaks it), exposing 150x/158x asymmetric noise KL blowups across
+  two families" — a zero-variance-cluster theory datapoint (when a degenerate
+  group's gradient is truly zero on-policy, and how clipping reopens it),
+  kin to the phantom-advantage audit's std-normalization channel. The
+  method: "sign-symmetric frozen-reference perturbation credit ... via one
+  frozen-reference pass on an unlabelled edit (zero CoT grading, rollouts, or
+  extra weights)," instantiated with premise edits; "replicated Qwen3-8B
+  gains (+6.4 pp vs. Dr.GRPO ...) and strong Qwen3-4B gains vs. Dr.GRPO
+  (+13.4 pp; directional vs. GRPO)." **For the credit menu:** the
+  perturbation pole — identify prompt-coupled decision tokens by scoring an
+  edited variant under a frozen reference — is new beside the entropy-keyed
+  (EP-GRPO), margin-keyed (MCPO), and self-conditioned (SC-GRPO) members, but
+  the frozen-reference pass is TRACE's standing-ruling family, premise-edit
+  perturbations have no direct analogue on assertion-checked tasks, and it is
+  single-turn math. Registered as the pole; not a build candidate.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -3206,6 +3318,14 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     validation caution, not an interaction measurement) and CRISP
     (arXiv:2612.03272, entry above: the cross-group credit source) — neither
     instantiates rule-based marking × LoRA × a pc anchor.)*
+    *(2027-01-01: the re-search ran again via the arXiv API — the "process
+    reward" × "data mixture" pair still returns only the previously judged
+    off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
+    composition residual keeps riding the cycle-8 arms. The pass's four
+    compacts sit around the residual without touching it: the Hedge-Bench
+    coverage-training half is abstract-level, EarliestBlame is
+    restraint-side, the shared-prefix law is group-statistics theory, and
+    Premise-Lift is single-turn math with a frozen reference.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3272,6 +3392,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    DDoS-triage checklist-coverage study, an OCR tech report, a long-document
    VQA similarity-weighted baseline), so same-run checkpoint averaging under
    verifiable rewards stays untested in print (dated null again).)*
+    *(2027-01-01: re-ran via the arXiv API — "checkpoint averaging"/
+    "checkpoint merging"/"weight averaging" newest-first returns only
+    off-domain pretraining/physics/econ entries, with one adjacent
+    off-domain fragment: Mix Merge (arXiv:2612.34421, Ling team —
+    weight-averaging periodic checkpoints across pre-training runs with
+    nearby data mixtures beats single-run averaging at matched tokens at
+    124B MoE; pretraining-side, a horizon-free-decay alternative, no
+    RL/verifiable rewards), so same-run checkpoint averaging under
+    verifiable rewards stays untested in print (dated null again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -3636,3 +3765,44 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
    surface), Intern-Med (arXiv:2611.37274), Loupe (arXiv:2611.31895), and
    Open-OmniCoach/SEPO (arXiv:2611.31891, VLM domains). The fresh-GRPO
    listing's newest matching entry is unchanged from the midday pass.)*
+    *(2027-01-01 additions: the fresh-GRPO stratum (30 newest, Dec 29-31)
+    judged as follows — registered this pass: the Hedge-Bench credit half,
+    EarliestBlame, the shared-prefix credit law, and Premise-Lift (compacts
+    above), plus BB-GRPO (full entry in reward-design.md, which owns the
+    length-shaping family). Routed elsewhere: Overthinking Contagion
+    Collapse (arXiv:2612.49677 — OPD-from-larger-teacher truncation-failure
+    audit with a zero-teacher RL recovery; distillation-pass territory),
+    When RLVR Sharpens and SFT Expands (arXiv:2612.49359 — a
+    reliability-vs-coverage pass@64 decomposition of the amplifier debate;
+    capacity/distillation territory), and Self-Critic RL (arXiv:2612.49345 —
+    critic-task-only training transferring to generation without
+    answer-token gradients; the OPSD privileged-context family,
+    distillation-pass territory). Judged out with reasons: DC-GRPO/MJ
+    (arXiv:2607.11070 — turn-level immediate+future credit for multi-turn
+    jailbreak attack learning; off-lens domain, and the credit decomposition
+    is held in kind by TARA's local+gated-future terms), Score Centering
+    Beyond The First Step (arXiv:2612.50712 — a multi-step regression
+    refinement of Score Centering; off-config optimizer — this stack runs
+    un-normalized advantages — and math-only, single author), the dLLM pair
+    (arXiv:2612.47884 / 2612.47860 — block-size policy learning for
+    diffusion LLMs, off our autoregressive surface; 2612.47884's abstract
+    page carries a mismatched HiBlock abstract), ABForge (arXiv:2612.49973 —
+    ablation-design post-training, off-lens task domain), MidMotion
+    (arXiv:2612.49881 — robotics audio-visual latency diagnostics),
+    Scaffolding Compression (arXiv:2612.51096 — variable-loop transformer
+    token-squeezing mechanics, architecture-specific), ShaderArt
+    (arXiv:2612.47350 — VLM shader generation; its
+    highest/lowest-completion-only policy-gradient restriction is a
+    within-group selection rule in an off-lens domain), and, from the
+    reward-hacking sweep, OneCritic (arXiv:2612.40984 — self-evolving
+    harness-RL evaluation for omni-modal video generation) and DORL
+    (arXiv:2611.40092 — decision-observable RL with priced audits as
+    auxiliary memory targets; the carrier-shaped formalization — "hidden
+    facts cued long before the decision" — is our vocabulary, but the
+    audit-supervised-memory mechanism is constraint-gated and the evidence
+    is synthetic multi-event memory tasks). The rest of the stratum
+    re-surfaces already-registered or already-ruled entries (C2W,
+    Multi-Turn FlowBalance, BeyondHit, Coverage Is Not Credit, PAGE,
+    Shield-in-the-Loop, SCORE, TopoBound, Step-Opt++, LossSlice, Beyond the
+    Chief Complaint, ClarA, RCTS, LAM++, GRPO-MMS, Jupiter, SWE-Carve, and
+    the registered verifier-hack/monitor cluster).)*
