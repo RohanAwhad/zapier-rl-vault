@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-31
+last_edited: 2027-01-01
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -261,6 +261,18 @@ usernames, or credentials. Sanitize before writing.
    format-reformulation converts q≈0 with pass@k rising; ResRL's
    optimizer-side projection modulates negative gradients; RCEA's
    verifier-conditioned entropy instruments the breadth channel).
+   *Update (2027-01-01 midnight sync):* the projection arm is now LIVE —
+   the #E095 matched pair launched Dec 31 evening (exp095 GCPO-projected
+   vs exp096 plain sibling, same stage-11 mix on a parity-validated
+   staged champion base; step-1 O_excess at the −O_null floor = fully
+   projected), making this menu's optimizer-side-projection member the
+   running local test: MECHANISM-SUPPORTED reads churn ≤ half the
+   sibling's at conversions ≥ sibling − 1 task-eq with R3 ≥ 11.7 held;
+   endpoints land Jan 1 UTC morning. Cycle 8 decided the reframe:
+   MERGING DROPPED (the race rule) and **OPD-3T is the decisive leg**
+   (the only solo-clearing scenario; its machinery is built + validated,
+   launch-ready); #E096 (the reverse-axis descendant probe) and #E097
+   (the conditional stage-12 re-band) are registered.
 
 ## 2026-12-25 — Construct-table transfer: why do trained total-line behaviors stay on prose surfaces?
 - **Question:** Our totals family transferred to prose summaries (3 tasks) but never to pipe-table surfaces (depreciation 0/9). Any published analysis of surface-format binding in RL-trained agents — behaviors locked to the surface they were trained on?

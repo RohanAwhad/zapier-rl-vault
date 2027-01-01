@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-31
+last_edited: 2027-01-01
 ---
 
 # Research — literature index
@@ -2410,6 +2410,32 @@ sync), and 2026-12-28 (afternoon sync).
      specialist-merge readout; SFT-family end to end, so the fully-RL set
      stands at six. Both re-checks null: the Qwen3.5 text TR stays absent
      and Cascade-3's own TR stays pending.
+     *Update (2027-01-01 midnight sync — triage fold from the evening
+     frontier-recipes pass):* the fully-RL recipe family gained its first
+     frontier-lab shipped-model member — Nemotron 3.5 Bolt E4B 4GB
+     (arXiv:2611.20771, full entry in
+     [glm-qwen-recipes.md](glm-qwen-recipes.md)): a 4B-class
+     conversational-agent model post-trained from an already-post-trained
+     base "purely with RL" (no SFT stage — the SFT-degrades pole's fourth
+     domain and second base family), with the SFT trade priced
+     per-capability for the first time (SFT bought a higher target-domain
+     ceiling with fewer RL steps and was still dropped for regressing the
+     base's conversational strengths). Two mechanics transfer: the cyclic
+     verbosity control (group-relative length penalties + scheduled
+     enable/disable of overlong filtering — a new conditional-shaping
+     datapoint for the #E077 family) and dual-mode training at a fixed 2:1
+     non-reasoning:reasoning ratio. The head-to-head against our exact
+     base localizes the restraint axis at 4B-class: Qwen3.5-4B dominates
+     the dual-control conversational tool-agent clusters (τ2-Bench 75.06
+     vs 55.10; BFCL-v3 70.95 vs 68.51; RULER-64K 95.15 vs 86.99) while
+     Bolt wins the decision-policy/reliability clusters (When2Call-MT
+     63.36 vs 37.85; IHEval instruction-hierarchy 84.79 vs 60.57;
+     RelyToolBench 63.16 vs 43.35; GaRAGe grounding 42.61 vs 24.66) — the
+     published form of our restraint-vs-completion pain, moved at 4B by
+     multi-environment RL (though with an RLHF half we cannot copy).
+     Caveats: Gemma base, parameterization unstated, vendor-self-reported
+     under its own harness, no AutomationBench-family eval. The Qwen3.5
+     text TR re-check stays null.
 9. **LoRA capacity follow-ups** (serves Q5). Storage is very unlikely to be the wall
    (rank-1 trajectory evidence at Qwen3-4B); what is missing is effective-vs-nominal
    rank under GRPO spectral concentration, rank × LR sweeps under RL,
@@ -3250,6 +3276,20 @@ sync), and 2026-12-28 (afternoon sync).
       crossed-seed multi-turn pc run stays first-of-kind,
       UGCS-under-pc stays unpublished, and the base-model pass@k
       probe stays unrun and decisive (dated nulls again).
+      *Update (2027-01-01 midnight sync — triage fold from the evening
+      landscape pass):* the churn discipline's decision-vs-path split is
+      now published in-domain — DFAH-Bench (arXiv:2607.20491, compact in
+      [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)):
+      repeated financial-agent runs agree 94-95% on decisions but only
+      45-52% on tool paths, and deleting the same calls from repeated
+      records leaves agreement perfect — so verdict-level stability can
+      mask call-level churn, churn accounting belongs at the call/path
+      level, and the deleted-call control is the falsification probe any
+      path-agreement claim needs. Directly instruments the LIVE #E095
+      contrast (churn ≤ half the sibling's over the 4 named families):
+      the family-level bar is the registered decision, and the
+      call-level decomposition is the zero-spend deep read on the stored
+      nine-block rollouts.
  12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
