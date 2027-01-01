@@ -1549,6 +1549,26 @@ update directions are nearly orthogonal" — near-orthogonality alone does not
 create a merging barrier (DPO's mode-connectivity barrier is family-specific),
 a datapoint for the parity-gate pre-flights and the paused blend lane.
 
+**Re-search (2026-12-31 evening pass, #E095-relevant):** the champion-complement
+composition stays unclaimed. The web-search orthogonal sweep's one fresh hit is
+**GOPO** (arXiv:2602.21269) — "Group Orthogonalized Policy Optimization: Group
+Policy Optimization as Orthogonal Projection in Hilbert Space" — which lifts the
+group-relative update into L²(π_k), shows the simplex constraint reduces to a
+linear orthogonality condition ⟨v, 1⟩ = 0, and finds that "because group-normalized
+advantages sum to zero" the probability-conservation Lagrange multiplier vanishes
+exactly, yielding clipping-free updates with an intrinsic dead-zone and "entropy
+preservation in regimes where clipping-based methods plateau" on math benchmarks.
+The orthogonal object there is the zero-mean function subspace behind the group
+baseline itself — not a protected weight or activation direction set — so GOPO is
+the function-space member of the orthogonal-projection family (beside GCPO's
+weight-space, L-IPG's gradient-space, and Alpha-Stabler's activation-space
+forms), not a champion-complement instance. Boundaries: single-author theory,
+math-only, no LoRA, no multi-turn or partial-credit arm. The sweep's other
+orthogonal-axis hit, Orthogonal Bottlenecks (arXiv:2605.26012, RLC 2026 — fixed
+orthonormal projection constraining deep-RL encoder features to a
+low-dimensional subspace), is classic model-free RL representation work:
+off-lens, judged out.
+
 ## Open questions / gaps
 
 - **Nobody studies our actual setting.** All RLVR evidence is math/code with scalar
@@ -1742,6 +1762,22 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   guidance, intruder dimensions under RL, and RL-side long-run dynamics
   on a shipped hybrid — the 25-turn/712-assertion readout — all stay
   ours.)*
+  *(Evening pass 2026-12-31: re-searched via the arXiv search UI ("Gated
+   DeltaNet" phrase, 158 total, newest ~50 examined) — dated null on the
+   training-dynamics axis again; the newest hits are all registered
+   one-liners, full entries, or judged-out items, and the deeper November
+   stratum the window exposed (sliding-window GDN key construction
+   arXiv:2611.33257, dual-timescale states arXiv:2611.32063,
+   state-dependent chunk-boundary gating arXiv:2611.26637, Stiefel-frame
+   associative memory arXiv:2611.36196, cuDNN GDN kernels arXiv:2611.36424,
+   tiny-model mixer ablations arXiv:2611.30623, live request migration
+   arXiv:2611.26153) is pretraining/serving/kernel architecture with no RL
+   or post-training content — judged out by the established class rule
+   (Orbit, Solar Delta Attention, Flash-GDN2) — with one on-lens exception
+   registered as a one-liner in the leftovers below (Physics of Language
+   Models Part 4.2). Recurrent-layer-target rank/LR guidance, intruder
+   dimensions under RL, and RL-side long-run dynamics on a shipped
+   hybrid — the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -1850,6 +1886,14 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   target-module content, judged out), so the composition stays
   unclaimed and #E095's k=8 pre-flight proceeds from the registered
   component set.)*
+  *(Evening pass 2026-12-31: re-searched via web search plus the arXiv
+   API LoRA × GRPO newest-first sweep (107 total, 20 examined) — no
+   champion-complement instance; its one fresh orthogonal-axis find,
+   GOPO (2602.21269), is registered in the loop-question re-search
+   above as the function-space projection form of the group update (the
+   orthogonality is the group baseline, not a protected direction set),
+   so the composition stays unclaimed and #E095's k=8 pre-flight
+   proceeds from the registered component set.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -2173,3 +2217,32 @@ a datapoint for the parity-gate pre-flights and the paused blend lane.
   perturbation updates leave the base+LoRA serving contract); math and
   multi-hop QA, no partial credit, no GDN-hybrid base, and the pass@k
   comparison sits at a 16-update checkpoint (early-training regime).
+
+- **Evening-pass leftovers (2026-12-31):** Physics of Language Models, Part
+  4.2 ([arXiv:2611.24963](https://arxiv.org/abs/2611.24963); abstract verified
+  from the arXiv search UI; v2 Dec 2) — 64 from-scratch pretraining runs
+  (1.3B-8B, 1-2T tokens) spanning Transformers and three linear-model
+  families. Two loads for this cluster: (a) with its Canon local-mixing
+  layers, "the simplest linear model, gated linear attention, matches Gated
+  DeltaNet and outperforms Mamba2 even at 8B/1T" ("the extra machinery of
+  Gated DeltaNet and Mamba2 may do little more than mix neighboring
+  tokens"); (b) the capacity claim — "linear models that match or beat
+  Transformers on these benchmarks cannot, in fact, reliably retrieve
+  information from a short 500-token context," and no base model,
+  Transformer or linear, reliably beats random guessing on the simplest
+  latent two-hop question without CoT prompting. Left as a one-liner: it is
+  the pretraining-scale leg of the recall-capacity debate this cluster
+  carries (capacity latent 2611.32969 vs rank ceiling Delta-Softmax vs
+  correction-conditional 2612.43991 vs pretraining-default-unreliable here)
+  and it sharpens the carrier story — our 24 GDN layers plausibly do not
+  carry mid-episode rule retrieval by default, so the 8 full-attention
+  layers' load is heavier than benchmark parity suggests, and the two-hop
+  finding is the pretraining-side form of the allusion-reading gap.
+  Boundaries: pure-linear arms (not our GDN/attention hybrid),
+  from-scratch pretraining at 1-8B, no RL, no LoRA, no post-training. The
+  November-stratum GDN-architecture papers named in the gap re-date above
+  are judged out (pretraining/serving/kernel class rule), as is Orthogonal
+  Bottlenecks ([arXiv:2605.26012](https://arxiv.org/abs/2605.26012); RLC
+  2026 — orthonormal bottleneck on deep-RL encoder features; classic
+  model-free RL representation work, no LLM post-training, no
+  protected-direction constraint).

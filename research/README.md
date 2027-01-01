@@ -114,7 +114,10 @@ autocurriculum burn-in theory paper in small-model-capacity.md, CoPES's
 ES-cluster datapoint in lora-peft-for-rl.md, and Guided-RLVR in
 reasoning-models-and-rl.md), and the 2026-12-31 early-morning
 architectures pass (null), and the 2026-12-31 midday architectures
-pass (null);
+pass (null), and the 2026-12-31 evening architectures pass (two
+one-liners: GOPO's function-space orthogonal-projection form and the
+Physics-of-Language-Models-4.2 pretraining-capacity read, both in
+lora-peft-for-rl.md);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
@@ -2758,6 +2761,33 @@ sync), and 2026-12-28 (afternoon sync).
       on the trainer axis. Recurrent-layer-target rank/LR guidance,
       intruder dimensions under RL, and RL-side long-run dynamics on a
       shipped hybrid stay ours.
+      *Update (2026-12-31 evening architectures pass):* the
+      #E095-relevant re-search (web-search orthogonal/LoRA/GDN queries
+      plus the arXiv API LoRA × GRPO newest-first sweep, 20 of 107
+      examined) returns no champion-complement instance — its one
+      fresh orthogonal-axis find, GOPO (arXiv:2602.21269), formulates
+      the group-relative update itself as orthogonal projection in
+      Hilbert function space (the zero-mean subspace behind
+      group-baseline subtraction), so its orthogonality is the
+      baseline, not a protected direction set; registered as a
+      one-liner in [lora-peft-for-rl.md](lora-peft-for-rl.md)'s
+      loop-question re-search — the composition stays unclaimed and
+      #E095's k=8 pre-flight proceeds from the registered component
+      set. The arXiv-search-UI "Gated DeltaNet" sweep re-ran null on
+      the training-dynamics axis (the November stratum it exposed is
+      pretraining/serving/kernel architecture, judged out by the
+      established class rule) with one on-lens exception registered as
+      a one-liner in [lora-peft-for-rl.md](lora-peft-for-rl.md):
+      Physics of Language Models Part 4.2 (arXiv:2611.24963) —
+      GDN-class linear models matching Transformers on standard
+      benchmarks at 8B/1T "cannot, in fact, reliably retrieve
+      information from a short 500-token context," the
+      pretraining-scale leg of the recall-capacity debate and a
+      default-unreliability datapoint for the carrier mechanism. The
+      thinking-tokens × RL sweep (24 total) re-ran null on the trainer
+      axis. Recurrent-layer-target rank/LR guidance, intruder
+      dimensions under RL, and RL-side long-run dynamics on a shipped
+      hybrid stay ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);
