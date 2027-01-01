@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2026-12-31
+last_ingested: 2027-01-01
 seed: none
 ---
 
@@ -330,6 +330,21 @@ multi-teacher sweeps (the web-search bridge was rate-limited (429) again;
 arXiv API sweeps, the same fallback the prior passes used). All three sweeps
 are dated nulls: every hit registered, cross-registered, previously judged
 out, or off-lens. The ninth pass's dated opens re-date below (the
+reality-check full text re-fetched — still v1, no HTML).*
+
+*Overnight pass 2027-01-01 (twenty-fourth pass on this note): five further
+entries appended below the evening set, each marked (overnight) — same
+verification standard, abstract pages fetched this pass. Search priorities:
+the three routed leads first — Overthinking Contagion Collapse [2612.49677],
+When RLVR Sharpens and SFT Expands [2612.49359], and Self-Critic RL
+[2612.49345] (all three left by the 2027-01-01 overnight RL pass as
+distillation-pass territory) — all three verified and landed; then fresh
+self-distillation / on-policy-distillation / warm-start × RL sweeps (the
+web-search bridge answered this pass for the first time in several attempts;
+arXiv API sweeps beside it, the same fallback the prior passes used). Two
+sweep finds landed: RL Starts before RL [2609.28145, v3] and the
+clipped-token suppression study [2612.50068]. The warm-start × RL sweep is a
+dated null again. The ninth pass's dated opens re-date below (the
 reality-check full text re-fetched — still v1, no HTML).*
 
 ## Papers
@@ -4157,6 +4172,169 @@ reality-check full text re-fetched — still v1, no HTML).*
   onward per the frontier pass's line — synthetic-data/infra territory, not
   registered here.
 
+### Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery (arXiv:2612.49677, 2026) (overnight)
+
+- **Takeaway:** The routed lead (via the 2027-01-01 overnight RL pass:
+  "OPD-from-larger-teacher truncation-failure audit with a zero-teacher RL
+  recovery"). An audit of short-horizon (<12% epoch), finite-budget
+  (1k-4k-token) thinking-mode OPD on Qwen3 (0.6B-8B): distilling a verbose
+  4B thinking teacher into 0.6B "cuts MATH-500@2048 by 18-22 pp across
+  Reverse-KL, Forward-KL, JSD, and closure-filtered OPD," pushing "unclosed
+  truncation from 55.0% to 77.2%-81.2%" — a failure that survives longer
+  horizons, LR/KL damping, official sampling, forced-think, and 8B-to-1.7B
+  transfer, with fixed-prefix probing showing a 3.97-4.63× pre-closing
+  hesitation surge on closed base prefixes and OOD IFEval losses traced
+  "primarily to truncation spillover." Conversely, "pure non-thinking
+  answer-zone RKL avoids collapse, and zero-teacher length-aware RL cures
+  truncation across scales": Budget-GRPO lifts 3-seed MATH@2048 +15.8pp
+  (0.6B) / +23.9pp (1.7B), and its zero-verifier twin SelfSup-Budget-GRPO
+  "matches Budget-GRPO (49.0% vs. 49.2%) and preserves OOD IFEval without
+  teacher rollouts or ground-truth labels."
+- **Applies to us?** Yes — the banned external-teacher pole priced with a
+  mechanism rather than a score. The failure axis is cross-scale
+  thinking-mode supervision under a finite budget: the teacher's verbosity
+  transfers as pre-closing hesitation and the student truncates — so
+  OPD-3T's configuration (same-scale own-RL parents, action/tool-call zones
+  rather than verbose thinking) avoids the axis by construction, now with a
+  named mechanism to pre-register against: a truncation/hesitation readout
+  beside the 8,192-token per-turn cap (47/171 of our cap-hitting rollouts
+  pass, so truncation spillover is measurable on existing traces). The
+  recovery half is a fully-RL datapoint for the amplification debate's
+  RL-cures column: zero-teacher length-aware RL cures what teacher
+  supervision caused. Caveats: two-author paper, 0.6B-1.7B students,
+  single-turn math, n=3 seeds with self-flagged limited power
+  ("conservative df=2 crossed-RE checks have limited power at n=3").
+
+### When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models (arXiv:2612.49359, 2026) (overnight)
+
+- **Takeaway:** The routed lead (via the 2027-01-01 overnight RL pass: "a
+  reliability-vs-coverage pass@64 decomposition of the amplifier debate").
+  Splits RL's effect into "reliability... the accuracy of a single answer"
+  and "coverage... the chance that at least one answer is correct" (up to 64
+  samples, always the same plain prompt) on two small Qwen bases. On
+  Qwen2.5-Math-1.5B, "RL on this model raises reliability by 0.7-3.1
+  points, while coverage stays within 0.6 points of the base model's
+  93.2%," with gains concentrated "on problems that the base model already
+  solves some of the time"; SFT's effect depends on its training solutions —
+  "long worked solutions from NuminaMath raise coverage by 2.4 points on
+  MATH-500 and 4.8 points on OlympiadBench, whereas short solutions from
+  MATH cut reliability by 14.9 points without a detected coverage gain."
+  Not universal: "on Qwen3-1.7B-Base, GRPO raises coverage by 2.2 points in
+  two separate runs." Protocol warnings: "the chat prompt used in training
+  lowers the Qwen2.5-Math-1.5B base model from 61.5% to 34.8% on MATH-500
+  and makes RL gains look 25-28 points large," and "changing only the
+  random seeds or the GPU type moves accuracy by 1-2 points, about as much
+  as changing the RL algorithm."
+- **Applies to us?** Yes — the amplification-vs-learning debate's cleanest
+  small-scale reliability/coverage decomposition, and a direct protocol
+  input to the still-unrun base-model pass@k probe: report coverage beside
+  reliability (a coverage-flat RL gain is the amplification signature;
+  Qwen3-1.7B's +2.2 twice is the family-conditional counter-datapoint,
+  exactly where our probe must decide), evaluate under a shared plain
+  prompt (the chat-prompt confound is the harness-vs-weights attribution
+  risk in eval-prompt form), and repeat runs (seed/GPU noise ≈ algorithm
+  deltas — the paired-blocks discipline's premise, now with a published
+  number). The SFT half prices the banned pole on the coverage axis our
+  probe cares about: solution shape (long worked vs short answer-key)
+  decides whether SFT expands coverage or cuts reliability — data quality,
+  not just volume, would decide any hypothetical warm start. Caveats:
+  math-only, single-turn, 1.5B/1.7B, two-author paper.
+
+### Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation (arXiv:2612.49345, 2026) (overnight)
+
+- **Takeaway:** The routed lead (via the 2027-01-01 overnight RL pass:
+  "critic-task-only training transferring to generation without
+  answer-token gradients"). A single model trains on structured rubric
+  critiques of its own output, "either in critic-only mode (zero gradient
+  on answers) or jointly with on-policy answer generation," and "training
+  the model on the critic task alone directly translates into quality
+  improvement at serving time": grading original versus automatically
+  corrupted self-solutions "raises Qwen3-1.7B accuracy on AIME 2024-2026
+  from 41.3% to 47.2% without reference answers or answer-token gradients,
+  whereas ground-truth GRPO yields no gain," holding on held-out
+  AIME/HMMT/Math-Prize problems. On MuSiQue with Qwen3-4B-Thinking-2507,
+  "critic-only grading matches supervised GRPO on short contexts without
+  gold labels"; full-context joint mode matches GRPO in domain and
+  outperforms it out of domain, with a pooled +1.8pp win rate at 3.4-5.6%
+  fewer serving tokens.
+- **Applies to us?** Partially — a middle-path shape this note had no member
+  of: the improvement channel is the critic task (rubric grading of own
+  rollouts against programmatic corrupted-pair contrasts); it needs no
+  stronger teacher, no reference answers, and no answer-token gradients —
+  the transfer-not-imitation pole EpiC [2612.40749] and C2W [2612.48423]
+  approach from other sides. The corrupted-self-solution contrast is
+  constraint-clean (programmatic corruption of own traces), but the
+  critic-task training itself sits in the pending rubric-scoring /
+  privileged-context ruling family, so it is a ruling-gated candidate for
+  the never-pass pool's assertion-level critiques, not an adoptable recipe.
+  Evidence is single-turn math, preference dialog, and multi-hop QA — not
+  multi-turn partial-credit agents; the GRPO-no-gain contrast faces the
+  reality-check bar [2610.19789]; 65-page paper, no venue, LoRA unstated.
+
+### RL Starts before RL: On Policy Distillation for Better Reinforcement Learning (arXiv:2609.28145, 2026; v3 2026-12-22) (overnight)
+
+- **Takeaway:** A fresh-sweep find (the web-search bridge surfaced it beside
+  the routed leads; grep-confirmed unregistered). Studies OPD as a
+  preparation stage for RL: "students initialized with OPD reach higher
+  final performance than those trained with direct RL or supervised
+  fine-tuning followed by RL," an advantage that "can emerge even when OPD
+  produces little immediate improvement in accuracy." Pre-RL Pass@k does
+  not explain the benefit — "similar or even higher values do not
+  necessarily lead to better performance after RL" — with "alignment with
+  the teacher's distribution beyond top-1 agreement" the candidate
+  mechanism. Objective and states: "Standard reverse-KL OPD performs
+  better before RL, but forward-KL OPD overtakes it afterward. Student
+  rollouts outperform teacher rollouts under both objectives before and
+  after RL," so the authors "favor forward KL when OPD is followed by RL."
+- **Applies to us?** Yes — a direct OPD-3T design-menu input, four laws
+  deep. (a) Loss form: MOPD's per-token reverse-KL default [2606.30406] is
+  the wrong divergence for a distillation stage that RL follows — exactly
+  OPD-3T's composition — and the registered KL-clipping study [2612.42562]
+  shows the cap's gradient behavior is load-bearing under reverse KL;
+  forward KL is the published alternative for the follow-with-GRPO shape.
+  (b) Supervision states: student-rollout states beating teacher-rollout
+  states before and after RL is the on-policyness law OPD-3T already
+  designs around, now with the before/after split. (c) Pre-RL pass@k
+  non-prediction extends the pre-arm screen stack (gradient alignment
+  [2611.32390], reflection contrast [2612.40749]) with
+  distribution-alignment-beyond-top-1 as a third screen, and warns that a
+  pass@k readout alone would mis-rank OPD-3T candidates. (d) OPD-init
+  beating both direct-RL and SFT-then-RL endpoints is the erasure
+  bracket's second pro-persistence OPD datapoint [beside 2610.02781],
+  under shared RL settings. Caveats: the OPD teacher's provenance is
+  unstated in the abstract (banned pole as a recipe — the transferable
+  halves are the objective/states/mechanism laws), domains and scales
+  unstated, 29-author paper.
+
+### Turning Disagreement Into Supervision: Clipped-Token Suppression in On-Policy Self-Distillation (arXiv:2612.50068, 2026) (overnight)
+
+- **Takeaway:** A self-distillation-sweep find from the December 31 stratum.
+  OPSD without privileged references: "pointwise clipping turns
+  teacher-student disagreement into supervision, outperforming forward KL
+  more often under stronger initial disagreement." Decomposing clipped
+  updates into clipped-token suppression and preference matching shows
+  suppression carries the gains: "restoring suppression alone at otherwise
+  masked positions raises Qwen3-4B-Instruct-2507 accuracy by 8.4
+  percentage points, versus 0.5 for preference matching alone."
+  Suppression "concentrates at high-entropy positions," "student entropy
+  bounds suppression strength at each position," and — the content result —
+  "across three procedural tasks, reference solutions offer no consistent
+  advantage over neutral text under clipping."
+- **Applies to us?** Partially — the pending privileged-context ruling's
+  sharpest content datapoint yet: under pointwise clipping, the reference
+  solution buys nothing consistent over neutral text, i.e. the supervision
+  value is the disagreement signal, not the privileged content — the
+  mechanism behind EpiC's reflection-contrast law [2612.40749] and a
+  boundary condition on what a token-level hint loss should expect hints to
+  contribute (contrast induction, not content transfer). It also resolves
+  the registered KL-clipping study's [2612.42562] puzzle from the
+  mechanism side: the cap that "reverses the training signal" at over a
+  third of positions is not a defect but the suppression mechanism itself
+  — removing it cost 5-7 points there, suppression-only restores 8.4 here.
+  Caveats: single-turn procedural tasks plus competition math (the
+  OLMo-3-7B-Think trend only "similar"), no agents, no LoRA stated, no
+  venue.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -4796,6 +4974,41 @@ channel is now deployed four times, none at LoRA/GRPO/partial-credit 4B. The
 discrete-mode same-domain, overlapping-state, and multi-turn
 partial-credit residuals stay ours.
 
+**2027-01-01 overnight pass.** The amplifier debate gained its
+reliability/coverage decomposition, and the OPD-before-RL bracket its
+preparation-stage law set — both at small scale, both with their protocol
+warnings attached. When RLVR Sharpens [2612.49359] splits the effect into
+reliability and coverage: on Qwen2.5-Math-1.5B RL buys reliability
+(0.7-3.1pp) with coverage inside 0.6pp of the base's 93.2% — the
+amplification account measured, gains concentrated on base-sometimes-solved
+problems — while on Qwen3-1.7B-Base GRPO raised coverage +2.2pp in two
+separate runs, making the boundary family-conditional exactly where our
+base-model pass@k probe must decide it; the SFT half prices the banned pole
+on the coverage axis (long worked solutions +2.4/+4.8; short answer-key
+solutions −14.9 reliability), and the chat-prompt confound (base 61.5% →
+34.8% under the training prompt) imports a plain-prompt rule into the probe
+design. RL Starts before RL [2609.28145] supplies OPD-3T's missing
+objective law: forward-KL overtakes reverse-KL once RL follows the
+distillation stage, student-rollout states beat teacher-rollout states
+before and after RL, and pre-RL pass@k does not predict post-RL benefit
+(distribution alignment beyond top-1 agreement does) — three
+pre-registerable design reads beside the MOPD default exp097 inherits. The
+banned external-teacher pole gained a failure mechanism [2612.49677]:
+cross-scale thinking-mode OPD infects the student with pre-closing
+hesitation and truncation (unclosed 55.0% → 77.2-81.2%), cured by
+zero-teacher length-aware RL — favorable to OPD-3T's same-scale own-parent
+configuration by construction, and a truncation-spillover readout our
+cap-census traces already support. The OPSD family's content-vs-signal
+question got its sharpest split [2612.50068]: under pointwise clipping,
+reference solutions offer no consistent advantage over neutral text — the
+disagreement signal, not privileged content, carries the gain, reframing
+what the pending privileged-context ruling grants. And the critic channel
+[2612.49345] enters the middle-path family: rubric-critique training of own
+outputs transfers to generation without answer-token gradients or reference
+answers, where ground-truth GRPO yields no gain — a ruling-gated
+never-pass candidate. None of the five is at 4B/LoRA/partial-credit/25-turn;
+every margin faces the reality-check bar [2610.19789].
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -5019,6 +5232,11 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    46.8) but no SFT-warm-start arm and no ablation isolating the OPD stage —
    the exact 25-turn partial-credit ablation stays unpublished;
    exp048/exp030 remains the closest evidence.*
+   *One-line update (2027-01-01 overnight pass): the three routed leads and
+   the two sweep finds are all single-turn evidence (math, procedural
+   tasks, dialog, multi-hop QA) — none runs an SFT-warm-start-vs-pure-RL
+   ablation on a multi-turn partial-credit agent, so the exact 25-turn
+   ablation stays unpublished; exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -5216,6 +5434,12 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    trains forward from its own unified pipeline only), so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2027-01-01 overnight pass): RL Starts before RL
+   [2609.28145] compares OPD-init, direct-RL, and SFT-then-RL endpoints
+   under shared RL settings but reports no warm-vs-cold identical
+   re-convergence, and no other entry this pass reports an init-swap, so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5366,6 +5590,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
    *One-line update (2026-12-31 evening pass): re-fetched this pass —
+   still v1, no HTML (PDF and TeX source only); the method list, model
+   sizes, and LoRA status stay unread, and the single-benchmark caveat
+   stands.*
+   *One-line update (2027-01-01 overnight pass): re-fetched this pass —
    still v1, no HTML (PDF and TeX source only); the method list, model
    sizes, and LoRA status stay unread, and the single-benchmark caveat
    stands.*
@@ -5820,6 +6048,52 @@ cluster [2612.36522, 2612.32062, 2612.28478, 2612.28238, 2612.40580,
 [2612.41916], RPDrive [2612.42345], AMScale-D [2612.41739], RITE
 [2612.31749], FeatMode [2612.26988], and the speech/embedding/safety/serving
 hits stay off-lens. No fresh warm-start or erasure material in the stratum.
+
+*(2027-01-01 overnight pass, new)* Transfer unknowns on this pass's five
+entries: When RLVR Sharpens [2612.49359] is math-only at 1.5B/1.7B under a
+plain-prompt protocol (two-author); Overthinking Contagion Collapse
+[2612.49677] is 0.6B-1.7B students at n=3 seeds with self-flagged limited
+power; Self-Critic RL [2612.49345] is single-turn math/dialog/multi-hop QA
+with LoRA unstated (65 pages, no venue); RL Starts before RL [2609.28145]
+leaves domains, scales, and its OPD teacher's provenance unstated in the
+abstract; the clipped-token study [2612.50068] is single-turn
+procedural/math with the OLMo-3 trend beyond one model unverified. None of
+the five touches 4B/LoRA/partial-credit/25-turn — the local replication gap
+is unchanged, and the ninth pass's three opens re-date above (the
+reality-check full text re-fetched — still v1, no HTML).
+
+*(2027-01-01 overnight pass, new)* Judged out from this pass's sweeps with
+reasons: FlowTether [2612.50536 — flow-matching VLA online policy
+distillation; robotics, off-lens domain; its causal timeout-tail truncation
+of repetitive failed segments is rollout-hygiene machinery already carried
+in kind by the drift/recovery entries], DriveOPD [2612.49845 — multi-teacher
+OPD consolidating RL-trained driving experts into a unified flow-matching
+planner; cs.RO, off-lens domain; its student-decision-state supervision is
+MOPD's on-policy rule in another domain], and Tikhonov Adapters
+[2612.49813 — backprop-free closed-form hidden-state adaptation via
+self-distillation; serving/efficiency machinery with no RL/agent/warm-start
+axis; its context-internalization benchmark is carried in kind by the OPSD
+internalization entries]. SOD [2605.07725] stays survey-nested
+(teacher-based, unfetched per the standing flag); Keepace.ai 1.5
+[2612.46160] posted a v2 this pass — the ruling recorded 2026-12-30 stands,
+not re-evaluated; Nanbeige4.3-3B [2612.22025] stays glm-qwen-recipes
+territory, unregistered there.
+
+*(2027-01-01 overnight pass, new)* Dated nulls: the warm-start × RL sweep
+(18 total, newest 20) surfaced only registered or pre-2025 hits (PATH-GRPO
+[2612.32529], CAFT [2610.19367], OPD Before RL [2610.02781], GAPD
+[2605.29584], plus SIEVE/GenEAES/CasePlay/DStreamer/GeoSVG-RL/Abstract-CoT
+and pre-2025 dialogue/translation hits) — no fresh warm-start or erasure
+material in the stratum, again; the on-policy-distillation sweep's December
+29-31 stratum beyond the registered/judged-out entries is robotics-domain
+(FlowTether, DriveOPD); the self-distillation sweep's remaining new hits
+are the registered December 26-29 set re-surfacing (FS-OPSD [2612.42611],
+the KL-clipping study [2612.42562], PREVENT [2612.45922], the
+critique-scale study [2612.45732], CroTab [2612.43552], ImmuneCoT
+[2612.34353, previously excluded off-lens]) — the web-search bridge
+answered this pass (first time in several attempts), and its returns were
+the routed leads plus registered papers (WorldOPD, SDPO, SOD,
+Nanbeige4.3-3B).
 
 ## Verification notes
 
@@ -6502,3 +6776,45 @@ hits stay off-lens. No fresh warm-start or erasure material in the stratum.
   [2612.45686], Tiny Chess Networks [2612.45989], Closed-Book Thinking
   [2612.28085], SOFT [2612.25816], OASIS [2612.30186], and the
   speech/embedding hits).
+
+- Overnight pass 2027-01-01: all five new entries verified against arXiv
+  abstract pages fetched this pass (2612.49677 v1, 2612.49359 v1,
+  2612.49345 v1, 2609.28145 v3, 2612.50068 v1); quotes are taken directly
+  from those pages; none lists a venue (2612.49677's comments field carries
+  a code link; 2612.49345 lists "65 pages"; 2612.49359 lists "20 pages, 13
+  figures, 38 tables"). Routed-lead provenance: all three were left by the
+  2027-01-01 overnight RL pass ([reward-design.md](reward-design.md) and
+  [agentic-rl-methods.md](agentic-rl-methods.md) sweep-judgment blocks,
+  which name them distillation-pass territory); a grep of this note
+  confirmed no prior registration. RL Starts before RL [2609.28145] was
+  surfaced by the web-search bridge (which answered this pass) and
+  grep-checked unregistered before fetching; the clipped-token study
+  [2612.50068] surfaced in the arXiv API self-distillation sweep's
+  December 31 stratum. The searches: one web-search query set (distillation
+  × agents × RL; RLVR sharpens / SFT expands; warm-start erasure) plus
+  three arXiv API sweeps (on-policy distillation, all categories, newest
+  25; self-distillation × cs.CL, newest 25; warm-start × RL × cs.CL,
+  newest 20). The reality-check re-fetch [2610.19789] is still v1 with no
+  HTML (PDF and TeX source only). Judged out this pass with reasons in the
+  gaps: FlowTether [2612.50536], DriveOPD [2612.49845], Tikhonov Adapters
+  [2612.49813]; SOD [2605.07725] stays survey-nested per the standing
+  flag; Keepace.ai 1.5 [2612.46160] posted v2 — ruling unchanged. Checked
+  and excluded as already registered or cross-registered: SM-OPD
+  [2612.47903], CGPL [2612.46251], Lightning Vision [2612.46155],
+  NextUpdate [2612.45686], SparseOPD [2612.45180], ReAscent [2612.45062],
+  ModuleFit [2612.44671], the advantage-signs study [2612.44503], LiveOPD
+  [2612.42984], FS-OPSD [2612.42611], the KL-clipping study [2612.42562],
+  Sharpen-OPSD [2612.42559], MemDist [2612.44208], CroTab [2612.43552],
+  the critique-scale study [2612.45732], PREVENT [2612.45922], Pedagogical
+  RL [2612.47284], Reprise [2612.48999], FlowMentor [2612.48368],
+  Keepace.ai 1.5 [2612.46160], ReDAPT [2612.44397], ImmuneCoT [2612.34353],
+  WorldOPD [2612.33946], SDPO [2601.20802], PATH-GRPO [2612.32529], CAFT
+  [2610.19367], OPD Before RL [2610.02781], GAPD [2605.29584], OASIS
+  [2612.30186], and the prior passes' off-lens exclusions, which
+  re-surfaced unchanged (SVG-OPD [2612.42597], Duet-OPD [2612.42664],
+  MF-OPD [2612.41128], FlexVLMs [2612.40807], MP-OPD [2612.38821],
+  ForeRoute [2612.43259], LiveHuman-Omni [2612.42025], the 2KB token
+  [2612.40502], the storage-precision paper [2612.39602], SIEVE
+  [2612.39601], GenEAES [2612.33064], DStreamer [2612.04814], CasePlay
+  [2610.24952], GeoSVG-RL [2605.25447], Abstract-CoT [2604.22709], and the
+  speech/embedding/diffusion-policy hits).
