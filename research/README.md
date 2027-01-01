@@ -195,7 +195,10 @@ synthesis; the daVinci-Searcher candidate passed over as SFT-only), the
 2026-12-31 evening pass (one compact: the PROPEL solver-amortized
 learnable-frontier task generator), and the 2027-01-01 pass (two compacts:
 the Veritas verifier-generation harness and the app-as-gym answers-first
-partial-credit LoRA recipe).
+partial-credit LoRA recipe), and the 2027-01-01 morning pass (two compacts:
+the routed validator-acceptance study's generator/prompting half and the
+search-found shared-drift environment-fidelity audit; the routed Close the
+Loop lead passed over as held in kind).
 
 | note | focus | last_ingested | papers |
 |---|---|---|---|
@@ -405,7 +408,7 @@ morning, and evening passes + the 2026-12-27 overnight, morning, and evening
 passes + the 2026-12-28 pass + the 2026-12-28 morning and evening passes + the 2026-12-29 pass + the 2026-12-29 morning pass + the 2026-12-30 overnight
 pass + the 2026-12-30 morning pass + the 2026-12-30 evening pass + the
 2026-12-31 pass + the 2026-12-31 morning pass + the 2026-12-31 evening pass +
-the 2027-01-01 pass),
+the 2027-01-01 pass + the 2027-01-01 morning pass),
 [prompt-optimization.md](prompt-optimization.md) carries 14 compact pointers (2 seed +
 2 evening pass + 3 morning pass + 1 afternoon pass + 1 cross-registered
 2026-12-26 + 1 afternoon 2026-12-29 pass + 1 afternoon 2026-12-30
