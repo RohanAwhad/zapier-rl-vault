@@ -235,6 +235,28 @@ exact-configuration datapoint. The four agentic-side finds are compacts
 below; the note holds at 103 full entries. The two re-runs are dated nulls
 again; the sweep judgments and the dated gap updates are below.
 
+A midday pass (2027-01-01) evaluated the routed searched-intrinsic-rewards
+lead first — arXiv:2611.04838, flagged by the 07:00 prompt-optimization pass
+as unregistered reward-design territory, fetched and verified at abstract
+level, and judged out (single-author MiniGrid PPO intrinsic-drive search; the
+routing reasons are recorded in reward-design.md's gaps, which owns the
+reward-search/tamper cluster). The standing sweeps then ran with the
+web-search backend answering again (the arXiv listing API carried the
+stratum check): fresh GRPO postings, credit assignment × tool agents,
+verifiable rewards × reward hacking, plus the step-credit × data-mix and
+averaging-axis re-runs. The listing sweep's newest matching posting is
+unchanged from the overnight stratum (Premise-Lift, arXiv:2612.51113), but
+the search-shape sweeps exposed a recency-window failure of the same class
+that hid RFDPO and RLPE: two older on-lens turn-level entries that no prior
+newest-30 window ever surfaced, both fetched and verified — MURPHY
+(arXiv:2511.07833; feedback-conditioned rollout trees with retrospective
+credit propagation, full entry below) and IGPO (arXiv:2510.14967, ICLR 2026;
+information-gain turn rewards from the policy's own belief updates, compact
+below). The reward-hacking sweep's one unregistered on-lens find registers
+in reward-design.md (Hack-Verifiable Environments, arXiv:2605.20744, which
+owns the hack-audit cluster). The two re-runs are dated nulls again; the
+sweep judgments and the dated gap updates are below. The note rises to 104.
+
 ## Papers
 
 **Credit assignment and multi-turn GRPO/PPO variants** — the core section for us.
@@ -2286,6 +2308,46 @@ acronym alone.
   numbers in the abstract, ten authors, v1, no venue, retrieval-index cost
   unstated.
 
+### MURPHY — Feedback-Aware GRPO with Retrospective Credit Assignment for Multi-Turn Code Generation ([arXiv:2511.07833](https://arxiv.org/abs/2511.07833), 2025; rev. v3 2026-05-09) (new, midday 2027-01-01)
+
+- **Takeaway:** GRPO and its variants "are inherently single-turn: they
+  optimize from terminal rewards on isolated prompt-response pairs, leaving
+  them poorly suited to agentic settings where models must iteratively
+  refine solutions in response to environmental feedback." MURPHY "constructs
+  feedback-conditioned rollout trees in which failed candidate solutions are
+  paired with executor feedback and expanded into subsequent turns, and
+  propagates rewards backward through the tree so that later successful
+  refinements credit earlier attempts that surfaced informative feedback."
+  Two propagation strategies — Max Reward (MARS) and Mean Reward (MERS) —
+  plus "post-rollout pruning mechanisms that reduce multi-turn optimization
+  cost." Across HumanEval, MBPP, and LiveCodeBench-v6 at Qwen3-1.7B/4B and
+  OLMo-2-7B it "delivers up to 6% absolute pass@1 gains over the strongest
+  prior multi-turn execution-feedback methods," largest on the Medium/Hard
+  subsets (+4.38/+4.20 at Iter-5) "where iterative self-correction matters
+  more."
+- **Applies to us?** Applies — the branch-contrast family's retrospective
+  member: ReflectPO pays a decision for *recovering* from an erroneous state
+  and CRR pays the counterfactual contrast at selected forks, while MURPHY
+  credits a failed attempt for the *informativeness of the feedback it
+  surfaced* — a later success propagates reward back onto the earlier failed
+  attempt that produced the informative executor error. That is the exact
+  credit shape our carrier misattribution problem wants for the failed read
+  that surfaces the deciding rule (a failed attempt can be information
+  acquisition, not wasted work), and the tree is built from the policy's own
+  rollouts conditioned on own-turn executor feedback — constraint-clean in
+  shape, no judge, no teacher. Two design datapoints: the MARS-vs-MERS
+  choice is the same aggregation question OMA's outcome-multiplicity
+  accounting warns about (one success amid many failures concentrates or
+  spreads retrospective credit depending on max-vs-mean — a config dial to
+  pre-register), and post-rollout pruning is the cost control any branch-tree
+  arm needs in a world where rollouts are 25-turn episodes. Caveats:
+  self-correcting code generation on single-problem benchmarks (iterative
+  refinement turns, not stateful tool episodes), industry-authored (seven
+  authors, no venue listed), gains measured against multi-turn
+  execution-feedback baselines rather than vanilla GRPO heads-up, LoRA
+  unstated, no partial-credit composite, and the tree-construction and
+  pruning rules join the full-text queue.
+
 ### Prism-GRPO — Faster VLA Policy Optimization via Splitting Same-Outcome Groups (arXiv:2608.17423, 2026; AAAI 2027) (new, overnight)
 
 - **Takeaway:** Under binary success rewards, groups whose rollouts all succeed or all fail carry zero advantage and are discarded by dynamic sampling — "especially... early in training, when most rollouts fail." Prism-GRPO augments the binary outcome with "a weighted trajectory-level execution-quality score" that splits same-outcome groups into a quality spectrum "while ensuring that every success still outranks every failure." Proves the augmentation "never increases the probability that a sampled group is discarded," derives a gradient-alignment condition under which the combined update remains local ascent on task success, and reaches target success rates with up to 56% fewer rollouts on RoboTwin — while suppressing a reward-hacking shortcut that transferred to a real robot.
@@ -3030,6 +3092,32 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   perturbations have no direct analogue on assertion-checked tasks, and it is
   single-turn math. Registered as the pole; not a build candidate.
 
+### Also ingested this pass (2027-01-01 midday, compact — recency-window find)
+
+- **IGPO — Information Gain-based Policy Optimization: A Simple and Effective
+  Approach for Multi-Turn Search Agents** (arXiv:[2510.14967](https://arxiv.org/abs/2510.14967),
+  2025; ICLR 2026) — The turn-level menu's answer-belief member: "IGPO
+  models each interaction turn as an incremental process of acquiring
+  information about the ground truth, and defines turn-level rewards as the
+  marginal increase in the policy's probability of producing the correct
+  answer," with the intrinsic turn-level rewards "combined with
+  outcome-level supervision to form dense reward signals" — "unlike prior
+  process-level reward approaches that depend on external reward models or
+  costly Monte Carlo estimation," the signal derives "directly from the
+  model's own belief updates." Named targets are our named failures:
+  advantage collapse, missing fine-grained credit, poor sample efficiency;
+  consistent in-domain and out-of-domain gains over strong baselines at
+  improved data efficiency. **For the dense-credit menu:** the belief-update
+  pole beside CIPS (gold-answer-likelihood baselines, entry above) — same
+  blocking for us (scoring a turn by answer probability requires a gold
+  answer string that assertion-checked state tasks do not carry), and its
+  signal family is exactly what CA-VAL audits: answer-belief probes reach
+  only 0.246 within-prefix correlation with Monte-Carlo oracle advantage and
+  54.5% direction accuracy, so any local belief-update arm inherits the
+  counterfactual-replay validation burden before its gains are read as
+  credit. Search-agent domain, eight authors, ICLR 2026, code released;
+  models and parameterization unstated in the abstract.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -3326,6 +3414,13 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     coverage-training half is abstract-level, EarliestBlame is
     restraint-side, the shared-prefix law is group-statistics theory, and
     Premise-Lift is single-turn math with a frozen reference.)*
+    *(2027-01-01 midday: the re-search ran again via the arXiv API — the
+    "process reward" × "data mixture" pair still returns only the previously
+    judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
+    and the composition residual keeps riding the cycle-8 arms. MURPHY
+    (entry above) is the pass's one addition near the residual — the
+    retrospective tree-credit form — and it instantiates neither rule-based
+    marking nor a pc anchor.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3401,6 +3496,15 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     124B MoE; pretraining-side, a horizon-free-decay alternative, no
     RL/verifiable rewards), so same-run checkpoint averaging under
     verifiable rewards stays untested in print (dated null again).)*
+    *(2027-01-01 midday: re-ran the widened query against GRPO/RLVR/
+    verifiable-reward — the returns are the registered entries
+    (moving-recipient arithmetic, GGPO, SC-GRPO, DelTA, PreSO), the
+    previously judged-out OWA/OCR/long-document-VQA matches, and one new
+    off-lens find, Manina-4B-HD-2.0 (arXiv:2612.49343: a single-author VLM
+    GUI-grounding model card whose "three-seed tail weight averaging" is an
+    engineering step beside SFT + Coordinate GRPO, not a checkpoint-averaging
+    study), so same-run checkpoint averaging under verifiable rewards stays
+    untested in print (dated null again).)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -3806,3 +3910,26 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     Shield-in-the-Loop, SCORE, TopoBound, Step-Opt++, LossSlice, Beyond the
     Chief Complaint, ClarA, RCTS, LAM++, GRPO-MMS, Jupiter, SWE-Carve, and
     the registered verifier-hack/monitor cluster).)*
+    *(2027-01-01 midday additions: the routed searched-intrinsic-rewards
+    lead (arXiv:2611.04838 — Found by Search, Broken by a Shortcut: Transfer
+    and Tampering of Searched Intrinsic Rewards, single-author,
+    pre-registered CMA-ES vs equal-budget random search over intrinsic-drive
+    rewards with 1,560 PPO training runs plus a 340-run evaluation/tamper
+    test on MiniGrid) is judged out: no verifiable rewards, no LLM, no tool
+    loop, and both transferable fragments are held in kind — searched-reward
+    brittleness under an exploit absent from the search is the
+    monitor-evasion/verifier-screen territory (arXiv:2611.09828 /
+    2612.20932 / 2611.21538, reward-design.md), and task-wired events
+    beating generic searched events on the held-out task is confirmatory to
+    hand-authored assertion components over searched reward shapes; the full
+    routing reasons are recorded in reward-design.md's gaps, which owns the
+    cluster. The fresh-GRPO stratum re-check: the newest matching posting is
+    unchanged from the overnight pass (Premise-Lift, arXiv:2612.51113), and
+    the stratum's only unjudged returns are off-lens domain applications
+    (Manina-4B-HD-2.0, arXiv:2612.49343 — VLM GUI-grounding model card;
+    Ora, arXiv:2612.49210 — 9B robot omni-action model). The
+    credit-assignment × tool sweep returns the registered December stratum
+    only. MURPHY and IGPO (above) are the pass's registrations — both
+    pre-December postings that fell outside every prior newest-30 window,
+    the same recency failure the prompt-optimization pass documented for its
+    own finds.)*

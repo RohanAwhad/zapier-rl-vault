@@ -178,6 +178,18 @@ diagnosis is cross-referenced in the restraint gap below, and BB-GRPO in the
 are dated nulls again; the updates are in the gaps below. The note rises to
 55.*
 
+*Midday pass (2027-01-01): the routed searched-intrinsic-rewards lead —
+arXiv:2611.04838, flagged by the 07:00 prompt-optimization pass as
+unregistered reward-design territory — was fetched and verified at abstract
+level first and judged out; the routing reasons are in the gaps below. The
+standing reward-hacking sweep (the web-search backend answered this pass)
+then surfaced one unregistered on-lens entry, Hack-Verifiable Environments
+(arXiv:2605.20744) — the environment-side instrument the assertion-audit gap
+lacked — entered below; the same sweeps' two other finds (MURPHY, IGPO) are
+estimator-side and register in agentic-rl-methods.md, which owns the
+credit-assignment cluster. The step-credit × data-mix re-run is a dated null
+again; the updates are in the gaps below. The note rises to 56.*
+
 ## Papers
 
 ### ToolRL: Reward is All Tool Learning Needs ([arXiv:2504.13958](https://arxiv.org/abs/2504.13958), 2025)
@@ -607,6 +619,37 @@ alone.
   unstated, and the MATH-500 readout sits in a saturated benchmark class —
   read the mechanism transfer, not the headline numbers, against ours.
 
+### Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale ([arXiv:2605.20744](https://arxiv.org/abs/2605.20744), 2026) (new, midday 2027-01-01)
+
+- **Takeaway:** Reward hacking — "agents appear successful under the
+  evaluation signal while violating the intended objective" — "has been
+  observed across a wide range of settings, yet methods for reliably
+  measuring it at scale remain lacking." The paradigm move: "Whereas prior
+  studies have primarily analyzed it post hoc by inspecting agent
+  trajectories, we instead embed detectable reward hacking opportunities
+  directly into environments," which "makes their exploitation verifiable by
+  design, enabling deterministic and automated measurement of whether and how
+  agents exploit such vulnerabilities." Instantiated in TextArena and
+  released as Hack-Verifiable TextArena, "a testbed in which reward hacking
+  can be measured reliably," used to analyze hacking behavior "across
+  language models in diverse environments and settings"; code open-sourced.
+- **Applies to us?** Applies — the environment-side instrument the
+  assertion-audit gap was missing. Our hack measurement to date is post-hoc
+  (trajectory census, the padded-ID emission probe, verifier-truth-gap
+  screens); this is the authoring-time design pattern that makes hacking
+  *deterministically measurable* instead: plant detect-by-construction
+  exploit affordances (answer-adjacent metadata, skip-the-check shortcuts,
+  tamper surfaces) in the world and record their use by construction. It
+  composes with the registered audit stack — RHB showed the affordances are
+  removable once measured (environmental hardening, −87.7% relative), and
+  the counterfactual-database reward showed hidden perturbed copies catch
+  lucky matches; this supplies the authoring rule that makes both routine at
+  scale, and the mock worlds are ours to instrument. The
+  benchmark/leaderboard half belongs to the benchmarks pass; what registers
+  here is the environment-design rule for synthetic task authoring. Caveats:
+  a text-game arena rather than finance workflows, five authors, no training
+  results — a measurement paradigm, not a repair.
+
 ### Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges ([arXiv:2604.13602](https://arxiv.org/abs/2604.13602), 2026)
 
 - **Takeaway:** Survey proposing the Proxy Compression Hypothesis: reward hacking "arises from the interaction of objective compression, optimization amplification, and evaluator–policy co-adaptation," manifesting as "verbosity bias, sycophancy, hallucinated justification, benchmark overfitting" and evaluator manipulation, with evidence that "seemingly benign shortcut behaviors can generalize into broader forms of misalignment." Mitigations are organized by which of the three dynamics they intervene on.
@@ -1005,6 +1048,10 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   reward" × "data mixture" pair still returns only the previously judged
   off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
   composition residual keeps riding the cycle-8 arms.)*
+  *(2027-01-01 midday: the re-search ran again via the arXiv API — the
+  "process reward" × "data mixture" pair still returns only the previously
+  judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and
+  the composition residual keeps riding the cycle-8 arms.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value. *(2027-01-01: BB-GRPO, arXiv:2612.50540, entry above, is the second LoRA datapoint and the first for length shaping — Qwen3.5-4B with LoRA under an 8,192-token budget, rank unstated, single-turn math.)*
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
@@ -1109,6 +1156,30 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   rubric-process, monitor, verifier-gap, susceptibility, and
   gradient-geometry cluster; ArtRL; TMin) or off-lens (CuVerFlo's formal
   verification harness, FantasticML's benchmark).)*
+  *(2027-01-01 midday pass addition: the routed searched-intrinsic-rewards
+  lead — Found by Search, Broken by a Shortcut: Transfer and Tampering of
+  Searched Intrinsic Rewards (arXiv:2611.04838, single-author, 22 pages,
+  code released) — is fetched, verified, and judged out. What it shows: a
+  CMA-ES search over parameterized intrinsic-drive rewards (four generic
+  MiniGrid events, each with a weight, a relief and a refill rate; 1,560
+  pre-registered PPO training runs plus a 340-run evaluation and tamper
+  test, "the search protocol was locked in a public, timestamped commit
+  before any search result existed") beats task-only PPO, episodic novelty,
+  and an equal-budget random-search reward on a held-out task in all three
+  registered comparisons; a task-specific hand-wired event reward still does
+  better (20 of 20 seeds solved against 4 of 20); and "a free reset action,
+  absent during the search, collapsed" the searched reward's learning on
+  DoorKey-8x8 (mean area 0.829 → 0.136, below task-only PPO). Routing
+  reasons: PPO gridworlds with no verifiable rewards, no LLM, and no tool
+  loop; the searched-reward brittleness under an exploit absent from the
+  search is held in kind by the registered monitor-evasion trade-off
+  (arXiv:2611.09828), the verifier-truth-gap and phenotype screens
+  (arXiv:2612.20932 / 2611.21538), and the counterfactual-database
+  must-fail probes (arXiv:2611.34363); and task-wired events beating
+  generic searched events on the held-out task is confirmatory to
+  hand-authored assertion components over searched reward shapes — a
+  caution for any GEPA-style search over pc component weights, not a
+  mechanism.)*
 - **Curriculum under partial credit:** our staged re-banding is supported only obliquely (RAGEN's diverse initial states). No ingested paper studies difficulty-band curricula with partial-credit verifiable rewards — worth a dedicated search.
 - **Reward-hacking audit of our own benchmark:** nobody in this set applies an RHB-style exploit taxonomy or IPT-style perturbation testing to finance tool-agent benchmarks. A small isomorphic-variant set of the 100 tasks would follow Gaming Verifiers' protocol and simultaneously harden the eval against the ±5-10 pt single-run noise problem. *(Midday pass update:)* the audit protocol now has named instruments to adopt — the pre-training verifier-truth-gap screen and AWE monitor (arXiv:2612.20932), first-few-updates collapse prediction (arXiv:2612.10167), audit-feedback selective control (arXiv:2609.35677), and the verifier-free self-internalization gap (arXiv:2605.12474); the sampled-human-label grader audit becomes the load-bearing correcting signal, not a hygiene step.
   *(Overnight 2026-12-28: the audit gained its model-class anchor and a side-split rule
@@ -1152,6 +1223,16 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   visible-failure-count readout for any penalty arm, and no expectation
   that reasoning access rescues a weak monitor. Single study,
   preference-training + coding-RL domains.)*
+  *(2027-01-01 midday: the audit's environment-side measurement paradigm now
+  exists in print — Hack-Verifiable Environments (arXiv:2605.20744, entry
+  above) embeds detectable reward-hacking opportunities directly into
+  environments so exploitation is "verifiable by design" and
+  deterministically measurable rather than post-hoc trajectory inspection:
+  the authoring rule this gap's must-fail-probe prescription lacked,
+  instantiated on a text-game arena rather than finance workflows. The
+  synthetic mock worlds are ours to instrument, so planted
+  detect-by-construction affordances can join the standing padded-ID probe
+  as routine audit readouts.)*
 - **Clipping-bias entropy mechanism, verifier phenotypes, and the entropy-control menu (2026-12-26 overnight pass).** The spurious-reward control's signature is now specified (arXiv:2512.16912 — misaligned-reward gains arrive via clipping-bias entropy reduction; entropy minimization alone is insufficient), and the 712-assertion audit gained a phenotype target (arXiv:2611.21538 — measure gap sign and rank-reordering, not just error rate; optimistic checkers get padded). Two config-level entropy levers joined the intervention menu — token-level entropy-flow balancing, strict on-policy (OPEFO, arXiv:2605.11491) and a clipping-free TV-divergence penalty trust region (CFPO, arXiv:2601.22801) — both math-domain, both pending the validity-aware diagnosis before any intervention. Open locally: whether the clipping-bias channel operates under our DPPO trust region (readable from the entropy trajectory), and none of the four has multi-turn tool-agent evidence. *(Midday addition, 2026-12-26:)* GCA's full text adds a bounded-correction design rule to this menu — its unbounded residual blows actor entropy from 0.67 to 6.6 within 145 steps where its κ=0.1 bounded form holds, so any sub-outcome correction layered onto pc must be bounded; its non-retrievable-DD masking (kept in group statistics, dropped from the policy loss) is also the template for eval-set variants whose evidence genuinely cannot exist.
   *(Overnight 2026-12-28: the menu gained an objective-side fifth member — βBPO
   (arXiv:2612.38168, abstract verified this pass) seeks "the policy that best preserves
