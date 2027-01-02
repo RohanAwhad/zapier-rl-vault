@@ -2202,6 +2202,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     pruning, tactical/strategic routing) with HLE-only in-distribution
     evidence; the local per-assertion ablation on the real set remains
     the reopener.
+  - *2027-01-01 night (twenty-sixth pass):* re-searched — still
+    single-source for the per-dimension × held-out claim. The pass's
+    one new registration (RAS, arXiv:2612.33746, compact below) ties
+    its unseen-campaign transfer to enforced procedures-not-answers
+    content, not to feedback granularity, so it extends the
+    boundary-condition map without touching the granularity axis; the
+    local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2402,6 +2409,14 @@ budgets), real 100-task set held out as the transfer test throughout.
     states no turn caps and no 4B subject; prompt optimization under a
     hard turn cap and any 4B/25-turn prompt-optimization evidence remain
     unstudied.
+  - *2027-01-01 night (twenty-sixth pass):* dated null on both again —
+    the phrase-anchored recency sweep shows no new on-phrase posting
+    since the twentieth pass's judged-out arXiv:2612.47859 (2026-12-30),
+    the vocabulary and multi-turn/agentic sweeps return only items the
+    twentieth through twenty-fifth passes already enumerated, and RAS
+    (arXiv:2612.33746) states no turn caps and names only frontier
+    executors; prompt optimization under a hard turn cap and any
+    4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2653,6 +2668,39 @@ budgets), real 100-task set held out as the transfer test throughout.
   adaptation," never "prompt optimization" (the title carries the
   phrase the abs: sweeps anchor on), and no vocabulary-sweep term
   matches; surfaced by the pass's web-search recency query.
+
+- Compact pointer added 2027-01-01 (night pass): Recursive Autonomous
+  Science (RAS, arXiv:2612.33746) — the harness-RSI cluster's
+  costly-feedback member: harness evolution moved off "software and
+  reasoning tasks with cheap, reliable feedback" onto "costly, noisy
+  experimental campaigns," with edits "screened by replay, simulation,
+  or new runs, keeping an edit only when separate runs confirm its
+  gain" — the DAEDALUS repeated-success acceptance gate plus
+  DPFR-style record reuse behind a three-mode screening menu, inside
+  the slow/noisy/costly evaluation regime era-06 occupied (StePO's
+  diagnosis, now on the harness surface). Its transfer datapoint lands
+  on this note's central question: "an answer guard keeps memorized
+  designs out, so RAS learns procedures rather than answers," and "on
+  an unseen biology campaign, evolved procedures lift both executors
+  from zero to two of six passing runs without further recursion" —
+  the enforcement-side anti-memorization axis (PS-Harness's structural
+  caps, TextReg's regularizers) tied to an OOD readout, a
+  content-guard boundary condition beside RSIBench's model-dependence
+  and SEAMS's OOD scope. Stage-targeted editing ("each step edits the
+  planning or modeling part of the harness for the weaker stage") is
+  the PRISM/SEAMS routing question answered by graded weakness.
+  Headline: resolution rate on Autonomous Science Bench rises "from
+  19% to 67%" (GPT-5.6 Luna) and "from 19% to 86%" (Sonnet 5.5)
+  "versus 33% and 64% for a flat control with equal steps that edits
+  only the base harness," at "about one-thirtieth of the frontier
+  agents' cost per run." Boundaries: autonomous-science domain
+  (campaign grading on discovery plus predictive learning), frontier
+  executors only (no 4B), small-N transfer (2/6), no turn caps, no
+  partial-credit multi-tool agents; v1, eight authors, no venue
+  listed. Registered for the datapoints, not adoptability. Its
+  2026-12-20 posting falls outside every prior newest-25/30 window —
+  the RFDPO/RLPE/Gödel window failure again; surfaced by this pass's
+  web-search recency query.
 
 ## Verification notes
 
@@ -3196,3 +3244,25 @@ budgets), real 100-task set held out as the transfer test throughout.
   reached this time through a web-search recency query returning the
   revised v3. The note holds at 64 full entries + 14 compact pointers; all
   three dated residues hold unchanged.
+
+- Twenty-sixth pass (2027-01-01, night): one new compact pointer
+  verified against its arXiv abstract page (arXiv:2612.33746 —
+  submitted 2026-12-20, cs.AI, eight authors, no venue listed; all
+  quotes from that page). Three search shapes plus a cross: a
+  three-query web-search batch (prompt-optimization recency;
+  prompt-search transfer/overfitting; self-improving-agent harness
+  recency — the last surfaced the new item); a phrase-anchored arXiv
+  API recency sweep (18 newest abs:"prompt optimization" — the newest
+  on-phrase posting remains the judged-out arXiv:2612.47859,
+  2026-12-30); the "self-improving agent"/"agent harness"/"system
+  prompt"/"prompt evolution" vocabulary sweep (25 newest — every hit a
+  registered entry or an item the twentieth through twenty-fifth
+  passes already enumerated); and the multi-turn/agentic cross (15
+  newest — all already ingested or judged out). The new item's title
+  carries "Self-Improving Agent," but the vocabulary term matching it
+  was added to the sweep only in the eighteenth pass (2026-12-30), by
+  which time its 2026-12-20 posting had already fallen outside the
+  newest-30 window — the RFDPO/RLPE/Gödel window failure again,
+  reached through the web-search recency query. The note holds at 64
+  full entries + 15 compact pointers; all three dated residues hold
+  unchanged.
