@@ -116,7 +116,8 @@ search-found InterruptOffice interrupted-edit revision benchmark),
 and the 2027-01-01 midday methodology pass (one compact: the routed
 Hack-Verifiable TextArena benchmark half),
 and the 2027-01-01 midday landscape pass (one compact: the search-found
-WordEval Word-native operation-fidelity benchmark);
+WordEval Word-native operation-fidelity benchmark), and the 2027-01-01
+evening methodology pass (null);
 glm-qwen-recipes in the
 2026-12-25 early-morning, midday, and evening passes, the 2026-12-26
 early-morning, midday, and evening passes, the 2026-12-27
@@ -3615,6 +3616,25 @@ sync), and 2026-12-28 (afternoon sync).
       filter-predicate diffs included) are read as signal. The
       crossed-seed multi-turn partial-credit run stays first-of-kind and
       ours.
+      *Update (2027-01-01 evening methodology pass):* dated null again —
+      the web-search backend answered, and three query rounds (evaluation
+      statistics; checkpoint selection and variance; pass^k estimator
+      bias; uncertainty-ranked selection under partial credit and seed
+      variance at multi-turn GRPO-LoRA scale) return only registered or
+      previously judged-out entries, plus one verified judged-out find:
+      the deployed enterprise-RAG multi-run variability study
+      (arXiv:2611.31266 — 739 questions × 10 runs, retrieval hit 69.4%
+      any-run vs 50.9% every-run, divergence localized to retrieval
+      43.9% with the first-retrieval parallel-search count alone 20.1%,
+      and meaning-stable wording churn at BERTScore 0.90 vs BLEU 0.49;
+      every axis carried in kind — the pass^n reliability floor,
+      first-divergence localization, semantic-vs-surface churn,
+      deployed-system measurement — and its component-attribution
+      increment names a retrieval stage our loop lacks), so
+      ρ-from-own-traces stays local-only, the crossed-seed multi-turn pc
+      run stays first-of-kind, UGCS-under-pc stays unpublished, and the
+      base-model pass@k probe stays unrun and decisive (dated nulls
+      again).
  12. **Stage-boundary refresh evidence** (serves Q4: do repeated data refreshes keep
     paying ~+5/stage?). No clean staged-vs-single-stage ablation exists at ≤8B LoRA
     multi-turn scale; PACE's full text (abstract carries no numbers), Environment
