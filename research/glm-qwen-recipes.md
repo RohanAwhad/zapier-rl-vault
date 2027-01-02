@@ -1,6 +1,6 @@
 ---
 topic: Frontier open-model training recipes: Qwen, GLM, Nemotron lineage RL details
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: private loop literature note
 ---
 
@@ -2082,6 +2082,12 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   streaming emotion-readout study beside the cross-registered Encoding
   Is Not Control, arXiv:2612.50760) — still all third-party uses of the
   models. Watch stays at minimal.
+  **Still absent as of 2027-01-02 (this pass):** re-checked once more
+  (arXiv API "Qwen3.5", newest-first; 1,119 hits, newest Dec-30/31
+  third-party papers — the streaming emotion-readout study beside the
+  cross-registered Encoding Is Not Control, arXiv:2612.50760, plus
+  GUI-grounding, conversational-memory, and agent-methods papers) —
+  still all third-party uses of the models. Watch stays at minimal.
 - Nemotron 3 Super (arXiv:2604.12374) is not yet ingested; NVIDIA's open recipe and data
   releases (Nemotron 3 Ultra, 3.5 Super/Lightning) deserve a full-text read for
   multi-environment RLVR construction details. **Partially answered (2026-12-24 evening
@@ -2186,6 +2192,11 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   report with full details on our data curation and model training
   will be released soon. Stay tuned!"); the arXiv query ("Cascade-3"
   AND "Nemotron") still returns zero entries. The watch re-dates.
+  **Re-checked (2027-01-02 pass; official labs page + arXiv API):**
+  still pending — "A technical report with full details on our data
+  curation and model training will be released soon. Stay tuned!"
+  verbatim again; the arXiv query ("Cascade-3" AND "Nemotron") still
+  returns zero entries. The watch re-dates.
 - CISPO — the optimizer in the Nemotron LoRA paper, from the MiniMax lineage — is not yet
   ingested. It sits in the same token-ratio-filter family as GLM's IcePop; a comparison
   against our GRPO optimizer settings (clip, ratio filtering) is pending.
@@ -2895,3 +2906,32 @@ nine-blocks for decisions). Full lens in `research/README.md`.
   constraint-legal fully-RL Qwen3.5 recipes; the family stays at six
   and the DPPO-vs-GRPO local run and the LoRA replication point stay
   the family's missing local pieces.
+
+- **The 2027-01-02 pass: both re-checks null; dated null.** Both
+  standing re-checks null (Qwen3.5 text TR absent — the arXiv "Qwen3.5"
+  sweep's 1,119 hits are all third-party, newest Dec-30/31 papers: the
+  streaming emotion-readout study beside the cross-registered Encoding
+  Is Not Control, arXiv:2612.50760, plus GUI-grounding,
+  conversational-memory, and agent-methods papers; Cascade-3's own TR
+  still pending on the official labs page, sentence verbatim, the arXiv
+  query ("Cascade-3" AND "Nemotron") zero entries). Three honest sweeps
+  — the no-SFT phrase query (15 hits; newest still the previously
+  judged-out ZeroVLN, arXiv:2611.26414, and the cross-registered OPAL,
+  arXiv:2609.31947), a ti:"technical report" + RL listing (the newest
+  on-lens items are the registered INTELLECT-4 v2 and Beam beside the
+  judged-out OMNIVIA; the December stratum's other hits are
+  speech/ASR/TTS/OCR off-lens TRs — Hojo-TTS-Light V2, Xing-Audio4.0
+  ASR, Granite Docling V2 — beside the previously judged-out
+  Sphota-240M and Fish Audio Realtime1-Mini), and a
+  Kimi/GLM/DeepSeek/Qwen/Nemotron lineage sweep (third-party serving
+  and kernels only — REDKNOT-MLA on DeepSeek-V4.1-Flash and the
+  DeepSeek Sparse Attention acceleration papers, with a
+  Vlasov-Maxwell-GLM physics false-positive, beside the previously
+  judged-out Kwen; the first-party Qwen items stay image/SVG/audio and
+  Nemotron's stay the judged-out retrieval/speech tiers) — surfaced
+  nothing registerable. A fresh web-search round likewise returned only
+  registered recipes plus unconfirmed press reports of GLM-5.5 / Kimi
+  K4 timeline slips into 2027 (Reuters-cited, unverified — consistent
+  with the lineage null). No new constraint-legal fully-RL Qwen3.5
+  recipes; the family stays at six and the DPPO-vs-GRPO local run and
+  the LoRA replication point stay the family's missing local pieces.
