@@ -1,6 +1,6 @@
 ---
 topic: Prompt optimization — GEPA-style prompt search, system-prompt design for tool agents, prompt search vs RL
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: projects/finance-rl/history/era-06-gepa-prompt-optimization.md (era 06 GEPA line, exp10–exp021)
 ---
 
@@ -1634,6 +1634,50 @@ budgets), real 100-task set held out as the transfer test throughout.
   arXiv:2610.31062 (compiled policy programs) — a name collision like the
   two PRISMs.
 
+### From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses — RHE (arXiv:2612.33053, 2026)
+
+- **Takeaway:** Inserts an implementation-agnostic specification between
+  execution evidence and harness edits: existing harness-evolution methods
+  "typically lack an intermediate behavioral specification that separates
+  what the agent should do from how the harness realizes it," one that
+  "should capture desired behaviors, applicable contexts, and boundary
+  constraints while remaining independent of specific harness
+  implementations." RHE's behavioral rubrics work by "decoupling behavioral
+  objectives from concrete harness realizations across prompts, memory,
+  tools, and middleware, [so] a single rubric can guide diverse
+  implementations of the same behavioral requirement," with a hierarchical
+  experience memory that "preserves the provenance among execution evidence,
+  behavioral rubrics, and historical realizations, enabling continual reuse
+  across evolution iterations." Weights stay fixed ("continually enhancing
+  agent capabilities without updating model parameters"). Evaluated "on
+  SWE-bench Verified and AppWorld across three backbone models," where it
+  "consistently outperforms existing harness-evolution and experience-based
+  self-improvement methods" — and the transfer claim: "behavioral rubrics
+  discovered on SWE-bench Verified transfer effectively to AppWorld,
+  demonstrating that behavioral rubrics enable generalizable harness
+  evolution for self-evolving agents beyond trajectory-specific
+  optimization."
+- **Applies to us?** Yes — the harness-transfer cluster's fourth member and
+  the first to name the *interface* as the transferable unit: RSIBench reads
+  transfer as model-dependent, SEAMS as scope-policy-dependent, RAS as
+  answer-guard-dependent; this reads it specification-dependent — a rubric
+  layer decoupled from both prompt text and harness code, the StateGate/SCOPE
+  constraint-externalization logic applied at the optimizer's interface rather
+  than runtime enforcement. It is the published anti-pattern answer to
+  era-06's hardcoded-entity failure (79/89 v6 entities in a 12,179-char
+  prompt): specify behaviors with "applicable contexts and boundary
+  constraints" that survive implementation rewrites, not environment-specific
+  text. The rubric is a decomposed-feedback form — structured behavioral
+  objectives derived from execution evidence — but the varied axis is the
+  specification interface, not feedback granularity, so the 2610.12601
+  transfer residue stays single-source. AppWorld puts the evidence in our
+  benchmark family. Boundaries: three backbones unnamed in the abstract (no
+  4B stated), SWE/AppWorld rather than 25-turn partial-credit agents, no turn
+  caps, no transfer effect size in the abstract, v1 with seven authors and no
+  venue listed. Posted 2026-12-20 — the same posting day as RAS and outside
+  every prior newest-25/30 window (the RFDPO/RLPE/Gödel window failure
+  again); surfaced by this pass's web-search recency query.
+
 ## Synthesis for the project
 
 - **Our negative result is supported, not anomalous — and its boundary conditions are
@@ -2023,7 +2067,27 @@ budgets), real 100-task set held out as the transfer test throughout.
   residues hold: HLE-only in-distribution evidence (decomposed-feedback
   transfer stays single-source), no turn caps, no 4B subject.
 
-## Open questions / gaps (updated 2027-01-01)
+- **Twenty-seventh pass (2027-01-02): the harness-transfer cluster gained
+  its interface member, and compositional search its budget-allocation
+  member.** RHE (arXiv:2612.33053, full entry above) names the transferable
+  unit explicitly — behavioral rubrics decoupled from harness implementation,
+  discovered on one environment and transferring to another — so held-out
+  transfer on the harness surface is now a four-axis boundary-condition map
+  (model per RSIBench, scope policy per SEAMS, content guard per RAS,
+  specification interface per RHE), and the constraint-externalization pole
+  (StateGate/SCOPE) gains its optimizer-side counterpart: the decoupling that
+  makes runtime gates context-size independent is the same one that makes
+  rubrics implementation-independent. MESH-Harness (arXiv:2610.05300, compact
+  below) moves the budget-allocation axis (BudgetAPO, Constant Share, RLMOpt)
+  onto compositional module search with bandit credit assignment. Both were
+  window failures — RHE posted 2026-12-20 outside every prior newest-25/30
+  window, MESH posted 2026-10-04 before ingestion began and surfaced only via
+  a citation inside the judged-out unifying framework (arXiv:2611.22299). The
+  dated residues hold: rubrics are adjacent decomposed-feedback mechanism
+  evidence, not a granularity × transfer ablation (single-source stands), and
+  neither states turn caps or 4B/25-turn evidence.
+
+## Open questions / gaps (updated 2027-01-02)
 
 - **Decomposed-feedback ablation on our real set never ran.** Era-06 mirrored per-
   assertion results into GEPA's reflection columns (the tooling 2610.12601 would call
@@ -2209,6 +2273,13 @@ budgets), real 100-task set held out as the transfer test throughout.
     content, not to feedback granularity, so it extends the
     boundary-condition map without touching the granularity axis; the
     local per-assertion ablation on the real set remains the reopener.
+  - *2027-01-02 (twenty-seventh pass):* re-searched (three arXiv API sweeps
+    plus a web-search batch) — still single-source for the per-dimension ×
+    held-out claim. RHE (arXiv:2612.33053, full entry above) is adjacent
+    mechanism evidence: its behavioral rubrics are a structured decomposition
+    of execution evidence and they transfer cross-environment, but the
+    ablated axis is the specification interface, not feedback granularity.
+    The local per-assertion ablation on the real set remains the reopener.
 - **No ingested paper studies prompt optimization under a hard turn cap.** Our dominant
   real-100 failure shape — flailing at the 25-turn cap with 2-3x the calls — has no
   literature counterpart; GEPA's tasks are single-turn, PROMST/CAPO don't study budget-
@@ -2417,6 +2488,11 @@ budgets), real 100-task set held out as the transfer test throughout.
     (arXiv:2612.33746) states no turn caps and names only frontier
     executors; prompt optimization under a hard turn cap and any
     4B/25-turn prompt-optimization evidence remain unstudied.
+  - *2027-01-02 (twenty-seventh pass):* dated null on both again — RHE's
+    rubrics span "prompts, memory, tools, and middleware" but are evaluated
+    without turn budgets, and MESH-Harness optimizes under evaluation-call
+    budgets, not agent turn caps; prompt optimization under a hard turn cap
+    and any 4B/25-turn prompt-optimization evidence remain unstudied.
 - **Base-vs-adapter prompt drifting is untested locally and in the literature.**
   PromptBridge covers cross-model transfer; nothing covers same-model base vs
   finetuned-weights transfer, which is exactly our LoRA situation.
@@ -2701,6 +2777,36 @@ budgets), real 100-task set held out as the transfer test throughout.
   2026-12-20 posting falls outside every prior newest-25/30 window —
   the RFDPO/RLPE/Gödel window failure again; surfaced by this pass's
   web-search recency query.
+
+- Compact pointer added 2027-01-02 (twenty-seventh pass): MESH-Harness
+  (arXiv:2610.05300) — the harness-optimization cluster's
+  compositional-search member under matched evaluation budgets, with weights
+  fixed: each harness is organized "into functional modules with explicit
+  role-specific interfaces, allowing alternative implementations of each
+  module to be substituted and recombined"; "shared module representations
+  and full-covariance LinUCB" score candidate combinations "based on
+  predicted performance and exploration value"; "mixed-start coordinate
+  ascent" selects complete configurations "without enumerating the
+  combinatorial space"; validation traces then guide "local code edits,"
+  with candidates incorporated "into fixed-capacity role-specific pools for
+  subsequent recombination." Under matched candidate-evaluation budgets it
+  beats its Meta-Harness baseline by 5.70/7.01/2.00/5.00 points across text
+  tasks, retrieval-augmented mathematical reasoning, code generation, and
+  interactive scientific tasks; iterative optimization adds 5.63-7.79 points
+  over first-round configurations; "aggregate test-time cost is 44.2%
+  lower... while total cost including search is 14.6% lower." Two couplings:
+  the budget-allocation axis (BudgetAPO's noise-adaptive slices, Constant
+  Share's stopping rule, RLMOpt's candidate allocation) arrives on harness
+  composition as bandit credit assignment over module combinations, and the
+  cost accounting makes the MO-CAPO/MO-GEPA cost objective a search-level
+  constraint. Boundaries: benchmarks outside our family, the Meta-Harness
+  baseline unregistered here, no transfer/holdout claim, no turn caps, no 4B
+  stated, nine authors, no venue listed. Its 2026-10-04 posting predates
+  every ingestion window — the RFDPO/RLPE window failure at its largest —
+  and it surfaced only via a citation inside the twenty-third pass's
+  judged-out unifying framework (arXiv:2611.22299), returned by this pass's
+  web-search transfer query. Registered for the search-machinery datapoint,
+  not adoptability.
 
 ## Verification notes
 
@@ -3266,3 +3372,24 @@ budgets), real 100-task set held out as the transfer test throughout.
   reached through the web-search recency query. The note holds at 64
   full entries + 15 compact pointers; all three dated residues hold
   unchanged.
+
+- Twenty-seventh pass (2027-01-02): two new items verified against their
+  arXiv abstract pages (arXiv:2612.33053 — submitted 2026-12-20, cs.AI/cs.SE,
+  seven authors, no venue listed; arXiv:2610.05300 — submitted 2026-10-04,
+  cs.AI, nine authors, no venue listed; all quotes from those pages). Three
+  arXiv API sweeps: the phrase-anchored recency sweep shows the newest
+  on-phrase posting remains the judged-out arXiv:2612.47859 (2026-12-30) —
+  nothing new on the phrase-anchored surface; the "self-improving
+  agent"/"agent harness"/"system prompt"/"prompt evolution"/"prompt search"
+  vocabulary sweep's newest postings remain the 2026-12-31 set the
+  twenty-fourth pass already enumerated (2612.50961/2612.50907/2612.50760/
+  2612.49590); and the transfer/overfitting/held-out/generalization cross
+  returns already-ingested or previously-judged-out items only (OrderCover,
+  Buyer Agents, StePO, ProMoA-VPO, NoteStradamus, the CoT-controllability
+  study, PluribusBench, Model Specializer, STextGrad, DualBO, Copula, E2L,
+  GPrompt). The pass's one web-search batch surfaced both new items: RHE via
+  the recency query (its 2026-12-20 posting outside every prior window, the
+  same posting day as RAS) and MESH-Harness via the transfer query, through a
+  citation inside the twenty-third pass's judged-out unifying framework
+  (arXiv:2611.22299). The note holds at 65 full entries + 16 compact
+  pointers; the dated residues hold as updated above.
