@@ -159,6 +159,11 @@ and the 2027-01-01 midday architectures pass (two entries: the routed
 initAA initialization-noise account [2610.32142] and the search-found
 fresh-merged-vs-shared-LoRA representation-drift A/B [2610.14921], both
 in lora-peft-for-rl.md);
+and the 2027-01-01 evening architectures pass (null — the LoRA × GRPO
+newest-first sweep ran 50 deep into the August-October stratum and
+surfaced one routed lead for the distillation pass, Residual Advantage
+[2610.11519], one-lined in lora-peft-for-rl.md, with every other hit
+registered, off-lens, or carried in kind);
 tool-use-training in the
 2026-12-25 morning, afternoon, and night tools passes, the
 2026-12-26 morning, afternoon, and night tools passes, the 2026-12-27
@@ -3070,6 +3075,22 @@ sync), and 2026-12-28 (afternoon sync).
       recurrent-layer-target rank/LR guidance, intruder dimensions
       under RL, and RL-side long-run dynamics on a shipped hybrid (the
       25-turn/712-assertion readout) stay ours.
+      *Update (2027-01-01 evening architectures pass):* the LoRA × GRPO
+      newest-first sweep ran 50 deep via the arXiv search UI (109 total) —
+      the first window past every prior newest-30 cut — and returns no
+      champion-complement instance and no new rank/target-module/merging
+      content: the exposed August-October stratum's hits are off-lens
+      applications, carried in kind by the registered ES cluster (DART-ES
+      [2610.06993], one-lined in
+      [lora-peft-for-rl.md](lora-peft-for-rl.md)), or distillation-pass
+      territory (Residual Advantage [2610.11519], routed there); the
+      "Gated DeltaNet"-phrase sweep re-ran with no new postings (158
+      total, all 25 newest registered or judged out), and the
+      thinking-tokens × GRPO sweep re-ran null on the trainer axis (6
+      total, all previously dispositioned). Recurrent-layer-target rank/LR
+      guidance, intruder dimensions under RL, and RL-side long-run
+      dynamics on a shipped hybrid (the 25-turn/712-assertion readout)
+      stay ours.
 10. **Verifier hardening and assertion audits** (protects the reward signal as partial
    credit densifies). Full-text pass on the reward-hacking pair (RHB, Gaming Verifiers)
    plus the SWE-bench hackability audit and BAITBENCH (currently compact entries);

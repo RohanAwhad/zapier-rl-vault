@@ -2008,6 +2008,13 @@ transfers to the #E097 resume-form re-band unchanged.
     target rank/LR guidance, intruder dimensions under RL, and RL-side
     long-run dynamics on a shipped hybrid — the 25-turn/712-assertion
     readout — all stay ours.)*
+   *(Evening pass 2027-01-01: re-ran the "Gated DeltaNet" phrase sweep via
+    the arXiv API (158 total, 25 examined) — dated null again: no new
+    postings since the midday sweep (the newest hit is still the Dec 30
+    GGUF speculative-decoding engine), so every disposition above stands
+    unchanged. Recurrent-layer-target rank/LR guidance, intruder dimensions
+    under RL, and RL-side long-run dynamics on a shipped hybrid — the
+    25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -2140,6 +2147,16 @@ transfers to the #E097 resume-form re-band unchanged.
      the fresh-LoRA staged-base form refuted, the projection survives as
      validated protective machinery awaiting a viable carrier form, and the
      question rides the #E097 resume-form re-band.)*
+    *(Evening pass 2027-01-01: re-searched — the LoRA × GRPO newest-first
+     sweep ran 50 deep via the arXiv search UI (109 total), the first
+     window past every prior newest-30 cut, exposing an August-October
+     stratum: still no champion-complement instance and no new
+     rank/target-module/merging content — the stratum's LoRA hits are
+     off-lens applications (VLM detection and generation, TTS, telecom,
+     translation, unlearning, privacy), carried in kind by the registered
+     ES cluster (DART-ES, dispositioned below), or distillation-pass
+     territory (Residual Advantage, dispositioned below); the composition
+     stays unclaimed and rides the #E097 resume-form re-band.)*
 - **Fresh-adapter vs resumed-adapter training form under staged RL (new
   standing open, 2027-01-01 midday pass):** the #E095 form-null (fresh LoRA
   on the staged champion base destroyed the model; the projection halved the
@@ -2155,6 +2172,8 @@ transfers to the #E097 resume-form re-band unchanged.
   init-noise term by construction, and whether any fresh-form retry (initAA,
   warm-started A, lower LR, fewer steps) can pass the two-run no-harm bar
   the plain form missed by an order of magnitude.
+  *(Evening pass 2027-01-01: the 50-deep LoRA × GRPO window returns no
+  RL-side form A/B either; the open is unchanged and rides #E097.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
   channels-tried metric.
@@ -2533,3 +2552,35 @@ transfers to the #E097 resume-form re-band unchanged.
   comparative survey (arXiv:2607.07953 — pretraining-side mechanism
   comparison across DeltaNet/GDN/KDA/GDN-2, the established
   pretraining/serving/kernel class rule).
+
+- **Evening-pass leftovers (2027-01-01):** the 50-deep LoRA × GRPO window
+  (back to August 2026) exposed three stratum items never before
+  dispositioned, all verified against abstracts. Residual Advantage
+  ([arXiv:2610.11519](https://arxiv.org/abs/2610.11519); v2 Dec 31) —
+  treats the teacher-student probability residual as a bounded one-step
+  reward that only redistributes credit among the steps of a response,
+  composed with GRPO at Qwen3-1.7B/4B-Base students against a Qwen3-8B
+  teacher (improves the sequence-advantage base in all 24 comparisons; a
+  CoRA variant also adapts the teacher LoRA with verifier advantages on
+  the scored student batch). Routed to
+  [distillation-and-warm-start.md](distillation-and-warm-start.md): it is
+  the advantage-channel OPD family (Robota-PD / OPHD class), not adapter
+  geometry — v1 posted Oct 8, before every sweep window, so the
+  distillation pass's own recent-window sweeps have not met it. SFT Leaves
+  a Reproducible Signature in Activation Geometry
+  ([arXiv:2610.17093](https://arxiv.org/abs/2610.17093)) — on Qwen3-1.7B's
+  sparse co-activation graph, two LoRA-SFT reruns sit over half as far
+  apart as either sits from the base, k runs certify no better than
+  p=1/(k+1) under run exchangeability, and SFT and DPO occupy disjoint
+  displacement ranges while light GRPO is a secondary non-detection.
+  Judged out: SFT/DPO-side interpretability with no rank, module, or
+  RL-training content — its run-to-run-band caution is already carried by
+  the seed-dominated matched-supervision null [2612.43771] and the
+  crossed-seed cluster in the benchmarks note. DART-ES
+  ([arXiv:2610.06993](https://arxiv.org/abs/2610.06993)) — difficulty-aware
+  reweighting plus rare-solvable replay for ES fine-tuning, "requiring
+  less runtime and GPU memory than GRPO+LoRA" at competitive accuracy.
+  Judged out as carried in kind: the geometry claim sits inside the
+  registered ES cluster (ES-vs-GRPO 2604.01499, Hyper-ES 2608.05541,
+  CoPES 2608.02391), and the difficulty-reweighting half is
+  curriculum-pass territory.
