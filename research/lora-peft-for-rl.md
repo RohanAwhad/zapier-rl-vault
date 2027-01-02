@@ -1,6 +1,6 @@
 ---
 topic: "LoRA / PEFT for RL fine-tuning: rank capacity, target modules, merging"
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: none (topic built from scratch; no prior note)
 ---
 
@@ -2015,6 +2015,13 @@ transfers to the #E097 resume-form re-band unchanged.
     unchanged. Recurrent-layer-target rank/LR guidance, intruder dimensions
     under RL, and RL-side long-run dynamics on a shipped hybrid — the
     25-turn/712-assertion readout — all stay ours.)*
+   *(Early-morning pass 2027-01-02: re-ran the "Gated DeltaNet" phrase
+    sweep via the arXiv API (158 total, 25 examined) — dated null again:
+    no new postings since the 2027-01-01 sweeps (the newest hit is still
+    the Dec 30 GGUF speculative-decoding engine), so every disposition
+    above stands unchanged. Recurrent-layer-target rank/LR guidance,
+    intruder dimensions under RL, and RL-side long-run dynamics on a
+    shipped hybrid — the 25-turn/712-assertion readout — all stay ours.)*
 - **Do intruder dimensions form under RL?** All evidence is SFT-side; the question
   matters for the staged curriculum and for the one-deterministic-failing-check failure
   mode.
@@ -2157,6 +2164,12 @@ transfers to the #E097 resume-form re-band unchanged.
      ES cluster (DART-ES, dispositioned below), or distillation-pass
      territory (Residual Advantage, dispositioned below); the composition
      stays unclaimed and rides the #E097 resume-form re-band.)*
+    *(Early-morning pass 2027-01-02: the LoRA × GRPO newest-first re-sweep
+     (arXiv API, 109 total, 30 examined) returns no champion-complement
+     instance either — its newest hits are the already-cross-registered
+     Scaffolding Compression (2612.51096) and BB-GRPO (2612.50540), the
+     rest registered or off-lens; the composition stays unclaimed and
+     rides the #E097 resume-form re-band.)*
 - **Fresh-adapter vs resumed-adapter training form under staged RL (new
   standing open, 2027-01-01 midday pass):** the #E095 form-null (fresh LoRA
   on the staged champion base destroyed the model; the projection halved the
@@ -2173,6 +2186,8 @@ transfers to the #E097 resume-form re-band unchanged.
   warm-started A, lower LR, fewer steps) can pass the two-run no-harm bar
   the plain form missed by an order of magnitude.
   *(Evening pass 2027-01-01: the 50-deep LoRA × GRPO window returns no
+  RL-side form A/B either; the open is unchanged and rides #E097.)*
+  *(Early-morning pass 2027-01-02: the LoRA × GRPO re-sweep returns no
   RL-side form A/B either; the open is unchanged and rides #E097.)*
 - **Validity-aware entropy for tool agents.** VEPO is math-only; an agent-trajectory
   analog (diversity within passing/solvable rollouts) is missing but buildable from our
