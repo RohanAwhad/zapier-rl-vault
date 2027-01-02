@@ -1,6 +1,6 @@
 ---
 topic: Agentic RL methods: algorithms, credit assignment, multi-turn GRPO/PPO for tool-use agents
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: private loop literature note
 ---
 
@@ -278,6 +278,34 @@ preference-optimization core, constraint-banned); CoworkEnv
 (arXiv:2610.24960) routes to the synthetic-data pass and Learned Rotations
 (arXiv:2612.25732) re-surfaces as already judged out in
 lora-peft-for-rl.md. The note rises to 106.
+
+An overnight pass (2027-01-02) delivered the two routed leads first — both
+fetched and verified at abstract level, both compacts below. RePro
+(arXiv:2606.14302, routed by the 00:30 curriculum pass as step-credit/
+self-refinement territory) registers the menu's self-assessed progress
+pole, its WebShop pilot negative load-bearing (direct progress prompting
+reduces task success) and its external-demonstration warmup
+constraint-banned as published. VTCA — located by the suggested arXiv
+phrase search ("VTCA" resolves to WorkRover's Verifier-to-Turn Credit
+Assignment, arXiv:2610.18067, routed by the 01:00 synthetic-data pass
+with its environment halves already passed over there) — is the
+bounded-correction family's deterministic-verifier member:
+trajectory-level GRPO advantages augmented with a bounded share of
+positive-progress credit from deterministic workspace-progress checks,
+attributed to prerequisite turns by recorded tool-output and artifact
+dependencies (Qwen3.5-35B-A3B; no LoRA, no pc). The standing sweeps then
+ran via the arXiv API: the fresh-GRPO listing (30 newest examined; the
+newest matching posting is unchanged from the 2027-01-01 stratum —
+Premise-Lift, arXiv:2612.51113), the step-credit × data-mix and
+averaging-axis re-runs (both dated nulls again), and a
+credit-assignment × tool × multi-turn sweep whose window reached an
+April posting no prior newest-30 listing surfaced — the recency-window
+failure that hid MURPHY and IGPO, with SPO (arXiv:2604.13579,
+similarity-weighted per-intermediate-state baselines for multi-turn GRPO
+at Qwen3-4B) registering as the third compact. Judged out with reasons
+in the gaps below: SCOUT (arXiv:2608.07959), SERL-SQL
+(arXiv:2608.00485), and PACT (arXiv:2606.16215). The note holds at 106
+full entries; the sweep judgments and the dated gap updates are below.
 
 ## Papers
 
@@ -3266,6 +3294,106 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
   stack; registered for the audit axis and the honest-selection efficiency
   null, not the attack.
 
+### Also ingested this pass (2027-01-02, compact — the two routed leads + a recency-window find)
+
+- **RePro — Retrospective Progress-Aware Self-Refinement for LLM Agent
+  Training** (arXiv:[2606.14302](https://arxiv.org/abs/2606.14302), 2026;
+  rev. v2 2026-10-05; routed lead) — The step-credit menu's self-assessed
+  progress pole: "long-horizon LLM-based agents receive rich environmental
+  observations during interaction, yet outcome rewards provide limited
+  explicit supervision about how individual actions advance task
+  completion," so RePro asks "whether agents can turn this interaction
+  evidence into useful training signals through retrospective progress
+  assessment." The pilot is the load-bearing negative: on WebShop "direct
+  progress prompting reduces task success, whereas hindsight-annotated
+  demonstrations improve it." The method is "a forward-then-reflect
+  rollout: the agent estimates progress while acting, then reassesses each
+  step using the completed trajectory and outcome," and "after warmup with
+  externally generated demonstrations, policy optimization combines
+  self-generated progress differences, online-retrospective alignment, and
+  format rewards with environment feedback, requiring neither a separate
+  process reward model nor ongoing teacher annotation" — "up to 11.57%
+  success rate gains" on WebShop, ALFWorld, and Sokoban across the Qwen
+  family. **For the step-credit menu:** three rulings attach. (a) The
+  pilot negative prices a shape the hint family never tests — asking the
+  policy to estimate progress while acting hurts, so any self-scoring arm
+  must score retrospectively (after outcome), never mid-trajectory; (b)
+  the self-generated progress signal is exactly the self-derived family
+  CA-VAL audits (best signal 0.246 within-prefix correlation, 54.5%
+  direction accuracy against a Monte-Carlo oracle), so its gains inherit
+  the counterfactual-replay validation burden and the uniform-spreading
+  control before being read as credit; (c) the external-demonstration
+  warmup is the constraint-banned pole as published
+  (demonstration-conditioned context, the HINT/PATH-GRPO ruling family —
+  the amended constraint legalizes distillation only from own RL parents),
+  and the forward-then-reflect rollout interleaves progress-estimation
+  text the eval surface must then strip or carry (unstated in the
+  abstract; TRACE self-guidance is the eval-unchanged contrast).
+  Registered as the pole, not a build candidate. Caveats: v2
+  single-version, scales/parameterization beyond "the Qwen family"
+  unstated, no partial-credit composite, fourteen authors.
+- **VTCA — Verifier-to-Turn Credit Assignment (the training half of
+  WorkRover)** (arXiv:[2610.18067](https://arxiv.org/abs/2610.18067),
+  2026; routed lead — located by the suggested arXiv phrase search, where
+  "VTCA" returns exactly two hits: this and an unrelated 2022
+  vision-transformer paper) — The bounded-correction family's
+  deterministic-verifier member, and the nearest published instance of the
+  #E087 gate's composition class: "to provide finer-grained training
+  signals, we propose Verifier-to-Turn Credit Assignment (VTCA), which
+  augments trajectory-level GRPO advantages with signals from
+  deterministic workspace-progress checks and assigns a bounded share of
+  positive-progress credit to prerequisite turns using recorded
+  tool-output and artifact dependencies." Host paper: recursive
+  environment evolution for long-horizon cowork agents (the
+  environment-evolution halves passed over in
+  synthetic-data-and-environments.md, which routed the credit half here);
+  Qwen3.5-35B-A3B post-trained to "+26.27 percentage points on JobBench"
+  and "+29.32" on OfficeQA Pro. **For the estimator menu:** every design
+  property the gate's machinery carries, published in one mechanism —
+  credit from deterministic workspace-progress checks (the
+  assertion-suite analogue; no judge, no PRM), bounded share
+  (RLPgR/TACE/ARG family — cannot override the outcome signal),
+  positive-progress only (GCA's never-negative-on-search rule),
+  prerequisite-turn attribution via recorded tool-output and artifact
+  dependencies (DARS's dependency discount and EG-GRPO's
+  first-supporting-citation in executable form), composed with
+  trajectory-level GRPO advantages (the two-channel composition exp090
+  tested live). Boundaries: a component inside a 35B-A3B cowork paper, not
+  a standalone method — parameterization/LoRA unstated, no
+  partial-credit composite (workspace-progress checks, not pc), the bound
+  and the dependency-recording rules are abstract-level only and join the
+  full-text queue, and the headline gains ride the environment-evolution
+  pipeline rather than an isolated VTCA-vs-GRPO ablation.
+- **SPO — Similarity-based Policy Optimization (from MM-Doc-R1)**
+  (arXiv:[2604.13579](https://arxiv.org/abs/2604.13579), 2026;
+  recency-window find — an April posting no prior newest-30 listing
+  surfaced, the same failure class that hid MURPHY and IGPO) — The
+  baseline-replacement pole's second member beside CIPS: "in multi-turn
+  RL, the more semantically similar two trajectories are, the more
+  accurate their shared baseline estimation becomes. Leveraging this, SPO
+  calculates a more precise baseline by similarity-weighted averaging of
+  rewards across multiple trajectories, unlike GRPO which inappropriately
+  applies the initial state's baseline to all intermediate states" —
+  "boosting results by 5.0% with Qwen3-8B and 6.1% with Qwen3-4B" over
+  GRPO on MMLongbench-Doc multi-hop document QA. **For the estimator
+  menu:** the per-intermediate-state baseline is the shared-prefix credit
+  law's repair in soft form — the law (arXiv:2612.50673) says a draw
+  shared by n of G answers retains (G−n)/(G−1) of its expected credit
+  under group-mean centering and descendant-excluding baselines restore
+  it; SPO weights the baseline by trajectory similarity, so near-identical
+  siblings (our 16-rollout groups share prompt prefix and early turns by
+  construction) receive near-accurate shared baselines — a config-level
+  dial that composes with un-normalized advantages and touches neither
+  reward nor filter. The similarity measure is the full-text read (semantic
+  trajectory similarity implies an embedding- or logprob-based scorer — a
+  new component in the ruling family of SC-GRPO's own-rollout-derived
+  signals). Caveats: VLM long-document QA domain, benchmark-embedded (the
+  SPO numbers ride the MM-Doc-R1 framework), parameterization unstated,
+  fifteen authors. ⚠️ Near-collision: this SPO is unrelated to RSPO
+  (arXiv:2607.04713, reward-swap, entry above) and to AVSPO
+  (arXiv:2605.21125, virtual samples, curriculum-and-staged-rl.md) — cite
+  by arXiv ID, never by acronym alone.
+
 ## Synthesis for the project
 
 - **Credit assignment is the field's consensus answer to multi-turn GRPO's core failure, and every
@@ -3575,6 +3703,16 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     and the composition residual keeps riding the cycle-8 arms. RTPO and
     CBPO (entries above) are the pass's additions around the residual —
     neither instantiates rule-based marking or a pc anchor.)*
+    *(2027-01-02: the re-search ran again via the arXiv API — the
+    "process reward" × "data mixture" pair still returns only the
+    previously judged off-lens PerceptRL (arXiv:2610.37471), so the dated
+    null stands and the composition residual keeps riding the cycle-8
+    arms. The pass's three compacts sit around the residual without
+    instantiating rule-based marking × LoRA × a pc anchor: RePro's
+    progress signal is self-derived (the CA-VAL-audited family) behind a
+    banned demonstration warmup, VTCA is deterministic-verifier turn
+    credit at 35B-A3B with neither LoRA nor pc, and SPO is
+    baseline-side.)*
 - **Infrastructure/framework papers not yet digested:** VerlTool (arXiv:2509.01055) and the
   async/persistent-state systems named in the Landscape survey (AREAL, AWorld, ROLL and peers).
   *(Overnight 2026-12-27: the async-staleness half is now partially digested —
@@ -3665,6 +3803,16 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     previously judged OCR tech report), and "checkpoint merging" returns
     zero, so same-run checkpoint averaging under verifiable rewards stays
     untested in print (dated null again).)*
+    *(2027-01-02: re-ran the widened query via the arXiv API — "checkpoint
+    averaging"/"checkpoint merging"/"weight averaging" paired with
+    GRPO/RLVR/verifiable-reward returns the registered entries (the
+    moving-recipient arithmetic, GGPO, SC-GRPO, DelTA) plus the
+    already-judged PreSO, Manina, I2C-DDoS, and LightOnOCR matches, so
+    same-run checkpoint averaging under verifiable rewards stays
+    untested in print (dated null again). The sweep's one new match, SPO
+    (arXiv:2604.13579, compact above), averages trajectory rewards for
+    baseline estimation, not weights — an estimator find, not an
+    averaging-axis datapoint.)*
 - **Deterministic-environment credit assignment** — where a single failing check separates pass
   from fail — has no direct paper; the CA survey's restored-state identification framework is the
   closest tool. Apply it to our one-fail near-misses before choosing between GiGPO-style and
@@ -4117,3 +4265,29 @@ One-line registry so nothing cited in the seed pass is lost; each belongs to a s
     judged out in lora-peft-for-rl.md. The fresh-GRPO listing re-check: the
     newest matching posting is unchanged from the overnight stratum
     (Premise-Lift, arXiv:2612.51113).)*
+     *(2027-01-02 additions: the credit-assignment × tool × multi-turn
+     sweep's unregistered returns, searched and left unregistered with
+     routing reasons — SCOUT (arXiv:2608.07959: egocentric-video tool
+     agents with UPS-GRPO uncertainty-prioritized exploration on
+     high-uncertainty post-tool states plus a turn-level advantage
+     decomposition with tool-grounded temporal alignment rewards; the
+     post-tool-entropy branching slot is held by ARPO/AEPO and the
+     wasted-turn slot by T²PO, in an off-lens VLM domain with
+     alignment-shaped rewards), SERL-SQL (arXiv:2608.00485: a
+     training-only teacher re-scoring student SQL actions with execution
+     feedback, the teacher–student likelihood gap converted into bounded
+     masked weights on GRPO advantages over SQL and tool-action tokens —
+     the CrEST verifier-sign/teacher-magnitude shape instantiated with
+     execution hindsight, i.e. the OPSD privileged-context standing-ruling
+     family, with the legal bounded-reweighting half held by ARG/RLPgR),
+     and PACT (arXiv:2606.16215: privileged expert-trace co-training — a
+     trace-conditioned RL surrogate plus a component-aware SFT loss; the
+     SFT half is constraint-banned outright and the trace-conditioned
+     half is the PATH-GRPO/HINT pending-ruling class of
+     privileged-context losses). The rest of the sweep's returns are
+     registered (GEMTA, PAC, TACA, CrEST, TRACE, IAPO, CBPO, HiDiffTIR,
+     RTPO, the uniform-spreading control in lora-peft-for-rl.md, and
+     STARE in reasoning-models-and-rl.md) or already judged out (TreeHCA,
+     Fair-MPO, CoworkEnv, the VLM pair). The fresh-GRPO listing re-check:
+     the newest matching posting is unchanged from the 2027-01-01
+     stratum (Premise-Lift, arXiv:2612.51113).)*

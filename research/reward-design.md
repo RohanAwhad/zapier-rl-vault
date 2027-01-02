@@ -1,6 +1,6 @@
 ---
 topic: reward design for tool-agent RL (shaping, verifiable rewards, partial credit, reward hacking)
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: none — topic built from scratch
 ---
 
@@ -204,6 +204,26 @@ branch group that operationalizes the shared-prefix credit law) as full
 entries, plus the Who Selects? feature-exposure compact (arXiv:2612.20458).
 The step-credit × data-mix re-run is a dated null again; the updates are
 in the gaps below.*
+
+*Overnight pass (2027-01-02): both routed leads are credit-assignment side
+and register as compacts in agentic-rl-methods.md, which owns that cluster
+— RePro (arXiv:2606.14302, the self-assessed progress pole:
+forward-then-reflect rollouts whose WebShop pilot shows direct progress
+prompting reducing task success, with a constraint-banned
+external-demonstration warmup and a self-generated signal in the
+CA-VAL-audited family) and VTCA (arXiv:2610.18067, WorkRover's
+Verifier-to-Turn Credit Assignment: deterministic workspace-progress
+checks into a bounded share of positive-progress turn credit at
+Qwen3.5-35B-A3B — no LoRA, no partial credit), plus the search-found SPO
+(arXiv:2604.13579, similarity-weighted per-intermediate-state baselines
+for multi-turn GRPO at Qwen3-4B). The standing sweeps (fresh GRPO
+postings, the step-credit × data-mix and averaging-axis re-runs, and a
+credit-assignment × tool × multi-turn sweep, all via the arXiv API)
+return registered, already-ruled, or off-lens material on the reward side
+— SCOUT, SERL-SQL, and PACT judged out with reasons in
+agentic-rl-methods.md's gaps — so no new reward-side entry clears the bar
+here and the note holds at 56. The step-credit × data-mix re-run is a
+dated null again; the update is in the gaps below.*
 
 ## Papers
 
@@ -1071,6 +1091,13 @@ reward-rising-while-accuracy-falls collapse signature, and R3 ≥ 0.9× in both 
   "process reward" × "data mixture" pair still returns only the previously
   judged off-lens PerceptRL (arXiv:2610.37471), so the dated null stands
   and the composition residual keeps riding the cycle-8 arms.)*
+  *(2027-01-02: the re-search ran again via the arXiv API — the "process
+  reward" × "data mixture" pair still returns only the previously judged
+  off-lens PerceptRL (arXiv:2610.37471), so the dated null stands and the
+  composition residual keeps riding the cycle-8 arms; the pass's nearest
+  additions — VTCA's deterministic-verifier turn credit and RePro's
+  self-assessed progress differences — register in agentic-rl-methods.md
+  and instantiate neither rule-based marking × LoRA nor a pc anchor.)*
 - **Format-strict verifiability:** epoch-timestamp-style exact-format rewards (strict string checks vs equivalent encodings) are unexplored in this set; ToolRL's format rewards are the nearest anchor. Is strictness a hack surface (guess-the-format) or a capability signal?
 - **LoRA × RLVR:** all 15 first-pass papers train full-parameter models (the five evening-pass additions leave parameterization unstated rather than testing LoRA; the six midday additions likewise state none); r16 LoRA changes plasticity and entropy dynamics. *(2026-12-25 overnight: one LoRA datapoint exists now — the phantom-advantage audit arXiv:2609.13866 runs Qwen2.5-1.5B with LoRA on verl, so its filter-metric collapse is LoRA-scale evidence, though at r/unspecified and single-turn.)* A dedicated pass on PEFT-RL is still needed before transplanting Clip-Cov/KL-Cov or dynamic-sampling prescriptions at face value. *(2027-01-01: BB-GRPO, arXiv:2612.50540, entry above, is the second LoRA datapoint and the first for length shaping — Qwen3.5-4B with LoRA under an 8,192-token budget, rank unstated, single-turn math.)*
 - **Small-model evidence:** 7B dominated this literature; sub-7B tool-agent RL evidence was thin. *(2026-12-24 evening: three 4B entries added — arXiv:2610.28409, 2611.12865, 2608.18351 — partially closing it for budget/restraint; the entropy-law ceiling predictions (H=0) still have no 4B transfer test.)* Verify whether ceiling predictions (the H=0 law) transfer to a 4B policy before leaning on them.
