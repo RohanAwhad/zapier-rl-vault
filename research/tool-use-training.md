@@ -410,6 +410,29 @@ training of pointer-following allusion-reading, breadth-retention
 coupling, recovery-at-our-scale — returned nothing again; dated nulls in
 the gaps. The note holds at 68.
 
+Ingestion pass 27 (2027-01-01, night): +1 compact registration in the
+gaps — What Expert Tasks Teach Inkling (arXiv:2612.49801; rubric-reward RL
+on 3,874 expert-written professional tasks across healthcare, finance, law,
+and tax, where the deciding detail lives in the task materials rather than
+the request — the trained model "more often acts on the detail that should
+decide a case instead of mentioning it and moving on," and "tools, time
+limit, and criterion judge all differ from training"). The carrier gap's
+first deployment-scale RL nearest, plus an interface-generalization
+fragment; kept compact (vendor-self-reported, judge-graded rubrics, no
+formats/parsers/schema content — the Dayjob benchmark half routes to the
+benchmarks pass). Three search rounds (recent function-calling RL;
+tool-agent GRPO training; the 2027-01-01 arXiv new-listing sweep that
+surfaced the find). Everything else on-lens was already registered here or
+cross-registered elsewhere (Self-Critic RL, the reliability/coverage
+decomposition, BB-GRPO, TIO, MT-GRPO, the checking-evidence bound,
+EigenData, and FD-ToolBench — re-listed and re-judged on the DuplexOne
+ruling — among them). The new item was verified against its arXiv abstract
+page on 2027-01-01. The dated opens — channel-breadth as an explicit
+objective at 4B/LoRA/partial-credit, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again (dated nulls in the gaps);
+allusion-reading training gains the Inkling study as a deployment-scale
+nearest, still not pointer-following isolation. The note holds at 68.
+
 ## Papers
 
 ### Tool Learning with Large Language Models: A Survey (arXiv:2405.17935, 2024)
@@ -2752,6 +2775,16 @@ the gaps. The note holds at 68.
   inference-time world-model machinery. The rules come from a posterior
   over evidence, not pointer-following reads, so environment-side
   allusion-reading stays untrained in print.
+  **Update (2027-01-01, pass 27):** the deployment-scale nearest now
+  exists — rubric-reward RL on expert-written professional tasks
+  (arXiv:2612.49801, compact below) lifts pass rates on assignments whose
+  "deciding detail" the request does not mention, with the trained model
+  "more often act[ing] on the detail that should decide a case instead of
+  mentioning it and moving on." The mechanism is unisolated
+  (whole-assignment rubric rewards, judge-graded, vendor-self-reported),
+  so pointer-following allusion-reading as a trained behavior stays
+  unpublished — but the mention-vs-act gap our carrier tasks fail on now
+  has a published RL-moved instance, in finance among other domains.
 - **Tool-R1 (arXiv:2509.12867) elevated to a full entry (2026-12-24, pass 3)** —
   full text read: the dynamic sample queue (FIFO reuse, 0.2-0.8 pass-rate
   banding, 41.5h → 22.3h) and the difficulty-filtering ablation (vanilla GRPO
@@ -3040,6 +3073,41 @@ the gaps. The note holds at 68.
   the full text is unread. A candidate datapoint for the
   additive-vs-multiplicative-vs-gated ablation only if the components
   verify executable.
+
+- **What Expert Tasks Teach Inkling registered compact (2027-01-01, pass
+  27), carrier cluster:** What Expert Tasks Teach Inkling: Reinforcement
+  Learning for Professional Work (arXiv:2612.49801, 2026) — "professional
+  work often turns on a detail that the request does not mention, such as
+  a line in a patient's chart that makes a routine discharge unsafe"; an
+  open-weight model (Inkling 2 Small, scale unstated) is post-trained with
+  RL on 3,874 expert-written tasks — one model each for healthcare,
+  finance, and law and one for tax and accounting — "with the reward
+  computed from each task's expert rubric." On Dayjob, a benchmark of long
+  workplace assignments where an attempt passes at ≥95% of its task's
+  criteria, pass rates rise from 10.1% to 37.2% (healthcare), 14.0% to
+  24.8% (finance), 2.0% to 11.0% (law), and 1.2% to 6.4% (tax); "tools,
+  time limit, and criterion judge all differ from training"; and in both
+  healthcare and finance "the trained model also more often acts on the
+  detail that should decide a case instead of mentioning it and moving
+  on." Kept compact for three reasons: vendor-self-reported on the
+  authors' own model family and benchmark (the evidence-class caveat the
+  app-as-gym Inkling entry already carries in
+  [synthetic-data-and-environments.md](synthetic-data-and-environments.md)),
+  judge-graded rubric rewards rather than executable assertions, and no
+  formats/parsers/schema-conditioning content — the Dayjob benchmark half
+  routes to the benchmarks pass. Two fragments are on-lens. (a) The
+  act-on-the-detail finding is the carrier gap's first deployment-scale RL
+  datapoint: the decisive detail is environment-resident and
+  request-unstated, and mention-and-move-on versus act-and-decide is the
+  decision-side sibling of our empty-success misread — moved by training,
+  with finance among the measured domains. It is not pointer-following
+  isolation (whole-assignment rubric rewards, no allusion-reading
+  mechanism split), so the dated open stands with a nearer neighbor.
+  (b) Gains holding while "tools ... differ from training" is an
+  interface-generalization datapoint for the schema-coverage cluster:
+  Action-Space Shaping's rule says training repairs a variant only when it
+  appears in training data — this is the complementary direction,
+  rubric-RL gains surviving an eval-side tool change.
 
 - **Pass-4 remainder (2026-12-25) — searched, not found:** any RL training of
   environment-side allusion-reading; any breadth/exploration reward specific to
@@ -3885,3 +3953,39 @@ the gaps. The note holds at 68.
   (2508.05118), ToolRM, EnvRL, and the checking-evidence bound (2612.40924)
   surfaced again and are already registered or cross-registered — not
   re-added.
+
+- **Pass-27 remainder (2027-01-01, night) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit
+  (nearest unchanged from pass 26: EGPO at the advantage side, ANPO at the
+  mechanism level, SPADER on the reward side in tool-use RL); any breadth
+  mechanism tied to retention across stage transitions; training-side
+  recovery inside a partial-credit multi-turn agent at small scale
+  (Fission-GRPO stays the nearest RL-native executor-side instance;
+  TRIAL's model scales still unread). Allusion-reading training gains the
+  Inkling study (compact above) as the deployment-scale nearest — not
+  pointer-following isolation. Searched and left unregistered with routing
+  reasons: To Wait or Not to Wait (arXiv:2612.50894 — wait-vs-delay timing
+  audits for interactive agents gated by reply invariance, user repair,
+  and scoring granularity; dialogue stopping games with no tool-call
+  formats/schemas and no human-in-the-loop wait decision in our loop —
+  benchmarks-pass methodology at most), the private-notes tag-format study
+  (arXiv:2612.50702 — chat-software tag choice governing whether models
+  use their own scratchpad notes, with a KV-cache mechanism and a
+  parser-confusion aside; prompt/surface-format territory, not tool-call
+  formats), the consolidated-memory decision-instability study
+  (arXiv:2612.49782, ICLR 2027 — retrieval preservation without decision
+  preservation; the churn/decision-vs-path family in
+  [benchmarks-and-eval-methodology.md](benchmarks-and-eval-methodology.md)),
+  MiniMe (arXiv:2612.49894 — step-0 personalization for mobile GUI agents
+  via hindsight relabeling; GUI domain, the RESCUE hindsight family
+  already registered), and the world-models survey (arXiv:2612.51004 —
+  survey class, VERSA's inference-side cluster). FD-ToolBench (2612.50110)
+  re-listed in the listing sweep and stays judged out on the DuplexOne
+  ruling (pass-26 remainder). Already registered or cross-registered and
+  not re-added: Self-Critic RL (2612.49345), the reliability/coverage
+  decomposition (2612.49359), BB-GRPO (2612.50540), Overthinking Contagion
+  Collapse (2612.49677), BudgetMix (2611.06483), TIO (2612.35696),
+  MT-GRPO (2604.02869), the checking-evidence bound (2612.40924), the
+  rubric process-supervision paper (2612.41847), FullStackArena, EigenData
+  (2601.22607), and the Materials Scientist Agent (2612.50434, the
+  AlphaPilot/Zephyrus-R1 domain ruling).

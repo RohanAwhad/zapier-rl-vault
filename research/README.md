@@ -177,7 +177,8 @@ afternoon tools pass, the 2026-12-29 night tools pass, the
 (null), the 2026-12-31 night tools pass (null), the 2027-01-01
 morning tools pass (one entry: the fresh-sweep EGPO), and the
 2027-01-01 afternoon tools pass (one entry: the stack-level
-parser-consistency audit);
+parser-consistency audit), and the 2027-01-01 night tools pass (one
+compact: the search-found Inkling expert-tasks RL study);
 prompt-optimization in the
 2026-12-25 morning, afternoon, and night passes, the
 2026-12-26 morning, afternoon, and night passes, and the 2026-12-27
