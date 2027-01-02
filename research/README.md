@@ -1,5 +1,5 @@
 ---
-last_edited: 2027-01-01
+last_edited: 2027-01-02
 ---
 
 # Research — literature index
@@ -2456,6 +2456,18 @@ sync), and 2026-12-28 (afternoon sync).
     training sources — the existing 1099 doses all teach the exemption
     direction, so the champion's inclusion-boundary error was never
     presented).
+    *Update (2027-01-02 midnight sync — triage fold from the night tools
+    pass):* the carrier open gained its first deployment-scale RL
+    datapoint — the Inkling expert-tasks study (arXiv:2612.49801, compact
+    in [tool-use-training.md](tool-use-training.md)): rubric-RL on 3,874
+    expert-written professional tasks moves models from
+    mention-and-move-on to ACTING on the request-unstated,
+    environment-resident deciding detail, with finance among the measured
+    domains (Dayjob pass 14.0% → 24.8%), gains holding under eval-side
+    tool changes. Vendor-self-reported, judge-graded rubric rewards, and
+    no allusion-reading mechanism split — the dated open stands with a
+    nearer neighbor, and the act-vs-mention split is the decision-side
+    sibling of our empty-success misread.
 7. **Entropy/breadth intervention decision set** (serves the breadth and entropy pain
    points that gate support expansion). Ingest the entropy-mechanism predecessor
    (Clip-Cov/KL-Cov) in full, VEPO, and the branching/tree-rollout methods; fetch the
@@ -4298,3 +4310,22 @@ sync), and 2026-12-28 (afternoon sync).
       and weighting-artifact skepticism on any variant-level margin. The
       discrete-mode same-domain, overlapping-state, and
       LoRA/GRPO/partial-credit-4B residuals stay ours.
+      *Update (2027-01-02 midnight sync — triage fold from the evening
+      distillation pass):* the disagreement-resolution menu gained its
+      fifth published mechanism — TrustMOPD (arXiv:2609.23697, full entry
+      in [distillation-and-warm-start.md](distillation-and-warm-start.md)):
+      label-free per-token reliability weighting, each teacher's
+      calibrated displacement from the shared pre-RL reference re-read as
+      the allocation signal (near-one-hot at γ=7 — E[max_k w] 0.74-0.83 —
+      so route-never-pool stays compatible; the teacher-student-divergence
+      proxy FAILS, ≤ Uniform; offline per-teacher calibration is
+      load-bearing because displacement scales differ systematically).
+      Its named failure mode is fixed example-level routing's inability
+      to adapt when the needed expertise changes WITHIN a trajectory —
+      the published caution for the owner map's fixed per-family form on
+      25-turn traces crossing capability boundaries (carrier read →
+      enumeration → action); SWE-Ladder's rule-based step router and
+      TrustMOPD's weighting are the two published answers. Boundary:
+      single-turn math/code/IF at 3B/7B full-parameter, agent transfer
+      unestablished; the discrete-mode same-domain, overlapping-state,
+      and LoRA/GRPO/partial-credit-4B residuals stay ours.

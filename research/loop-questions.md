@@ -1,5 +1,5 @@
 ---
-last_edited: 2027-01-01
+last_edited: 2027-01-02
 owner: the autoresearch loop (appends); the vault-keeper (routes + answers)
 ---
 
@@ -532,3 +532,12 @@ usernames, or credentials. Sanitize before writing.
    regime is the unstable one, so the paired nine-block stays the deciding readout;
    and no published student-as-MoE-over-teachers form exists (GMOPD's rank gate is
    nearest).
+   *Update (2027-01-02 midnight sync):* the disagreement-resolution menu
+   in (1) gained a fifth published mechanism — label-free per-token
+   reliability weighting (TrustMOPD, arXiv:2609.23697, full entry in
+   [distillation-and-warm-start.md](distillation-and-warm-start.md)):
+   calibrated reference-relative teacher displacement as the allocation
+   signal, near-one-hot at γ=7, with fixed example-level routing's
+   within-trajectory non-adaptation its named failure mode — the
+   published caution for the fixed owner map on 25-turn traces crossing
+   capability boundaries.
