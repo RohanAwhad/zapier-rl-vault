@@ -1,6 +1,6 @@
 ---
 topic: Curriculum and staged RL — difficulty filtering, re-banding, stage-boundary data refresh
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: private loop literature note
 ---
 
@@ -73,6 +73,10 @@ and the last two, ingested in the overnight pass on 2027-01-01 (a
 mechanism round run while the #E095 dose-breadth pair trains: an
 implicit-curriculum theory of RLVR training dynamics and a controlled
 pretraining/midtraining/RL interplay study, both abstract-verified);
+and the last one, ingested in the overnight pass on 2027-01-02 (a
+retention/replay round in the standing curriculum sweep: a
+freshness-aware prioritized experience replay — the retention-dose
+cluster's priority-staleness rule — abstract-verified);
 every
 abstract-level number below was quoted from the arXiv abstract page fetched in the pass that added
 the entry. Numbers labeled *seed full-text* appear in the paper body, not the
@@ -1847,6 +1851,37 @@ verified this pass. Several supporting sources are practitioner blogs, not arXiv
   construction (outside a post-training-only constraint that starts from a given post-trained
   base); the process-reward finding is reward-design territory.
 
+### Freshness-Aware Prioritized Experience Replay for LLM/VLM Reinforcement Learning (arXiv:2604.16918, 2026)
+
+- **Takeaway:** Names *priority staleness* as the reason classic Prioritized Experience Replay
+  fails when transplanted to LLM RL: on-policy trainers "discard all collected trajectories
+  after a single gradient update" — wasteful "for agentic tasks where multi-turn environment
+  interactions are expensive" — and "the rapid policy evolution of billion-parameter models
+  renders stored priorities stale, causing old high-priority trajectories to dominate sampling
+  long after they have become uninformative". Freshness-Aware PER "augment[s] any PER-based
+  priority with a multiplicative exponential age decay grounded in effective sample size
+  analysis" and claims to be "the first work to successfully apply PER to LLM/VLM reinforcement
+  learning"; on "eight multi-step agentic, reasoning, and math competition tasks with 0.5B, 3B,
+  and 7B models" it beats on-policy baselines ("+46% on NQ Search, +367% on Sokoban, and +133%
+  on VLM FrozenLake"), "while standard PER without age decay consistently degrades performance"
+  (abstract; v1 2026-04).
+- **Applies to us?** **Partial — the retention-dose cluster's missing staleness rule, and a
+  published caution for its own prioritized member.** The registered allocation rules keep
+  replay priorities fresh by re-estimation (Prioritized Replay's scheduled solved/unsolved
+  retests — whose self-reported late-stage fluctuation now has a mechanism) or dodge priorities
+  entirely (MRPD's order-dominant one-pass; DyJR's temporally-proximal eviction buffer); this
+  prices the in-between design: any *prioritized* retention dose — MemRetain's
+  variance-prioritized replay included — inherits the stale-priority failure mode, and the
+  ESS-grounded age decay is a wrapper over any priority, so the transplant is a decay term on
+  the dose scheduler rather than a new priority. Multi-step agentic evidence at 0.5B-7B (NQ
+  Search) is the nearest scale class in the replay cluster, where MRPD/DyJR/EliteReplay leave
+  scale unstated. Boundaries: it is sample-efficiency replay across gradient updates, not a
+  stage-boundary retention dose over a peak window — the #E089/exp091 shape is deliberately
+  priority-free (MRPD's order law), so the two compose rather than compete; the replayed
+  updates' off-policy handling (importance weighting vs clip) is unstated in the abstract;
+  percentage gains are relative and partly on toy suites (Sokoban, VLM FrozenLake); nothing
+  measures reads-style breadth — the R3 gate stays locally novel.
+
 ## Synthesis for the project
 
 What this literature collectively says about our open problems. (Carried-over supporting papers keep
@@ -2236,6 +2271,17 @@ their seed verdicts; new finds are marked new.)
    partial credit at our scale; the frontier mechanism — a conversion dose that
    does not tax the guard families — stays locally designed.
 
+   **Addendum (2027-01-02 overnight pass):** the replay channel's
+   prioritization fork is now priced — classic PER transplanted to LLM/VLM RL
+   degrades the policy because stored priorities go stale under policy
+   evolution, and a multiplicative exponential age decay grounded in
+   effective-sample-size analysis is the first published rule that makes
+   prioritized replay work, at 0.5B-7B incl. multi-step agentic tasks
+   (Freshness-Aware PER, [arXiv:2604.16918](https://arxiv.org/abs/2604.16918),
+   entry above) — the staleness wrapper any prioritized retention dose needs,
+   beside MRPD's order-first one-pass and DyJR's eviction buffer;
+   reads-breadth readouts remain unmeasured, so the R3 gate stays ours.
+
 Sibling topics carried by the seed but out of scope here (awaiting their own notes): synthetic
 task/environment generation and verifier quality (TraceGym [arXiv:2612.23755](https://arxiv.org/abs/2612.23755),
 ScaleEnv [arXiv:2602.06820](https://arxiv.org/abs/2602.06820), IFBench
@@ -2373,6 +2419,14 @@ entry stays in the synthetic-data note.)
         publishes a fresh-adapter-vs-continued-adapter A/B under staged
         RL, so the restart-control arm and the resume-form re-band stay
         ours.)*
+         *(2027-01-02 overnight: re-swept staged-training postings
+         via web search — dated null again: the round's staged hits
+         are method papers and position pieces (an AAAI-40 two-stage
+         action-entropy framework for LLM agents, snippet-verified
+         only), none a staged-vs-single ablation at fixed data, and
+         nothing publishes a fresh-adapter-vs-continued-adapter A/B
+         under staged RL, so the restart-control arm, the resume-form
+         re-band, and the exchange-rate pricing stay ours.)*
 - **Curriculum selection under multi-assertion partial credit is unstudied.** Every filter (DAPO,
   VCRL, GRESO, MoPPS) assumes binary rewards; the zero-variance subset flips meaning for us (stuck ≠
   uninformative). No paper bands by pass rate *and* partial-credit mean/std jointly. *(2026-12-24
@@ -2457,6 +2511,12 @@ entry stays in the synthetic-data note.)
       round's hits are registered filters and off-lens grader-side
       entries; still nothing bands or selects training tasks by
       partial-credit statistics.)*
+       *(2027-01-02 overnight: re-ran the graded-reward × banding/
+       selection round via web search — dated null again: the round's
+       graded-signal hits are reward-side or off-lens (a pc-reward
+       search-agent recipe; a VLM puzzle curriculum banding by
+       solution-space dispersion — hygiene below); still nothing bands
+       or selects training tasks by partial-credit statistics.)*
 - **Mastered-instantly rows now have a repair menu, but no published ship/drop rule.** The
   form-gate readouts (a family dropped at 20% bite because ~80% of its window rows master
   instantly under the champion) sit inside a menu whose members are each individually published
@@ -2481,6 +2541,9 @@ entry stays in the synthetic-data note.)
    *(2027-01-01 evening: re-checked the mastery/saturation ship-drop
    vocabulary via web search — dated null again; the family-level gate
    stays locally designed.)*
+    *(2027-01-02 overnight: re-checked the mastery/saturation
+    ship-drop vocabulary — dated null again; the family-level gate
+    stays locally designed.)*
 - **Cadence and estimator for re-banding are open.** Per-step bandits are too noisy at 8 tasks/step;
   between-stage re-banding from whole-epoch stats is the practical default but is evaluated nowhere.
   DARE's importance-weighted co-evolution and 2506.05316's reference-set estimation are the two
@@ -2784,6 +2847,16 @@ entry stays in the synthetic-data note.)
     pass@k-raising datapoint (Cog-DRIFT, arXiv:2604.04767, entry above),
     still single-turn; the dose-breadth frontier mechanism at agent scale
     remains unpublished and locally designed.)*
+     *(2027-01-02 overnight: the replay channel gained its staleness
+     rule — stored PER priorities go stale under policy evolution, and
+     standard PER degrades LLM/VLM RL until a multiplicative
+     exponential age decay grounded in effective-sample-size analysis
+     makes prioritized replay work at 0.5B-7B incl. multi-step agentic
+     tasks (arXiv:2604.16918, entry above) — a caution for the
+     registered prioritized/retest members and a wrapper knob for any
+     future prioritized dose; still nothing measures reads-style
+     breadth in a multi-turn partial-credit episode, so the R3 readout
+     stays locally novel.)*
 - **Unverified this pass, verify next:** PACE's full-text numbers (abstract has none); Tool-R0 beyond
   its search snippet; blog-sourced numbers (POLARIS, ProRL v2, LoRA Without Regret, DeepSWE) were
   never arXiv-checkable; seed full-text numbers above were last verified 2026-12-19. Evening-pass
@@ -3343,5 +3416,73 @@ entry stays in the synthetic-data note.)
            family-keyed exposure caps, protected-source shares, and dose
            floors; the family-level ship/drop rule; stage-transition
            exchange-rate pricing; the resume-vs-fresh-adapter form A/B.)*
+            *(2027-01-02 overnight pass: one entry added; the note
+            holds at 87. Three web-search rounds (the standing
+            curriculum sweep plus a fresh-vs-continued-adapter round;
+            a staged-training/data-refresh round plus a mastery
+            ship-drop round plus a partial-credit band-selection
+            round; a staged-method detail round plus a
+            staged-vs-single/fresh-restart round); all descriptions
+            quoted from the fetched arXiv abstract pages and search
+            results. Caveats — Freshness-Aware PER (2604.16918)
+            leaves its replayed updates' off-policy handling unstated
+            in the abstract, reports relative percentage gains partly
+            on toy suites (Sokoban, VLM FrozenLake beside NQ Search),
+            and is v1 single-version with no seed count stated.
+            Search hygiene: PuzzleCraft (2512.14944) left
+            unregistered — exploration-aware curriculum for VLM
+            puzzle-pretext RLVR (difficulty combined with
+            solution-space dispersion to downweight collapsed prompt
+            groups; puzzle rewards kept graded rather than flat or
+            sparse, which "weakens group-relative learning signal"),
+            off-lens domain, confirmatory to the registered
+            cadence/selection cluster (BMC's diversity term, TAR's
+            suppression trigger) with its graded reward on the reward
+            side, not band selection under partial credit; RePro
+            (2606.14302) left unregistered — retrospective
+            progress-aware self-refinement (forward-then-reflect
+            rollouts, self-generated progress differences) on
+            WebShop/ALFWorld/Sokoban, step-credit/self-refinement
+            territory owned by agentic-rl-methods.md, with an
+            external-demonstration warmup that is constraint-gray;
+            "When Instinct Guides and Insight Grounds" (AAAI-40
+            two-stage action-entropy framework for LLM agents) left
+            unregistered — snippet-verified only (the proceedings
+            site bot-blocks fetches), a staged exploration-contraction
+            method confirmatory to the registered entropy cluster
+            (entrance narrowing, difficulty-conditioned entropy,
+            L-IPG), not a staged-vs-single ablation; the long-horizon
+            search-agent recipe (2510.24126) left unregistered — its
+            "partial credit (+0.1 each)" reward structure and
+            "behavioural bands" are reward-design territory, not
+            banding by pc statistics (snippet-level only); SATURN
+            (2505.16368) left unregistered — multi-stage SAT-task RL
+            curriculum for math reasoning, confirmatory to the
+            registered staged-recipe lineage, off-lens domain,
+            snippet-level only; LLMZero (2606.18388) left
+            unregistered — LLM-agent discovery of adaptive RL
+            post-training strategies (LoRA throughout), harness/
+            strategy-search territory, not task-data curriculum;
+            ReLoRA (2606.02606, IEEE TSC) left unregistered —
+            adapter-initialization knowledge reuse for evolving LLM
+            services, lora-peft territory, unrelated to the
+            registered optimizer-reset lineage (2307.05695); ActRe
+            (act-before-reasoning, a two-stage web-agent RL
+            framework) left unregistered — citation-level snippet
+            only, a staged method, unverified. Resurfaced, confirmed
+            registered or previously judged out: 2612.04319
+            (Generative Curriculum Learning), 2610.13669 (A Step
+            Harder, seed entry), 2607.07719 (ReCoLoRA), 2607.15587
+            (TSR, ruled out 2027-01-01 evening), 2610.14921
+            (Representation Drift), 2610.04604 (Anticipating
+            Consequences), 2602.14872 (entry above) and 2604.09459
+            (the credit-assignment survey, agentic-rl-methods note),
+            2609.23989 (ACLArena), and RAGEN (2504.20073,
+            agentic-rl-methods note). Dated nulls: staged-vs-single
+            at our scale; partial-credit banding; family-keyed
+            exposure caps, protected-source shares, and dose floors;
+            the family-level ship/drop rule; stage-transition
+            exchange-rate pricing; the fresh-vs-resumed-adapter form
+            A/B.)*
 - **Eval protocol gap:** no published paired-test protocol for per-assertion-type inference on a
   712-assertion benchmark; the memory-agent study motivates it but does not provide it.
