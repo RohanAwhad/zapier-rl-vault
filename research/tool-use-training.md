@@ -1,6 +1,6 @@
 ---
 topic: Tool-use / function-calling training: formats, parsers, tool-schema conditioning
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 ---
 
 # Tool-Use / Function-Calling Training: Formats, Parsers, Tool-Schema Conditioning
@@ -432,6 +432,30 @@ objective at 4B/LoRA/partial-credit, breadth-retention coupling,
 recovery-at-our-scale — returned nothing again (dated nulls in the gaps);
 allusion-reading training gains the Inkling study as a deployment-scale
 nearest, still not pointer-following isolation. The note holds at 68.
+
+Ingestion pass 28 (2027-01-02, morning): null pass — no entries added;
+the note holds at 68. Four arXiv listing-API sweeps plus one web-search
+round (the backend answered, no rate-limiting): a function-calling × RL
+listing sweep (25 newest — everything on-lens already registered,
+cross-registered, or routed: Rootstock-1B, StrucTab-R1, InScribe,
+SkipStop, CIPR, MADS, SLCA-GRPO, IAPO, Thinkingbox, Bench2Robust,
+AgentRobustBench, ResRL, DiPO among them, and the August stratum's
+instruction-following decoupling study is the already-routed IFFC
+[2608.22472]), a date-sorted tool × GRPO sweep (20 newest —
+Shield-in-the-Loop, Coverage Is Not Credit, the checking-evidence
+bound, Anchored Feedback, TIO, AF-OPD, and the cross-registered
+small-models-as-operational-agents recipe among them), a targeted
+tool-diversity/exploration-breadth round (SPaRK, SVRL, RC-GRPO, VisTA,
+TRAJECT-Bench, Self-Guided Function Calling, and the pass_X@k estimator
+— all previously judged), and an implicit-constraint × tool round
+(MolDesignBench, already judged out in the pass-14 remainder; the rest
+pre-2026 off-lens). One genuinely unseen find was left unregistered
+with routing reasons in the gaps; the web-search round likewise
+returned only registered items. The dated opens — channel-breadth as
+an explicit objective at 4B/LoRA/partial-credit, RL training of
+pointer-following allusion-reading, breadth-retention coupling,
+recovery-at-our-scale — returned nothing again; dated nulls in the
+gaps.
 
 ## Papers
 
@@ -3989,3 +4013,28 @@ nearest, still not pointer-following isolation. The note holds at 68.
   rubric process-supervision paper (2612.41847), FullStackArena, EigenData
   (2601.22607), and the Materials Scientist Agent (2612.50434, the
   AlphaPilot/Zephyrus-R1 domain ruling).
+
+- **Pass-28 remainder (2027-01-02, morning) — searched, not found:**
+  channel-breadth as an explicit objective at 4B/LoRA/partial-credit (a
+  targeted tool-diversity/exploration-breadth round over the arXiv
+  listing API returned only registered or previously judged items;
+  nearest unchanged from pass 27: EGPO at the advantage side, ANPO at
+  the mechanism level, SPADER on the reward side in tool-use RL); RL
+  training of pointer-following allusion-reading (the Inkling study,
+  compact above, stays the deployment-scale nearest; the
+  implicit-constraint × tool round returned only the already-judged
+  MolDesignBench); any breadth mechanism tied to retention across
+  stage transitions; training-side recovery inside a partial-credit
+  multi-turn agent at small scale (Fission-GRPO stays the nearest
+  RL-native executor-side instance; TRIAL's model scales still
+  unread). Searched and left unregistered with routing reasons: the
+  medical AgentTool RL decoupling study (arXiv:2612.27998 — static
+  medical QA decomposed into knowledge/recall/inference with
+  parametric recall made an on-demand tool running in an isolated
+  context, separate group-wise objectives for reasoning and recall
+  trajectories, +3.0/+2.4 five-benchmark averages over GRPO at
+  Qwen3-8B/Qwen3.5-9B; medical-QA domain application — the
+  MedPACT/AlphaPilot domain ruling — and a decoupled second-model
+  architecture — the IFFC/NLT fixed-interface ruling — with no
+  multi-turn tool-agent formats/parsers/schema-conditioning/
+  reward-granularity content).
