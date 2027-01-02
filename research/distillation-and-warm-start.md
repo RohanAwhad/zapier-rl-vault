@@ -1,6 +1,6 @@
 ---
 topic: Distillation and warm-start for RL: when SFT-first helps and when RL erases it
-last_ingested: 2027-01-01
+last_ingested: 2027-01-02
 seed: none
 ---
 
@@ -376,6 +376,20 @@ standing ablation open rather than entered. The ninth pass's dated opens
 re-date below — with the reality-check blocker advanced from the paper's
 own released codebase (the ten methods and the three model sizes now
 named, fetched from the official repository).*
+
+*Overnight pass 2027-01-02 (twenty-seventh pass on this note): one further
+entry appended below the evening set, marked (overnight) — same
+verification standard, abstract page fetched this pass. Search priorities:
+the routed lead first — Residual Advantage [2610.11519, one-lined in
+lora-peft-for-rl.md by the 2027-01-01 evening architectures pass as
+advantage-channel OPD territory, v1 posted 2026-10-08 and therefore outside
+every sweep window this note ran] — fetched, verified, and landed; then
+fresh on-policy-distillation / self-distillation / warm-start × RL /
+multi-teacher sweeps (the web-search bridge answered; arXiv API sweeps
+beside it, the same fallback the prior passes used). All four sweeps are
+dated nulls beyond the routed lead: every hit registered, cross-registered,
+previously judged out, or off-lens. The ninth pass's dated opens re-date
+below (the reality-check full text re-fetched — still v1, no HTML).*
 
 ## Papers
 
@@ -4509,6 +4523,69 @@ named, fetched from the official repository).*
   Eleven authors (Tencent lab); margins face the reality-check bar
   [2610.19789], mitigated by five-seed reporting.
 
+### Residual Advantage (RA): Student-Relative Teacher Guidance for RL with Verifiable Rewards (arXiv:2610.11519, 2026; v2 2026-12-31) (overnight)
+
+- **Takeaway:** The routed lead, verified (v2 fetched this pass; v1 posted
+  2026-10-08, before every sweep window this note ran). Diagnosis: RLVR
+  "gives each response a single outcome label, leaving the steps inside it
+  without separate credit," while OPD's "pointwise signal does not directly
+  reflect the pattern of teacher–student disagreement across the
+  vocabulary" and "dense, unbounded log-ratio supervision can amplify the
+  teacher's influence, yet a strong solver is not necessarily a suitable
+  guide when the student's solution paths depart from the teacher's."
+  Residual Advantage (RA) "treats the teacher–student probability residual
+  as a bounded one-step reward, subtracts the corresponding state value
+  under the student policy to form a standard advantage, and centers the
+  result within each response before adding it to the verifier advantage" —
+  so "the guidance term has zero mean within each response," "the verifier
+  advantage remains the response's mean label," and "the teacher only
+  redistributes credit among the steps within it." CoRA "further updates a
+  teacher LoRA with verifier advantages on the same scored student batch
+  and uses the updated teacher in the next iteration's residual, adapting
+  guidance to the student's attempts." With Qwen3-1.7B-Base and
+  Qwen3-4B-Base students against a Qwen3-8B teacher, RA "combined with
+  GRPO or REINFORCE++ improves the underlying sequence-advantage algorithm
+  in all 24 comparisons on three mathematical benchmarks, raising macro
+  Avg@8 by 1.7–3.6 points and Pass@8 by 3.9–6.3 points"; "both
+  combinations surpass teacher-only OPD, and CoRA adds a further 1.0–1.5
+  Avg@8 points."
+- **Applies to us?** Yes — the advantage-channel OPD family's
+  bounded/centered form (the Robota-PD/OPHD class the routing pass named),
+  with three imports for the live exp097 leg and the middle-path family.
+  (a) The conservation law gains its strictest published form:
+  within-response mean-preservation. The teacher residual enters as a
+  proper advantage (bounded one-step reward minus a state value, centered
+  within the response), so the verifier outcome keeps ownership of the
+  response-level mean and the dense signal can only redistribute credit
+  among steps — beside GRSD's sign preservation [2607.28076], RLSD's
+  magnitude-only division [2604.03128], and OPHD's verifier-shaped mode
+  [2612.08251], this is the only form that structurally excludes the
+  teacher importing its own outcome prior, the exact erosion channel
+  [2610.25034, 2612.33415] the OPD-3T readouts pre-register against; a
+  per-token parent-delta arm that centers its delta within each response
+  keeps the response-level direction in the verifier's hands by
+  construction. (b) It is the proper-advantage answer to the scoring-half
+  critique [2610.13744, 2608.14945, 2610.28586]: the teacher signal is
+  neither a pointwise log-ratio nor an unbounded dense target, and the
+  boundedness prices the amplification risk MOPD manages with its ±5 clip
+  [2606.30406]. (c) Pass@8 gains (+3.9–6.3) beside Avg@8 give the hard-band
+  pass@k readout duty [2612.33415] a positive datapoint in the bounded form
+  — on their evidence, hard-prompt erosion is a property of uncentered
+  dense supervision, not of dense supervision as such. CoRA's
+  verifier-advantage-updated teacher LoRA is a third teacher-side
+  adaptation form beside SM-OPD's steering [2612.47903] and RetireOPD's
+  retirement [2609.20784], and its "strong solver is not necessarily a
+  suitable guide" diagnosis is the student-relative reading of MOPD's
+  same-origin law [2606.30406] from the advantage side. Constraint status:
+  the teacher is an external Qwen3-8B — banned as a recipe under the
+  amended ban (own RL parents only); the mechanism transfers as the
+  centering/bounding guard on any parent-signal loss form. Caveats:
+  single-turn math on three benchmarks; Base (not post-trained) students;
+  the cross-scale external teacher sits in the vanishing-signals plateau
+  regime [2610.11247] — improving all 24 comparisons there makes the
+  centering, not the teacher, the load-bearing piece; LoRA, partial credit,
+  and multi-turn unstated; two authors, no venue listed.
+
 ## Synthesis for the project
 
 - **What our GRPO gains are made of.** Four independent results — pass@k bounds
@@ -5225,6 +5302,27 @@ standing opens re-date below; the reality-check blocker advanced from the
 paper's own released codebase (the ten methods and the three Qwen3.5
 model sizes now named).
 
+**2027-01-02 overnight pass.** The advantage-channel OPD family gained its
+bounded/centered form — the routed Residual Advantage [2610.11519]. The
+design law it adds to the OPD-3T menu: teacher guidance enters as a
+within-response mean-preserving redistribution of credit (the
+teacher–student residual as a bounded one-step reward, minus a state value,
+centered within each response), so the verifier advantage keeps the
+response's mean label and the dense signal cannot shift response-level
+direction — the conservation-law family's [2607.28076, 2604.03128,
+2612.08251] strictest member, the proper-advantage answer to the
+scoring-half critique [2610.13744, 2608.14945, 2610.28586], and the only
+form that structurally excludes the teacher importing its own outcome prior
+(the erosion channel [2610.25034, 2612.33415]). Its Pass@8 gains (+3.9–6.3
+beside Avg@8 +1.7–3.6 at Qwen3-1.7B/4B-Base under GRPO/REINFORCE++
+backbones, all 24 comparisons) give the hard-band pass@k readout duty its
+first bounded-form positive datapoint — on their evidence, hard-prompt
+erosion is a property of uncentered dense supervision, not of dense
+supervision as such (single-turn math; their claim). The external-teacher
+recipe is banned under the amended ban; the centering/bounding guard
+transfers to any parent-signal loss form. The four sweeps beyond it are
+dated nulls; the standing opens re-date below.
+
 ## Loop question (2026-12-28) — multi-teacher on-policy distillation from RL parents
 
 *From [loop-questions.md](loop-questions.md), 2026-12-28 entry, part 1: has anyone
@@ -5470,6 +5568,12 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    solution-shape coverage law [2612.49359] and the regime-routing rule
    [2611.07639], so the exact 25-turn partial-credit ablation stays
    unpublished; exp048/exp030 remains the closest evidence.*
+   *One-line update (2027-01-02 overnight pass): the routed Residual
+   Advantage [2610.11519] adds an external-teacher advantage-channel arm at
+   Qwen3-1.7B/4B-Base (single-turn math; RA+GRPO improves all 24
+   comparisons) but no SFT-warm-start arm and no multi-turn partial-credit
+   readout — the exact 25-turn partial-credit ablation stays unpublished;
+   exp048/exp030 remains the closest evidence.*
 - The 2026 OPD survey [arXiv:2604.00626] was verified via abstract but only skimmed; its
   interactive-agent and RL-integration sections could reshape the middle-path options.
   Profile it fully next pass. **Answered by the 2026-12-24 evening pass:** profiled from
@@ -5685,6 +5789,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    SFT-init vs base-init RFT endpoints, not re-convergence), so
    warm-start-vs-cold-start identical re-convergence stays unreported
    anywhere.*
+   *One-line update (2027-01-02 overnight pass): the routed lead and the
+   sweeps add no init-swap or re-convergence report either, so
+   warm-start-vs-cold-start identical re-convergence stays unreported
+   anywhere.*
 - *(2026-12-25 overnight pass, new)* The T axis of the residue probe is unmeasured: a
   turn-depth PASS@(k,T) sweep (e.g., T ∈ {25, 40, 60}) on the information-bound five
   (vendor_1099, wave_client, xero_quote, financial_ratio, weekly_expense) is the cheapest
@@ -5858,6 +5966,10 @@ discrete-mode same-domain and overlapping-state residuals stay open.
    4B; LoRA status stays unstated in the repository (full-parameter FSDP
    commands), and the arXiv text itself stays unread (still v1, no HTML),
    so the caveat is now per-method and pending the paper text.*
+   *One-line update (2027-01-02 overnight pass): re-fetched this pass —
+   still v1 with no HTML (PDF and TeX source only); the repository-read
+   method list and model sizes logged 2027-01-01 stand, and the per-method
+   single-benchmark caveat stands.*
 
 - *(2026-12-27 midday pass, new)* The routed OpenThoughts-Agent training half
   [arXiv:2606.24855] was evaluated and is not re-entered here: its training is terminal SFT
@@ -6431,6 +6543,39 @@ judged out midday]) plus TrustMOPD as its one unregistered on-lens find
 returned the registered set only (the reality check [2610.19789] via its
 reproduction pages, SDPO [2601.20802], ASTER [2602.01204]) — no fresh
 warm-start or erasure material in the stratum.
+
+*(2027-01-02 overnight pass, new)* Transfer unknowns on this pass's one
+entry: Residual Advantage [2610.11519] is single-turn math on three
+benchmarks with Qwen3-*Base* students (not post-trained), an external
+cross-scale Qwen3-8B teacher — the vanishing-signals plateau regime
+[2610.11247], improved anyway in all 24 comparisons, making the centering
+rather than the teacher the load-bearing piece — with LoRA, partial credit,
+and multi-turn unstated; two authors, no venue listed; v1 (2026-10-08)
+predates every sweep window this note ran, and v2 (2026-12-31) is the
+version fetched. None of it touches 4B/LoRA/partial-credit/25-turn — the
+local replication gap is unchanged, and the ninth pass's opens re-date
+above.
+
+*(2027-01-02 overnight pass, new)* Dated nulls: the on-policy-distillation
+sweep (newest 20), the self-distillation × cs.CL sweep (newest 25), the
+warm-start × RL sweep (newest 15), and the multi-teacher × distillation
+sweep (newest 15) returned registered, cross-registered,
+previously-judged-out, or off-lens entries only — FlowTether [2612.50536],
+DriveOPD [2612.49845], Tikhonov Adapters [2612.49813], Reprise [2612.48999],
+FlowMentor [2612.48368], CGPL [2612.46251], Lightning Vision [2612.46155],
+Keepace.ai 1.5 [2612.46160, v2 — the ruling recorded 2026-12-30 stands],
+NextUpdate [2612.45686], Tiny Chess Networks [2612.45989], ShiftMind
+[2612.44685], ReDAPT [2612.44397], ForeRoute [2612.43259], OASIS
+[2612.30186], ImmuneCoT [2612.34353], Closed-Book Thinking [2612.28085],
+the 2KB token [2612.40502], the storage-precision paper [2612.39602],
+RPDrive [2612.42345], FORTE [2612.41916], AMScale-D [2612.41739], RITE
+[2612.31749], FeatMode [2612.26988], SingVL [2612.33738], plus the
+warm-start sweep's pre-2025 hits; the web-search bridge answered and
+returned only registered papers (WorldOPD [2612.33946], MOPD [2606.30406],
+MAS-OPD [2609.34234, judged out 2027-01-01], HI-OPD [2612.37194],
+Nanbeige4.3-3B [2612.22025, glm-qwen-recipes territory], the MOPD benchmark
+[2612.36522]). No fresh warm-start/erasure, multi-teacher, or OPD-3T
+material in the stratum beyond the routed lead.
 
 ## Verification notes
 
@@ -7228,3 +7373,37 @@ warm-start or erasure material in the stratum.
   ASTER [2602.01204], and this note's SDAR, Skill-SD, RLSD, and ICSD
   entries, which the fetched reality-check repository names among its
   re-graded methods.
+
+- Overnight pass 2027-01-02: the one new entry verified against its arXiv
+  abstract page fetched this pass (2610.11519 v2, revised 2026-12-31; two
+  authors; no venue listed; v1 submitted 2026-10-08); quotes are taken
+  directly from that page (the bounded one-step reward / state-value
+  subtraction / within-response centering definitions, the zero-mean
+  property and verifier-mean ownership lines, the CoRA description, the
+  24-comparison / Avg@8 / Pass@8 figures, and the strong-solver diagnosis).
+  Routed-lead provenance: one-lined in
+  [lora-peft-for-rl.md](lora-peft-for-rl.md) by the 2027-01-01 evening
+  architectures pass ("the advantage-channel OPD family (Robota-PD / OPHD
+  class)... v1 posted Oct 8, before every sweep window") and routed to this
+  note; a grep of this note confirmed no prior registration. The
+  reality-check re-fetch [2610.19789] is still v1 with no HTML. The
+  searches: one web-search query set (on-policy distillation × agents × RL;
+  multi-teacher distillation from RL parents; SFT warm-start vs RL erasure)
+  plus four arXiv API sweeps (on-policy distillation, newest 20;
+  self-distillation × cs.CL, newest 25; warm-start × RL × cs.CL, newest 15;
+  multi-teacher × distillation, newest 15). Checked and excluded as already
+  registered or cross-registered: SM-OPD [2612.47903], Pedagogical RL
+  [2612.47284], PREVENT [2612.45922], the critique-scale study [2612.45732],
+  CroTab [2612.43552], FS-OPSD [2612.42611], the KL-clipping study
+  [2612.42562], VIVID [2612.38171], Jupiter [2612.35406], CoSD [2612.35151],
+  SAFER [2612.23791], SkipStop [2612.25461], ModuleFit [2612.44671], ReAscent
+  [2612.45062], SparseOPD [2612.45180], the advantage-signs study
+  [2612.44503], LiveOPD [2612.42984], GoodRUA [2612.44628,
+  agentic-rl-methods], Overthinking Contagion Collapse [2612.49677], the
+  clipped-token study [2612.50068], TrustMOPD [2609.23697], PATH-GRPO
+  [2612.32529], CAFT [2610.19367], OPD Before RL [2610.02781], GAPD
+  [2605.29584], the soft-prompt interference theory [2612.40580],
+  Experts-Generalists [2612.36734], ConfluxNav [2612.34907], GMOPD
+  [2612.32062], Merge-Guided MOPD [2612.28478], Depth-MOPD [2612.28238], and
+  the MOPD benchmark [2612.36522]; the sweeps' judged-out and off-lens hits
+  are logged in the gaps.
